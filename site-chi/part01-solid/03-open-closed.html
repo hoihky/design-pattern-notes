@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开闭原则 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>开闭原则</h1>
+          </header>
+          <div class="doc-body"><h1 id="ocp">开闭原则（OCP）</h1>
+<blockquote class="blockquote">
+<p><em>软件实体应当对扩展开放，对修改关闭。</em></p>
+</blockquote>
+<p>— Bertrand Meyer</p>
+<p>开闭原则（OCP）的意思是：新行为靠<strong>引入新类型</strong>（或登记新的插件）加进来，而不是去<strong>改已有的条件分支</strong>。稳定的核心不动；扩展通过抽象接进来。</p>
+<h2 id="section">核心想法</h2>
+<p>下一个发布目标到来时——微信文章、只用于打印的 CSS、AMP HTML——你不该打开 <code>PostProcessHtmlStep</code> 再加一条 <code>if (mode == ...)</code>。你新写一个 <code>IHtmlPostProcessor</code> 实现，在依赖注入里登记它。</p>
+<p>OCP 保护的是<strong>已经能工作的代码，不让它因为回归被碰坏</strong>。条件分支每改一次，所有分支都得重测。<code>switch</code> 里每多一个 <code>case</code>，就多一处等着发生的合并冲突。用新类型来扩展，改动就被隔开：已有的类原样编译；已有处理器的测试照样通过。</p>
+<h3 id="section-1">扩展与修改</h3>
+<table class="table">
+<thead>
+<tr>
+<th>做法</th>
+<th>什么在变</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修改</td>
+<td>改已有方法，加一条分支</td>
+<td>已有模式发生回归</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>加一个新类，在 DI 里登记</td>
+<td>只有新代码需要测试</td>
+</tr>
+</tbody>
+</table>
+<p>“关闭”并不是“永远不许改”。它的意思是：<strong>稳定的那段算法</strong>——步骤怎样挑出处理器、怎样调用它——不该因为多了一个变体就跟着改。</p>
+<h2 id="switch">坏味道：不断长高的 switch</h2>
+<pre><code class="language-csharp">// 反模式：每新增一种模式都要改这个方法
+string PostProcess(string html, PublishMode mode) =&gt; mode switch
+{
+    PublishMode.Site =&gt; html,
+    PublishMode.WeChat =&gt; WeChatSanitize(html),
+    PublishMode.Print =&gt; InjectPrintCss(html),  // 新需求
+    _ =&gt; html
+};
+</code></pre>
+<p>每来一种新模式，已有模式都有回归的风险。每次改动，测试都得覆盖每一条分支。这个方法变成<strong>功能坟场</strong>——没人敢删掉死分支，因为“说不定还有人在用”。</p>
+<p><strong>为什么这违反 OCP：</strong> 后处理的<em>算法</em>（遍历页面、变换 HTML）是稳定的，但<em>变化轴</em>（发布模式）一直逼着你去改同一个方法。</p>
+<h2 id="section-2">重构：策略注册表</h2>
+<p>MDWeb 留了一个窄的扩展点。接口故意很小——一个属性和一个方法——新的发布配置只实现真正不同的那一部分。</p>
+<h3 id="ihtmlpostprocessor"><code>IHtmlPostProcessor</code>——按发布配置做的变换</h3>
+<p><strong>它做什么：</strong> 按某一种 <code>PublishMode</code> 变换已经渲染好的 HTML。每个实现用 <code>Mode</code> 属性声明自己处理哪一种模式，并实现 <code>Process(string html)</code>。</p>
+<p><strong>它为什么存在：</strong> 微信公众号的粘贴流程要求去掉脚本、样式只能内联，标签子集也有限制。普通的站点生成完全不需要这些。它们是同一份 HTML 产物上互相正交的变换。</p>
+<p><strong>它怎样贴合 OCP：</strong> 加上打印模式，就是实现一个 <code>IHtmlPostProcessor</code>，让 <code>Mode =&gt; PublishMode.Print</code>——不必去改 <code>PostProcessHtmlStep</code>。</p>
+<p><strong>它解决的问题：</strong> 把<em>何时</em>做后处理（管线步骤）和<em>怎样</em>做（按模式的策略）拆开。</p>
+<pre><code class="language-csharp">public interface IHtmlPostProcessor
+{
+    PublishMode Mode { get; }
+    string Process(string html);
+}
+</code></pre>
+<h3 id="section-3">两个实现——站点与微信</h3>
+<p><strong><code>PassThroughHtmlPostProcessor</code></strong>——<strong>它做什么：</strong> 原样返回 HTML。<strong>它为什么存在：</strong> 普通站点生成不需要后处理；这个明确的空操作让注册表完整，也便于测试。<strong>它解决的问题：</strong> 测试里可以注入一个真的处理器，而不必走微信那套 AngleSharp 解析。</p>
+<p><strong><code>WeChatHtmlPostProcessor</code></strong>——<strong>它做什么：</strong> 用 AngleSharp 解析 HTML，去掉不安全的标签（<code>script</code>、<code>iframe</code> 等），剥掉 <code>class</code> / <code>id</code> / <code>data-*</code> 属性，把 <code>WeChatStylePresets</code> 里的预设样式内联进去，把 Mermaid 块换成上传占位。<strong>它为什么存在：</strong> 微信的编辑器拒绝外部样式表和 JavaScript。<strong>它解决的问题：</strong> 作者照常写 Markdown；处理器把输出改成可以粘贴的形态。</p>
+<h3 id="postprocesshtmlstep"><code>PostProcessHtmlStep</code>——选择逻辑保持关闭</h3>
+<p><strong>它做什么：</strong> 从主题清单读出 <code>PublishMode</code>，在注入的 <code>IEnumerable&lt;IHtmlPostProcessor&gt;</code> 里找到匹配的处理器，再应用到每一页的 <code>HtmlContent</code>。</p>
+<p><strong>它为什么保持关闭：</strong> 这一步的控制流——守卫检查、按模式查找、遍历页面——第三种模式到来时并不改变。变长的只是 DI 登记。</p>
+<pre><code class="language-csharp">// 摘自 PostProcessHtmlStep.cs，已简化
+var mode = context.Configuration.ThemeManifest.PublishMode;
+var processor = postProcessors.FirstOrDefault(p =&gt; p.Mode == mode);
+if (processor is null || mode == PublishMode.Site)
+    return Task.CompletedTask;
+
+foreach (var page in context.AllPages)
+    page.HtmlContent = processor.Process(page.HtmlContent);
+</code></pre>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 微信的 HTML 规则和普通站点输出差得很远；把 <code>if (mode == WeChat)</code> 写在里面，管线流程就和微信专用的 AngleSharp 逻辑耦在一起。</li>
+<li><strong>方案：</strong> 抽出若干 <code>IHtmlPostProcessor</code> 实现；在 <code>MDWeb.Infrastructure/DependencyInjection.cs</code> 里把两个都登记上。</li>
+<li><strong>走读：</strong>
+<ol>
+<li><code>RenderMarkdownStep</code> 在 <code>page.HtmlContent</code> 里产出标准 HTML。</li>
+<li><code>PostProcessHtmlStep</code> 跑在渲染和链接改写之后。</li>
+<li><code>SiteGenerationGuard.ShouldGenerateSite</code> 可能在只导出的运行里跳过后处理。</li>
+<li>这一步按主题清单里的 <code>PublishMode</code> 解析出处理器。</li>
+<li>对微信主题，<code>WeChatHtmlPostProcessor.Process</code> 逐页做清洗。</li>
+<li>下游的 <code>GeneratePagesStep</code> 拿到的已经是适配过的 HTML。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 每来一个新的发布目标，都要改 <code>PostProcessHtmlStep</code>。打印模式每改一次，微信的回归测试都得跑。这一步会把 AngleSharp、打印 CSS 和 AMP 逻辑堆进同一个文件——SRP 的违反叠在 OCP 的违反上面。</p>
+<h2 id="spark">例子 2：Spark——组件快照处理器</h2>
+<p>Spark 把 ECS 组件序列化进场景文档。每种组件（Transform、Mesh、Rigidbody、SpriteAnimator 等）的捕获和还原逻辑都不一样。序列化方法里按组件类型写一个巨大的 switch，你再加一种组件，OCP 立刻破掉。</p>
+<h3 id="icomponentsnapshothandler"><code>IComponentSnapshotHandler</code>——按组件的策略</h3>
+<p><strong>它做什么：</strong> 从活的 <code>GameObject</code> 上捕获一种组件，写进 <code>ComponentRecord</code>，再还原回 <code>GameWorld</code>。处理器是无状态的策略对象。</p>
+<p><strong>它为什么存在：</strong> 组件的序列化规则差得很远——<code>TransformComponent</code> 存的是位置和旋转；<code>MeshComponent</code> 要通过 <code>SceneCaptureContext</code> 的回调去解析资源路径；动画组件则引用状态机。</p>
+<p><strong>它怎样贴合 OCP：</strong> <code>SceneSerializer</code> 把工作交给注册表；新组件加一个处理器文件，不必去改序列化器。</p>
+<pre><code class="language-cpp">class IComponentSnapshotHandler {
+public:
+    virtual ~IComponentSnapshotHandler() = default;
+    virtual ComponentKind GetKind() const noexcept = 0;
+    virtual const char* GetKindTag() const noexcept = 0;
+    virtual bool TryCapture(const GameObject&amp; owner, const SceneCaptureContext&amp; ctx,
+                            ComponentRecord&amp; out) const = 0;
+    virtual bool TryRestore(GameObject&amp; owner, const ComponentRecord&amp; record,
+                            GameWorld&amp; world, const SceneApplyContext&amp; ctx) const = 0;
+};
+</code></pre>
+<h3 id="section-4">配套类型</h3>
+<p><strong><code>ComponentRecord</code></strong>——场景文档里序列化后的组件载荷。</p>
+<p><strong><code>SceneCaptureContext</code></strong>——捕获期间可选的回调，用来解析资源路径（网格路径、纹理键、蒙皮模型路径）。</p>
+<p><strong><code>SceneApplyContext</code></strong>——还原期间的挂钩（资源根目录、经 <code>GameWorldAssetLoader</code> 的延迟加载、实体创建后的回调）。</p>
+<p><strong><code>ComponentSnapshotRegistry</code></strong>——把 <code>ComponentKind</code> 映射到处理器。处理器在静态初始化或启动时通过 <code>Register()</code> 登记。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> <code>SceneSerializer</code> 里按组件类型写死的 switch 会无限变长；渲染、物理和瓦片地图的人全在改同一个文件。</li>
+<li><strong>方案：</strong> 把处理器拆到 <code>ComponentSnapshotHandlersRendering.cpp</code>、<code>ComponentSnapshotHandlersExtended.cpp</code>、<code>ComponentSnapshotHandlersMore.cpp</code>。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>保存场景：序列化器遍历实体和组件。</li>
+<li>对每个组件，按 <code>ComponentKind</code> 到注册表里查找。</li>
+<li>处理器的 <code>TryCapture</code> 把字段写进 <code>ComponentRecord</code>。</li>
+<li>加载场景：对每条记录，处理器的 <code>TryRestore</code> 把组件挂到 <code>GameObject</code> 上。</li>
+<li>延迟还原（异步加载资源）走 <code>SceneApplyContext.onDeferredComponent</code>。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 加上 <code>TilemapAutotileComponent</code>，就得去改一个五千行的序列化器。物理快照里的缺陷会弄坏渲染测试。互不相关领域的处理器逻辑交织在一起，代码评审做不下去。</p>
+<h2 id="imgkit">例子 3：ImgKit——图像滤镜策略</h2>
+<p>ImgKit 通过一族策略来加滤镜（模糊、锐化、灰度、边缘增强等）。HTTP 处理器和 LightMediator 的命令处理器依赖的是工厂——从不直接依赖滤镜的名字。</p>
+<h3 id="iimagefilterstrategy"><code>IImageFilterStrategy</code> 与工厂</h3>
+<p><strong>它做什么：</strong> 每个策略暴露一个 <code>Name</code>，以及一个 <code>Apply(PillowNet.Image, FilterStrategyOptions)</code> 方法。工厂在启动时，用所有已登记的策略建一个不区分大小写的字典。</p>
+<p><strong>它为什么存在：</strong> 滤镜算法的参数不同（半径、百分比、阈值），调用的 PillowNet API 也不同。处理器方法里按滤镜写分支，每加一种滤镜就会变长。</p>
+<p><strong>它怎样贴合 OCP：</strong> 新滤镜 = 一个新的密封策略类 + DI 登记。工厂字典通过注入 <code>IEnumerable&lt;IImageFilterStrategy&gt;</code> 自动变长。</p>
+<pre><code class="language-csharp">internal sealed class ImageFilterStrategyFactory : IImageFilterStrategyFactory
+{
+    private readonly IReadOnlyDictionary&lt;string, IImageFilterStrategy&gt; _strategies;
+
+    public ImageFilterStrategyFactory(IEnumerable&lt;IImageFilterStrategy&gt; strategies) =&gt;
+        _strategies = strategies.ToDictionary(s =&gt; s.Name, StringComparer.OrdinalIgnoreCase);
+
+    public IImageFilterStrategy GetStrategy(string filterName) =&gt;
+        _strategies.TryGetValue(filterName, out var strategy)
+            ? strategy
+            : throw new ArgumentException($"Unsupported filter '{filterName}'.", nameof(filterName));
+}
+</code></pre>
+<p>ImgKit 对 <strong><code>IImageEnhancementStrategyFactory</code></strong>（亮度、对比度）和 <strong><code>IImageOpsStrategyFactory</code></strong>（缩放、裁剪、旋转）用了同一套做法——三条平行的扩展轴，每一条都符合 OCP。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> <code>ApplyFilterHandler</code> 里按滤镜名写 switch，HTTP 层就和每一种 PillowNet 滤镜 API 耦在一起。</li>
+<li><strong>方案：</strong> 处理器调用 <code>_filterFactory.GetStrategy(request.FilterName).Apply(image, options)</code>。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>API 收到滤镜命令，带着滤镜名和选项。</li>
+<li>处理器经 <code>ImageOperationValidator</code> 做校验，通过 <code>IPillowNetProcessingGate</code> 取得图像。</li>
+<li>工厂按名字解析出策略。</li>
+<li>策略做 PillowNet 变换，返回改过的图像。</li>
+<li>处理器经 <code>ITempImageFileStore</code> 写出临时文件，返回结果 DTO。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 加上 <code>GaussianBlurFilterStrategy</code>，就得改处理器，以及每一个模拟了这个处理器的测试。滤镜各自的校验会散落在同一个方法里。平行的策略族（增强对操作）会撞进同一个上帝 switch。</p>
+<h2 id="ocp-1">本书项目里的 OCP 手法</h2>
+<table class="table">
+<thead>
+<tr>
+<th>手法</th>
+<th>项目</th>
+<th>扩展怎样发生</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接口 + DI</td>
+<td>MDWeb、ImgKit、LightMediator</td>
+<td>新实现，用 <code>AddSingleton</code> 登记</td>
+</tr>
+<tr>
+<td>注册表</td>
+<td>Spark 的快照处理器、碰撞体烘焙</td>
+<td>静态初始化或启动时 <code>Register()</code></td>
+</tr>
+<tr>
+<td>源生成器</td>
+<td>LightMapper</td>
+<td>新的 <code>[LightMapFrom]</code> 配对 → 生成映射器 + 一行 DI</td>
+</tr>
+<tr>
+<td>管线步骤列表</td>
+<td>MDWeb</td>
+<td>在有序登记里加一个新的 <code>IGenerationStep</code></td>
+</tr>
+<tr>
+<td>中间件链</td>
+<td>LightMediator</td>
+<td>新的 <code>IRequestMiddleware&lt;TRequest,TResponse&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lightmapper-ocp">LightMapper——用代码生成落实 OCP</h3>
+<p>当你用 <code>[LightMapFrom]</code> 声明一对新的映射，源生成器会发出一个具体的映射器类，以及 <code>AddLightMapperMappers()</code> 里的一行登记。映射能力可以扩展，运行时的映射器基础设施不用改——OCP 在构建期就被守住了。</p>
+<h2 id="ocp-yagni">OCP 与 YAGNI</h2>
+<p>YAGNI（You Aren't Gonna Need It，眼下用不上就先别做）提醒你别提前铺扩展点。OCP 不是“第一天就把每个扩展点都造出来”。它的意思是：<strong>第二个</strong>变体出现时，把 <code>if</code> / <code>else</code> 重构成抽象——而不是等到第十个变体逼你重写。</p>
+<p>ImgKit 一开始只有几种滤镜；滤镜数量和测试面变大之后，策略工厂才出现。MDWeb 的 <code>IHtmlPostProcessor</code> 是微信模式成真之后才有的，不是项目开工那天就有。</p>
+<p><strong>经验：</strong> 只有一个实现，而且第二个变体还没被确认 = 写在原地就行。有了两个实现 = 把接口抽出来。</p>
+<h2 id="ocp-2">OCP 走过头的时候</h2>
+<p>把只有一个实现的东西过度抽象，会得到：</p>
+<ul>
+<li>永远只有一个实现者的接口</li>
+<li>包了一层 <code>new ConcreteType()</code> 的工厂</li>
+<li>为两个写死的选项准备的插件注册表</li>
+</ul>
+<p><strong>经验：</strong> 当你已经有<strong>两个</strong>真实变体，或者<strong>已经确认</strong>很快会有第三个，再引入这层抽象。</p>
+<h2 id="section-5">评审检查清单</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 我能不能只靠登记和接线、不去改已有的类，就加上一个新变体？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 按类型或模式分支的条件，是不是集中在组合根？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 我加上一个新变体之后，已有变体的测试是不是仍然通过？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 扩展点的名字是不是按着<strong>变化轴</strong>起的（发布模式、滤镜名、组件种类）？</li>
+</ul>
+<h2 id="section-6">与模式的关系</h2>
+<p>OCP 是这些模式背后的原则：</p>
+<ul>
+<li><strong>策略</strong>（Strategy，第 4 部分）——可以互换的算法</li>
+<li><strong>抽象工厂</strong>（Abstract Factory，第 2 部分）——可以互换的产品族</li>
+<li><strong>责任链</strong>（Chain of Responsibility，第 4 部分）——链上可以加入新的处理器</li>
+</ul>
+<h2 id="section-7">下一章</h2>
+<p><a href="04-liskov-substitution.html">里氏替换原则 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#ocp">开闭原则（OCP）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心想法</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">扩展与修改</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#switch">坏味道：不断长高的 switch</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">重构：策略注册表</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——按发布配置做的变换</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">两个实现——站点与微信</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——选择逻辑保持关闭</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2spark">例子 2：Spark——组件快照处理器</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——按组件的策略</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">配套类型</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3imgkit">例子 3：ImgKit——图像滤镜策略</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#"> 与工厂</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ocp">本书项目里的 OCP 手法</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#lightmapper-ocp">LightMapper——用代码生成落实 OCP</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ocp-yagni">OCP 与 YAGNI</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ocp">OCP 走过头的时候</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">评审检查清单</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">与模式的关系</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

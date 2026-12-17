@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>代理 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>代理</h1>
+          </header>
+          <div class="doc-body"><h1 id="proxy">代理（Proxy）</h1>
+<p><strong>意图：</strong> 为另一个对象提供替身或占位符，以便控制对它的访问、延迟初始化、记日志，或把调用委托到远端。</p>
+<h2 id="section">结构问题：对昂贵或敏感资源的访问不受控</h2>
+<p>有些对象直接使用会很贵，或很危险：</p>
+<ul>
+<li>构造时就加载数 GB 的纹理，会拖慢启动。</li>
+<li>不加限制地访问数据库或图像处理器，会给人滥用的机会。</li>
+<li>远程服务后面是网络延迟和失败模式。</li>
+</ul>
+<p><strong>代理</strong>实现与真实主体<strong>相同的接口</strong>。客户端调用代理；由代理决定<strong>何时</strong>以及<strong>是否</strong>转发给真实对象。</p>
+<pre class="mermaid">classDiagram
+    class 主体 {
+        &lt;&lt;接口&gt;&gt;
+        +请求()
+    }
+    class 真实主体
+    class 代理 {
+        -真实主体
+        +请求()
+    }
+    主体 &lt;|.. 真实主体
+    主体 &lt;|.. 代理
+    代理 --&gt; 真实主体 : 转发
+    客户端 --&gt; 主体
+</pre>
+<h2 id="section-1">代理的变体</h2>
+<table class="table">
+<thead>
+<tr>
+<th>类型</th>
+<th>目的</th>
+<th>机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>虚拟代理</strong></td>
+<td>推迟昂贵的创建</td>
+<td>第一次使用时才创建 <code>RealSubject</code></td>
+</tr>
+<tr>
+<td><strong>保护代理</strong></td>
+<td>访问控制</td>
+<td>转发之前检查权限</td>
+</tr>
+<tr>
+<td><strong>远程代理</strong></td>
+<td>网络透明</td>
+<td>本地存根把调用序列化</td>
+</tr>
+<tr>
+<td><strong>日志 / 审计代理</strong></td>
+<td>可观测性</td>
+<td>先记日志，再转发</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="gof">如实评估：语料里没有经典的 GoF 代理</h2>
+<p>没有项目定义 <code>IImageProcessor</code>，再配一个 <code>ImageProcessorProxy</code>：实现每一个方法，持有一个延迟的 <code>RealImageProcessor</code>，转发调用的同时加上访问检查。</p>
+<p>这个缺口反映的是<strong>现代平台的惯用法</strong>：同样的问题，不必靠替身类来解决。</p>
+<table class="table">
+<thead>
+<tr>
+<th>需求</th>
+<th>经典代理</th>
+<th>这套语料实际用的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>延迟初始化</td>
+<td>包住服务的虚拟代理</td>
+<td><code>Lazy&lt;T&gt;</code>、依赖注入里的推迟构造、<code>TryGet*</code> 在就绪前返回空指针</td>
+</tr>
+<tr>
+<td>访问控制</td>
+<td>保护代理</td>
+<td>ASP.NET 授权中间件、处理器一级的检查</td>
+</tr>
+<tr>
+<td>并发上限</td>
+<td>把访问串行化的代理</td>
+<td><strong>资源闸门</strong>——ImgKit 的 <code>IPillowNetProcessingGate</code></td>
+</tr>
+<tr>
+<td>缓存</td>
+<td>记住结果的代理</td>
+<td>LightMediator 发送调用器里的 <code>ConcurrentDictionary</code></td>
+</tr>
+<tr>
+<td>远程 API</td>
+<td>远程代理</td>
+<td>带类型的 HTTP 客户端接口——没有生成的存根包装类</td>
+</tr>
+</tbody>
+</table>
+<p>即使你的应用用的是闸门和中间件，理解代理对 ORM、RPC 和拦截框架仍然必要。</p>
+<hr>
+<h2 id="uml">UML 角色——它们会落在哪里</h2>
+<table class="table">
+<thead>
+<tr>
+<th>GoF 角色</th>
+<th>本来会是</th>
+<th>在语料中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主体（Subject）</strong></td>
+<td>客户端依赖的服务接口</td>
+<td><code>IImageProcessor</code>、<code>IRealService</code>——<strong>没有被包起来</strong></td>
+</tr>
+<tr>
+<td><strong>真实主体（RealSubject）</strong></td>
+<td>沉重的实现</td>
+<td><code>PillowNetProcessor</code>、引擎子系统</td>
+</tr>
+<tr>
+<td><strong>代理</strong></td>
+<td>实现主体接口的替身</td>
+<td>作为具名模式<strong>缺席</strong></td>
+</tr>
+<tr>
+<td><strong>客户端（Client）</strong></td>
+<td>使用主体的代码</td>
+<td>处理器在取得闸门之后直接调用服务</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="imgkit-ipillownetprocessinggate">ImgKit — IPillowNetProcessingGate（闸门，不是代理）</h2>
+<h3 id="section-2">问题</h3>
+<p>原生 PillowNet 图像处理在无限并行下<strong>不能安全地重入</strong>。多个 HTTP 请求不能把共享的原生状态弄乱。</p>
+<h3 id="section-3">现有的东西——一道并发闸门</h3>
+<pre><code class="language-csharp">internal sealed class PillowNetProcessingGate : IPillowNetProcessingGate
+{
+    private readonly SemaphoreSlim _semaphore = new(1, 1);
+
+    public async Task&lt;IDisposable&gt; AcquireAsync(CancellationToken cancellationToken = default)
+    {
+        await _semaphore.WaitAsync(cancellationToken);
+        return new ReleaseHandle(_semaphore);
+    }
+}
+</code></pre>
+<p>处理器这样用：</p>
+<pre><code class="language-csharp">await using (await processingGate.AcquireAsync(cancellationToken))
+{
+    // call PillowNet directly
+}
+</code></pre>
+<h3 id="section-4">类的角色</h3>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>角色</th>
+<th>为什么不是代理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>IPillowNetProcessingGate</code></strong></td>
+<td>并发契约</td>
+<td>获取/释放——<strong>不是</strong>转发 <code>ProcessImage()</code></td>
+</tr>
+<tr>
+<td><strong><code>PillowNetProcessingGate</code></strong></td>
+<td>信号量包装</td>
+<td>把访问串行化；<strong>并不</strong>实现图像 API</td>
+</tr>
+<tr>
+<td><strong><code>ImageProcessingHandlerBase</code></strong></td>
+<td>客户端</td>
+<td>先调用闸门，再调用真实处理器——两个分开的类型</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-5">代理与闸门——概念上的区别</h3>
+<table class="table">
+<thead>
+<tr>
+<th></th>
+<th>代理</th>
+<th>闸门</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>接口</strong></td>
+<td>与真实主体相同</td>
+<td>不同（<code>Acquire</code> / <code>IDisposable</code>）</td>
+</tr>
+<tr>
+<td><strong>调用方看到的</strong></td>
+<td>一个服务对象</td>
+<td>服务 + 显式的锁范围</td>
+</tr>
+<tr>
+<td><strong>目的</strong></td>
+<td>透明的控制</td>
+<td>显式的资源串行化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>保护代理</strong>会长这样：</p>
+<pre><code class="language-csharp">class PillowNetProcessorProxy : IImageProcessor {
+    public ImageResult Process(ImageRequest req) {
+        _gate.Wait();
+        try { return _inner.Process(req); }
+        finally { _gate.Release(); }
+    }
+}
+</code></pre>
+<p>ImgKit 选了<strong>看得见的闸门</strong>，而不是<strong>透明的代理</strong>——调用方看得到临界区，这有助于代码评审，也避免假装代理就是完整的处理器接口。</p>
+<h3 id="section-6">逐步：处理器处理一张图</h3>
+<ol>
+<li>HTTP 请求打到 <code>ResizeImageHandler</code>。</li>
+<li>处理器校验命令 DTO（授权可能跑在 ASP.NET 流水线里——另一种非代理的控制）。</li>
+<li>处理器 <code>await using (await gate.AcquireAsync(ct))</code>——若另一次原生调用还在进行，就等待。</li>
+<li>处理器在缓冲上调用 PillowNet 缩放——<strong>直接调用</strong>，不经过代理。</li>
+<li>退出时 <code>ReleaseHandle.Dispose()</code> 释放信号量。</li>
+<li>处理器返回 HTTP 响应。</li>
+</ol>
+<p>并发控制做到了；代理模式没有用上。</p>
+<hr>
+<h2 id="spark-tryget">Spark — TryGet 模式（可选访问，不是代理）</h2>
+<p><code>IEngineContext</code> 暴露可选子系统：</p>
+<pre><code class="language-cpp">virtual SoundEngine* TryGetSoundEngine() noexcept = 0;
+virtual Scene* TryGetScene() noexcept = 0;
+virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
+</code></pre>
+<h3 id="section-7">这是什么</h3>
+<ul>
+<li><strong>空对象 / 可选能力</strong>——子系统不存在时为空指针（没有绑定场景的游戏，没有音频的宿主）。</li>
+<li><strong>不是延迟代理</strong>——它并不实现 <code>SoundEngine</code> 的接口，也不在延迟初始化之后转发调用。</li>
+</ul>
+<p>音频的<strong>虚拟代理</strong>会在一个轻量存根上暴露 <code>PlaySound</code> 方法，第一次播放时才加载 <code>SoundEngine</code>。Spark 则是在引擎启动期间构造子系统，可用时再暴露原始指针。</p>
+<p><strong>教学要点：</strong> <code>TryGet*</code> 简化的是外观（Facade）上的<strong>能力查询</strong>——这和替身转发是不同的问题。</p>
+<hr>
+<h2 id="section-8">现代替代——再看深一点</h2>
+<h3 id="lazyt">延迟初始化（<code>Lazy&lt;T&gt;</code>、依赖注入的推迟初始化）</h3>
+<p>依赖注入容器在第一次解析时构造服务。没有手写的代理类——容器或工厂握着延迟逻辑。<strong>虚拟代理的意图相同</strong>，由框架提供。</p>
+<h3 id="section-9">中间件与过滤器</h3>
+<p>授权和日志包住 HTTP 流水线——在 <code>HttpContext</code> 上类似<strong>装饰器（Decorator）/ 代理</strong>的语义，但结构是中间件链（见装饰器一章）。ASP.NET 不会为每个端点生成 <code>ControllerProxy</code>。</p>
+<h3 id="http">HTTP 客户端</h3>
+<p><code>HttpClient</code> 加上带类型的接口（<code>IImgKitApi</code>）调用远程服务。CORBA/RMI 时代的远程代理，对应到<strong>生成的客户端或 Refit 接口</strong>——这个“代理”常常是源生成的，不是应用里看得见的一个类。</p>
+<h3 id="dispatchproxy.net">DispatchProxy（.NET）</h3>
+<p>运行时生成的代理，用来拦截接口——用于模拟，以及一些面向切面的库。在审阅过的代码里，七个项目都没有用 <code>DispatchProxy</code> 做生产服务。</p>
+<hr>
+<h2 id="section-10">经典代理仍然说得通的时候</h2>
+<table class="table">
+<thead>
+<tr>
+<th>场景</th>
+<th>为什么代理合适</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ORM 对导航属性做延迟加载</td>
+<td>访问属性就触发数据库读取——对调用方透明</td>
+</tr>
+<tr>
+<td>gRPC / CORBA 存根</td>
+<td>生成的本地替身与服务的接口定义一致</td>
+</tr>
+<tr>
+<td>.NET 的 <code>DispatchProxy</code></td>
+<td>在接口上做横切日志，不必手写包装</td>
+</tr>
+<tr>
+<td>大文件 / 纹理句柄</td>
+<td>虚拟代理把 IO 推迟到第一次读取</td>
+</tr>
+</tbody>
+</table>
+<p>如果你需要在一个<strong>宽接口</strong>上做<strong>透明的</strong>延迟加载或访问控制，代理（或生成出来的等价物）好过在真实主体的每个方法里散落 <code>if (!_loaded) Load()</code>——把那段逻辑抽进一个替身类。</p>
+<hr>
+<h2 id="section-11">结构型部分小结</h2>
+<table class="table">
+<thead>
+<tr>
+<th>模式</th>
+<th>语料中最好的例子</th>
+<th>UML → 真实映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>适配器（Adapter）</strong></td>
+<td>SkyUI 的 <code>ICheckedListItemAdapter</code></td>
+<td>目标 → 适配器 → 领域模型 / Markdig</td>
+</tr>
+<tr>
+<td><strong>桥接（Bridge）</strong></td>
+<td>Spark 的 <code>IUiBackend</code></td>
+<td>抽象（<code>UiSystem</code>）→ 实现者（<code>SparkUiBackend</code>、<code>DearImguiUiBackend</code>）</td>
+</tr>
+<tr>
+<td><strong>组合（Composite）</strong></td>
+<td>MDWeb 的 <code>ContentNode</code></td>
+<td>组件 → <code>ContentFolder</code>（组合节点）/ <code>MarkdownPage</code>（叶子）</td>
+</tr>
+<tr>
+<td><strong>装饰器（Decorator）</strong></td>
+<td>并不显式——用中间件（第 4 部分）或策略（Strategy）</td>
+<td>有包装意图，但没有共享的组件栈</td>
+</tr>
+<tr>
+<td><strong>外观（Facade）</strong></td>
+<td>MDWeb 的 <code>SiteGenerator</code>，RainDB 的 <code>RainDbEngine</code></td>
+<td>客户端 → 外观 → 流水线 / 编译器 / 执行器</td>
+</tr>
+<tr>
+<td><strong>享元（Flyweight）</strong></td>
+<td>SkyUI 调色板（非正式）</td>
+<td>共享的 <code>Instance</code> + 外在的控件上下文</td>
+</tr>
+<tr>
+<td><strong>代理</strong></td>
+<td>现代依赖注入、闸门、<code>TryGet*</code> 取代经典替身</td>
+<td>闸门 ≠ 代理；要知道差别</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="section-12">跨部分的联系</h2>
+<ul>
+<li><strong>组合 + 访问者（Visitor）</strong>——SkyUI 筛选的 SQL 导出（第 4 部分）。</li>
+<li><strong>外观 + 流水线</strong>——MDWeb 的生成步骤共享 <code>SiteContext</code>。</li>
+<li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Spark 的 UI 后端和控件工厂。</li>
+<li><strong>适配器与外观</strong>——<code>MarkdigMarkdownRenderer</code> 转换一个 API；<code>SiteGenerator</code> 简化许多个。</li>
+</ul>
+<p>结构型模式塑造<strong>对象图</strong>。行为型模式（第 4 部分）塑造这些图上的<strong>通信</strong>。分界并不总是清楚——中间件用类似装饰器的结构包住委托（行为型）——但这套词汇帮助你给所构建的东西命名，也帮助你看清自己有意省略了什么。</p>
+<hr>
+<h2 id="section-13">第 3 部分的收束</h2>
+<p>本书里最强的例子——适配器、桥接、组合、外观——在源码注释和类型结构里是<strong>显式的</strong>。较弱的例子——装饰器、享元、代理——同样有教学价值：它们展示的是<strong>现代替代</strong>：用策略代替装饰器栈，用池代替享元，用闸门和依赖注入代替替身类。给你<em>没有</em>使用的模式起名，和给你正在使用的模式起名一样有价值。</p>
+<h2 id="section-14">下一章</h2>
+<p><a href="../part04-behavioral/01-introduction.html">第 4 部分：行为型模式导论 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#proxy">代理（Proxy）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">结构问题：对昂贵或敏感资源的访问不受控</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">代理的变体</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#gof">如实评估：语料里没有经典的 GoF 代理</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#uml">UML 角色——它们会落在哪里</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#imgkit-ipillownetprocessinggate">ImgKit — IPillowNetProcessingGate（闸门，不是代理）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">问题</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">现有的东西——一道并发闸门</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">类的角色</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">代理与闸门——概念上的区别</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">逐步：处理器处理一张图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#spark-tryget">Spark — TryGet 模式（可选访问，不是代理）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">这是什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">现代替代——再看深一点</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">延迟初始化（、依赖注入的推迟初始化）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">中间件与过滤器</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#http">HTTP 客户端</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dispatchproxynet">DispatchProxy（.NET）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">经典代理仍然说得通的时候</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">结构型部分小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">跨部分的联系</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3">第 3 部分的收束</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

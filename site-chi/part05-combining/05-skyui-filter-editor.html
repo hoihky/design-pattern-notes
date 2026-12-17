@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyUI 过滤编辑器 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>SkyUI 过滤编辑器</h1>
+          </header>
+          <div class="doc-body"><h1 id="skyui">SkyUI：过滤编辑器（组合 + 访问者）</h1>
+<p>SkyUI 的数据网格过滤编辑器，展示<strong>组合</strong>和<strong>访问者</strong>怎样从两个角度解决同一个问题：<strong>结构</strong>与<strong>操作</strong>。用户搭建嵌套的 AND/OR 过滤表达式；界面交互式地编辑它们，导出 SQL，校验字段，并让 Avalonia 绑定保持同步。不需要一个什么都知道的上帝类。</p>
+<p>这一章跟着用户搭一个过滤器，看着 SQL 实时更新，并说明为什么在这里组合和访问者拆不开。</p>
+<h2 id="section">端到端的用户旅程</h2>
+<pre class="mermaid">sequenceDiagram
+    participant User as 用户
+    participant View as FilterEditor.axaml
+    participant VM as FilterEditorViewModel
+    participant Tree as FilterGroupNode / FilterConditionNode
+    participant Exp as BasicFilterSqlExporter
+    participant Val as CompositeSkyValidator
+
+    User-&gt;&gt;View: 点击「添加 AND 分组」
+    View-&gt;&gt;VM: AddAndGroupCommand.Execute()
+    VM-&gt;&gt;Tree: TargetGroup.AddGroup(And)
+    Tree-&gt;&gt;Tree: Children.CollectionChanged
+    VM-&gt;&gt;VM: WireNode(新分组)
+    VM-&gt;&gt;Exp: ToSql(document)
+    Exp-&gt;&gt;Tree: root.Accept(visitor)
+    Exp--&gt;&gt;VM: SQL 字符串
+    VM-&gt;&gt;View: SqlPreview 更新（观察者）
+    User-&gt;&gt;View: 设置 Field = "Price"，Operator = "&gt;"，Value = "100"
+    Tree-&gt;&gt;VM: PropertyChanged
+    VM-&gt;&gt;Exp: ToSql(document)
+    VM-&gt;&gt;View: SqlPreview = "(\"Price\" &gt; '100')"
+    User-&gt;&gt;View: 提交表单字段
+    View-&gt;&gt;Val: Validate(value)
+</pre>
+<p><strong>用户实际经历的是：</strong></p>
+<ol>
+<li>在一组数据网格列上打开过滤编辑器。</li>
+<li>点击<strong>添加条件</strong>。出现一行，带字段选择器、运算符下拉框和值文本框。</li>
+<li>点击<strong>添加 AND 分组</strong>。出现一个嵌套的分组容器；里面的条件用 AND 组合。</li>
+<li><strong>SQL 预览</strong>窗格在每次编辑时更新，不需要“导出”按钮。</li>
+<li>别处的表单字段使用校验器（<code>Required</code>、<code>Range</code>），经 <code>CompositeSkyValidator</code> 组合起来。</li>
+</ol>
+<p>引擎盖下面，树是组合；SQL 生成是访问者；命令改写树；观察者让界面保持同步。</p>
+<h2 id="section-1">问题的作用力</h2>
+<p>用户搭建嵌套的过滤表达式（带字段条件的 AND/OR 分组）。界面必须做到四件事：</p>
+<ol>
+<li><strong>交互式地编辑这棵树</strong>：添加和删除分组与条件，选中节点。</li>
+<li><strong>导出成 SQL</strong>（以及将来可能的 JSON、OData 等）。输出格式会变；节点类型不该跟着变。</li>
+<li><strong>校验节点</strong>。表单字段使用可组合的校验规则。</li>
+<li><strong>绑定到 MVVM 视图</strong>。Avalonia 绑定需要 <code>INotifyPropertyChanged</code>。</li>
+</ol>
+<p>作用力 (1) 指向组合。作用力 (2) 指向访问者。作用力 (3) 再次指向组合（校验器的组合）。作用力 (4) 指向观察者。这些是<strong>同一棵树上的不同作用力</strong>。这是本章的中心教训。</p>
+<h2 id="section-2">组合：表达式树</h2>
+<h3 id="section-3">作用力</h3>
+<p>过滤结构天生是层次化的：<code>(A AND B) OR (C AND (D OR E))</code>。扁平的条件列表没法表示优先级，除非接受有损的序列化。</p>
+<h3 id="section-4">为什么用组合</h3>
+<pre><code class="language-csharp">public abstract class FilterNodeBase : INotifyPropertyChanged
+{
+    public FilterGroupNode? Parent { get; internal set; }
+    public int Depth { get; }  // computed from parent chain
+    public abstract ObservableCollection&lt;FilterNodeBase&gt; Children { get; }
+    public abstract T Accept&lt;T&gt;(IFilterNodeVisitor&lt;T&gt; visitor);
+    public void RemoveFromParent() { … }
+}
+
+public sealed class FilterGroupNode : FilterNodeBase
+{
+    public FilterLogicalKind LogicalKind { get; set; }  // And / Or
+    public override ObservableCollection&lt;FilterNodeBase&gt; Children =&gt; _children;
+
+    public FilterConditionNode AddCondition(string fieldPath, FilterCompareOperator op, string? valueText);
+    public FilterGroupNode AddGroup(FilterLogicalKind kind);
+}
+
+public sealed class FilterConditionNode : FilterNodeBase
+{
+    public string FieldPath { get; set; }
+    public FilterCompareOperator Operator { get; set; }
+    public string? ValueText { get; set; }
+    public override ObservableCollection&lt;FilterNodeBase&gt; Children =&gt; Empty;  // leaf
+}
+</code></pre>
+<p><strong>类一级的细节：</strong></p>
+<ul>
+<li><strong><code>FilterGroupNode</code></strong> 是组合节点，持有异构的子节点（分组或条件）。子节点在分组之间移动时，<code>OnChildrenChanged</code> 维护父指针。</li>
+<li><strong><code>FilterConditionNode</code></strong> 是叶子。<code>Children</code> 返回空集合，这样界面的树控件可以统一绑定，不必写 <code>if (is group)</code>。</li>
+<li><strong><code>Accept&lt;T&gt;</code></strong> 委托给访问者。组合提供结构；访问者提供操作（见下一节）。</li>
+<li><strong><code>Depth</code></strong> 是计算属性，支持缩进的界面渲染，不必在视图模型里另记一份深度。</li>
+<li>基类上的 <strong><code>INotifyPropertyChanged</code></strong>：当 <code>LogicalKind</code>、<code>FieldPath</code> 或 <code>ValueText</code> 变化时，视图模型刷新 SQL。</li>
+</ul>
+<p><code>FilterDocument</code> 包住根分组，以及可用的字段元数据：</p>
+<pre><code class="language-csharp">public sealed class FilterDocument
+{
+    public FilterGroupNode Root { get; }
+    public ObservableCollection&lt;FilterFieldDescriptor&gt; Fields { get; }
+}
+</code></pre>
+<h3 id="section-5">与视图模型的交互</h3>
+<p><code>FilterEditorViewModel</code> 把树接上线：</p>
+<ul>
+<li>订阅每个分组上的 <code>Children.CollectionChanged</code>。新节点会得到 <code>PropertyChanged</code> 处理器。</li>
+<li><code>TargetGroup</code> 属性决定添加命令把节点插到哪里（选中的分组、选中条件的父节点，或根）。</li>
+<li>任何结构变化或属性变化都会调用 <code>RefreshSql()</code>。</li>
+</ul>
+<p>视图模型<strong>不</strong>包含拼 SQL 字符串的逻辑。它委托给 <code>IFilterSqlExporter</code>。</p>
+<h3 id="section-6">如果去掉组合</h3>
+<p>带手工分组标志的扁平 <code>List&lt;FilterCondition&gt;</code> 会丢掉优先级语义。界面树控件到处都要特判“这一行是不是分组标题”。</p>
+<h2 id="sql">访问者：SQL 导出</h2>
+<h3 id="section-7">作用力</h3>
+<p>多种操作走同一棵树：今天是 SQL 导出，明天是 JSON 导出，还有“统计条件数量”的分析，以及校验遍历。靠修改 <code>FilterGroupNode</code> 和 <code>FilterConditionNode</code> 来加操作，会违反开闭原则。</p>
+<h3 id="section-8">为什么用访问者</h3>
+<pre><code class="language-csharp">public interface IFilterNodeVisitor&lt;out T&gt;
+{
+    T VisitGroup(FilterGroupNode node);
+    T VisitCondition(FilterConditionNode node);
+}
+</code></pre>
+<p><code>BasicFilterSqlExporter</code> 用一个私有的嵌套访问者实现导出：</p>
+<pre><code class="language-csharp">public string ToSql(FilterDocument document) =&gt; document.Root.Accept(new Visitor());
+
+private sealed class Visitor : IFilterNodeVisitor&lt;string&gt;
+{
+    public string VisitGroup(FilterGroupNode node)
+    {
+        if (node.Children.Count == 0) return "(1 = 1)";
+        var sep = node.LogicalKind == FilterLogicalKind.And ? " AND " : " OR ";
+        // parenthesize, join child.Accept(this) results
+    }
+
+    public string VisitCondition(FilterConditionNode node)
+    {
+        var col = QuoteIdentifier(node.FieldPath);
+        return node.Operator switch
+        {
+            FilterCompareOperator.Equal =&gt; $"{col} = {SqlLiteral(node.ValueText)}",
+            FilterCompareOperator.Contains =&gt; $"{col} LIKE '%' || {SqlLiteral(node.ValueText)} || '%'",
+            FilterCompareOperator.IsNull =&gt; $"{col} IS NULL",
+            // …
+        };
+    }
+}
+</code></pre>
+<p><strong>类一级的细节：</strong></p>
+<ul>
+<li><strong>双分派：</strong> <code>node.Accept(visitor)</code> 调用 <code>visitor.VisitGroup(this)</code> 或 <code>VisitCondition(this)</code>。正确的重载被选中，导出器里没有 <code>is</code> 检查。</li>
+<li><strong>空分组</strong>返回 <code>(1 = 1)</code>。这是“没有约束”的合法 SQL，而不是空字符串把外层 AND 弄坏。</li>
+<li><strong>运算符的 switch</strong> 只住在访问者里。节点类保持只含数据。</li>
+<li><strong>方言隔离：</strong> <code>BasicFilterSqlExporter</code> 使用双引号标识符和 <code>||</code> 拼接。一个 PostgreSQL 专用的导出器实现同一个接口，写法可以不同。</li>
+</ul>
+<h3 id="section-9">与组合的交互</h3>
+<p>组合<strong>要求</strong>所有节点上都有统一的 <code>Accept</code>。访问者<strong>要求</strong>节点类型稳定。两者合在一起：</p>
+<ul>
+<li>新的导出格式等于一个新的 <code>IFilterNodeVisitor&lt;string&gt;</code> 实现（或一个调用 Accept 的新导出器类）。</li>
+<li>新的节点类型（例如 <code>FilterNotNode</code>）等于加一个类，并更新<strong>全部</strong>访问者。只有节点类型稳定时，这才划算。SkyUI 的节点类型是稳定的。</li>
+</ul>
+<p><code>FilterEditorViewModel.SetSqlExporter(IFilterSqlExporter exporter)</code> 在运行时更换方言。这是<strong>导出器上的策略</strong>，访问者住在它里面。</p>
+<h3 id="section-10">如果去掉访问者</h3>
+<pre><code class="language-csharp">class FilterEditor {
+    string ToSql(FilterNode node) {
+        if (node is FilterGroupNode g) { /* recurse */ }
+        else if (node is FilterConditionNode c) { /* emit */ }
+    }
+    string ToJson(FilterNode node) { /* duplicate structure walk */ }
+}
+</code></pre>
+<p>每一种新的输出格式都会把树遍历和类型 switch 再复制一遍。SQL 分组括号上的 bug，修不到 JSON 导出。</p>
+<h2 id="section-11">组合与访问者的交互图</h2>
+<pre class="mermaid">flowchart LR
+    subgraph structure [组合：树是什么]
+        ROOT[FilterGroupNode 根]
+        G1[FilterGroupNode AND]
+        C1[FilterConditionNode]
+        C2[FilterConditionNode]
+        ROOT --&gt; G1
+        G1 --&gt; C1
+        G1 --&gt; C2
+    end
+    subgraph operations [访问者：我们对树做什么]
+        SQL[BasicFilterSqlExporter.Visitor]
+        FUTURE[JsonFilterExporter：将来]
+    end
+    ROOT --&gt;|Accept| SQL
+    ROOT --&gt;|Accept| FUTURE
+</pre>
+<p><strong>结构稳定，操作变化。</strong> 这正是 GoF 原本设想的组合与访问者协作。</p>
+<h2 id="section-12">命令：界面动作</h2>
+<h3 id="section-13">作用力</h3>
+<p>XAML 按钮（“添加分组”“移除”“删除节点”）不该去调用代码后置方法，直接改写界面专有的状态。MVVM 需要可绑定的 <code>ICommand</code> 对象。</p>
+<h3 id="section-14">为什么用命令</h3>
+<pre><code class="language-csharp">AddAndGroupCommand = new FilterEditorRelayCommand(() =&gt; AddGroup(FilterLogicalKind.And));
+RemoveSelectedCommand = new FilterEditorRelayCommand(RemoveSelected, CanRemoveSelected);
+RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
+</code></pre>
+<p><strong>类一级的细节：</strong></p>
+<ul>
+<li><code>FilterEditorRelayCommand</code>：标准的中继命令，移除操作带 <code>CanExecute</code>（不能删除根）。</li>
+<li><code>FilterEditorNodeCommand</code>：带参数的命令，目标节点来自树视图的项模板。</li>
+<li>命令调用视图模型方法，那些方法再去改组合树。命令把<strong>手势</strong>和<strong>领域变更</strong>解开。</li>
+</ul>
+<h3 id="section-15">交互</h3>
+<p>命令，然后视图模型，然后组合树，然后 CollectionChanged 或 PropertyChanged，然后观察者，然后视图刷新，再加上访问者刷新 SQL。命令不直接调用访问者。</p>
+<h3 id="section-16">如果去掉命令</h3>
+<p>逻辑会落到 <code>FilterEditor.axaml.cs</code> 的代码后置里。没法测试，也破坏 SkyUI 演示里的 MVVM 绑定约定。</p>
+<h2 id="section-17">观察者：属性通知</h2>
+<h3 id="section-18">作用力</h3>
+<p>Avalonia 对 <code>LogicalKind</code>、<code>FieldPath</code>、<code>ValueText</code>、<code>SqlPreview</code>、<code>SelectedNode</code> 的绑定需要变更通知。</p>
+<h3 id="section-19">为什么用观察者</h3>
+<p><code>FilterNodeBase</code> 实现 <code>INotifyPropertyChanged</code>。<code>FilterEditorViewModel</code> 也为 <code>SqlPreview</code> 和 <code>SelectedNode</code> 实现它。视图模型订阅：</p>
+<ul>
+<li><code>node.PropertyChanged</code>：任何条件编辑都会触发 SQL 刷新。</li>
+<li><code>Children.CollectionChanged</code>：结构编辑会触发 SQL 刷新，并重新接线。</li>
+</ul>
+<p><strong>类一级的细节：</strong> <code>WireFilterGroup</code> / <code>UnwireFilterGroup</code> 在节点被移除时防止内存泄漏，处理器会在移除时卸下。视图模型的 <code>Dispose()</code> 把整棵树的接线拆掉。</p>
+<h3 id="section-20">与访问者的交互</h3>
+<p>观察者决定<strong>何时</strong>重新导出；访问者定义<strong>怎样</strong>导出。分开之后，SQL 逻辑就不会进属性设置器。</p>
+<h2 id="sql-1">策略：SQL 方言（扩展点）</h2>
+<p><code>IFilterSqlExporter</code> 接口，默认实现是 <code>BasicFilterSqlExporter</code>。换掉导出器就换了 SQL 方言，不必碰界面树或节点类：</p>
+<pre><code class="language-csharp">public void SetSqlExporter(IFilterSqlExporter exporter)
+{
+    _exporter = exporter;
+    RefreshSql();
+}
+</code></pre>
+<p>这是导出器这一层的<strong>策略</strong>，包住遍历这一层的<strong>访问者</strong>。两个模式，两种作用力：方言，以及操作的结构。</p>
+<h2 id="section-21">组合校验器：表单字段</h2>
+<p>这和过滤树是分开的，但用的是同一种组合模式：</p>
+<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+{
+    public SkyValidationResult Validate(object? value)
+    {
+        foreach (var validator in _validators)
+        {
+            var result = validator.Validate(value);
+            if (!result.IsValid) return result;
+        }
+        return SkyValidationResult.Valid;
+    }
+}
+</code></pre>
+<p><code>SkyValidators.Required()</code>、<code>SkyValidators.Range(min, max)</code> 是工厂方法，返回校验器叶子，再放进 <code>new CompositeSkyValidator(required, range)</code> 里组合。</p>
+<p>过滤编辑器的<strong>字段选择器</strong>和网格的<strong>表单字段</strong>共享校验基础设施。过滤<strong>树</strong>用访问者；过滤<strong>表单值</strong>用组合校验器。模式名字相同，领域对象不同。</p>
+<h2 id="section-22">架构图</h2>
+<pre class="mermaid">flowchart TB
+    UI[FilterEditor 视图] --&gt; VM[FilterEditorViewModel]
+    VM --&gt; CMD[FilterEditorRelayCommand]
+    VM --&gt; TREE[FilterDocument.Root：组合]
+    TREE --&gt; OBS[INotifyPropertyChanged]
+    VM --&gt; EXP[IFilterSqlExporter：策略]
+    EXP --&gt; VIS[BasicFilterSqlExporter.Visitor]
+    FORM[表单字段] --&gt; COMPV[CompositeSkyValidator]
+</pre>
+<h2 id="section-23">为什么不是一个大类？</h2>
+<p>反模式长这样：</p>
+<pre><code class="language-csharp">class FilterEditor {
+    string ToSql(FilterNode node) {
+        if (node is FilterGroupNode g) { /* recurse */ }
+        else if (node is FilterConditionNode c) { /* emit */ }
+    }
+    string ToJson(FilterNode node) { /* duplicate structure walk */ }
+    void AddAndGroup() { /* UI + tree + sql */ }
+}
+</code></pre>
+<p>问题在于：</p>
+<ul>
+<li>SQL 和 JSON 的遍历把遍历逻辑复制了两份。括号 bug 只修得了一处。</li>
+<li>界面命令、校验和导出缠在一起。没有 UI 线程就没法单元测试 SQL。</li>
+<li>新的节点类型要求去改这块巨石类。</li>
+</ul>
+<p><strong>访问者</strong>把按类型的<strong>操作</strong>集中起来。<strong>组合</strong>把<strong>结构</strong>集中起来。<strong>命令</strong>把<strong>手势</strong>集中起来。<strong>观察者</strong>把<strong>同步</strong>集中起来。</p>
+<h2 id="section-24">测试</h2>
+<p><code>CompositeSkyValidatorTests</code> 验证校验器的组合顺序（第一个失败的获胜）。过滤 SQL 的测试用程序构造 <code>FilterDocument</code>，调用 <code>BasicFilterSqlExporter.ToSql</code>，再断言字符串。<strong>不需要界面。</strong> 结构与操作分开，单元测试才做得成：</p>
+<pre><code class="language-csharp">var doc = new FilterDocument(…);
+doc.Root.AddCondition("Price", FilterCompareOperator.GreaterThan, "100");
+var sql = new BasicFilterSqlExporter().ToSql(doc);
+Assert.Contains("\"Price\" &gt; '100'", sql);
+</code></pre>
+<h2 id="section-25">影响分析</h2>
+<table class="table">
+<thead>
+<tr>
+<th>去掉的模式</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>组合</strong></td>
+<td>无法表示嵌套的 AND/OR；界面用缩进层级打补丁</td>
+</tr>
+<tr>
+<td><strong>访问者</strong></td>
+<td>每种导出格式都复制一遍树遍历；违反开闭原则</td>
+</tr>
+<tr>
+<td><strong>命令</strong></td>
+<td>代码后置；界面变更无法测试</td>
+</tr>
+<tr>
+<td><strong>观察者</strong></td>
+<td>手工刷新视图；SQL 预览过期</td>
+</tr>
+<tr>
+<td><strong>策略（导出器）</strong></td>
+<td>方言硬编码在视图模型里</td>
+</tr>
+<tr>
+<td><strong>组合校验器</strong></td>
+<td>每个表单一套巨石般的校验函数</td>
+</tr>
+</tbody>
+</table>
+<p>留下组合、去掉<strong>访问者</strong>，在要加第二种输出格式时伤得最重。这正是过滤编辑器在生产里会遇到的情形：SQL、OData，再加上 Elasticsearch 的 JSON。</p>
+<h2 id="section-26">教训</h2>
+<table class="table">
+<thead>
+<tr>
+<th>作用力</th>
+<th>模式</th>
+<th>关键类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>嵌套的布尔逻辑</td>
+<td>组合</td>
+<td><code>FilterGroupNode</code>、<code>FilterConditionNode</code></td>
+</tr>
+<tr>
+<td>树上的多种操作</td>
+<td>访问者</td>
+<td><code>IFilterNodeVisitor&lt;T&gt;</code>、<code>BasicFilterSqlExporter</code></td>
+</tr>
+<tr>
+<td>MVVM 按钮绑定</td>
+<td>命令</td>
+<td><code>FilterEditorRelayCommand</code></td>
+</tr>
+<tr>
+<td>界面实时同步</td>
+<td>观察者</td>
+<td><code>FilterNodeBase</code> 上的 <code>INotifyPropertyChanged</code></td>
+</tr>
+<tr>
+<td>SQL 方言的变化</td>
+<td>策略</td>
+<td><code>IFilterSqlExporter</code></td>
+</tr>
+<tr>
+<td>可组合的字段规则</td>
+<td>组合</td>
+<td><code>CompositeSkyValidator</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-27">下一章</h2>
+<p><a href="06-raindb-engine.html">RainDB 查询引擎 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#skyui">SkyUI：过滤编辑器（组合 + 访问者）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">端到端的用户旅程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">问题的作用力</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">组合：表达式树</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用组合</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与视图模型的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉组合</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#sql">访问者：SQL 导出</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用访问者</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与组合的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉访问者</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">组合与访问者的交互图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">命令：界面动作</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用命令</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉命令</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">观察者：属性通知</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用观察者</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与访问者的交互</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#sql">策略：SQL 方言（扩展点）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">组合校验器：表单字段</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">架构图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">为什么不是一个大类？</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">测试</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">影响分析</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">教训</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLID 导论 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>SOLID 导论</h1>
+          </header>
+          <div class="doc-body"><h1 id="solid">SOLID 导论</h1>
+<p>SOLID 不是一份设计模式目录，而是五条<strong>设计原则</strong>。它们指导你如何安排类、接口和依赖，让软件仍然看得懂、测得了，并且还留得下改动的余地。</p>
+<p>Robert C. Martin（Uncle Bob）把这五条收成一个缩写：</p>
+<table class="table">
+<thead>
+<tr>
+<th>字母</th>
+<th>原则</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>单一职责原则（SRP）</td>
+<td>每个模块只有一个改变的理由</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>开闭原则（OCP）</td>
+<td>扩展行为，不必去改已有代码</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>里氏替换原则（LSP）</td>
+<td>子类型必须守住基类型的契约</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>接口隔离原则（ISP）</td>
+<td>接口要小，职责要集中</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>依赖倒置原则（DIP）</td>
+<td>依赖抽象，不依赖具体类型</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solid-1">SOLID 实际在约束什么</h2>
+<p>每个字母都是对<strong>耦合</strong>的一条约束。耦合本身并不恶劣——一行代码去调用另一行，依赖就产生了——让系统变脆的，是那些<em>碰巧缠上</em>的耦合。微信 HTML 的清洗规则一改，你就得把 PDF 导出再测一遍，这就是两个互不相关的关注点被意外绑在一起。SOLID 给你一套说法和几条经验，好在这种耦合变硬之前把它认出来、削下去。</p>
+<p>这五条不是各管各的。<strong>单一职责</strong>让<strong>开闭</strong>好落地（类越小，越容易往外扩）。<strong>依赖倒置</strong>让<strong>里氏替换</strong>变得可测（你可以塞进假实现）。<strong>接口隔离</strong>挡住那种臃肿抽象：一半方法抛 <code>NotSupportedException</code>，里氏替换马上站不住。把 SOLID 当成一套互相咬合的做法，而不是五条互不相干的勾选项。</p>
+<h2 id="solid-2">为什么先讲 SOLID，再讲模式</h2>
+<p>设计模式解决的是<strong>反复出现的结构和行为问题</strong>。SOLID 告诉你一个模式<strong>什么时候</strong>合适，以及模式所靠的那些抽象该<strong>长成什么样</strong>。</p>
+<p>看 MDWeb 的站点生成管线。它用了<strong>责任链</strong>（Chain of Responsibility，第 4 部分），但每一步都保持短小，这是<strong>单一职责</strong>的结果。新的发布形态（微信）从<strong>开闭</strong>进来——加一个新的 <code>IHtmlPostProcessor</code>，而不是去改管线本身。步骤拿到的是 <code>IMarkdownRenderer</code>，这是<strong>依赖倒置</strong>，不是直接抓住 Markdig。</p>
+<p>没有 SOLID，模式就变成过场：为一个类造工厂，策略只有一个实现，门面后面什么也没藏。一个 <code>Strategy</code> 接口上挂了十二个方法、实现却只有一个，那不是策略，只是改了名字的上帝类。</p>
+<h3 id="mdweb">问题 → 方案 → 走读：MDWeb 管线</h3>
+<p><strong>问题：</strong> 静态站点生成会碰到文件系统 I/O、YAML 前言解析、Markdown 渲染、链接改写、面向不同发布目标的 HTML 后处理、Scriban 模板、静态资源复制，以及用无头 Chrome 导出 PDF。把这些全塞进一个 <code>SiteGenerator</code>，每次功能需求都会在同一个文件里撞在一起。</p>
+<p><strong>方案：</strong> 把管线拆成若干独立的 <code>IGenerationStep</code> 实现。每一步只对共享的 <code>SiteContext</code> 做一种变换。<code>SiteGenerationPipeline</code> 按顺序调度这些步骤，但不了解它们内部怎么做。</p>
+<p><strong>走读——控制流：</strong></p>
+<ol>
+<li><strong>组合根</strong>（<code>MDWeb.Infrastructure/DependencyInjection.cs</code>）把具体服务（<code>FileSystemContentReader</code>、<code>MarkdigMarkdownRenderer</code> 等）登记到抽象上（<code>IContentReader</code>、<code>IMarkdownRenderer</code> 等）。</li>
+<li><strong>应用层</strong>（<code>MDWeb.Application/DependencyInjection.cs</code>）按管线顺序登记九个 <code>IGenerationStep</code> 实现。</li>
+<li><strong>命令行或监视服务</strong>根据配置造出 <code>SiteContext</code>，再调用 <code>SiteGenerationPipeline.ExecuteAsync</code>。</li>
+<li><strong>每一步</strong>都从 <code>SiteContext</code> 读，再写回去——例如 <code>ReadContentStep</code> 填上 <code>context.AllPages</code>，接着 <code>RenderMarkdownStep</code> 填上每一页的 <code>HtmlContent</code>。</li>
+<li><strong>基础设施从不引用应用层</strong>——依赖箭头朝内，指向 <code>MDWeb.Core.Abstractions</code>。</li>
+</ol>
+<p><strong>没有这套拆分会怎样？</strong> 一个整块的生成器会让每个单元测试都拖上完整的文件系统、Markdig 和 Puppeteer。加上微信模式，就得改一个两千行的方法，再把整套集成测试重跑一遍。上帝类上的合并冲突会变成每天都有的事。</p>
+<h2 id="solid-3">SOLID 与模式：一个心里的图</h2>
+<pre class="mermaid">flowchart LR
+    SOLID[SOLID 原则] --&gt;|塑造| ABSTR[抽象]
+    ABSTR --&gt;|托起| PATTERNS[设计模式]
+    PATTERNS --&gt;|拼成| SYSTEMS[真实系统]
+</pre>
+<ul>
+<li><strong>SOLID</strong> 回答的是：“这个类是不是干得太多？实现能不能换掉？子类会不会让调用方出乎意料？”</li>
+<li><strong>模式</strong> 回答的是：“创建、拼装和协作，结构上该怎么摆？”</li>
+</ul>
+<p>把 SOLID 看成<strong>语法</strong>，把模式看成<strong>词汇</strong>。语法要先立住，不然每句话都是一句拖不完的长句。</p>
+<h2 id="section">用七个项目当教材</h2>
+<p>这本书用七个项目，它们的架构口味是一致的：</p>
+<ol>
+<li><strong>接口放在前面</strong>——抽象住在核心程序集里，基础设施去实现</li>
+<li><strong>依赖注入</strong>——组合根在启动时把具体类型接上</li>
+<li><strong>源码里直接标明模式</strong>——不少类型旁边写着 <code>// Builder pattern</code> 或 <code>// Abstract Factory</code></li>
+</ol>
+<table class="table">
+<thead>
+<tr>
+<th>项目</th>
+<th>SOLID 上最明显的长处</th>
+<th>值得对着看的抽象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MDWeb</td>
+<td>管线步骤上的 SRP、后处理器上的 OCP、贯穿各处的 DIP</td>
+<td><code>IGenerationStep</code>、<code>IHtmlPostProcessor</code>、<code>IMarkdownRenderer</code></td>
+</tr>
+<tr>
+<td>RainDB</td>
+<td>编译与执行分开的 SRP、分层表接口上的 ISP</td>
+<td><code>ISqlCompiler</code>、<code>IQueryExecutor</code>、<code>ITableSource</code>、<code>IColumnarTableSource</code></td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>UI 控件上的 ISP、物理形状上的 LSP、引擎门面上的 DIP</td>
+<td><code>IShape2D</code>、<code>IEditorPanel</code>、<code>IEngineContext</code>、<code>IComponentSnapshotHandler</code></td>
+</tr>
+<tr>
+<td>LightMediator</td>
+<td>每个处理器一条 SRP、通知发布器上的 LSP</td>
+<td><code>IMediator</code>、<code>IRequestHandler&lt;T,R&gt;</code>、<code>INotificationPublisher</code></td>
+</tr>
+<tr>
+<td>LightMapper</td>
+<td>生成出来的映射器注册所体现的 DIP</td>
+<td><code>ILightMapper&lt;TSource,TDestination&gt;</code></td>
+</tr>
+<tr>
+<td>ImgKit</td>
+<td>策略族上的 OCP、工厂彼此分开的 ISP</td>
+<td><code>IImageFilterStrategyFactory</code>、<code>IImageEnhancementStrategyFactory</code></td>
+</tr>
+<tr>
+<td>SkyUI</td>
+<td>校验器上的 ISP、校验可组合的 OCP</td>
+<td><code>ISkyValidator</code>、<code>CompositeSkyValidator</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-1">这些项目在分层上怎么对应</h3>
+<p>七个项目都接近同一层<strong>洋葱</strong>：</p>
+<pre><code>┌─────────────────────────────────────┐
+│  宿主（CLI、API、Demo、编辑器）     │  ← 组合根
+├─────────────────────────────────────┤
+│  应用 / 编排                        │  ← 用例、处理器、管线
+├─────────────────────────────────────┤
+│  核心 / 抽象                        │  ← 接口、模型、契约
+├─────────────────────────────────────┤
+│  基础设施 / 引擎内部                │  ← Markdig、PillowNet、Vulkan……
+└─────────────────────────────────────┘
+</code></pre>
+<p>MDWeb 的 <code>MDWeb.Core</code> 和 RainDB 的 <code>RainDB.Abstractions</code> 坐在中心。Spark 用头文件目录在 C++ 里做出同样的分层（<code>include/spark/engine/</code> 相对于 <code>src/spark/</code>）。原则是同一条：<strong>高层代码除非经过一条窄接口，否则不去包含低层头文件</strong>。</p>
+<h2 id="section-2">这本书里“能用”是什么意思</h2>
+<p>我们不用课本里的 <code>Animal</code> / <code>Dog</code> 继承树。每个例子都：</p>
+<ul>
+<li>来自<strong>已经在交付的代码</strong>，可以到 <code>https://hoihky.github.io</code> 对照着读</li>
+<li>讲清<strong>取舍</strong>（原则被拉扯的时候，或者用依赖注入的生命周期代替单例的时候）</li>
+<li>接到后面各部分要讲的<strong>模式</strong></li>
+</ul>
+<p>点到一个类时，我们说明<strong>它做什么</strong>、<strong>它为什么要存在</strong>、<strong>抽掉这层抽象会坏掉什么</strong>。只扔一个类名，不算写了文档。</p>
+<h2 id="section-3">第 1 部分怎么读</h2>
+<p>每条原则的章节都是同一套结构：</p>
+<ol>
+<li><strong>定义</strong>——把话说准，并点出常见的误读</li>
+<li><strong>坏味道</strong>——违反这条原则时长什么样</li>
+<li><strong>重构</strong>——原则怎样把改法指出来</li>
+<li><strong>项目实例</strong>——两三处真实片段，带上问题 → 方案 → 走读</li>
+<li><strong>没有这一层会坏掉什么？</strong>——具体会怎么失败</li>
+<li><strong>检查清单</strong>——评审代码时可以问的问题</li>
+</ol>
+<p>五条原则都过完之后，第 7 章看 SOLID 在七个项目里分别落在哪里，并列出常踩的坑（上帝类、漏风的抽象、拆得过碎）。</p>
+<h3 id="section-4">建议的阅读速度</h3>
+<p>读一章时，把对应项目在编辑器里打开。第 2 章（SRP）打开 <code>MDWeb/src/MDWeb.Application/Pipeline/</code>，一节对一个步骤文件。第 4 章（LSP）读完形状接口后，去跑 Spark 的物理测试 <code>spark/tests/physics/ShapeNarrowPhaseTest.cpp</code>。顺着调用路径走一遍，比眼睛扫过去有用。</p>
+<h2 id="c-c">关于 C# 和 C++</h2>
+<p>C# 的例子靠接口、<code>IServiceCollection</code>，以及 <code>async</code> / <code>await</code>。C++ 的例子（Spark）用纯虚接口、<code>UniquePtr</code> 和显式的注册表。原则不绑语言；说法和手法会变。</p>
+<table class="table">
+<thead>
+<tr>
+<th>概念</th>
+<th>C# 里常见的写法</th>
+<th>C++ 里的写法（Spark）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抽象</td>
+<td><code>interface IMarkdownRenderer</code></td>
+<td><code>class IShape2D { virtual … = 0; }</code></td>
+</tr>
+<tr>
+<td>组合根</td>
+<td><code>DependencyInjection.cs</code>、<code>Program.cs</code></td>
+<td>引擎启动过程、静态 <code>Register()</code></td>
+</tr>
+<tr>
+<td>不改原代码就能扩展</td>
+<td><code>services.AddSingleton&lt;IHtmlPostProcessor, …&gt;()</code></td>
+<td><code>ComponentSnapshotRegistry::Register(handler)</code></td>
+</tr>
+<tr>
+<td>测试替身</td>
+<td>通过 DI 容器做模拟</td>
+<td><code>NoOpSpillWriter.Instance</code>、放在内存里的目录</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solid-4">没有 SOLID 会怎样？（横切着看）</h2>
+<p>七个项目里，一旦把 SOLID 的约束拿掉，症状都很好认：</p>
+<table class="table">
+<thead>
+<tr>
+<th>症状</th>
+<th>被放下的原则</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四十个方法的上帝类</td>
+<td>SRP</td>
+<td>一个 <code>SiteGenerator</code> 什么都做</td>
+</tr>
+<tr>
+<td>每个迭代 <code>switch (mode)</code> 都变长</td>
+<td>OCP</td>
+<td>把发布模式的分支写死在 <code>PostProcessHtmlStep</code> 里</td>
+</tr>
+<tr>
+<td>到处都是 <code>is CircleShape</code></td>
+<td>LSP</td>
+<td>形状层次只实现了一部分</td>
+</tr>
+<tr>
+<td>模拟对象要桩掉 15 个用不到的方法</td>
+<td>ISP</td>
+<td>为一个调整尺寸的端点准备臃肿的 <code>IImageService</code></td>
+</tr>
+<tr>
+<td>测试必须用真文件系统</td>
+<td>DIP</td>
+<td>步骤内部直接 <code>new FileSystemContentReader()</code></td>
+</tr>
+</tbody>
+</table>
+<p>这些不是纸上推演。参考项目做成现在的结构，就是为了挡住这类回归。</p>
+<h2 id="section-5">下一章</h2>
+<p><a href="02-single-responsibility.html">单一职责原则 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#solid">SOLID 导论</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solid">SOLID 实际在约束什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solid">为什么先讲 SOLID，再讲模式</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mdweb">问题 → 方案 → 走读：MDWeb 管线</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solid">SOLID 与模式：一个心里的图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">用七个项目当教材</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">这些项目在分层上怎么对应</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">这本书里“能用”是什么意思</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1">第 1 部分怎么读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">建议的阅读速度</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#c-c">关于 C# 和 C++</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solid">没有 SOLID 会怎样？（横切着看）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

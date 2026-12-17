@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迭代器 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>迭代器</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">迭代器</h1>
+<p><strong>意图：</strong> 给聚合对象配一条按顺序取出元素的路。调用方走这条路即可，不必知道元素在对象内部如何排布。</p>
+<h2 id="section-1">行为问题：遍历与结构</h2>
+<p>集合把<strong>存储</strong>（数组、链表、树、列式批次）藏在 API 后面。调用方常常需要<strong>顺序访问</strong>——处理每一页、每一个节点、每一行——却不必知道背后是连续内存、指针链，还是惰性的文件 I/O。</p>
+<p>没有迭代器（Iterator）时有两种失败：</p>
+<ol>
+<li><strong>抽象泄漏</strong> —— 暴露 <code>Node*</code>、内部数组或 <code>Children</code> 列表；调用方耦合到结构上，存储一变就坏。</li>
+<li><strong>遍历被复制</strong> —— 每种算法都重写一遍行走逻辑（递归下树、UTF-8 解码、按批分页）。</li>
+</ol>
+<p>迭代器把<strong>遍历协议</strong>和<strong>容器实现</strong>分开。客户要的是 <code>Begin</code> / <code>End</code> 或 <code>foreach</code>；聚合提供一个知道如何前进的迭代器。多个迭代器可以同时遍历同一结构（失效规则要定义清楚）。</p>
+<p>这从根本上是一种<strong>行为型</strong>模式：它把「怎么走」的职责交给一个协作者，而不是交给每一个消费者。</p>
+<h2 id="gof">四人组（GoF）参与者 → 真实的类</h2>
+<table class="table">
+<thead>
+<tr>
+<th>GoF 角色</th>
+<th>Spark 的 <code>LinkedList</code></th>
+<th>C# 的 <code>foreach</code> / LINQ</th>
+<th>MDWeb 导航</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>迭代器</strong></td>
+<td><code>LinkedList&lt;T&gt;::Iterator</code></td>
+<td><code>IEnumerator&lt;T&gt;</code></td>
+<td>（<code>NavigationBuilder</code> 里的隐式递归）</td>
+</tr>
+<tr>
+<td><strong>具体迭代器（ConcreteIterator）</strong></td>
+<td>持有 <code>LinkedListNode&lt;T&gt;* current</code></td>
+<td>集合上的枚举器</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>聚合（Aggregate）</strong></td>
+<td><code>LinkedList&lt;T&gt;</code></td>
+<td><code>IEnumerable&lt;T&gt;</code></td>
+<td><code>ContentFolder</code> / 内容树</td>
+</tr>
+<tr>
+<td><strong>客户（Client）</strong></td>
+<td>range-for 的循环体</td>
+<td>管道代码</td>
+<td><code>NavigationBuilder.CollectPages</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="spark-linkedlistiterator">示例 1：Spark —— LinkedList::Iterator（经典外部迭代器）</h2>
+<p>Spark 的标准库包含一份双向链表，用在可能出现 <code>std::list</code> 的地方，并带有显式迭代器，以便兼容 C++ 的 range-for。</p>
+<h3 id="section-2">聚合的状态</h3>
+<p><code>LinkedList&lt;T&gt;</code> 持有：</p>
+<ul>
+<li><code>head</code>、<code>tail</code> —— 指向第一个 / 最后一个 <code>LinkedListNode&lt;T&gt;</code> 的指针</li>
+<li><code>num</code> —— 元素个数</li>
+</ul>
+<p>节点存放 <code>value</code>、<code>prev</code>、<code>next</code>。除了通过迭代器，链表<strong>不</strong>把节点指针公开出去。</p>
+<h3 id="section-3">迭代器的状态与行为</h3>
+<pre><code class="language-cpp">class Iterator {
+    LinkedListNode&lt;T&gt;* current = nullptr;
+public:
+    explicit Iterator(LinkedListNode&lt;T&gt;* node) : current(node) {}
+    T&amp; operator*() const { return current-&gt;value; }
+    Iterator&amp; operator++() { current = current-&gt;next; return *this; }
+    bool operator==(Iterator other) const { return current == other.current; }
+};
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>方法</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Begin()</code></td>
+<td>返回位于 <code>head</code> 的迭代器</td>
+</tr>
+<tr>
+<td><code>End()</code></td>
+<td>返回位于 <code>nullptr</code> 的迭代器（哨兵）</td>
+</tr>
+<tr>
+<td><code>operator++</code></td>
+<td>让 <code>current</code> 沿 <code>next</code> 前进</td>
+</tr>
+<tr>
+<td><code>operator*</code></td>
+<td>解引用的是<strong>值</strong>，不是节点</td>
+</tr>
+</tbody>
+</table>
+<p><strong>谁调用谁：</strong> 客户代码（或 range-for 被编译器展开之后）把迭代器和 <code>End()</code> 比较、递增、读取 <code>*it</code>。<code>LinkedList</code> 从不运行循环体——它只负责把迭代器造出来。</p>
+<h3 id="section-4">时序走读</h3>
+<pre class="mermaid">sequenceDiagram
+    participant Client as for 循环
+    participant List as LinkedList
+    participant It as Iterator
+    participant Node as LinkedListNode
+
+    Client-&gt;&gt;List: Begin()
+    List--&gt;&gt;It: Iterator(head)
+    loop 当 It != End()
+        Client-&gt;&gt;It: operator*
+        It-&gt;&gt;Node: 读取 value
+        Client-&gt;&gt;It: operator++
+        It-&gt;&gt;It: current = current-&gt;next
+    end
+</pre>
+<h3 id="section-5">失效规则（源码里写了）</h3>
+<p>跨过 <code>PushBack</code> 时迭代器仍然有效，<strong>除非</strong>迭代器所指的那个节点被擦除。这份契约符合典型的链表迭代器语义——调用方不应在自己控制不了的修改操作之间继续握着迭代器。</p>
+<h3 id="constiterator">ConstIterator</h3>
+<p>平行的 <code>ConstIterator</code> 和 <code>Begin() const</code> 允许只读遍历，而不交出可变的 <code>T&amp;</code>——与 STL 里的 <code>const_iterator</code> 是同一种做法。</p>
+<h3 id="section-6">取舍</h3>
+<table class="table">
+<thead>
+<tr>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两端插入是 O(1)</td>
+<td>不能按索引随机访问</td>
+</tr>
+<tr>
+<td>range-for 用起来顺手</td>
+<td>指针追逐，对比数组的缓存局部性</td>
+</tr>
+<tr>
+<td>有封装</td>
+<td>外部迭代器比内部迭代器啰嗦</td>
+</tr>
+</tbody>
+</table>
+<p><strong>替代做法：</strong> 容器若支持随机访问，用基于索引的 <code>for (i &lt; size)</code>；内部迭代器（C++20 协程）；回调 <code>ForEach(fn)</code>（不能同时进行多次遍历）。</p>
+<hr>
+<h2 id="spark-utf8stringconstiterator">示例 2：Spark —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）</h2>
+<p>UTF-8 字符串<strong>不是</strong>一个字节对应一个码点。朴素的 <code>for (i = 0; i &lt; length; i++)</code> 会在多字节序列上出错。</p>
+<p><code>Utf8String::ConstIterator</code>（引擎文档里提到）通过 <code>NextCodepoint()</code>，按<strong>解码后的码点宽度</strong>前进。这个迭代器封装了：</p>
+<ul>
+<li>字符串里当前的字节偏移</li>
+<li>UTF-8 前导字节和后续字节的解码规则</li>
+</ul>
+<p><strong>行为上的要点：</strong> <strong>聚合</strong>看起来仍是一块字节缓冲区；<strong>迭代器</strong>拥有「一个元素是什么」的算法。客户迭代的是<strong>字符</strong>，不必在每个循环里自己去调解码辅助函数。</p>
+<p>RainDB 扫描列式批次时是同一种做法：逻辑上的「行」迭代可以跳过内部的列布局——语言层面对抽象做 <code>foreach</code>，把物理存储藏起来。</p>
+<hr>
+<h2 id="mdweb">示例 3：MDWeb —— 树遍历（隐式迭代器）</h2>
+<p>MDWeb 的内容模型是文件夹和 Markdown 页面组成的<strong>树</strong>。<code>ReadContentStep</code> 把树载入 <code>SiteContext.Root</code>。<code>NavigationBuilder.CollectPages</code> 递归走这棵树，把页面摊平进 <code>context.AllPages</code>：</p>
+<pre><code class="language-csharp">// Conceptual: recursive descent over ContentFolder.Children
+private static NavigationNode BuildNode(ContentNode node) { ... }
+</code></pre>
+<p>没有名叫 <code>IEnumerator&lt;ContentNode&gt;</code> 的类型，但行为对得上迭代器：</p>
+<ul>
+<li>对组合而成的结构做<strong>顺序访问</strong></li>
+<li>管道里的每一步都<strong>不必</strong>看见内部子节点存储的细节</li>
+<li>每一页最终出现在 <code>AllPages</code> 里，供 <code>RenderMarkdownStep</code> 做 foreach</li>
+</ul>
+<h3 id="section-7">可以改成显式的</h3>
+<p>重构出 <code>IEnumerable&lt;ContentPage&gt; EnumeratePages(ContentNode root)</code> 将能够：</p>
+<ul>
+<li>把行走顺序集中起来（深度优先，或广度优先）</li>
+<li>树变得巨大时做惰性求值</li>
+<li>给管道步骤一个统一的 <code>foreach (var page in ...)</code></li>
+</ul>
+<p>今天，<code>RenderMarkdownStep</code> 里<strong>先摊平再循环</strong>，是集合层面上的迭代器：</p>
+<pre><code class="language-csharp">foreach (var page in context.AllPages)
+{
+    var result = markdownRenderer.Render(page.RawMarkdown);
+    page.HtmlContent = result.Html;
+}
+</code></pre>
+<p>这个迭代器由 C# 编译器在 <code>List&lt;T&gt;</code> 上生成——经由 <code>IEnumerable</code>，仍然是迭代器模式。</p>
+<hr>
+<h2 id="c-foreach-ienumerable">示例 4：C# 的 foreach 与 IEnumerable</h2>
+<p>.NET 把迭代器做成主流，靠的是：</p>
+<ul>
+<li><code>IEnumerable&lt;T&gt;</code> —— 聚合暴露 <code>GetEnumerator()</code></li>
+<li><code>IEnumerator&lt;T&gt;</code> —— <code>MoveNext()</code>、<code>Current</code>、<code>Dispose()</code></li>
+<li><code>foreach</code> —— 语法糖</li>
+</ul>
+<p>SkyUI 的 <code>FilterGroupNode.Children</code> 是 <code>ObservableCollection&lt;FilterNodeBase&gt;</code>。UI 和访问者（Visitor）用 <code>foreach</code> 迭代子节点——每个子节点可能是 <code>FilterConditionNode</code>，也可能是嵌套的 <code>FilterGroupNode</code>（组合（Composite）加上遍历）。</p>
+<p>RainDB 的执行引擎迭代 <code>IColumnarBatch</code> 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。</p>
+<hr>
+<h2 id="section-8">外部迭代器与内部迭代器</h2>
+<table class="table">
+<thead>
+<tr>
+<th>外部（Spark 的 C++）</th>
+<th>内部（C# 的 foreach）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户驱动 <code>++</code></td>
+<td>枚举器驱动 <code>MoveNext</code></td>
+</tr>
+<tr>
+<td>可以有多种遍历策略</td>
+<td>每个 <code>GetEnumerator</code> 只有一套协议</td>
+</tr>
+<tr>
+<td>显式的结束哨兵</td>
+<td><code>MoveNext</code> 返回 false</td>
+</tr>
+<tr>
+<td>Spark 的 <code>LinkedList::Iterator</code></td>
+<td>MDWeb 的 <code>foreach (var page in ...)</code></td>
+</tr>
+</tbody>
+</table>
+<p>四人组的目录强调外部迭代器；现代 C# 偏向内部迭代器。两者都满足「遍历，而不把表示暴露出去」。</p>
+<hr>
+<h2 id="section-9">迭代器与访问者</h2>
+<p>两者都在结构上行走；职责不一样：</p>
+<table class="table">
+<thead>
+<tr>
+<th>迭代器</th>
+<th>访问者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题：</strong>「下一个元素是什么？」</td>
+<td><strong>问题：</strong>「对每一种元素类型施加什么操作？」</td>
+</tr>
+<tr>
+<td>一种遍历机制</td>
+<td>多种操作（<code>VisitGroup</code>、<code>VisitCondition</code>）</td>
+</tr>
+<tr>
+<td>Spark 的链表行走</td>
+<td>SkyUI 的滤镜树导出 SQL</td>
+</tr>
+<tr>
+<td>客户提供循环体</td>
+<td>访问者提供按类型划分的方法</td>
+</tr>
+</tbody>
+</table>
+<p>SkyUI 的滤镜编辑器用<strong>访问者</strong>做 SQL 导出，也可以用迭代器做「列出全部条件」——二者互补。</p>
+<hr>
+<h2 id="section-10">易错点</h2>
+<ul>
+<li><strong>并发修改</strong> —— 迭代的同时修改集合，会使枚举器失效（.NET 里抛出 <code>InvalidOperationException</code>）。</li>
+<li><strong>在链式结构上暴露原始索引</strong> —— 把迭代器抽象的目的抵消掉。</li>
+<li><strong>巨大的惰性序列</strong> —— 不用迭代器的话，对巨大的树急切调用 <code>ToList()</code> 会浪费内存。</li>
+</ul>
+<hr>
+<h2 id="section-11">取舍小结</h2>
+<table class="table">
+<thead>
+<tr>
+<th>在这些情况下用迭代器</th>
+<th>在这些情况下考虑别的做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多种算法共享同一种行走顺序</td>
+<td>一个 <code>ForEach</code> 回调就够</td>
+</tr>
+<tr>
+<td>表示以后可能会变</td>
+<td>公开的只读索引访问会永远稳定</td>
+</tr>
+<tr>
+<td>需要惰性或分页的访问</td>
+<td>LINQ 表达的已经是查询，而不是行走</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="section-12">下一章</h2>
+<p><a href="05-mediator.html">中介者（Mediator） →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#">迭代器</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">行为问题：遍历与结构</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#gof">四人组（GoF）参与者 → 真实的类</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1spark-linkedlistiterator">示例 1：Spark —— LinkedList::Iterator（经典外部迭代器）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">聚合的状态</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">迭代器的状态与行为</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">时序走读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">失效规则（源码里写了）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#constiterator">ConstIterator</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">取舍</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2spark-utf8stringconstiterator">示例 2：Spark —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3mdweb">示例 3：MDWeb —— 树遍历（隐式迭代器）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">可以改成显式的</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4c-foreach-ienumerable">示例 4：C# 的 foreach 与 IEnumerable</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">外部迭代器与内部迭代器</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">迭代器与访问者</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">易错点</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">取舍小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

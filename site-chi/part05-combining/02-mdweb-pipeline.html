@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDWeb 流水线架构 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>MDWeb 流水线架构</h1>
+          </header>
+          <div class="doc-body"><h1 id="mdweb">MDWeb：流水线架构</h1>
+<p>MDWeb 从 Markdown 文件夹生成静态站点。一条 CLI 命令背后，是若干模式在<strong>协同工作</strong>。作者并不是为了堆模式密度才这样写，而是因为站点生成天然会拆成四件事：组装配置、多步处理、树形内容，以及可替换的渲染后端。</p>
+<p>这一章跟着一次完整的生成过程，从作者敲下命令，一直走到每一层模式。它说明每个类为什么存在，也分析抽掉任意一种模式之后会坏成什么样。</p>
+<h2 id="section">用户看到的流程</h2>
+<p>维护文档的作者运行：</p>
+<pre><code class="language-bash">dotnet run --project MDWeb.Cli -- -s ./docs -o ./site -t ./themes/default --title "My Book"
+</code></pre>
+<p>在作者眼里：Markdown 进去，HTML 出来，导航照着文件夹结构长出来，语法高亮能用，可选的 PDF 导出落在站点旁边。引擎盖下面，<code>Program.cs</code> 解析标志，<code>SiteBuilder</code> 校验配置，<code>SiteGenerator</code> 编排九个流水线步骤，基础设施适配器再去跟 Markdig、Scriban 和文件系统说话。</p>
+<p><strong>这本书就是用 MDWeb 做出来的。</strong> 你正在读的 <code>design-pattern-notes</code> 仓库，正是同一条流水线处理过的 Markdown。<code>part05-combining/</code> 变成 HTML，靠的就是这里描述的那些模式。这是一个反过来说明自己的例子。</p>
+<h2 id="section-1">端到端的用户旅程</h2>
+<pre class="mermaid">sequenceDiagram
+    participant Author as 作者
+    participant CLI as Program.cs
+    participant Builder as SiteBuilder
+    participant Facade as SiteGenerator
+    participant Chain as SiteGenerationPipeline
+    participant Steps as IGenerationStep 共九个
+    participant FS as FileSystem
+
+    Author-&gt;&gt;CLI: mdweb -s ./docs -o ./site
+    CLI-&gt;&gt;Builder: WithSource().WithOutput().Build()
+    Note over Builder: 加载 ThemeManifest，校验路径
+    CLI-&gt;&gt;Facade: GenerateAsync(config)
+    Facade-&gt;&gt;FS: CleanOutputDirectory()
+    Facade-&gt;&gt;Chain: ExecuteAsync(SiteContext)
+    loop 按依赖注入的顺序执行每一步
+        Chain-&gt;&gt;Steps: ExecuteAsync(context)
+        Steps-&gt;&gt;FS: 读取、写入、变换
+    end
+    Facade--&gt;&gt;Author: GenerationResult（页数、耗时）
+</pre>
+<p><strong>顺着代码一步一步看：</strong></p>
+<ol>
+<li><p><strong><code>Program.Main</code></strong> 把 <code>--source</code>、<code>--output</code>、<code>--theme</code> 等解析成一个 <code>CliOptions</code> 对象。它建好通用主机，注册 <code>AddMDWebApplication()</code> 和 <code>AddMDWebInfrastructure(themeDir)</code>，解析出 <code>ISiteBuilder</code>，再用流畅接口把它配置好。</p>
+</li>
+<li><p><strong><code>SiteBuilder.Build()</code></strong> 是闸门。源目录、输出目录或主题缺了，它就抛异常；它解析出完整路径，调用 <code>IThemeManifestLoader.Load()</code> 读取 <code>theme.json</code>，再经 <code>SiteFooterResolver</code> 解析页脚 HTML。产出是一份可以视为不可变的 <code>SiteConfiguration</code>，下游步骤需要的东西都在上面。</p>
+</li>
+<li><p><strong><code>SiteGenerator.GenerateAsync()</code></strong> 创建 <code>SiteContext { Configuration = config }</code>，按需要清理输出目录，然后等待 <code>pipeline.ExecuteAsync(context)</code>。成功之后，它读取 <code>context.AllPages.Count</code>，以及可能存在的 <code>PdfOutputPath</code>。</p>
+</li>
+<li><p><strong><code>SiteGenerationPipeline.ExecuteAsync()</code></strong> 按注册顺序遍历 <code>IEnumerable&lt;IGenerationStep&gt;</code>。除了共享的 <code>SiteContext</code>，没有任何一步知道自己的邻居是谁。</p>
+</li>
+<li><p>各步按顺序改写 <code>SiteContext</code>：建起组合树，规范化链接，把 Markdown 渲染成 HTML，改写输出里的链接，对 HTML 做后处理，加载 Scriban 模板，生成套好布局的页面，复制资源，并按需导出 PDF。</p>
+</li>
+</ol>
+<p>作者看到的是每一步一行进度日志（<code>Running step: Read Content</code>、<code>Running step: Render Markdown</code>，以此类推），最后是一条带页数的成功消息。</p>
+<h2 id="section-2">模式地图：看交互，不看孤立的盒子</h2>
+<pre class="mermaid">flowchart TB
+    CLI[Program.cs：组合根] --&gt; BUILD[SiteBuilder：建造者]
+    BUILD --&gt; CONFIG[SiteConfiguration]
+    CONFIG --&gt; FACADE[SiteGenerator：外观]
+    FACADE --&gt; CTX[SiteContext：共享状态]
+    FACADE --&gt; CHAIN[SiteGenerationPipeline：职责链]
+    CHAIN --&gt; READ[ReadContentStep]
+    READ --&gt; COMP[ContentFolder / MarkdownPage：组合]
+    READ --&gt; NAV[NavigationBuilder：遍历树]
+    CHAIN --&gt; RENDER[RenderMarkdownStep]
+    RENDER --&gt; ADAPT[IMarkdownRenderer：策略 + 适配器]
+    CHAIN --&gt; POST[PostProcessHtmlStep]
+    POST --&gt; POSTSTRAT[IHtmlPostProcessor：策略]
+    CHAIN --&gt; GEN[GeneratePagesStep]
+    GEN --&gt; TMPL[ITemplateEngine：策略]
+    GEN --&gt; NAV
+    DI[DependencyInjection.cs] --&gt; CHAIN
+    DI --&gt; ADAPT
+</pre>
+<p>图上的箭头表示<strong>数据怎么流</strong>，不只是谁包含谁。建造者产出的 <code>SiteConfiguration</code> 流入外观，外观创建 <code>SiteContext</code>。职责链读写 <code>SiteContext</code>。<code>ContentFolder</code> 里的组合结构在第 1 步建好，到第 7 步才被消费（<code>GeneratePagesStep</code> 调用 <code>NavigationBuilder.Build(context.Root, …)</code>）。策略的选择发生在 <code>AddMDWebInfrastructure</code> 的依赖注入注册时刻，任何步骤开始跑之前就已经定下来了。</p>
+<h2 id="section-3">1. 建造者：把配置装起来</h2>
+<h3 id="section-4">作用力</h3>
+<p>站点生成接受很多可选参数：源路径和输出路径、主题、标题、描述、PDF 导出模式、页脚 HTML 或页脚文件，以及是否把 Markdown 链接直接改写回磁盘。十二个参数的构造函数很脆；带公开 setter 的 <code>SiteConfiguration</code> 又会放出半初始化的对象。</p>
+<h3 id="section-5">为什么用建造者</h3>
+<p><code>SiteBuilder</code> 用流畅接口收集选项，再在 <code>Build()</code> 里一次性校验：</p>
+<pre><code class="language-csharp">public sealed class SiteBuilder(IThemeManifestLoader themeManifestLoader) : ISiteBuilder
+{
+    // private fields for each option…
+
+    public ISiteBuilder WithSource(string sourceDirectory) { … return this; }
+    public ISiteBuilder WithPdfExport(string? outputFilePath, bool pdfOnly = false) { … return this; }
+
+    public SiteConfiguration Build()
+    {
+        if (string.IsNullOrWhiteSpace(_sourceDirectory))
+            throw new InvalidOperationException("Source directory is required.");
+        // …
+        var themeManifest = themeManifestLoader.Load(themeDirectory);
+        return new SiteConfiguration { … ThemeManifest = themeManifest, … };
+    }
+}
+</code></pre>
+<p><strong>类一级的细节：</strong> 只有 <code>Build()</code> 会碰到 <code>IThemeManifestLoader</code>。CLI 代码从不直接加载主题，它调用 <code>WithTheme()</code>，让建造者去解析清单。这样，主题解析（文件系统布局、<code>PublishMode</code> 枚举）就不会漏进 <code>Program.cs</code>。<code>SiteFooterResolver.Resolve()</code> 在这里把内联页脚 HTML 和页脚文件路径合并，流水线步骤收到的是单独一个 <code>FooterHtml</code> 字符串。</p>
+<h3 id="section-6">与外观、职责链的交互</h3>
+<p>建造者产出的是 <strong><code>SiteConfiguration</code></strong>，它是整条流水线的<strong>只读输入</strong>。步骤不会再回调建造者。你要加一个新的 CLI 标志，就扩展 <code>ISiteBuilder</code>、<code>SiteBuilder</code>，必要时再加一个新步骤。你不用去改 <code>SiteGenerator</code>。</p>
+<h3 id="section-7">如果去掉建造者</h3>
+<p>没有建造者，<code>Program.cs</code> 就得手工构造 <code>SiteConfiguration</code>，校验和主题加载会被复制出去。每多一个选项，就会同时摊到 CLI 解析、校验，以及每一个构造配置的测试里。建造者把“一份合法配置”收成一个概念。</p>
+<h2 id="sitegenerator">2. 外观：SiteGenerator</h2>
+<h3 id="section-8">作用力</h3>
+<p>调用方（CLI、监视服务、测试）想要的是“生成这个站点”，不是“先跑 ReadContent，再跑 NormalizeMarkdownLinks，然后再……”。那九个步骤是实现细节。</p>
+<h3 id="section-9">为什么用外观</h3>
+<p><code>SiteGenerator</code> 实现 <code>ISiteGenerator</code>，真正有意义的方法只有一个：</p>
+<pre><code class="language-csharp">public async Task&lt;GenerationResult&gt; GenerateAsync(SiteConfiguration configuration, …)
+{
+    outputWriter.SetOutputDirectory(configuration.OutputDirectory);
+    // clean or create output directory based on PDF mode…
+    var context = new SiteContext { Configuration = configuration };
+    await pipeline.ExecuteAsync(context, cancellationToken);
+    return GenerationResult.Ok(…, context.AllPages.Count, …, context.PdfOutputPath);
+}
+</code></pre>
+<p><strong>类一级的细节：</strong> 外观拥有<strong>编排层面的关切</strong>，这些不该落到任何单个步骤头上：按 <code>PdfExportOptions</code> 决定是 <code>CleanOutputDirectory</code> 还是 <code>CreateDirectory</code>，用秒表计时，把异常翻译成 <code>GenerationResult.Fail</code>，以及把页数写成结构化日志。它注入的是 <code>SiteGenerationPipeline</code>、<code>IOutputWriter</code> 和 <code>ILogger&lt;SiteGenerator&gt;</code>，它不注入单个步骤。</p>
+<h3 id="section-10">与职责链的交互</h3>
+<p>外观创建 <code>SiteContext</code>，然后把工作全部交给流水线。它从不挑选渲染器或模板引擎。那件事在依赖注入注册时，已经根据 <code>ThemeManifest.PublishMode</code> 决定了。</p>
+<h3 id="section-11">如果去掉外观</h3>
+<p>CLI 会直接调用 <code>SiteGenerationPipeline.ExecuteAsync</code>，并把清理输出、错误处理和结果打包再写一遍。监视模式和测试会把这段逻辑复制走。外观是“生成”这个动作稳定的<strong>应用入口</strong>。</p>
+<h2 id="section-12">3. 组合：内容树</h2>
+<h3 id="section-13">作用力</h3>
+<p>文档住在嵌套文件夹里。侧边栏导航必须照着这层层次来。页面发现必须找出所有 <code>.md</code> 文件，不管嵌套多深。系统不该再维护一份会和文件系统逐渐走样的 <code>navigation.yaml</code>。</p>
+<h3 id="section-14">为什么用组合</h3>
+<pre><code class="language-csharp">public abstract class ContentNode
+{
+    public required string Name { get; init; }
+    public required string RelativePath { get; init; }
+    public string? Title { get; set; }
+    public int Order { get; set; }
+}
+
+public sealed class ContentFolder : ContentNode
+{
+    public List&lt;ContentNode&gt; Children { get; } = [];
+}
+
+public sealed class MarkdownPage : ContentNode
+{
+    public required string SourceFilePath { get; init; }
+    public string RawMarkdown { get; set; } = string.Empty;
+    public string HtmlContent { get; set; } = string.Empty;
+    // …
+}
+</code></pre>
+<p><strong>类一级的细节：</strong> <code>ContentFolder</code> 是组合节点，它持有异构的 <code>ContentNode</code> 子节点（文件夹或页面）。<code>MarkdownPage</code> 是叶子，它带着流水线会改写的可变状态（<code>RawMarkdown</code> 变成 <code>HtmlContent</code>）。两者共享 <code>Name</code>、<code>RelativePath</code>、<code>Title</code>、<code>Order</code>，所以导航和排序可以统一处理。</p>
+<p><code>ReadContentStep</code> 通过 <code>IContentReader.ReadAsync()</code> 设置 <code>context.Root</code>（基础设施去走文件系统），再调用 <code>NavigationBuilder.CollectPages(context.Root, context.AllPages)</code>，把叶子摊平成一份列表，给那些不必递归树、只要遍历全部页面的步骤用。</p>
+<p><code>NavigationBuilder.Build()</code> 递归地把组合映射成 <code>NavigationItem</code>：文件夹变成分组节点（<code>Url = null</code>），页面变成链接（<code>Url = page.OutputRelativePath</code>）。<code>GeneratePagesStep</code> 对每一页调用它，用来高亮当前导航项。</p>
+<h3 id="section-15">与职责链的交互</h3>
+<p>组合结构在<strong>第 1 步</strong>建好，在<strong>第 7 步</strong>被消费。中间步骤（<code>RenderMarkdownStep</code>、<code>RewriteLinksStep</code>）遍历的是 <code>context.AllPages</code> 这份扁平列表，为的是效率。树的形状对导航有意义，对 Markdown 渲染没有意义。</p>
+<h3 id="section-16">如果去掉组合</h3>
+<p>你得同时维护两套结构：一份文件列表，外加一份导航配置。加一个文件夹就要改两个地方。组合让<strong>文件系统的层次成为结构的唯一事实来源</strong>。</p>
+<h2 id="section-17">4. 职责链：流水线步骤</h2>
+<h3 id="section-18">作用力</h3>
+<p>生成有九个有序阶段，职责各不相同。阶段应当可以单独测试、单独注册、单独扩展（例如加一个站点地图步骤），而且不用去改编排者。</p>
+<h3 id="section-19">为什么用职责链</h3>
+<pre><code class="language-csharp">public sealed class SiteGenerationPipeline(IEnumerable&lt;IGenerationStep&gt; steps, …)
+{
+    public async Task ExecuteAsync(SiteContext context, …)
+    {
+        foreach (var step in steps)
+        {
+            logger.LogInformation("Running step: {StepName}", step.Name);
+            await step.ExecuteAsync(context, cancellationToken);
+        }
+    }
+}
+</code></pre>
+<p>每一步实现 <code>IGenerationStep</code>，带有 <code>Name</code> 和 <code>ExecuteAsync(SiteContext, CancellationToken)</code>。<code>DependencyInjection.AddMDWebApplication()</code> 里的注册顺序<strong>就是</strong>执行顺序：</p>
+<table class="table">
+<thead>
+<tr>
+<th>顺序</th>
+<th>类</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ReadContentStep</code></td>
+<td>扫描文件系统，建成组合树，收集页面，识别首页</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>NormalizeMarkdownLinksStep</code></td>
+<td>修正源文件里的 <code>.md</code> 链接目标（可选写回磁盘）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>RenderMarkdownStep</code></td>
+<td>经 <code>IMarkdownRenderer</code> 把 Markdown 变成 HTML</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>RewriteLinksStep</code></td>
+<td>在渲染结果里把 <code>.md</code> 改成 <code>.html</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>PostProcessHtmlStep</code></td>
+<td>经 <code>IHtmlPostProcessor</code> 按发布模式变换 HTML</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>LoadThemeStep</code></td>
+<td>从主题目录加载 Scriban 模板</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>GeneratePagesStep</code></td>
+<td>用布局包住内容，写出 HTML 文件</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>CopyAssetsStep</code></td>
+<td>复制 CSS、JS、字体</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>ExportPdfStep</code></td>
+<td>可选的 Puppeteer PDF 导出</td>
+</tr>
+</tbody>
+</table>
+<p><strong>类一级的细节：</strong> <code>SiteContext</code> 是<strong>共享的可变累加器</strong>。<code>ReadContentStep</code> 写入 <code>Root</code> 和 <code>AllPages</code>。<code>RenderMarkdownStep</code> 改写每个 <code>MarkdownPage.HtmlContent</code>。<code>GeneratePagesStep</code> 读入全部状态，再经 <code>IOutputWriter</code> 写出。步骤之间只通过 <code>SiteContext</code> 通信。这是职责链的共享状态变体，不是链表那种“处理或传递”的变体，但作用力相同：由单一职责的处理器做顺序处理。</p>
+<p><code>GeneratePagesStep</code> 和其他步骤里的 <code>SiteGenerationGuard.ShouldGenerateSite(context)</code> 会尊重 <code>PdfExportOptions.PdfOnly</code>。用户只要 PDF 时，HTML 生成会被跳过。</p>
+<h3 id="section-20">与策略、适配器的交互</h3>
+<p>单个步骤把<strong>变化</strong>委托给注入进来的策略：</p>
+<ul>
+<li><code>RenderMarkdownStep</code> 遍历页面，调用 <code>markdownRenderer.Render(page.RawMarkdown)</code>。它不知道 Markdig 的存在。</li>
+<li><code>PostProcessHtmlStep</code> 按发布模式选择后处理器。</li>
+<li><code>GeneratePagesStep</code> 调用 <code>templateEngine.RenderAsync(templateName, model)</code>。Scriban 藏在 <code>ITemplateEngine</code> 后面。</li>
+</ul>
+<h3 id="section-21">如果去掉职责链</h3>
+<p>全部生成逻辑会掉进 <code>SiteGenerator</code>，或者掉进一个 <code>GenerateEverything()</code> 方法里：几百行，无法单独测试，也违反开闭原则。加一个站点地图步骤就得去改那块巨石。职责链让<strong>每个阶段都成为一个类</strong>，你可以用一份伪造的 <code>SiteContext</code> 对它做单元测试。</p>
+<h2 id="section-22">5. 策略 + 适配器：渲染与模板</h2>
+<h3 id="section-23">作用力</h3>
+<p>发布模式有两种：标准文档站，以及微信公众号文章。它们需要不同的 Markdown 管线（语法高亮与内联样式）、不同的 HTML 后处理，链接行为也可能不同。第三方库（Markdig、Scriban）不能漏进 <code>MDWeb.Application</code>。</p>
+<h3 id="section-24">为什么用策略</h3>
+<p>核心抽象住在 <code>MDWeb.Core</code>：</p>
+<ul>
+<li><code>IMarkdownRenderer</code>：Markdown 字符串变成 HTML 加标题列表</li>
+<li><code>IHtmlPostProcessor</code>：HTML 字符串变成变换后的 HTML</li>
+<li><code>ITemplateEngine</code>：模板名加模型变成最终 HTML</li>
+</ul>
+<p>基础设施提供具体策略：</p>
+<ul>
+<li><code>MarkdigMarkdownRenderer</code>：使用 <code>MarkdownPipelineFactory.CreateSitePipeline()</code>，并抽出标题供目录使用</li>
+<li><code>WeChatMarkdownRenderer</code>：给可直接粘贴的文章用的另一套管线</li>
+<li><code>PassThroughHtmlPostProcessor</code> 与 <code>WeChatHtmlPostProcessor</code></li>
+<li><code>ScribanTemplateEngine</code>：包住 Scriban 模板引擎</li>
+</ul>
+<p><strong>适配器这一面：</strong> <code>MarkdigMarkdownRenderer</code> 把 Markdig 的 <code>Markdown.Parse</code> / <code>Markdown.ToHtml</code> API 适配成 MDWeb 的 <code>MarkdownRenderResult</code>。应用代码依赖 <code>IMarkdownRenderer</code>，不依赖 Markdig 的类型。</p>
+<h3 id="section-25">为什么由依赖注入来选策略</h3>
+<pre><code class="language-csharp">services.AddSingleton&lt;IMarkdownRenderer&gt;(sp =&gt;
+manifest.PublishMode == PublishMode.WeChat
+    ? sp.GetRequiredService&lt;WeChatMarkdownRenderer&gt;()
+    : sp.GetRequiredService&lt;MarkdigMarkdownRenderer&gt;());
+</code></pre>
+<p>组合根在<strong>启动时读一次</strong> <code>ThemeManifest.PublishMode</code>，把正确的渲染器绑上去。流水线步骤注入 <code>IMarkdownRenderer</code>，它们从不按发布模式分支。这是<strong>经由依赖注入的策略</strong>，不是运行时的 <code>switch</code>。</p>
+<h3 id="section-26">与建造者、职责链的交互</h3>
+<p><code>SiteBuilder.Build()</code> 把 <code>ThemeManifest</code> 装进 <code>SiteConfiguration</code>。基础设施的依赖注入在注册服务时读的是同一份清单。<code>RenderMarkdownStep</code> 和 <code>PostProcessHtmlStep</code> 消费已经绑定好的策略，并不知道它是怎么被选中的。</p>
+<h3 id="section-27">如果去掉策略和适配器</h3>
+<p><code>RenderMarkdownStep</code> 会直接引用 Markdig。要换成微信模式，就得在每一步里写 <code>if (weChat)</code>。测试渲染就得把 Markdig 拉起来，而不能注入一个假的 <code>IMarkdownRenderer</code>。第三方 API 一变，就会波及应用层，这违反依赖倒置。</p>
+<h2 id="section-28">6. 依赖倒置：分层</h2>
+<pre><code>MDWeb.Core          → 抽象（IGenerationStep、IMarkdownRenderer），模型（ContentNode、SiteContext）
+MDWeb.Application   → 流水线步骤、SiteGenerator、SiteBuilder、NavigationBuilder
+MDWeb.Infrastructure → Markdig、Scriban、文件系统 I/O、Puppeteer PDF
+MDWeb.Cli           → 组合根（Host + 依赖注入注册）
+</code></pre>
+<p><strong>这层拆分对模式组合为什么重要：</strong> 模式住在不同的层。建造者和外观是应用层的协调。组合模型在核心层。适配器在基础设施层。职责链的接口在核心层，步骤实现在应用层。有了这层划分，你可以用测试代码里定义的假渲染器来测试 <code>RenderMarkdownStep</code>，不必引用 Infrastructure。</p>
+<h2 id="section-29">模式交互小结</h2>
+<table class="table">
+<thead>
+<tr>
+<th>从</th>
+<th>到</th>
+<th>交接物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建造者</td>
+<td>外观</td>
+<td><code>SiteConfiguration</code></td>
+</tr>
+<tr>
+<td>外观</td>
+<td>职责链</td>
+<td>带配置的 <code>SiteContext</code></td>
+</tr>
+<tr>
+<td>ReadContentStep</td>
+<td>组合</td>
+<td><code>context.Root</code>、<code>context.AllPages</code></td>
+</tr>
+<tr>
+<td>RenderMarkdownStep</td>
+<td>策略</td>
+<td>每一页的 <code>HtmlContent</code></td>
+</tr>
+<tr>
+<td>GeneratePagesStep</td>
+<td>组合 + 策略</td>
+<td>导航来自树，布局来自模板</td>
+</tr>
+<tr>
+<td>依赖注入组合根</td>
+<td>策略</td>
+<td>在启动时绑定渲染器与后处理器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-30">影响分析：去掉一种模式</h2>
+<table class="table">
+<thead>
+<tr>
+<th>去掉的模式</th>
+<th>立刻的效果</th>
+<th>向下游的连锁反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>建造者</strong></td>
+<td>CLI 手工构造配置</td>
+<td>校验被复制；主题加载散落各处</td>
+</tr>
+<tr>
+<td><strong>外观</strong></td>
+<td>CLI 直接调用流水线</td>
+<td>输出准备和错误处理在监视模式和测试里被复制</td>
+</tr>
+<tr>
+<td><strong>组合</strong></td>
+<td>只剩扁平文件列表</td>
+<td>导航配置和文件夹逐渐走样；没有层次化目录</td>
+</tr>
+<tr>
+<td><strong>职责链</strong></td>
+<td>生成器变成巨石</td>
+<td>违反开闭原则；不能独立添加或测试步骤</td>
+</tr>
+<tr>
+<td><strong>策略</strong></td>
+<td>Markdig 类型进入 Application</td>
+<td>发布模式变成每一步里的 <code>if/else</code>；测试和 Markdig 耦在一起</td>
+</tr>
+<tr>
+<td><strong>适配器</strong></td>
+<td>与去掉策略相同</td>
+<td>第三方 API 跨层泄漏</td>
+</tr>
+<tr>
+<td><strong>依赖倒置的分层</strong></td>
+<td>核心层引用 Markdig</td>
+<td>不能替换基础设施，也不能单独测试应用层</td>
+</tr>
+</tbody>
+</table>
+<p>日常维护里，去掉<strong>职责链</strong>伤得最重。它是脊柱，其他模式都通过 <code>SiteContext</code> 接在它上面。</p>
+<h2 id="section-31">教训</h2>
+<table class="table">
+<thead>
+<tr>
+<th>作用力</th>
+<th>选用的模式</th>
+<th>关键类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>许多可选的配置字段</td>
+<td>建造者</td>
+<td><code>SiteBuilder</code></td>
+</tr>
+<tr>
+<td>藏起多步生成</td>
+<td>外观</td>
+<td><code>SiteGenerator</code></td>
+</tr>
+<tr>
+<td>文件系统即导航</td>
+<td>组合</td>
+<td><code>ContentFolder</code>、<code>MarkdownPage</code></td>
+</tr>
+<tr>
+<td>彼此独立的生成阶段</td>
+<td>职责链</td>
+<td><code>SiteGenerationPipeline</code>、<code>IGenerationStep</code></td>
+</tr>
+<tr>
+<td>多种发布目标</td>
+<td>策略</td>
+<td><code>IMarkdownRenderer</code>、<code>IHtmlPostProcessor</code></td>
+</tr>
+<tr>
+<td>第三方 Markdown 库</td>
+<td>适配器</td>
+<td><code>MarkdigMarkdownRenderer</code></td>
+</tr>
+<tr>
+<td>可测试的边界</td>
+<td>依赖倒置</td>
+<td>四个项目的拆分</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-32">下一章</h2>
+<p><a href="03-spark-engine.html">Spark 游戏引擎分层 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#mdweb">MDWeb：流水线架构</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">用户看到的流程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">端到端的用户旅程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">模式地图：看交互，不看孤立的盒子</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1">1. 建造者：把配置装起来</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用建造者</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与外观、职责链的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉建造者</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-sitegenerator">2. 外观：SiteGenerator</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用外观</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与职责链的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉外观</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3">3. 组合：内容树</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用组合</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与职责链的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉组合</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4">4. 职责链：流水线步骤</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用职责链</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与策略、适配器的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉职责链</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5">5. 策略 + 适配器：渲染与模板</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用策略</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么由依赖注入来选策略</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与建造者、职责链的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉策略和适配器</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6">6. 依赖倒置：分层</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">模式交互小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">影响分析：去掉一种模式</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">教训</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

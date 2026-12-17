@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模板方法 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>模板方法</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">模板方法</h1>
+<p><strong>意图：</strong> 在一个操作里定下算法的骨架，把其中若干步骤留给子类，或留给注入进来的钩子。</p>
+<h2 id="section-1">行为问题：工作流固定，步骤可变</h2>
+<p>许多操作共享<strong>同一段顺序</strong>，只在某一个阶段不同：</p>
+<ul>
+<li>加载图像 → <strong>变换</strong> → 保存图像</li>
+<li>校验 HTTP 请求 → <strong>追加参数</strong> → 发送 multipart</li>
+<li>进入有限状态机的某个状态 → <strong>tick</strong> → 退出该状态</li>
+</ul>
+<p>把共享阶段复制粘贴进每一个处理者，容易出错的样板代码（临时文件、超时、门闩、清理）就会重复。用空的重写去做子类化，又会迫使每个变体都去继承。<strong>模板方法（Template Method）</strong> 把不变的步骤写在基类（或基函数）里，变化的那一步通过<strong>钩子</strong>完成——虚方法、抽象方法，或 <code>Func&lt;&gt;</code> 委托。</p>
+<p>行为上，这是在分配责任：<strong>基类知道顺序和不变式</strong>；<strong>子类或处理者知道领域上的变化</strong>。</p>
+<hr>
+<h2 id="imgkit-imageprocessinghandlerbase">四人组参与者 → ImgKit 的 ImageProcessingHandlerBase</h2>
+<table class="table">
+<thead>
+<tr>
+<th>GoF 角色</th>
+<th>ImgKit 中的对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抽象类（AbstractClass）</strong></td>
+<td><code>ImageProcessingHandlerBase</code></td>
+</tr>
+<tr>
+<td><strong>具体类（ConcreteClass）</strong></td>
+<td>各个 <code>*ImageHandler</code>（通过钩子 lambda，而不是重写）</td>
+</tr>
+<tr>
+<td><strong>模板方法</strong></td>
+<td><code>ProcessAsync</code>、<code>InspectAsync</code></td>
+</tr>
+<tr>
+<td><strong>基本操作（固定）</strong></td>
+<td>校验、获取门闩、写临时文件、<code>Task.Run</code>、删除临时文件</td>
+</tr>
+<tr>
+<td><strong>钩子操作（可变）</strong></td>
+<td>传给 <code>ProcessAsync</code> 的 <code>Func&lt;Image, Image&gt; transform</code></td>
+</tr>
+</tbody>
+</table>
+<p>ImgKit 用<strong>委托钩子</strong>，而不是虚的 <code>protected abstract Image Transform(Image)</code>——模板方法的语义相同，继承层次更浅。</p>
+<hr>
+<h2 id="imageprocessinghandlerbase">示例 1：ImageProcessingHandlerBase（主要例子）</h2>
+<p>源码把意图写得很明确：</p>
+<pre><code class="language-csharp">/// Template Method base for handlers that load an image, process it, and serialize output.
+public abstract class ImageProcessingHandlerBase(
+    ITempImageFileStore tempFiles,
+    IPillowNetProcessingGate processingGate)
+</code></pre>
+<h3 id="section-2">基类持有的状态</h3>
+<table class="table">
+<thead>
+<tr>
+<th>依赖</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ITempImageFileStore</code></td>
+<td>把上传的字节写到磁盘路径；处理完再删除</td>
+</tr>
+<tr>
+<td><code>IPillowNetProcessingGate</code></td>
+<td>限制并发的 PillowNet 工作——获取/释放作用域</td>
+</tr>
+</tbody>
+</table>
+<p>具体处理者通过主构造函数继承这些依赖——字段不必再抄一遍。</p>
+<h3 id="processasync">模板方法：ProcessAsync</h3>
+<pre><code class="language-csharp">protected async Task&lt;ProcessedImageModel&gt; ProcessAsync(
+    ImageInput input,
+    Func&lt;Image, Image&gt; transform,   // HOOK — variant step
+    string? outputFormat = null,
+    CancellationToken cancellationToken = default)
+{
+    ImageOperationValidator.ValidateInput(input);
+
+    using var processingScope = await processingGate.AcquireAsync(cancellationToken);
+    using var timeoutSource = CreateTimeoutSource(cancellationToken);
+
+    var inputPath = await tempFiles.WriteAsync(input.Data, input.FileName, timeoutSource.Token);
+    var (outputPath, format, contentType) = ImageOutputHelper.ResolveOutput(input.FileName, outputFormat);
+
+    try
+    {
+        return await Task.Run(
+            () =&gt; ProcessOnBackgroundThread(inputPath, outputPath, format, contentType, transform),
+            timeoutSource.Token);
+    }
+    finally
+    {
+        tempFiles.Delete(inputPath);
+        tempFiles.Delete(outputPath);
+    }
+}
+</code></pre>
+<h3 id="section-3">固定骨架（不变步骤）</h3>
+<ol>
+<li><strong>校验输入</strong> — 尽早拒绝空文件或过大的上传。</li>
+<li><strong>获取处理门闩</strong> — 所有处理者共享的全局并发上限。</li>
+<li><strong>创建链接的超时令牌</strong> — 受 <code>MaxProcessingSeconds</code> 约束。</li>
+<li><strong>写入临时输入文件</strong> — PillowNet 按路径工作。</li>
+<li><strong>解析输出路径、格式和内容类型</strong> — <code>ImageOutputHelper</code>。</li>
+<li><strong>放到线程池上跑</strong> — <code>ProcessOnBackgroundThread</code> 打开图像、调用钩子、保存，再把字节读进模型。</li>
+<li><strong>finally 里删除临时文件</strong> — 即使抛异常也会执行。</li>
+</ol>
+<h3 id="transform">钩子：transform</h3>
+<p><code>ProcessOnBackgroundThread</code>：</p>
+<pre><code class="language-csharp">using var source = Image.Open(inputPath);
+using var processed = transform(source);  // hook invocation
+processed.Save(outputPath, format);
+// build ProcessedImageModel from bytes + metadata
+</code></pre>
+<p>每个处理者在调用点提供钩子：</p>
+<pre><code class="language-csharp">// ResizeImageHandler
+await ProcessAsync(request.Image, image =&gt; image.Resize((w, h), resampling), ...);
+
+// ApplyFilterHandler — Strategy inside hook
+await ProcessAsync(request.Image, image =&gt; strategy.Apply(image, options), ...);
+</code></pre>
+<p><strong>谁调用谁：</strong> 具体处理者的 <code>IRequestHandler.HandleAsync</code> → <code>ProcessAsync</code>（模板）→ 处理者的 lambda → 可选的策略（Strategy）。</p>
+<h3 id="inspectasync">第二个模板：InspectAsync</h3>
+<p>只读元数据走同一套骨架——没有「写出输出文件」那条变换保存路径；用的是 <code>InspectOnBackgroundThread</code>。<code>GetImageInfoHandler</code> 使用这个模板，不必承担像素变更钩子的复杂度。</p>
+<h3 id="section-4">时序：缩放请求穿过模板</h3>
+<pre class="mermaid">sequenceDiagram
+    participant H as ResizeImageHandler
+    participant Base as ImageProcessingHandlerBase
+    participant Gate as IPillowNetProcessingGate
+    participant Temp as ITempImageFileStore
+    participant PN as PillowNet Image
+
+    H-&gt;&gt;Base: ProcessAsync(input, img =&gt; img.Resize(...))
+    Base-&gt;&gt;Base: ValidateInput
+    Base-&gt;&gt;Gate: AcquireAsync
+    Base-&gt;&gt;Temp: WriteAsync(bytes)
+    Base-&gt;&gt;Base: Task.Run(ProcessOnBackgroundThread)
+    Base-&gt;&gt;PN: Open(inputPath)
+    Base-&gt;&gt;PN: transform（Resize）
+    Base-&gt;&gt;PN: Save(outputPath)
+    Base-&gt;&gt;Temp: 删除路径（finally）
+    Base--&gt;&gt;H: ProcessedImageModel
+</pre>
+<h3 id="section-5">与命令和策略的协作</h3>
+<table class="table">
+<thead>
+<tr>
+<th>层</th>
+<th>模式</th>
+<th>责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ImagesController</code></td>
+<td>命令（Command）的客户端</td>
+<td>构建 <code>ResizeImageCommand</code></td>
+</tr>
+<tr>
+<td><code>ResizeImageHandler</code></td>
+<td>命令的接收者</td>
+<td>把命令映射成钩子</td>
+</tr>
+<tr>
+<td><code>ImageProcessingHandlerBase</code></td>
+<td>模板方法</td>
+<td>I/O、线程与清理</td>
+</tr>
+<tr>
+<td><code>IImageFilterStrategy</code></td>
+<td>策略</td>
+<td>钩子内部的像素算法</td>
+</tr>
+</tbody>
+</table>
+<p>没有模板方法的话，每个处理者都要重复门闩、超时和临时文件逻辑——九个处理者 × 大约 40 行 = 维护上的隐患。</p>
+<hr>
+<h2 id="imageoperationrequestbuilderbase">示例 2：ImageOperationRequestBuilderBase（更小的模板）</h2>
+<p>构建 multipart 请求的 API 客户端共享同一结构：</p>
+<pre><code class="language-csharp">public abstract class ImageOperationRequestBuilderBase
+{
+    public abstract ImageOperationDescriptor Descriptor { get; }
+    public abstract void AppendParameters(MultipartFormDataContent content, ImageOperationRequest request);
+}
+</code></pre>
+<p>如果基类上有共享的 <code>BuildRequest()</code> 循环，它会：</p>
+<ol>
+<li>创建 multipart 内容</li>
+<li>追加图像流</li>
+<li>调用 <code>AppendParameters</code> 钩子</li>
+<li>返回请求消息</li>
+</ol>
+<p>子类提供描述符元数据和表单字段——这是 HTTP 客户端边界上的模板方法，与服务端的 <code>ProcessAsync</code> 对称。</p>
+<hr>
+<h2 id="imgkit">模板方法与策略（ImgKit）</h2>
+<table class="table">
+<thead>
+<tr>
+<th>模板方法</th>
+<th>策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>固定的：</strong> 校验、门闩、临时文件、线程</td>
+<td><strong>可替换的：</strong> 模糊、锐化、缩放的数学</td>
+</tr>
+<tr>
+<td>继承，加上基类上的委托钩子</td>
+<td>接口加上工厂</td>
+</tr>
+<tr>
+<td>每个族一条骨架（<code>ProcessAsync</code>）</td>
+<td>每个族许多算法</td>
+</tr>
+<tr>
+<td>横切的资源管理</td>
+<td>领域里的像素运算</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两者</strong>会出现在同一个处理者里：模板方法把策略包在钩子内部。</p>
+<p>怎么选：</p>
+<ul>
+<li><strong>顺序和资源规则</strong>绝不能被跳过 → 模板方法。</li>
+<li><strong>算法</strong>要按名字在运行时更换 → 策略。</li>
+<li>整条工作流都不同（查看和修改）→ 分成两个模板方法（<code>InspectAsync</code> 与 <code>ProcessAsync</code>），而不是塞进同一个策略接口。</li>
+</ul>
+<hr>
+<h2 id="spark-ifsmstate">示例 3：Spark — IFsmState 生命周期（边界上的模板方法）</h2>
+<p><code>FsmStateMachine::Tick</code> 和 <code>SendEvent</code> 规定了不变的调用顺序：</p>
+<ol>
+<li>第一次 tick：对初始状态 <code>OnEnter</code></li>
+<li>每一次 tick：当前状态的 <code>OnTick</code></li>
+<li>转移时：旧状态 <code>OnExit</code> → 新状态 <code>OnEnter</code></li>
+</ol>
+<p>具体状态实现钩子；状态机拥有骨架。这把**状态（State，第 8 章）**和模板方法揉在一起——生命周期框架里很常见。</p>
+<hr>
+<h2 id="section-6">模板方法与回调 / 高阶函数</h2>
+<p>现代 C# 常常用 <strong><code>Func&lt;&gt;</code> 钩子</strong>（ImgKit）来代替 <code>protected virtual</code> 方法：</p>
+<table class="table">
+<thead>
+<tr>
+<th>虚函数重写风格</th>
+<th>Func 钩子风格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每个变体一个子类</td>
+<td>每个处理者类一个 lambda</td>
+</tr>
+<tr>
+<td>编译器强制重写</td>
+<td>闭包捕获很灵活</td>
+</tr>
+<tr>
+<td>经典四人组</td>
+<td>搭配记录类型和处理者的惯用 C#</td>
+</tr>
+</tbody>
+</table>
+<p>行为模式是同一件事：到了钩子那一点，<strong>别来调用我们，到时候我们会调用你</strong>。</p>
+<hr>
+<h2 id="section-7">取舍</h2>
+<table class="table">
+<thead>
+<tr>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不变步骤不必重复（DRY）</td>
+<td>钩子太多时，基类会变成上帝基类</td>
+</tr>
+<tr>
+<td>超时和清理保持一致</td>
+<td>子类依赖继承（可用受保护的辅助方法减轻）</td>
+</tr>
+<tr>
+<td>加处理者很容易</td>
+<td>多条彼此独立的骨架很难再组合</td>
+</tr>
+</tbody>
+</table>
+<p><strong>替代方案：</strong></p>
+<ul>
+<li>每一步一个**装饰器（Decorator）**栈（灵活，啰嗦）。</li>
+<li>小函数组成的<strong>管道</strong>（函数式风格）。</li>
+<li><strong>只用中间件</strong> — LightMediator 包住处理者，但替换不了 ImgKit 处理者内部那套按领域划分的 I/O 模板。</li>
+</ul>
+<p>ImgKit 用<strong>中间件</strong>做日志，用<strong>模板方法</strong>守 PillowNet 的资源规则——不变式的边界不同。</p>
+<hr>
+<h2 id="section-8">测试模板方法</h2>
+<p>基类行为测一次就够：</p>
+<ul>
+<li>模拟 <code>ITempImageFileStore</code> 和门闩</li>
+<li>传入一个给图像打标记或直接抛异常的钩子</li>
+<li>断言成功和失败时临时文件都被删除</li>
+<li>断言门闩被获取、也被释放</li>
+</ul>
+<p>测处理者时，用轻量钩子断言领域参数即可——不必在每个处理者里重测超时逻辑。</p>
+<hr>
+<h2 id="section-9">下一章</h2>
+<p><a href="11-visitor.html">访问者 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#">模板方法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">行为问题：工作流固定，步骤可变</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#imgkit-imageprocessinghandlerbase">四人组参与者 → ImgKit 的 ImageProcessingHandlerBase</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1imageprocessinghandlerbase">示例 1：ImageProcessingHandlerBase（主要例子）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">基类持有的状态</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#processasync">模板方法：ProcessAsync</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">固定骨架（不变步骤）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#transform">钩子：transform</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#inspectasync">第二个模板：InspectAsync</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">时序：缩放请求穿过模板</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与命令和策略的协作</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2imageoperationrequestbuilderbase">示例 2：ImageOperationRequestBuilderBase（更小的模板）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#imgkit">模板方法与策略（ImgKit）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3spark-ifsmstate">示例 3：Spark — IFsmState 生命周期（边界上的模板方法）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">模板方法与回调 / 高阶函数</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">取舍</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">测试模板方法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>状态 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>状态</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">状态</h1>
+<p><strong>意图：</strong> 内部状态一变，对象的行为就跟着变。从外面看，它像是换了一个类。</p>
+<h2 id="switch">行为问题：用状态驱动行为，避开 switch 地狱</h2>
+<p>很多对象的行为取决于当前<strong>模式</strong>：AI 智能体在巡逻、追击、攻击之间切换；UI 控件在禁用、编辑中、提交中之间切换；动画有限状态机在待机、奔跑、跳跃之间切换。反模式是一个类里放一个枚举，再加一个 switch：</p>
+<pre><code class="language-cpp">switch (_state) {
+    case Patrol:  /* 50 lines */ break;
+    case Chase:   /* 50 lines */ break;
+    case Attack:  /* 50 lines */ break;
+}
+</code></pre>
+<p>每增加一种状态都要改同一个类。进入/退出的副作用（进入攻击时播放音效）散落在各个分支里。转移规则重复出现。测试时得把整个上帝对象都模拟出来。</p>
+<p><strong>状态（State）</strong> 让每种模式拥有自己的类，这些类实现同一接口。<strong>上下文</strong>（<code>FsmStateMachine</code>）持有指向当前状态的指针或下标，把 tick 和事件委托出去。转移时换掉当前活动的状态对象，并调用 <code>OnExit</code> / <code>OnEnter</code>。行为上的多态取代条件分支。</p>
+<hr>
+<h2 id="spark-fsmstatemachine">四人组参与者 → Spark 的 FsmStateMachine</h2>
+<table class="table">
+<thead>
+<tr>
+<th>GoF 角色</th>
+<th>Spark 类</th>
+<th>持有的状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>上下文（Context）</strong></td>
+<td><code>FsmStateMachine</code></td>
+<td>当前状态 id、<code>initial</code>、<code>booted</code>，以及状态数组和转移数组</td>
+</tr>
+<tr>
+<td><strong>状态</strong></td>
+<td><code>IFsmState</code></td>
+<td>通常没有（只负责行为）；可以读取 <code>AiBlackboard</code></td>
+</tr>
+<tr>
+<td><strong>具体状态（ConcreteState）</strong></td>
+<td><code>PatrolState</code>、<code>ChaseState</code> 等（玩法子类）</td>
+<td>黑板键、计时器</td>
+</tr>
+<tr>
+<td><strong>客户（Client）</strong></td>
+<td>AI 系统、<code>SpriteAnimationFsmComponent</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Idle
+    Idle --&gt; Running: Start 事件
+    Running --&gt; Paused: Pause 事件
+    Paused --&gt; Running: Resume 事件
+    Running --&gt; Idle: Stop 事件
+</pre>
+<p>多态的状态对象取代枚举 switch；转移<strong>表</strong>取代事件路由里嵌套的 if 链。</p>
+<hr>
+<h2 id="spark-finitestatemachine">示例 1：Spark — FiniteStateMachine</h2>
+<h3 id="ifsmstate">IFsmState（状态接口）</h3>
+<pre><code class="language-cpp">class IFsmState {
+public:
+    virtual ~IFsmState() = default;
+    virtual void OnEnter(AiBlackboard&amp; board) { }
+    virtual void OnExit(AiBlackboard&amp; board) { }
+    virtual void OnTick(const FrameTiming&amp; timing, AiBlackboard&amp; board) = 0;
+};
+</code></pre>
+<p><strong>带一点模板方法（Template Method）的味道：</strong> 状态机按固定顺序调用生命周期钩子；具体状态填上 <code>OnTick</code>（以及可选的进入/退出）。</p>
+<p><strong>AiBlackboard</strong> 是共享内存：各个状态读写追击目标、最后看见的位置、计时器——数据放在状态对象外面，跨转移仍然共享。</p>
+<h3 id="fsmstatemachine">FsmStateMachine（上下文）</h3>
+<p>头文件承担的职责：</p>
+<pre><code class="language-cpp">class FsmStateMachine {
+    void AddState(UniquePtr&lt;IFsmState&gt; state);
+    void AddTransition(const FsmTransition&amp; rule);
+    void SetInitialState(std::uint32_t stateId);
+    bool SendEvent(std::uint32_t eventId, AiBlackboard&amp; board);
+    void Tick(const FrameTiming&amp; timing, AiBlackboard&amp; board);
+    std::uint32_t GetCurrentState() const;
+};
+</code></pre>
+<p><strong>持有的状态：</strong></p>
+<ul>
+<li><code>Array&lt;UniquePtr&lt;IFsmState&gt;&gt; states</code> — 下标即状态 id</li>
+<li><code>Array&lt;FsmTransition&gt; transitions</code> — <code>(fromState, eventId) → toState</code></li>
+<li><code>current</code>、<code>initial</code>、<code>booted</code></li>
+</ul>
+<p><strong>FsmTransition</strong> 是纯数据——行为由数据驱动：</p>
+<pre><code class="language-cpp">struct FsmTransition {
+    std::uint32_t fromState = 0;
+    std::uint32_t eventId = 0;
+    std::uint32_t toState = 0;
+};
+</code></pre>
+<h3 id="section-1">转移的实现</h3>
+<pre><code class="language-cpp">bool FsmStateMachine::SendEvent(const std::uint32_t eventId, AiBlackboard&amp; board) {
+    for (const FsmTransition&amp; t : transitions) {
+        if (t.fromState == current &amp;&amp; t.eventId == eventId) {
+            EnterState_(t.toState, board);
+            return true;
+        }
+    }
+    return false;
+}
+
+void FsmStateMachine::EnterState_(const std::uint32_t next, AiBlackboard&amp; board) {
+    if (IFsmState* prev = StateAt_(current))
+        prev-&gt;OnExit(board);
+    current = next;
+    if (IFsmState* s = StateAt_(current))
+        s-&gt;OnEnter(board);
+}
+</code></pre>
+<p><strong>谁调用谁：</strong></p>
+<ul>
+<li>玩法代码在受到伤害、获得视线、计时器到期时调用 <code>SendEvent</code>。</li>
+<li>AI 系统每帧调用 <code>Tick</code>。</li>
+<li>状态机调用当前状态的 <code>OnTick</code>；不会去调用未激活的状态。</li>
+</ul>
+<p>第一次 <code>Tick</code> 且 <code>!booted</code> 时，对初始状态调用 <code>OnEnter</code>，并不经过一次转移——用这种方式把进入逻辑启动起来。</p>
+<h3 id="section-2">时序：事件引发转移</h3>
+<pre class="mermaid">sequenceDiagram
+    participant AI as AI 系统
+    participant FSM as FsmStateMachine
+    participant S0 as PatrolState
+    participant S1 as ChaseState
+    participant BB as AiBlackboard
+
+    AI-&gt;&gt;FSM: Tick(timing, board)
+    FSM-&gt;&gt;S0: OnTick(timing, board)
+    Note over S0: 发现玩家进入范围
+    AI-&gt;&gt;FSM: SendEvent(SpotPlayer, board)
+    FSM-&gt;&gt;S0: OnExit(board)
+    FSM-&gt;&gt;FSM: current = Chase
+    FSM-&gt;&gt;S1: OnEnter(board)
+    AI-&gt;&gt;FSM: Tick(timing, board)
+    FSM-&gt;&gt;S1: OnTick(timing, board)
+</pre>
+<h3 id="spark">Spark 中的用法</h3>
+<ul>
+<li><strong>AI 智能体</strong> — 巡逻 → 追击 → 攻击 → 逃离</li>
+<li><strong>SpriteAnimationFsmComponent</strong> — 由玩法事件驱动的动画状态</li>
+<li>编程指南 <code>4-ai/03-fsm.md</code> 里有记载</li>
+</ul>
+<p>每种新行为 = 一个新的 <code>IFsmState</code> 子类，加上若干转移行——状态机这个类本身符合<strong>开闭原则</strong>。</p>
+<hr>
+<h2 id="section-3">状态与策略</h2>
+<table class="table">
+<thead>
+<tr>
+<th>状态</th>
+<th>策略（Strategy）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象随时间<strong>更换</strong>当前行为</td>
+<td>客户端在某一时刻<strong>选定</strong>算法</td>
+</tr>
+<tr>
+<td>转移是领域规则（事件）</td>
+<td>常常在构造或配置时就固定</td>
+</tr>
+<tr>
+<td><code>SendEvent</code> 改写当前状态</td>
+<td><code>GetStrategy(name)</code> 返回一份策略</td>
+</tr>
+<tr>
+<td><code>FsmStateMachine</code></td>
+<td><code>IImageFilterStrategy</code>、<code>IMarkdownRenderer</code></td>
+</tr>
+</tbody>
+</table>
+<p>两者都用多态，所以容易混。可以问：<strong>对象会不会因为事件在模式之间移动？</strong> 会，就是状态。<strong>调用方是不是为这一次操作挑选算法？</strong> 是，就是策略。</p>
+<p><code>SpriteAnimationFsmComponent</code> 是状态；<code>ApplyFilterHandler</code> 在模糊和锐化之间挑选，是策略。</p>
+<hr>
+<h2 id="state">名叫 “State” 却不是四人组状态模式的枚举</h2>
+<p>Spark 的资源加载枚举、UI 的指针捕获状态——它们是<strong>标志或阶段</strong>，背后没有多态的状态对象。一个方法里两个分支，并不需要状态模式。下面这些情况才适合用状态：</p>
+<ul>
+<li>多种行为，并且带进入/退出/tick 的生命周期</li>
+<li>转移表或规则在变长</li>
+<li>测试需要彼此隔离的状态类</li>
+</ul>
+<hr>
+<h2 id="section-4">测试有限状态机</h2>
+<p>不渲染也能做单元测试：</p>
+<ol>
+<li>用 2–3 个假状态搭一台状态机，记录 <code>OnEnter</code> / <code>OnExit</code> / <code>OnTick</code> 的调用。</li>
+<li><code>SetInitialState(0)</code>；<code>Tick</code> → 期望初始的 <code>OnEnter</code> 只发生一次。</li>
+<li><code>SendEvent(valid)</code> → 期望退出状态 0、进入状态 1，并且 <code>GetCurrentState() == 1</code>。</li>
+<li><code>SendEvent(invalid)</code> → 返回 false；状态保持不变。</li>
+<li>确认 tick 只打到当前激活的状态。</li>
+</ol>
+<p>表驱动测试可以从数据文件加载转移——和生产环境用的是同一套结构。</p>
+<hr>
+<h2 id="section-5">取舍</h2>
+<table class="table">
+<thead>
+<tr>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>去掉巨大的 switch</td>
+<td>许多小类</td>
+</tr>
+<tr>
+<td>进入/退出写得很明确</td>
+<td>事件一多，转移表可能重复</td>
+</tr>
+<tr>
+<td>各个状态可以单独测试</td>
+<td>调试时多一层间接</td>
+</tr>
+<tr>
+<td>转移由数据驱动</td>
+<td>非法的表要到运行时才失败</td>
+</tr>
+</tbody>
+</table>
+<p><strong>替代方案：</strong></p>
+<ul>
+<li><strong>枚举 + switch</strong> — 两种稳定模式时够用。</li>
+<li><strong>行为树 / GOAP</strong> — AI 更丰富，工具更重。</li>
+<li><strong>状态图（层次状态）</strong> — 状态之间还共享子状态时，用嵌套的有限状态机。</li>
+</ul>
+<p>Spark 的有限状态机故意做得很小——一张表加上多态状态——适合教学，也够动画和中等复杂度的 AI 用。</p>
+<hr>
+<h2 id="ifsmstate-1">边界：IFsmState 与模板方法</h2>
+<p><code>OnEnter</code> / <code>OnTick</code> / <code>OnExit</code> 这条骨架由状态机的调用顺序定下来；子类重写钩子。在由生命周期驱动的领域里，状态和模板方法经常一起出现。</p>
+<hr>
+<h2 id="section-6">下一章</h2>
+<p><a href="09-strategy.html">策略 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#">状态</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#switch">行为问题：用状态驱动行为，避开 switch 地狱</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#spark-fsmstatemachine">四人组参与者 → Spark 的 FsmStateMachine</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1spark-finitestatemachine">示例 1：Spark — FiniteStateMachine</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#ifsmstate">IFsmState（状态接口）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#fsmstatemachine">FsmStateMachine（上下文）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">转移的实现</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">时序：事件引发转移</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#spark">Spark 中的用法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">状态与策略</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#state">名叫 “State” 却不是四人组状态模式的枚举</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">测试有限状态机</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">取舍</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ifsmstate">边界：IFsmState 与模板方法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

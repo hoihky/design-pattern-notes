@@ -195,7 +195,7 @@ This ebook's markdown is processed by MDWeb:
 - **Chain** — nine `IGenerationStep` implementations
 - **Composite** — folder navigation from `ContentFolder` tree
 
-Reading Part 5 while browsing `site/part05-combining/*.html` is a live composition example.
+Reading Part 5 while browsing `site-en/part05-combining/*.html` is a live composition example.
 
 ### LightMapper + LightMediator Together
 

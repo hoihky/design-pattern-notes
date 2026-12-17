@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接口隔离原则 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>接口隔离原则</h1>
+          </header>
+          <div class="doc-body"><h1 id="isp">接口隔离原则（ISP）</h1>
+<blockquote class="blockquote">
+<p><em>客户端不应当被迫依赖自己用不到的接口。</em></p>
+</blockquote>
+<p>— Robert C. Martin</p>
+<p>接口隔离原则（ISP）对付的是<strong>臃肿接口</strong>——一个类型把互不相关的操作捆在一起，于是每个实现者、每个消费者都得知道自己永远不会调用的方法。</p>
+<h2 id="section">核心想法</h2>
+<p>把大接口拆成<strong>按角色</strong>划分的小接口。消费者只依赖自己需要的角色。实现者只实现自己支持的角色（或者实现多个小接口）。</p>
+<p>ISP 是 SRP 在消费者这一侧的镜像。SRP 问的是“这个类是不是干得太多？”ISP 问的是“这个接口是不是强迫客户端知道得太多？”一个焦点很准的类，仍然可能露出一个臃肿接口，伤害它的调用方。</p>
+<h3 id="section-1">臃肿接口会造出看不见的耦合</h3>
+<p>客户端依赖一个有七个方法的 <code>IImageService</code> 时，它就和七族操作都耦上了——哪怕它只调用一个。改其中一个方法的签名，无关的处理器也得重新编译。模拟对象的搭建要桩掉六个空操作。ISP 把这些噪音拿掉。</p>
+<h2 id="igodservice">坏味道：IGodService</h2>
+<pre><code class="language-csharp">interface IImageService
+{
+    Task ResizeAsync(...);
+    Task CropAsync(...);
+    Task ApplyFilterAsync(...);
+    Task EnhanceAsync(...);
+    Task ConvertFormatAsync(...);
+    Task ExtractMetadataAsync(...);
+    Task GenerateThumbnailAsync(...);
+}
+</code></pre>
+<p>缩略图端点依赖整个接口，尽管它只调用一个方法。做模拟得桩上七个操作。再加上第八个方法，测试套件里每一个模拟都得改——连那些只测缩放处理器的测试也不例外。</p>
+<p><strong>为什么这违反 ISP：</strong> 这个接口没有点出任何客户端角色。它描述的是整个图像领域，不是某一个调用方需要的东西。</p>
+<h2 id="section-2">重构：按客户端角色隔离</h2>
+<p>ImgKit 把图像操作拆成三个策略族，每一族有自己的工厂。处理器只依赖自己这条命令真正需要的、最窄的那个工厂。</p>
+<h3 id="section-3">三个平行的家族</h3>
+<table class="table">
+<thead>
+<tr>
+<th>家族</th>
+<th>策略接口</th>
+<th>工厂接口</th>
+<th>实现举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>滤镜</td>
+<td><code>IImageFilterStrategy</code></td>
+<td><code>IImageFilterStrategyFactory</code></td>
+<td>模糊、锐化、灰度、边缘增强</td>
+</tr>
+<tr>
+<td>增强</td>
+<td><code>IImageEnhancementStrategy</code></td>
+<td><code>IImageEnhancementStrategyFactory</code></td>
+<td>亮度、对比度</td>
+</tr>
+<tr>
+<td>操作</td>
+<td><code>IImageOpsStrategy</code></td>
+<td><code>IImageOpsStrategyFactory</code></td>
+<td>缩放、裁剪、旋转、水印</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>IImageFilterStrategy</code></strong>——<strong>它做什么：</strong> 用带类型的选项施加一种具名的 PillowNet 滤镜（<code>FilterStrategyOptions</code>：半径、百分比、阈值、尺寸）。<strong>它为什么存在：</strong> 滤镜共享一份共同的 <code>Apply</code> 签名，和缩放、裁剪那些操作不是一回事。<strong>在 ISP 里的角色：</strong> 滤镜处理器只依赖滤镜抽象。</p>
+<p><strong><code>IImageFilterStrategyFactory</code></strong>——<strong>它做什么：</strong> 按不区分大小写的名字解析策略。<strong>它为什么存在：</strong> 处理器不该认识所有滤镜类型——它只需要知道怎样查出一个。</p>
+<p><strong><code>ApplyFilterHandler</code></strong>（以及同类处理器）依赖 <code>IImageFilterStrategyFactory</code>——不依赖增强工厂或操作工厂。每个处理器的构造函数只列出它真正用到的东西。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 一个包揽所有图像操作的巨型接口，让每个 API 端点都和每一种 PillowNet 依赖耦在一起。</li>
+<li><strong>方案：</strong> 三对策略加工厂；每种命令一个处理器。</li>
+<li><strong>走读：</strong>
+<ol>
+<li><code>ImagesController</code> 收到 HTTP 请求，映射成命令（<code>ApplyFilterCommand</code>）。</li>
+<li>LightMediator 分派给 <code>ApplyFilterHandler</code>。</li>
+<li>处理器只注入 <code>IImageFilterStrategyFactory</code>。</li>
+<li>工厂按名字返回 <code>IImageFilterStrategy</code>。</li>
+<li>处理器应用策略，返回 <code>ProcessedImageResult</code>。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 缩放处理器会间接依赖滤镜和增强的类型。DI 登记会要求每个处理器都带上全部策略。裁剪的单元测试会去模拟它们从未调用的滤镜方法。</p>
+<h2 id="sparkui">例子 1：Spark——UI 控件接口</h2>
+<p>Spark 没有做一个包揽所有控件 API 的 <code>IUiControl</code>。隔离后的接口继承一个极小的 <code>IUiElement</code> 基类。</p>
+<h3 id="section-4">接口层次</h3>
+<p><strong><code>IUiElement</code></strong>——所有控件共享的布局、可见性和层次操作。</p>
+<p><strong><code>IUiButton</code></strong>——<strong>它做什么：</strong> 标签文本、点击回调、点击状态查询。<strong>它为什么存在：</strong> 按钮的客户端要的是点击语义，不是滑块的范围 API。<strong>在 ISP 里的角色：</strong> 创建按钮的代码依赖 <code>IUiButton</code>，不是整个控件表面。</p>
+<p><strong><code>ISlider</code></strong>——数值、范围、变更回调——和按钮标签无关。</p>
+<p><strong><code>ILabel</code></strong>——文本和弱化样式——和输入、点击无关。</p>
+<pre><code class="language-cpp">class IUiButton : public virtual IUiElement {
+public:
+    virtual void SetLabel(Utf8String label) = 0;
+    virtual void SetOnClick(UiVoidCallback handler) = 0;
+};
+
+class ISlider : public virtual IUiElement {
+public:
+    virtual void SetValue(float value) = 0;
+    virtual void SetRange(float minValue, float maxValue) = 0;
+};
+
+class ILabel : public virtual IUiElement {
+public:
+    virtual void SetText(Utf8String text) = 0;
+    virtual void SetMuted(bool muted) = 0;
+};
+</code></pre>
+<p><strong><code>IUiControlsFactory</code></strong>（抽象工厂，Abstract Factory，第 2 部分）——创建具体的控件类型。负责摆放标签的布局代码，不必去包含滑块的头文件。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 演示界面只需要一个滑块，却会通过一个臃肿接口带上按钮、标签、复选框的方法。</li>
+<li><strong>方案：</strong> 把控件接口隔开，工厂返回具体的控件类型。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>演示代码调用 <code>factory.CreateSlider(parent)</code>。</li>
+<li>得到 <code>ISlider*</code>（做布局时它也是 <code>IUiElement*</code>）。</li>
+<li>配置范围和回调——永远看不到按钮 API。</li>
+<li>布局系统只通过 <code>IUiElement</code> 基类来定位。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 任何一个控件加一个方法，每个 UI 消费者都得重新编译。模拟用的 UI 后端要实现几十个空桩。如果一个巨型接口试图同时覆盖 ImGui、原生和无头后端，虚继承的复杂度会爆开。</p>
+<h2 id="raindb">例子 2：RainDB——分层的表接口</h2>
+<p>表的访问按能力拆开。不是每个目录消费者都需要列式批次的布局。</p>
+<h3 id="itablesource"><code>ITableSource</code>——只有元数据</h3>
+<p><strong>它做什么：</strong> 暴露 <code>TableId</code>、<code>Name</code>、<code>TableSchema</code> 和 <code>SchemaVersion</code>。<strong>它为什么存在：</strong> 查询规划、目录列举和模式校验需要表的身份，不必去读数据页。<strong>在 ISP 里的角色：</strong> 元数据客户端不必依赖列式存储的布局。</p>
+<h3 id="icolumnartablesource"><code>IColumnarTableSource</code>——扫描目标</h3>
+<p><strong>它做什么：</strong> 在 <code>ITableSource</code> 上扩展出 <code>IReadOnlyList&lt;IColumnarBatch&gt; Batches</code>。<strong>它为什么存在：</strong> 向量化扫描、哈希聚合和连接引擎要读列式批次。<strong>在 ISP 里的角色：</strong> 扫描引擎选用更重的接口；元数据工具不用。</p>
+<pre><code class="language-csharp">public interface ITableSource
+{
+    TableId Id { get; }
+    string Name { get; }
+    TableSchema Schema { get; }
+    int SchemaVersion { get; }
+}
+
+public interface IColumnarTableSource : ITableSource
+{
+    IReadOnlyList&lt;IColumnarBatch&gt; Batches { get; }
+}
+</code></pre>
+<p><strong><code>DefaultQueryExecutor</code></strong> 对物理计划做模式匹配，只在执行扫描、连接、聚合时，才把目录项转型为 <code>IColumnarTableSource</code>。只处理元数据的代码路径使用 <code>ITableSource</code>，不去碰批次。</p>
+<h3 id="section-5">缓冲池的隔离</h3>
+<p><strong><code>IBufferPool</code></strong>——为溢出 I/O 和一般用途的内存做字节缓冲区分配。</p>
+<p><strong><code>IAlignedBufferPool</code></strong>——为向量化内核提供 SIMD 对齐的缓冲区（<code>FixedWidthSelectionKernels</code>、<code>ProjectGather</code>）。</p>
+<p>向量化算子依赖 <code>IAlignedBufferPool</code>；溢出写入器使用 <code>IBufferPool</code>。把它们混进一个接口，溢出代码就不得不知道 SIMD 对齐的要求。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 一个带 <code>GetRows()</code> 的 <code>ITable</code> 接口，会迫使元数据工具去链接列式批次类型。</li>
+<li><strong>方案：</strong> 把 <code>ITableSource</code> 分层到 <code>IColumnarTableSource</code>；缓冲接口分开。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>SQL 编译器经 <code>ICatalog</code> 把表名绑定成 <code>TableId</code>。</li>
+<li>物理计划只携带 <code>TableId</code>。</li>
+<li>执行器从目录解析出 <code>ITableSource</code>。</li>
+<li>扫描计划：转型为 <code>IColumnarTableSource</code>，把批次交给 <code>VectorizedScanEngine</code>。</li>
+<li>只做解释的计划：从 <code>ITableSource</code> 读模式，从不碰批次。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 列举目录会拖进列式依赖。模式校验的测试会无谓地分配对齐缓冲区。接口隔离让每个客户端在编译期的依赖保持最小。</p>
+<h2 id="skyui">例子 3：SkyUI——校验器</h2>
+<p>SkyUI 的表单校验用一份极小的契约。复杂校验靠组合搭出来，不靠把接口吹大。</p>
+<h3 id="iskyvalidator"><code>ISkyValidator</code>——单条规则的契约</h3>
+<p><strong>它做什么：</strong> 接受一个表单值（<code>object?</code>），返回 <code>SkyValidationResult</code>（有效或无效，并带上消息）。<strong>它为什么存在：</strong> 每条校验规则——必填、邮箱、范围、最小长度——都共享这一个操作。<strong>在 ISP 里的角色：</strong> 表单字段只依赖一个方法，而不是一个带几十个规则方法的校验服务。</p>
+<pre><code class="language-csharp">public interface ISkyValidator
+{
+    SkyValidationResult Validate(object? value);
+}
+</code></pre>
+<h3 id="section-6">内置校验器与组合</h3>
+<p><strong><code>SkyValidators</code></strong>——静态工厂方法（<code>Required</code>、<code>Email</code>、<code>Range</code>、<code>MinLength</code> 等）返回 <code>ISkyValidator</code>。每个工厂造出一个由委托支撑的小校验器。</p>
+<p><strong><code>CompositeSkyValidator</code></strong>——<strong>它做什么：</strong> 按顺序运行各个校验器，返回第一个失败。<strong>它为什么存在：</strong> 表单需要多规则校验，但不需要一个臃肿的 <code>IValidationService</code>。<strong>在开闭原则里的角色：</strong> 加规则就是往组合体里加校验器，不必去改一个中心 switch。</p>
+<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+{
+    public SkyValidationResult Validate(object? value)
+    {
+        foreach (var validator in _validators)
+        {
+            var result = validator.Validate(value);
+            if (!result.IsValid)
+                return result;
+        }
+        return SkyValidationResult.Valid;
+    }
+}
+</code></pre>
+<p><strong><code>SkyFormField</code></strong>——把一个输入绑到零个或多个 <code>ISkyValidator</code> 实例上。字段代码对自己组合好的校验器调用 <code>Validate</code>——从不调用单独的规则方法。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> <code>IFormValidationService.ValidateEmailAndRequiredAndRange(...)</code> 会随着每条新规则变长。</li>
+<li><strong>方案：</strong> 只有一个方法的 <code>ISkyValidator</code>；用 <code>CompositeSkyValidator</code> 来组合。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>视图模型创建 <code>new CompositeSkyValidator(SkyValidators.Required(), SkyValidators.Email())</code>。</li>
+<li>用户编辑字段；<code>SkyFormField</code> 读出输入值。</li>
+<li>调用 <code>validator.Validate(value)</code>。</li>
+<li>第一条失败的规则返回 <code>SkyValidationResult.Invalid(message)</code>。</li>
+<li>界面显示错误；合法输入则清掉错误状态。</li>
+</ol>
+</li>
+</ul>
+<p><strong>没有这一层会坏掉什么？</strong> 每来一条新的校验规则，都要改一个中心服务。表单字段会耦到自己不用的规则上。测邮箱校验时，还得去模拟范围、正则和密码强度那些方法。</p>
+<h2 id="isp-srp">ISP 与 SRP</h2>
+<table class="table">
+<thead>
+<tr>
+<th>原则</th>
+<th>关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRP</td>
+<td>类有一个改变的理由</td>
+</tr>
+<tr>
+<td>ISP</td>
+<td>接口只暴露客户端需要的东西</td>
+</tr>
+</tbody>
+</table>
+<p>一个类可以只有一个公开方法、从而满足 SRP，但它的接口仍然把用不到的依赖强加给<em>调用方</em>——那是消费者一侧的 ISP 问题。</p>
+<h2 id="isp-1">ISP 与依赖注入</h2>
+<p>在 ASP.NET Core / <code>Microsoft.Extensions.DependencyInjection</code> 里，把 <code>IImageFilterStrategyFactory</code> 和 <code>IImageEnhancementStrategyFactory</code> 分开登记，处理器就能在构造函数里只要窄依赖——容器只解析真正需要的东西。</p>
+<p>ImgKit 在 <code>ImgKit.Application/DependencyInjection.cs</code> 里登记处理器时，给每个处理器接上它自己的工厂和门闩依赖——构造函数签名把客户端角色写得很明白。</p>
+<h2 id="section-7">隔离过头</h2>
+<p>太多只有一个方法的接口会带来：</p>
+<ul>
+<li>登记上的噪音</li>
+<li>不好找（“四十个接口里我该注入哪一个？”）</li>
+</ul>
+<p><strong>平衡：</strong> 当<strong>多个客户端</strong>使用操作的<strong>不同子集</strong>时再隔离。如果每个客户端都用到每个方法，一个接口就够了。</p>
+<p>RainDB 的两层表层次（<code>ITableSource</code> → <code>IColumnarTableSource</code>）是带着有意义基类的隔离——不是把 <code>ITableName</code>、<code>ITableSchema</code>、<code>ITableId</code> 拆成各自可注入的碎片。</p>
+<h2 id="section-8">评审检查清单</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 这个接口的名字是不是在描述一个客户端角色？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 模拟实现者会不会为用不到的方法写空桩？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 我能不能拆开，又不造出循环依赖？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 实现者是否共享一个有意义的基类（例如 <code>ITableSource</code>），以便满足 LSP？</li>
+</ul>
+<h2 id="section-9">下一章</h2>
+<p><a href="06-dependency-inversion.html">依赖倒置原则 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#isp">接口隔离原则（ISP）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心想法</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">臃肿接口会造出看不见的耦合</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#igodservice">坏味道：IGodService</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">重构：按客户端角色隔离</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">三个平行的家族</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1sparkui">例子 1：Spark——UI 控件接口</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">接口层次</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2raindb">例子 2：RainDB——分层的表接口</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——只有元数据</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——扫描目标</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">缓冲池的隔离</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3skyui">例子 3：SkyUI——校验器</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——单条规则的契约</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">内置校验器与组合</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#isp-srp">ISP 与 SRP</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#isp">ISP 与依赖注入</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">隔离过头</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">评审检查清单</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

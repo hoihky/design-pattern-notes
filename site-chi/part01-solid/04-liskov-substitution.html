@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>里氏替换原则 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>里氏替换原则</h1>
+          </header>
+          <div class="doc-body"><h1 id="lsp">里氏替换原则（LSP）</h1>
+<blockquote class="blockquote">
+<p><em>子类型必须能够替换其基类型，而且不改变程序的正确性。</em></p>
+</blockquote>
+<p>— Barbara Liskov</p>
+<p>里氏替换原则（LSP）讲的是<strong>行为上的契约</strong>。如果一段代码接受 <code>Base</code>，任何一个 <code>Derived</code> 都必须守住调用方所期待的东西：前置条件、后置条件、不变量，以及出错时的语义。</p>
+<h2 id="section">核心想法</h2>
+<p>只有当用 <code>B</code> 换掉 <code>A</code> 不会让调用方吃惊时，多态才是安全的。违反往往长这样：</p>
+<ul>
+<li>重写的方法抛出 <code>NotSupportedException</code></li>
+<li>子类型把前置条件收紧（“调用方必须传入非空的 X，但基类型允许空”）</li>
+<li>子类型把后置条件放宽（基类型承诺结果已排序；派生类型返回任意顺序）</li>
+</ul>
+<p>LSP 是让 <code>interface</code> 和继承值得信任的那条原则。没有它，每个调用点都得做 <code>is</code> 判断或防御式编码——多态就成了假话。</p>
+<h3 id="section-1">行为子类型与结构子类型</h3>
+<p>结构子类型（TypeScript 里很常见）说的是“有这些方法，就能对上”。LSP 再加一条：<strong>这些方法的行为必须兼容</strong>。一个类型能编译通过，但一半方法会抛异常，结构上合格，行为上是坏的。</p>
+<h2 id="section-2">坏味道：正方形 / 矩形问题</h2>
+<p>课本里的例子：<code>Square</code> 继承 <code>Rectangle</code>，并重写 <code>setWidth</code>，让它同时改高度。期待宽和高各自独立的代码，一旦拿到 <code>Square</code> 就坏了。</p>
+<p>真实代码库很少拿几何形状做这事——但同一种失败会出现在那些“特殊”实现上：它们并没有完整支持基接口。.NET 里用 <code>ReadOnlyCollection&lt;T&gt;</code> 去包 <code>IList&lt;T&gt;</code>，却在 <code>Add</code> 上抛异常，就是 C# 里最典型的例子。</p>
+<h2 id="spark">例子 1：Spark——物理形状</h2>
+<p>Spark 的二维碰撞系统到处接受 <code>IShape2D&amp;</code>——窄相位、宽相位、射线检测、接触生成。每一种具体形状都必须实现完整契约。</p>
+<h3 id="ishape2d"><code>IShape2D</code>——碰撞几何的契约</h3>
+<p><strong>它做什么：</strong> 定义一个二维物理形状必须回答的全部几何查询：包围 AABB、与其他形状 / AABB / 圆的重叠测试、射线检测，以及接触流形的计算。</p>
+<p><strong>它为什么存在：</strong> 碰撞检测的代码（<code>NarrowPhase2D</code>、<code>Collider2D</code>、瓦片地图烘焙）不该知道自己测的是圆还是凸多边形。多态代替按类型分支。</p>
+<p><strong>它怎样贴合 LSP：</strong> 每一种具体形状——<code>CircleShape2D</code>、<code>BoxShape2D</code>、<code>ConvexPolygonShape2D</code>——都为所有方法提供真正的实现。没有哪种形状对核心查询返回“不支持”。</p>
+<p><strong>它解决的问题：</strong> 碰撞管线保持统一，物理代码里不再散落 <code>if (type == Circle)</code>。</p>
+<pre><code class="language-cpp">class IShape2D {
+public:
+    virtual ~IShape2D() = default;
+    virtual ShapeType2D GetType() const noexcept = 0;
+    virtual CollisionAabb2 GetBounds() const noexcept = 0;
+    virtual bool Overlaps(const IShape2D&amp; other) const = 0;
+    virtual bool OverlapsAabb(const CollisionAabb2&amp; aabb) const = 0;
+    virtual bool OverlapsCircle(float centerX, float centerY, float radius) const = 0;
+    virtual bool Raycast(const Ray2D&amp; ray, float&amp; outDistance) const = 0;
+    virtual bool ComputeContact(const IShape2D&amp; other, ContactManifold2D&amp; out) const = 0;
+};
+</code></pre>
+<h3 id="section-3">具体形状与窄相位</h3>
+<p><strong><code>CircleShape2D</code></strong>——圆与圆、圆与 AABB 的解析测试。</p>
+<p><strong><code>BoxShape2D</code></strong>——轴对齐或有朝向的矩形测试，用分离轴定理（SAT）。</p>
+<p><strong><code>ConvexPolygonShape2D</code></strong>——一般凸多边形的接触，经 <code>ShapeContact2DDetail</code> 完成。</p>
+<p><strong><code>NarrowPhase2D</code></strong>——按形状类型的配对分派（圆对盒、多边形对多边形等），不做空检查，也没有“不支持”的退路。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 物理代码只支持一部分形状时，热循环里就得做运行时类型判断，还得准备错误路径，循环因此变复杂。</li>
+<li><strong>方案：</strong> 每种形状都完整实现接口；工厂（<code>ShapeFactory2D</code>）创建 <code>UniquePtr&lt;IShape2D&gt;</code>。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>碰撞体持有 <code>UniquePtr&lt;IShape2D&gt;</code>。</li>
+<li>宽相位用 <code>GetBounds()</code> 收集重叠的配对。</li>
+<li>窄相位调用 <code>Overlaps(other)</code> 或 <code>ComputeContact(other, manifold)</code>。</li>
+<li>射线查询使用 <code>Raycast(ray, outDistance)</code>——没有命中时，距离保持原值。</li>
+<li>接触求解消费 <code>ContactManifold2D</code>，不关心两边是什么形状。</li>
+</ol>
+</li>
+</ul>
+<p><strong>LSP 测试：</strong> 把任意 <code>IShape2D</code> 传给 <code>Overlaps</code>、<code>Raycast</code> 和 <code>ComputeContact</code>；行为会因形状而异，但绝不破坏接口上那些没写出来、却被默认保证的事（例如没有命中时，射线检测返回 false，且 <code>outDistance</code> 不变）。</p>
+<p><strong>没有这一层会坏掉什么？</strong> 一个在 <code>ComputeContact</code> 上抛异常的 <code>MeshShape2D</code>，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 <code>dynamic_cast</code> 守卫——多态被废掉。<code>spark/tests/physics/ShapeNarrowPhaseTest.cpp</code> 里的测试假定所有形状都可以完整替换。</p>
+<h2 id="raindb">例子 2：RainDB——查询结果的层次</h2>
+<p>查询结果是一小组以 <code>IQueryResult</code> 为根的层次。只需要行数的调用方可以面对任何子类型；需要列式批次的调用方再选用更丰富的接口。</p>
+<h3 id="section-4">接口分层</h3>
+<p><strong><code>IQueryResult</code></strong>——<strong>它做什么：</strong> 暴露 <code>RowCount</code> 和异步释放。<strong>它为什么存在：</strong> 每次查询都返回某种可计数、可释放的东西，不论是列式扫描还是聚合。<strong>在 LSP 里的角色：</strong> 所有结果类型都遵守的基契约。</p>
+<p><strong><code>IColumnarQueryResult</code></strong>——<strong>它做什么：</strong> 加上 <code>IReadOnlyList&lt;IColumnarBatch&gt; Batches</code>。<strong>它为什么存在：</strong> 扫描和连接的结果把列式数据暴露给向量化的消费者。<strong>在 LSP 里的角色：</strong> 在基类型上增加能力，不破坏那些只读 <code>RowCount</code> 的调用方。</p>
+<p><strong><code>IAggregateQueryResult</code></strong>——<strong>它做什么：</strong> 聚合专用的结果表面。<strong>在 LSP 里的角色：</strong> 同一套做法——能力是加上去的。</p>
+<pre><code class="language-csharp">public interface IQueryResult : IAsyncDisposable
+{
+    long RowCount { get; }
+}
+
+public interface IColumnarQueryResult : IQueryResult
+{
+    IReadOnlyList&lt;IColumnarBatch&gt; Batches { get; }
+}
+</code></pre>
+<p><strong><code>EmptyQueryResult</code></strong>——内部实现，返回零行，释放是空操作。它守住基契约：<code>RowCount</code> 有效，<code>DisposeAsync</code> 安全。</p>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 调用方假定所有结果都暴露批次；只有聚合的结果就逼出空检查或异常。</li>
+<li><strong>方案：</strong> 把接口分层；调用方只有在需要列式数据时才转型或做模式匹配。</li>
+<li><strong>走读：</strong>
+<ol>
+<li><code>DefaultQueryExecutor.ExecuteAsync</code> 返回 <code>IQueryResult</code>。</li>
+<li>日志和指标代码只读 <code>RowCount</code>，不必知道结果的形状。</li>
+<li>需要批次的客户端检查 <code>result is IColumnarQueryResult columnar</code>，再遍历 <code>Batches</code>。</li>
+<li><code>await result.DisposeAsync()</code> 释放缓冲区，与子类型无关。</li>
+</ol>
+</li>
+</ul>
+<p><strong>要避开的违反：</strong> 一个在 <code>Dispose</code> 上抛异常、或报出负的 <code>RowCount</code> 的 <code>EmptyQueryResult</code>，可替换性就破了。RainDB 的实现从构造函数给出 <code>RowCount</code>，并同步完成释放。</p>
+<p><strong>没有这一层会坏掉什么？</strong> 把所有结果塞进一个臃肿类型、再让 <code>Batches</code> 可空，会同时违反接口隔离，还引诱调用方忽略空值语义。在不支持的属性上抛异常，则会违反 LSP。</p>
+<h2 id="lightmediator">例子 3：LightMediator——通知发布器</h2>
+<p>LightMediator 把领域通知路由到处理器。扇出策略——顺序还是并行——可以通过 <code>INotificationPublisher</code> 换掉。</p>
+<h3 id="inotificationpublisher"><code>INotificationPublisher</code>——扇出契约</h3>
+<p><strong>它做什么：</strong> 把一条通知分发给所有已登记的 <code>INotificationHandler&lt;TNotification&gt;</code> 实例。</p>
+<p><strong>它为什么存在：</strong> 有些领域要求副作用按顺序发生（先写审计日志，再发邮件）。另一些则适合并行 I/O（同时发推送和更新缓存）。中介者不该把其中任何一种策略写死。</p>
+<p><strong>它怎样贴合 LSP：</strong> 两种发布器的方法签名相同。调用方调用 <code>PublishAsync</code>；处理器会跑起来。契约是“所有处理器都被调用”——不是“处理器按登记顺序运行”，除非登记的是顺序发布器。</p>
+<pre><code class="language-csharp">public interface INotificationPublisher
+{
+    Task PublishAsync&lt;TNotification&gt;(
+        TNotification notification,
+        IServiceProvider serviceProvider,
+        CancellationToken cancellationToken)
+        where TNotification : INotification;
+}
+</code></pre>
+<h3 id="section-5">顺序实现与并行实现</h3>
+<p><strong><code>SequentialNotificationPublisher</code></strong>——从 DI 解析处理器，按登记顺序逐个等待 <code>HandleAsync</code>。<strong>适用时机：</strong> 处理器之间有顺序依赖，或者共享非线程安全的状态。</p>
+<p><strong><code>ParallelNotificationPublisher</code></strong>——解析处理器，把所有 <code>HandleAsync</code> 一起启动，再等待 <code>Task.WhenAll</code>。<strong>适用时机：</strong> 处理器彼此独立，并且是线程安全的。</p>
+<p><strong><code>Mediator</code></strong>——通过构造函数注入依赖 <code>INotificationPublisher</code>。<code>PublishAsync</code> 完全委托给发布器；中介者从不按发布器类型分支。</p>
+<pre><code class="language-csharp">public sealed class SequentialNotificationPublisher : INotificationPublisher
+{
+    public async Task PublishAsync&lt;TNotification&gt;(...)
+    {
+        var handlers = serviceProvider.GetServices&lt;INotificationHandler&lt;TNotification&gt;&gt;();
+        foreach (var handler in handlers)
+            await handler.HandleAsync(notification, cancellationToken);
+    }
+}
+</code></pre>
+<p><strong>问题 → 方案 → 走读：</strong></p>
+<ul>
+<li><strong>问题：</strong> 写死的顺序分派让你无法做并行的通知处理，除非去改 <code>Mediator</code>。</li>
+<li><strong>方案：</strong> 抽出 <code>INotificationPublisher</code>；在 DI 里登记你偏好的实现。</li>
+<li><strong>走读：</strong>
+<ol>
+<li>应用调用 <code>mediator.PublishAsync(new OrderCreated(...))</code>。</li>
+<li><code>Mediator</code> 转给 <code>_notificationPublisher.PublishAsync</code>。</li>
+<li>发布器从 <code>IServiceProvider</code> 解析出全部 <code>INotificationHandler&lt;OrderCreated&gt;</code>。</li>
+<li>顺序：处理器一个接一个跑。并行：全部启动，<code>Task.WhenAll</code> 等待。</li>
+<li>异常按发布器的策略传播（顺序在第一次失败时停下；并行把异常收拢）。</li>
+</ol>
+</li>
+</ul>
+<p><strong>把差别写进文档：</strong> LSP 允许<em>性能</em>特征不同，但登记了并行发布器时，调用方不能假定顺序。契约是“处理器会被调用”，不是“处理器按登记顺序运行”——除非文档写明，并且接上的是顺序发布器。</p>
+<p><strong>没有这一层会坏掉什么？</strong> 一个在异常时悄悄丢掉处理器的并行发布器，会违背顺序行为所建立的预期。用一种发布器写出的测试，预测不了另一种在生产里的行为——这是 LSP 在文档上的缺口，不是代码本身的缺陷。</p>
+<h2 id="lsp-1">LSP 与异常</h2>
+<p>如果基类型从不抛，子类型却抛了，而调用方没有准备，这就违反 LSP。反模式例如：</p>
+<pre><code class="language-csharp">class ReadOnlyList : IList&lt;T&gt;
+{
+    public void Add(T item) =&gt; throw new NotSupportedException();
+}
+</code></pre>
+<p>对很多调用方来说，<code>IList&lt;T&gt;</code> 意味着可以修改。在抽象边界上更合适的是 <code>IReadOnlyList&lt;T&gt;</code>（接口隔离加上里氏替换）。</p>
+<p>RainDB 用接口分层避开这一点：只要元数据的消费者用 <code>ITableSource</code>，扫描引擎用 <code>IColumnarTableSource</code>。元数据的客户端永远看不到自己用不上的批次 API。</p>
+<h2 id="lsp-2">测试里的 LSP</h2>
+<p>可替换性让<strong>测试替身</strong>成为可能：</p>
+<ul>
+<li><code>NoOpSpillWriter.Instance</code>（RainDB）在单元测试里替换 <code>ISpillWriter</code>——什么都不写，但遵守释放语义</li>
+<li><code>PassThroughHtmlPostProcessor</code> 在管线测试里替换真正的后处理——原样返回输入</li>
+<li>内存中的 <code>ICatalog</code> 在执行器测试里替换基于文件的目录</li>
+</ul>
+<p>如果假实现破坏了生产代码所假定的不变量，测试会通过，生产会失败——这是测试设计里的 LSP 坏味道。一个每次写入都抛异常的假 <code>ISpillWriter</code>，替换不了生产里的溢出行为。</p>
+<h2 id="section-6">评审检查清单</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 每一次重写是否守住了基方法文档里写明的契约？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 我能不能把任意实现传给按接口编写的代码，而不做 <code>is</code> 判断？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 子类是否避免在核心操作上抛出 <code>NotSupportedException</code>？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 更强的前置条件（更严的校验）有没有写进文档，让调用方知道？</li>
+</ul>
+<h2 id="section-7">下一章</h2>
+<p><a href="05-interface-segregation.html">接口隔离原则 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#lsp">里氏替换原则（LSP）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心想法</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">行为子类型与结构子类型</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">坏味道：正方形 / 矩形问题</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1spark">例子 1：Spark——物理形状</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——碰撞几何的契约</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">具体形状与窄相位</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2raindb">例子 2：RainDB——查询结果的层次</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">接口分层</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3lightmediator">例子 3：LightMediator——通知发布器</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">——扇出契约</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">顺序实现与并行实现</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#lsp">LSP 与异常</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#lsp">测试里的 LSP</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">评审检查清单</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

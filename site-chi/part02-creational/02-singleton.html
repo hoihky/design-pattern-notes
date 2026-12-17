@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>单例（Singleton） · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>单例（Singleton）</h1>
+          </header>
+          <div class="doc-body"><h1 id="singleton">单例（Singleton）</h1>
+<p><strong>意图：</strong> 让一个类只保留唯一一份实例，并给出一个全局入口去拿到它。</p>
+<p>单例模式解决的是<strong>协调问题</strong>：有些子系统在整个进程里必须恰好有一个主人，掌管共享的状态或行为。少了这份强制的唯一实例，注册表会各做各的，UI 路由会互相打架，空操作服务也会在每条代码路径上重复分配。</p>
+<p>它同时也是业界最容易用歪的模式之一。伸手去用之前先问清楚：你要的是<em>进程里只有一份</em>，还是仅仅<em>在这个应用程序的作用域里只有一份</em>。后者通常是依赖注入的单例生命周期，不需要静态的全局访问。</p>
+<h2 id="section">结构</h2>
+<pre class="mermaid">classDiagram
+    class Singleton {
+        -static instance
+        -Singleton()
+        +static GetInstance() Singleton
+    }
+</pre>
+<h3 id="gof">GoF 参与者</h3>
+<table class="table">
+<thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单例</strong></td>
+<td>定义 <code>GetInstance()</code>（或 <code>Instance</code>），藏起构造函数，持有那唯一的实例</td>
+</tr>
+</tbody>
+</table>
+<p>在这套示例里，单例常常和其他模式叠在一起：<code>NoOpSpillWriter</code> 同时也是<strong>空对象（Null Object）</strong>；主题调色板是<strong>享元（Flyweight）</strong>（第 3 部分）。</p>
+<h2 id="section-1">什么时候用</h2>
+<ul>
+<li>必须恰好有一份实例来协调某项资源（UI 根、图层注册表、空对象溢写器）</li>
+<li>可以接受延迟初始化</li>
+<li>全局访问是有意为之的，写进了文档，并且只用于真正的进程级事务</li>
+<li>实例本身无状态，或者同步做得仔细</li>
+</ul>
+<h2 id="section-2">什么时候不用</h2>
+<ul>
+<li>到处都去拿 <code>Instance</code> 或 <code>Get()</code> 时，测试会很难做</li>
+<li>分布式系统（多个进程）需要的“真正单例”得靠外部存储，不是静态字段</li>
+<li><strong>“只有一份”若只是针对这个应用程序</strong>，优先用 DI 的单例生命周期，而不是带静态访问的进程级全局</li>
+<li>对象只是一块缓存——作用域服务，或延迟的 DI 注册，往往就够了</li>
+</ul>
+<hr>
+<h2 id="spark-uisystemmeyers">示例 1：Spark — UiSystem（Meyers 单例）</h2>
+<h3 id="section-3">问题</h3>
+<p>Spark 有两套保留模式的 UI 后端：原生 Spark 控件，以及 Dear ImGui 的包装。游戏代码、编辑器面板和演示程序都要把输入送进去、把绘制排进帧循环、还要拿到当前生效的控件工厂——但它们不能各自再造一个 UI 根。两份 <code>UiSystem</code> 意味着两套同时活动的后端、两套输入路由，以及互不一致的帧生命周期钩子。</p>
+<h3 id="section-4">类与职责</h3>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>UiSystem</code></strong></td>
+<td>单例</td>
+<td>持有已注册的后端，记录当前后端，转发输入、绘制和引擎钩子</td>
+</tr>
+<tr>
+<td><strong><code>SparkUiBackend</code></strong></td>
+<td>具体后端</td>
+<td>Spark 原生的输入、绘制，以及 <code>SparkUiControlsFactory</code></td>
+</tr>
+<tr>
+<td><strong><code>DearImguiUiBackend</code></strong></td>
+<td>具体后端</td>
+<td>ImGui 的输入、绘制，以及 <code>DearImguiControlsFactory</code></td>
+</tr>
+<tr>
+<td><strong><code>IUiBackend</code></strong></td>
+<td>策略接口</td>
+<td>后端契约：工厂访问、帧生命周期</td>
+</tr>
+<tr>
+<td><strong><code>IImGuiLayer</code></strong></td>
+<td>外部依赖</td>
+<td>Vulkan 的 ImGui 层，在引擎启动时绑定一次</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关系：</strong> <code>UiSystem</code> 用 <code>UniquePtr</code> 持有两个后端，再用一个指针指向 <code>activeBackend</code>。调用方走 <code>UiSystem::Get()</code>；它们从不直接构造 <code>UiSystem</code>（构造函数是私有的）。</p>
+<h3 id="section-5">对象创建流程</h3>
+<ol>
+<li>第一次调用 <code>UiSystem::Get()</code> 可以发生在任意线程上，只要 C++11 的静态初始化规则已经生效</li>
+<li>函数局部的 <code>static UiSystem instance{}</code> 只做一次零初始化（Meyers 单例）</li>
+<li>引擎启动（<code>Engine.cpp</code>）调用 <code>RegisterSparkNativeBackend()</code> 和 <code>RegisterDearImguiBackend()</code></li>
+<li><code>RegisterSparkNativeBackend()</code> 分配 <code>SparkUiBackend</code>，若当前还没有活动后端，就把它设为活动</li>
+<li><code>SetActiveBackend(UiBackendKind::DearImGui)</code> 把 <code>activeBackend</code> 换成 ImGui 后端</li>
+<li>面板代码调用 <code>Get().GetActiveBackendPtr()-&gt;GetControlsFactory()</code>——始终是同一份 <code>UiSystem</code>，后端则可能不同</li>
+</ol>
+<pre><code class="language-cpp">UiSystem&amp; UiSystem::Get() noexcept {
+    static UiSystem instance{};
+    return instance;
+}
+</code></pre>
+<pre><code class="language-cpp">class UiSystem {
+public:
+    static UiSystem&amp; Get();
+    void SetActiveBackend(UiBackendKind kind);
+    IUiBackend* GetActiveBackendPtr();
+    // ProcessInput, Paint, OnEnginePreRender, ...
+private:
+    UiSystem() = default;
+    UniquePtr&lt;SparkUiBackend&gt; sparkNativeBackend;
+    UniquePtr&lt;DearImguiUiBackend&gt; dearImguiBackend;
+    IUiBackend* activeBackend = nullptr;
+};
+</code></pre>
+<h3 id="section-6">参与者对应</h3>
+<table class="table">
+<thead>
+<tr>
+<th>GoF</th>
+<th>Spark 中的类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例</td>
+<td><code>UiSystem</code></td>
+</tr>
+<tr>
+<td>（相关）策略（Strategy）</td>
+<td><code>IUiBackend</code> / <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-7">在真实项目里会看到</h3>
+<p>引擎子系统里那个唯一的协调者：音频设备管理器、输入栈、渲染设备门面。自 C<ins>11 起，C</ins> 里惯用的、线程安全的延迟形式就是 Meyers 单例。</p>
+<h3 id="section-8">常见错误</h3>
+<ul>
+<li>在其他翻译单元的静态初始化里调用 <code>Get()</code>（初始化顺序会乱成一团）——Meyers 把初始化推迟到 <code>Get()</code> 内部，避开了这个问题</li>
+<li>把测试用的可变状态塞进单例，又没有复位钩子——测试里切换后端时，优先用 <code>SetActiveBackend</code>，不要整份单例换掉</li>
+</ul>
+<hr>
+<h2 id="spark-renderlayerregistry">示例 2：Spark — RenderLayerRegistry</h2>
+<h3 id="section-9">问题</h3>
+<p>可绘制对象必须按全局图层顺序排序（<code>Background</code>、<code>Default</code>、<code>UI</code>，以及脚本注册的自定义图层）。如果每个 <code>SpriteRenderer</code> 自己留一张图层名表，图层 ID 在场景图、序列化和脚本互操作之间就没法一致比较。</p>
+<h3 id="section-10">类与职责</h3>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>RenderLayerRegistry</code></strong></td>
+<td>单例注册表</td>
+<td>注册内置图层和自定义图层；分配稳定的 <code>RenderLayerId</code></td>
+</tr>
+<tr>
+<td><strong><code>RenderLayerId</code></strong></td>
+<td>句柄</td>
+<td>指向注册表图层表的下标</td>
+</tr>
+<tr>
+<td><strong><code>DrawableSortResolver</code></strong></td>
+<td>调用方</td>
+<td>从 <code>RenderLayerRegistry::Instance()</code> 读取排序</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-11">对象创建流程</h3>
+<ol>
+<li>第一次 <code>RenderLayerRegistry::Instance()</code> 创建这份静态注册表</li>
+<li>构造函数调用 <code>RegisterBuiltInLayers()</code>——填入默认图层名和排序键</li>
+<li>脚本通过互操作调用 <code>RegisterLayer(name, sortingOrder)</code>——改的是同一份注册表</li>
+<li>序列化处理程序经 <code>Instance()</code> 读写图层名，以便保住稳定的 ID</li>
+</ol>
+<h3 id="section-12">参与者对应</h3>
+<table class="table">
+<thead>
+<tr>
+<th>GoF</th>
+<th>Spark 中的类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例</td>
+<td><code>RenderLayerRegistry</code></td>
+</tr>
+<tr>
+<td>（相关）注册表</td>
+<td>单例内部的图层名 → <code>RenderLayerId</code> 映射</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-13">在真实项目里会看到</h3>
+<p>全局注册表：MIME 类型、着色器配置表、动画状态名的哈希。一张表、一次查找——典型的注册表单例。</p>
+<h3 id="section-14">常见错误</h3>
+<ul>
+<li>可绘制对象已经缓存了 ID 之后才去注册图层——注册必须发生在启动时，或发生在第一次使用之前</li>
+<li>把这份注册表当成通用的服务定位器——它只拥有一件事（渲染图层）</li>
+</ul>
+<hr>
+<h2 id="raindb-noopspillwriter">示例 3：RainDB — NoOpSpillWriter</h2>
+<h3 id="section-15">问题</h3>
+<p>哈希聚合以及以后的连接算子都接受一个 <code>ISpillWriter</code>，部分状态超出内存阈值时，用来把溢出写到磁盘。多数部署和全部单元测试都完全在内存里跑。如果传入空引用，每个算子都得写 <code>if (spillEnabled)</code> 分支；测试也会在每次会话里分配用完即弃的写出器。</p>
+<h3 id="section-16">类与职责</h3>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>ISpillWriter</code></strong></td>
+<td>产品接口</td>
+<td><code>IsEnabled</code>、<code>SpillChunkAsync</code> 的契约</td>
+</tr>
+<tr>
+<td><strong><code>NoOpSpillWriter</code></strong></td>
+<td>单例 + 空对象</td>
+<td>唯一共享实例；<code>IsEnabled == false</code>；溢写调用立即完成</td>
+</tr>
+<tr>
+<td><strong><code>RainDbEngine</code></strong></td>
+<td>调用方 / 组合根</td>
+<td>没有注入时，把 <code>SpillWriter</code> 默认成 <code>NoOpSpillWriter.Instance</code></td>
+</tr>
+<tr>
+<td><strong><code>RainDbExecutionContext</code></strong></td>
+<td>会话调用方</td>
+<td>从引擎收到同一份溢写器</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-17">对象创建流程</h3>
+<ol>
+<li><code>NoOpSpillWriter</code> 的静态属性初始化器只跑一次：<code>Instance { get; } = new()</code></li>
+<li>私有构造函数阻止别处再 <code>new NoOpSpillWriter()</code></li>
+<li><code>RainDbEngine.CreateDefault()</code> 把 <code>NoOpSpillWriter.Instance</code> 传进构造函数</li>
+<li>构造函数里：<code>SpillWriter = spillWriter ?? NoOpSpillWriter.Instance</code></li>
+<li><code>CreateSession()</code> 用这份共享引用组装 <code>RainDbExecutionContext</code></li>
+<li>算子检查 <code>context.SpillWriter.IsEnabled</code>——对这个单例来说是 false——于是跳过溢写分支</li>
+</ol>
+<pre><code class="language-csharp">public sealed class NoOpSpillWriter : ISpillWriter
+{
+    public static NoOpSpillWriter Instance { get; } = new();
+    private NoOpSpillWriter() { }
+    public bool IsEnabled =&gt; false;
+    public ValueTask SpillChunkAsync(...) =&gt; ValueTask.CompletedTask;
+}
+</code></pre>
+<h3 id="section-18">参与者对应</h3>
+<table class="table">
+<thead>
+<tr>
+<th>GoF</th>
+<th>RainDB 中的类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例</td>
+<td><code>NoOpSpillWriter</code></td>
+</tr>
+<tr>
+<td>产品 / 接口</td>
+<td><code>ISpillWriter</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-19">在真实项目里会看到</h3>
+<p>空对象单例：<code>Stream.Null</code>、什么都不做的日志器、类似 <code>CancellationToken.None</code> 的哨兵值。整个进程只分配一次；语义是“正确地什么都不做”。</p>
+<h3 id="section-20">常见错误</h3>
+<ul>
+<li>为了测试把 <code>NoOpSpillWriter</code> 改成可变的——改为注入一个实现 <code>ISpillWriter</code> 的测试替身</li>
+<li>以为单例就自动保证<em>修改</em>也是线程安全的——这个实例不可变，到处用都安全</li>
+</ul>
+<hr>
+<h2 id="lightmapper">示例 4：LightMapper — 生成出来的映射器单例</h2>
+<h3 id="section-21">问题</h3>
+<p>LightMapper 为每一对源类型 / 目标类型生成一个映射器类。分发发生在热路径上，次数以百万计。若每次 <code>Map()</code> 都新分配一个映射器，这些无状态对象会带来额外的 GC 压力。</p>
+<h3 id="section-22">类与职责</h3>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>LightMapper__Order__OrderDto</code></strong>（生成）</td>
+<td>具体映射器</td>
+<td>实现 <code>ILightMapper&lt;Order, OrderDto&gt;</code></td>
+</tr>
+<tr>
+<td><strong><code>Instance</code></strong>（生成的静态字段）</td>
+<td>单例访问点</td>
+<td>每一对类型一份只读映射器</td>
+</tr>
+<tr>
+<td><strong><code>MapperRegistry</code></strong>（生成）</td>
+<td>注册表 / 分发器</td>
+<td>返回 <code>(ILightMapper&lt;TSource,TDest&gt;)(object)ConcreteMapper.Instance</code></td>
+</tr>
+<tr>
+<td><strong><code>MappingCodeEmitter</code></strong></td>
+<td>源生成器</td>
+<td>在编译期发出单例字段和注册表分发</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-23">对象创建流程</h3>
+<ol>
+<li>Roslyn 源生成器在编译期分析带 <code>[LightMapper]</code> 的映射</li>
+<li>生成器发出密封的映射器类，带上 <code>internal static readonly ... Instance = new();</code></li>
+<li><code>MapperRegistry.Get&lt;Order, OrderDto&gt;()</code> 经 typeof 分发返回这份单例</li>
+<li>DI 注册（<code>AddLightMapperMappers</code>）把每个映射器注册为单例，指向 <code>Instance</code></li>
+<li>调用方执行 <code>mapper.Map(source)</code>——每次调用不再分配</li>
+</ol>
+<pre><code class="language-csharp">internal sealed class LightMapper__Order__OrderDto : ILightMapper&lt;Order, OrderDto&gt;
+{
+    internal static readonly LightMapper__Order__OrderDto Instance = new();
+    // Map / MapTo implementation...
+}
+</code></pre>
+<h3 id="section-24">参与者对应</h3>
+<table class="table">
+<thead>
+<tr>
+<th>GoF</th>
+<th>LightMapper 中的产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例</td>
+<td>每个映射器类上生成的 <code>Instance</code> 字段</td>
+</tr>
+<tr>
+<td>工厂（生成出来的）</td>
+<td><code>MapperRegistry.Get&lt;TSource, TDestination&gt;()</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-25">在真实项目里会看到</h3>
+<p>为无状态适配器生成的单例：序列化器、比较器、按类型对缓存的表达式编译器。</p>
+<h3 id="section-26">常见错误</h3>
+<ul>
+<li>把可变的映射配置放在单例映射器上——映射器应保持无状态</li>
+<li>每次调用的映射上下文都不一样，却仍用单例——把上下文改成方法参数传进去</li>
+</ul>
+<hr>
+<h2 id="skyui">示例 5：SkyUI — 不可变调色板单例</h2>
+<h3 id="section-27">问题</h3>
+<p>Avalonia 主题需要共享的画刷和颜色令牌，成百上千处 XAML <code>{StaticResource}</code> 和代码隐藏都要引用它们。每个控件都新分配一份调色板会浪费内存；改动一份共享调色板又会串到别的控件上。</p>
+<h3 id="section-28">类与职责</h3>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>SkyDarkColorPalette</code></strong></td>
+<td>单例享元</td>
+<td>不可变的颜色令牌；<code>Instance</code> 属性</td>
+</tr>
+<tr>
+<td><strong><code>ISkyColorPalette</code></strong></td>
+<td>接口</td>
+<td>供主题切换使用的调色板契约</td>
+</tr>
+<tr>
+<td><strong>主题 XAML</strong></td>
+<td>调用方</td>
+<td>引用调色板资源</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-csharp">public sealed class SkyDarkColorPalette : ISkyColorPalette
+{
+    public static SkyDarkColorPalette Instance { get; } = new();
+    // read-only color properties...
+}
+</code></pre>
+<h3 id="section-29">对象创建流程</h3>
+<ol>
+<li>CLR 在第一次访问之前初始化静态属性</li>
+<li><code>Instance</code> 为每种主题变体（Dark、Light、HighContrast）创建一份调色板对象</li>
+<li>控件从这份共享实例读取画刷——不再按控件分配</li>
+<li>切换主题时，换的是<em>选中</em>哪一份单例调色板，不是去改实例内部</li>
+</ol>
+<h3 id="section-30">参与者对应</h3>
+<table class="table">
+<thead>
+<tr>
+<th>GoF</th>
+<th>SkyUI 中的类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例</td>
+<td><code>SkyDarkColorPalette.Instance</code></td>
+</tr>
+<tr>
+<td>享元（第 3 部分）</td>
+<td>共享的不可变主题令牌</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="di-addsingleton">单例与 DI 的 <code>AddSingleton</code></h2>
+<table class="table">
+<thead>
+<tr>
+<th>方面</th>
+<th>GoF 单例</th>
+<th>DI 单例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>访问方式</td>
+<td><code>Class.Instance</code> / <code>Get()</code></td>
+<td>构造函数注入</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>进程范围的静态对象</td>
+<td>由容器按作用域持有</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>更难——依赖藏在静态访问后面</td>
+<td>在测试宿主里换掉注册</td>
+</tr>
+<tr>
+<td>例子</td>
+<td><code>UiSystem::Get()</code></td>
+<td>MDWeb 的 <code>AddSingleton&lt;IMarkdownRenderer, ...&gt;()</code></td>
+</tr>
+</tbody>
+</table>
+<p>MDWeb 对服务使用的是 DI 单例生命周期——<strong>不是</strong> GoF 单例。代码评审里要把这个区别讲明白。</p>
+<h2 id="section-31">线程安全</h2>
+<ul>
+<li>C++11 及以后的 <strong>Meyers 单例</strong>在初始化上是线程安全的</li>
+<li>C# 在首次访问前初始化的 <code>static readonly</code>，对不可变单例是安全的</li>
+<li>现代 C# / C++ 里很少还需要延迟的双重检查锁定（double-checked locking）</li>
+<li>可变单例需要同步，或限制在一个线程里——优先做成不可变</li>
+</ul>
+<h2 id="section-32">在真实项目里会看到（小结）</h2>
+<ul>
+<li>进程级协调者（UI、音频、输入）</li>
+<li>按引用共享的空对象和空操作服务</li>
+<li>不可变的享元注册表（主题令牌、驻留字符串）</li>
+<li>生成出来的无状态适配器（LightMapper）</li>
+</ul>
+<h2 id="section-33">常见错误（小结）</h2>
+<table class="table">
+<thead>
+<tr>
+<th>错误</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>因为“我的应用里只要一个”就用单例</td>
+<td>DI 的 <code>AddSingleton</code> 加上构造函数注入</td>
+</tr>
+<tr>
+<td>单例扛着大量可变状态</td>
+<td>把协调者（单例）和数据（作用域服务）拆开</td>
+</tr>
+<tr>
+<td>测试时无法复位</td>
+<td>留出接缝（<code>SetActiveBackend</code>，或注入 <code>ISpillWriter</code>）</td>
+</tr>
+<tr>
+<td>急切的静态初始化顺序出错</td>
+<td>C++ 用 Meyers / 延迟静态；避免跨翻译单元的静态初始化链</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-34">审查清单</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 全局访问是不是真的必要？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 实例是无状态的，还是同步做得仔细？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 测试能不能替换它，或把状态复位？</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 不用静态 <code>Get()</code>，DI 的单例生命周期是不是就够了？</li>
+</ul>
+<h2 id="section-35">下一章</h2>
+<p><a href="03-factory-method.html">工厂方法（Factory Method）→</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#singleton">单例（Singleton）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">结构</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#gof">GoF 参与者</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">什么时候用</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">什么时候不用</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1spark-uisystemmeyers">示例 1：Spark — UiSystem（Meyers 单例）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">问题</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">类与职责</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">对象创建流程</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">参与者对应</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">在真实项目里会看到</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2spark-renderlayerregistry">示例 2：Spark — RenderLayerRegistry</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">问题</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">类与职责</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">对象创建流程</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">参与者对应</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">在真实项目里会看到</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3raindb-noopspillwriter">示例 3：RainDB — NoOpSpillWriter</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">问题</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">类与职责</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">对象创建流程</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">参与者对应</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">在真实项目里会看到</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4lightmapper">示例 4：LightMapper — 生成出来的映射器单例</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">问题</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">类与职责</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">对象创建流程</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">参与者对应</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">在真实项目里会看到</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5skyui">示例 5：SkyUI — 不可变调色板单例</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">问题</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">类与职责</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">对象创建流程</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">参与者对应</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#di">单例与 DI 的 </a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">线程安全</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">在真实项目里会看到（小结）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误（小结）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">审查清单</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>策略 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>策略</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">策略</h1>
+<p><strong>意图：</strong> 把一族可以互换的算法各自封进自己的类。调用方只认统一接口，算法本身可以单独换掉。</p>
+<h2 id="section-1">行为问题：算法要变，条件分支却不能炸开</h2>
+<p>应用程序不断更换<strong>政策</strong>：Markdown 渲染给网站还是给微信；图像做模糊还是锐化；碰撞体烘焙成盒体还是多边形；滤镜树导出成 SQL 还是 JSON。失败的样子是条件越长越大——每个调用方里都是 <code>if (mode == X) … else if (mode == Y) …</code>，或者一个 <code>ProcessImage</code> 方法写到几千行。</p>
+<p><strong>策略（Strategy）</strong> 把每种算法抽成自己的类，这些类共享同一个接口。<strong>上下文</strong>（处理者、管道步骤、工厂的客户）持有接口引用，委托出去，不必知道具体细节。选择发生在组合根（DI 注册）、配置（<code>PublishMode</code>），或运行时（<code>filterFactory.GetStrategy(name)</code>）。</p>
+<p>和<strong>状态（State，第 8 章）<strong>的关键区别：策略通常为一次操作挑选算法；状态对象在一个长寿的上下文里随时间</strong>转移</strong>。策略回答「这一次请求现在用哪条策略？」；状态回答「我正处于哪一种生命周期模式？」</p>
+<hr>
+<h2 id="section-2">四人组参与者 → 仓库中的对应</h2>
+<table class="table">
+<thead>
+<tr>
+<th>GoF 角色</th>
+<th>一般含义</th>
+<th>仓库中的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>策略</strong></td>
+<td>算法接口</td>
+<td><code>IMarkdownRenderer</code>、<code>IImageFilterStrategy</code>、<code>IColliderBakeStrategy2D</code></td>
+</tr>
+<tr>
+<td><strong>具体策略（ConcreteStrategy）</strong></td>
+<td>一种算法</td>
+<td><code>MarkdigMarkdownRenderer</code>、<code>BlurFilterStrategy</code>、<code>BoxColliderBakeStrategy2D</code></td>
+</tr>
+<tr>
+<td><strong>上下文（Context）</strong></td>
+<td>使用策略；未必由它创建</td>
+<td><code>RenderMarkdownStep</code>、<code>ApplyFilterHandler</code>、<code>ColliderBakePipeline2D</code></td>
+</tr>
+<tr>
+<td><strong>客户（Client）</strong></td>
+<td>配置上下文 / 注入策略</td>
+<td>DI 宿主、<code>ImageFilterStrategyFactory</code>、物理世界重建</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="mdweb-imarkdownrenderer">示例 1：MDWeb — IMarkdownRenderer 及相关策略</h2>
+<p>静态站点生成要把 Markdown 转成 HTML、套模板、后处理 HTML，并导出 PDF。每个阶段都有<strong>可替换的策略</strong>，核心抽象里把它们记成策略。</p>
+<h3 id="imarkdownrenderer">IMarkdownRenderer</h3>
+<pre><code class="language-csharp">/// Strategy: converts markdown to HTML.
+public interface IMarkdownRenderer
+{
+    MarkdownRenderResult Render(string markdown);
+}
+</code></pre>
+<p><strong>具体策略：</strong></p>
+<table class="table">
+<thead>
+<tr>
+<th>类</th>
+<th>策略内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MarkdigMarkdownRenderer</code></td>
+<td>标准站点管道——语法高亮、标题 id、Markdig 扩展</td>
+</tr>
+<tr>
+<td><code>WeChatMarkdownRenderer</code></td>
+<td>面向微信的 HTML 约束和排版</td>
+</tr>
+</tbody>
+</table>
+<p><strong>上下文：</strong> <code>RenderMarkdownStep</code>（责任链（Chain of Responsibility）上的一环——第 2 章）。</p>
+<pre><code class="language-csharp">public Task ExecuteAsync(SiteContext context, ...)
+{
+    foreach (var page in context.AllPages)
+    {
+        var result = markdownRenderer.Render(page.RawMarkdown);
+        page.HtmlContent = result.Html;
+        page.TableOfContents = result.Headings;
+    }
+}
+</code></pre>
+<p><strong>步骤里的状态：</strong> <code>IMarkdownRenderer</code> 引用（启动时选定）、日志器。循环内部<strong>不按渲染器类型分支</strong>。</p>
+<p><strong>谁调用谁：</strong> 宿主运行管道 → <code>RenderMarkdownStep</code> → <code>markdownRenderer.Render</code> → 具体的 Markdig 或微信实现。</p>
+<h3 id="section-3">在组合根上选择</h3>
+<p><code>PublishMode</code> 或宿主配置在 DI 里注册一种 <code>IMarkdownRenderer</code> 实现。切换发布目标时，改的是<strong>这一处注册</strong>，管道代码保持不动。</p>
+<h3 id="mdweb">MDWeb 里平行的策略族</h3>
+<p>同一模式还出现在别处：</p>
+<ul>
+<li><code>ITemplateEngine</code> — 布局渲染策略</li>
+<li><code>IHtmlPostProcessor</code> — HTML 清理与增强</li>
+<li><code>IDocumentExporter</code> — PDF 或其他导出后端</li>
+</ul>
+<p>每一处都是一个<strong>策略族</strong>——一个接口、多种算法，注入到管道步骤里。</p>
+<h3 id="section-4">时序：渲染全部页面</h3>
+<pre class="mermaid">sequenceDiagram
+    participant Pipe as SiteGenerationPipeline
+    participant Step as RenderMarkdownStep
+    participant R as IMarkdownRenderer
+    participant M as MarkdigMarkdownRenderer
+    participant Page as ContentPage
+
+    Pipe-&gt;&gt;Step: ExecuteAsync(context)
+    loop AllPages 中的每一页
+        Step-&gt;&gt;R: Render(page.RawMarkdown)
+        R-&gt;&gt;M: （具体类）Render
+        M--&gt;&gt;R: MarkdownRenderResult
+        R--&gt;&gt;Step: Html + Headings
+        Step-&gt;&gt;Page: HtmlContent, TableOfContents
+    end
+</pre>
+<h3 id="section-5">取舍</h3>
+<table class="table">
+<thead>
+<tr>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试渲染器时不必跑完整条管道</td>
+<td>每个环境都得注入正确的策略</td>
+</tr>
+<tr>
+<td>加微信渲染时不必改 Markdig</td>
+<td>每个细碎变体都上一个接口的话，接口会泛滥</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="imgkit">示例 2：ImgKit — 三个策略族（深入）</h2>
+<p>ImgKit 把像素<strong>策略</strong>、I/O <strong>工作流</strong>（模板方法（Template Method）——第 10 章）和请求<strong>路由</strong>（命令（Command）——第 3 章）分开。</p>
+<h3 id="aiimagefilterstrategy">族 A：IImageFilterStrategy</h3>
+<pre><code class="language-csharp">public interface IImageFilterStrategy
+{
+    string Name { get; }
+    PillowNet.Image Apply(PillowNet.Image image, FilterStrategyOptions options);
+}
+</code></pre>
+<p><strong>具体策略</strong>（<code>ImageProcessingStrategies.cs</code>）：</p>
+<ul>
+<li><code>BlurFilterStrategy</code>、<code>SharpenFilterStrategy</code></li>
+<li><code>GaussianBlurFilterStrategy</code> — 使用 <code>options.Radius</code></li>
+<li><code>UnsharpMaskFilterStrategy</code> — 半径、百分比、阈值</li>
+<li>另外还有在 DI 里注册的具名滤镜</li>
+</ul>
+<p><strong>抽象基类：</strong> <code>NamedImageFilterStrategy</code> 持有 <code>Name</code>，作为工厂字典的键。</p>
+<p><strong>工厂（负责选择的上下文）：</strong></p>
+<pre><code class="language-csharp">internal sealed class ImageFilterStrategyFactory : IImageFilterStrategyFactory
+{
+    private readonly IReadOnlyDictionary&lt;string, IImageFilterStrategy&gt; _strategies;
+
+    public ImageFilterStrategyFactory(IEnumerable&lt;IImageFilterStrategy&gt; strategies) =&gt;
+        _strategies = strategies.ToDictionary(s =&gt; s.Name, StringComparer.OrdinalIgnoreCase);
+
+    public IImageFilterStrategy GetStrategy(string filterName) =&gt;
+        _strategies.TryGetValue(filterName, out var strategy)
+            ? strategy
+            : throw new ArgumentException($"Unsupported filter '{filterName}'.");
+}
+</code></pre>
+<p><strong>工厂里的状态：</strong> 不可变的「名字 → 策略」映射，构造时根据 DI 注册的全部策略建好。</p>
+<p><strong>上下文处理者：</strong> <code>ApplyFilterHandler</code>：</p>
+<pre><code class="language-csharp">var strategy = filterFactory.GetStrategy(specification.FilterName);
+var model = await ProcessAsync(
+    request.Image,
+    image =&gt; strategy.Apply(image, options),
+    cancellationToken: cancellationToken);
+</code></pre>
+<p>处理者<strong>不按滤镜名做 switch</strong>——名字未知时由工厂抛出异常。</p>
+<h3 id="biimageenhancementstrategy">族 B：IImageEnhancementStrategy</h3>
+<p>亮度、对比度等。<code>EnhanceImageHandler</code> 通过 <code>IImageEnhancementStrategyFactory.GetStrategy(specification.Enhancement)</code> 来选。</p>
+<h3 id="ciimageopsstrategy">族 C：IImageOpsStrategy</h3>
+<p>按位运算、量化一类的操作。由 <code>ApplyImageOpsHandler</code> 来选。</p>
+<h3 id="section-6">为什么是三个接口，而不是一个？</h3>
+<p>算法的外形相似（都是 <code>Apply(image, options)</code>），但<strong>选项类型和语义并不相同</strong>。拆成多个族，类型才诚实，也避免一个什么都装的巨型选项袋。三者都插进同一个模板方法钩子 <code>Func&lt;Image, Image&gt;</code>。</p>
+<h3 id="section-7">时序：执行高斯模糊命令</h3>
+<pre class="mermaid">sequenceDiagram
+    participant H as ApplyFilterHandler
+    participant F as ImageFilterStrategyFactory
+    participant S as GaussianBlurFilterStrategy
+    participant TM as ImageProcessingHandlerBase
+
+    H-&gt;&gt;F: GetStrategy("GaussianBlur")
+    F--&gt;&gt;H: IImageFilterStrategy
+    H-&gt;&gt;TM: ProcessAsync(image, img =&gt; strategy.Apply(img, opts))
+    TM-&gt;&gt;TM: 临时文件、门闩、Task.Run
+    TM-&gt;&gt;S: Apply(image, options)
+    S--&gt;&gt;TM: 模糊后的 Image
+    TM--&gt;&gt;H: ProcessedImageModel
+</pre>
+<h3 id="section-8">取舍</h3>
+<table class="table">
+<thead>
+<tr>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加一种滤镜 = 一个类加一行 DI</td>
+<td>许多小的策略类</td>
+</tr>
+<tr>
+<td>单元测试模糊时不必经过 HTTP</td>
+<td>工厂注册必须和 API 文档保持同步</td>
+</tr>
+<tr>
+<td>处理者保持很薄</td>
+<td>滤镜名拼错会在运行时报错</td>
+</tr>
+</tbody>
+</table>
+<p><strong>替代方案：</strong> 处理者里一个 <code>switch</code>（两种滤镜时够用）；用插件程序集动态加载策略（更重）。</p>
+<hr>
+<h2 id="spark">示例 3：Spark — 碰撞体烘焙策略</h2>
+<p>物理宽相位重建会遍历 ECS 对象，把碰撞体形状<strong>烘焙</strong>进加速结构。每种碰撞体组件的烘焙逻辑不同。</p>
+<h3 id="section-9">策略接口</h3>
+<pre><code class="language-cpp">class IColliderBakeStrategy2D {
+public:
+    virtual bool Contributes(GameObject&amp; object) const noexcept = 0;
+    virtual void Bake(GameObject&amp; object, ColliderBakeContext2D&amp; context) const = 0;
+};
+</code></pre>
+<p><strong>具体策略</strong>（注册在 <code>ColliderBakeStrategies2D.cpp</code>）：</p>
+<ul>
+<li><code>TilemapColliderBakeStrategy2D</code></li>
+<li><code>PolygonColliderBakeStrategy2D</code></li>
+<li><code>BoxColliderBakeStrategy2D</code></li>
+<li><code>CircleColliderBakeStrategy2D</code></li>
+</ul>
+<p>三维管道用 <code>IColliderBakeStrategy3D</code> 做同样的事（盒体、胶囊体、网格）。</p>
+<h3 id="colliderbakepipeline2d">上下文：ColliderBakePipeline2D</h3>
+<pre><code class="language-cpp">class ColliderBakePipeline2D {
+    void RegisterStrategy(UniquePtr&lt;IColliderBakeStrategy2D&gt; strategy);
+    void Rebuild(GameWorld&amp; world, float cellWorldSize,
+                 Array&lt;Collider2D&gt;&amp; colliders, BroadPhaseGrid2D&amp; grid);
+private:
+    Array&lt;UniquePtr&lt;IColliderBakeStrategy2D&gt;&gt; strategies{};
+};
+</code></pre>
+<p><strong>Rebuild 的行为：</strong> 对每个相关对象，遍历<strong>全部</strong>策略；若 <code>Contributes(object)</code> 为真，就调用 <code>Bake</code>。多条策略可以并存——这里是<strong>策略依次认领</strong>：每条策略声明自己能处理的组件。按名字只取一个，是 ImgKit 工厂的做法。</p>
+<p><strong>谁调用谁：</strong> <code>PhysicsWorld2D</code>、<code>BroadPhase2D</code> 以及各个演示调用 <code>ColliderBakePipeline2D::GetDefault().Rebuild(...)</code>。</p>
+<h3 id="section-10">时序：重建宽相位</h3>
+<pre class="mermaid">sequenceDiagram
+    participant PW as PhysicsWorld2D
+    participant Pipe as ColliderBakePipeline2D
+    participant Box as BoxColliderBakeStrategy2D
+    participant GO as GameObject
+
+    PW-&gt;&gt;Pipe: Rebuild(world, cellSize, colliders, grid)
+    loop 每个对象
+        loop 每个策略
+            Pipe-&gt;&gt;Box: Contributes(object)?
+            alt 有贡献
+                Pipe-&gt;&gt;Box: Bake(object, context)
+            end
+        end
+    end
+</pre>
+<h3 id="section-11">测试</h3>
+<p><code>ColliderBakePipelineTest</code> 注册 <code>NeverContributesStrategy2D</code>——用来确认管道可以扩展，同时不会烘焙不该出现的形状。</p>
+<hr>
+<h2 id="spark-1">示例 4：Spark — 组件快照处理者（无状态策略）</h2>
+<p><code>IComponentSnapshotHandler</code>（第 6 章）在源码里被标成<strong>无状态的策略对象</strong>：</p>
+<ul>
+<li>每种 <code>ComponentKind</code> 一个处理者</li>
+<li><code>TryCapture</code> / <code>TryRestore</code> 的算法随组件而变</li>
+<li><code>ComponentSnapshotRegistry</code> 解析处理者——和 ImgKit 滤镜是同一种工厂模式</li>
+</ul>
+<p><code>SceneSerializer.cpp</code> 里的捕获顺序数组保证备忘录（Memento）是确定的，不随处理者的注册顺序变化。</p>
+<hr>
+<h2 id="lightmediator">示例 5：LightMediator — 通知发布策略</h2>
+<p><code>INotificationPublisher</code> 有两种实现：</p>
+<ul>
+<li><code>SequentialNotificationPublisher</code> — 按顺序 await</li>
+<li><code>ParallelNotificationPublisher</code> — <code>Task.WhenAll</code></li>
+</ul>
+<p><strong>上下文：</strong> <code>Mediator.PublishAsync</code>。<strong>选择：</strong> DI 的单例或作用域注册。更换扇出<strong>算法</strong>时，不必修改通知处理者。</p>
+<hr>
+<h2 id="skyui-sql">示例 6：SkyUI — 校验器与 SQL 导出器</h2>
+<p><code>ISkyValidator</code>、<code>IFilterSqlExporter</code>（<code>BasicFilterSqlExporter</code>）让校验规则和 SQL 方言可以换，<code>FilterEditorViewModel</code> 的核心保持不动。导出器内部使用访问者（Visitor）（第 11 章）——模块边界上是策略，树的遍历用访问者。</p>
+<hr>
+<h2 id="raindb">示例 7：RainDB — 隐式的策略分发</h2>
+<p><code>DefaultQueryExecutor</code> 按 <code>IPhysicalPlan</code> 的运行时类型做 switch，再委托给 <code>VectorizedScanEngine</code>、<code>HashAggregateEngine</code>、<code>JoinExecutionEngine</code>。这是<strong>类似策略</strong>的做法，但没有共享的 <code>IExecutionStrategy</code> 接口——计划类型封闭、且归引擎所有时，这样很务实。一旦出现第三方计划节点，改成显式策略接口会更合适。</p>
+<hr>
+<h2 id="ifelse">策略与 if/else — 决策指南</h2>
+<table class="table">
+<thead>
+<tr>
+<th>改成策略的时机</th>
+<th>保留 if/else 的时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第三种变体出现</td>
+<td>永远只有两个稳定分支</td>
+</tr>
+<tr>
+<td>算法要单独测试</td>
+<td>分支只有一行</td>
+</tr>
+<tr>
+<td>从配置、DI 或运行时名字来选择</td>
+<td>编译期常量</td>
+</tr>
+<tr>
+<td>多个调用方需要同一套策略</td>
+<td>只有一个调用方，逻辑是私有的</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="section-12">策略、模板方法与工厂</h2>
+<table class="table">
+<thead>
+<tr>
+<th>模式</th>
+<th>变化的部分</th>
+<th>固定的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>策略</strong></td>
+<td>整个算法对象</td>
+<td>上下文里的委托调用点</td>
+</tr>
+<tr>
+<td><strong>模板方法</strong></td>
+<td>其中一个钩子步骤</td>
+<td>基类里的骨架</td>
+</tr>
+<tr>
+<td><strong>工厂（Factory）</strong></td>
+<td>创建哪一种策略</td>
+<td>策略接口</td>
+</tr>
+</tbody>
+</table>
+<p>ImgKit 里：工厂选出滤镜<strong>策略</strong>；<strong>模板方法</strong>在 <code>Apply</code> 外围跑 I/O。</p>
+<hr>
+<h2 id="section-13">陷阱</h2>
+<ul>
+<li><strong>策略接口泄漏</strong> — 选项结构体膨胀成 40 个可空字段 → 像 ImgKit 那样拆成多个族。</li>
+<li><strong>一行代码一个策略</strong> — 把两行的分支过度设计了。</li>
+<li><strong>选错生命周期</strong> — 策略带很重的状态却注册成瞬态，单例就够了（策略通常无状态）。</li>
+</ul>
+<hr>
+<h2 id="section-14">下一章</h2>
+<p><a href="10-template-method.html">模板方法 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#">策略</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">行为问题：算法要变，条件分支却不能炸开</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">四人组参与者 → 仓库中的对应</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1mdweb-imarkdownrenderer">示例 1：MDWeb — IMarkdownRenderer 及相关策略</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#imarkdownrenderer">IMarkdownRenderer</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">在组合根上选择</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mdweb">MDWeb 里平行的策略族</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">时序：渲染全部页面</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">取舍</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2imgkit">示例 2：ImgKit — 三个策略族（深入）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#aiimagefilterstrategy">族 A：IImageFilterStrategy</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#biimageenhancementstrategy">族 B：IImageEnhancementStrategy</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#ciimageopsstrategy">族 C：IImageOpsStrategy</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么是三个接口，而不是一个？</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">时序：执行高斯模糊命令</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">取舍</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3spark">示例 3：Spark — 碰撞体烘焙策略</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">策略接口</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#colliderbakepipeline2d">上下文：ColliderBakePipeline2D</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">时序：重建宽相位</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">测试</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4spark">示例 4：Spark — 组件快照处理者（无状态策略）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5lightmediator">示例 5：LightMediator — 通知发布策略</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6skyui-sql">示例 6：SkyUI — 校验器与 SQL 导出器</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7raindb">示例 7：RainDB — 隐式的策略分发</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ifelse">策略与 if/else — 决策指南</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">策略、模板方法与工厂</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">陷阱</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

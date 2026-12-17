@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命令查询职责分离（CQRS）基础 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>命令查询职责分离（CQRS）基础</h1>
+          </header>
+          <div class="doc-body"><h1 id="cqrs">命令查询职责分离（CQRS）基础</h1>
+<p><strong>命令查询职责分离（CQRS，Command Query Responsibility Segregation）</strong> 把<strong>会改变状态的操作</strong>（命令）和<strong>只读取状态的操作</strong>（查询）拆开。拆分可以放在应用层（各写各的处理器），也可以放在数据层（读写各用各的存储），或者两层一起拆。</p>
+<p>这样做是因为读和写常常不是同一件事：读要的是一块便于展示的数据，写要的是一次能够提交的修改。两边的流量、一致性要求和模型形状都可以不同。Greg Young 把应用层上的这种拆法推广开来；只要读和写在扩展、一致性或建模上需求不同，这个想法就用得上。</p>
+<h2 id="cqrs-1">CQRS 要解开的结</h2>
+<p>一个服务方法又读又写，复杂度会堆在同一个地方：</p>
+<pre><code class="language-csharp">public async Task&lt;OrderDto&gt; ProcessOrderAndGetSummary(OrderRequest req)
+{
+    // validate, save, send email, update cache, return summary...
+}
+</code></pre>
+<p>问题在于：</p>
+<ul>
+<li><strong>读和写缠在一起</strong>——改邮件策略时，可能把读取时的映射弄坏</li>
+<li><strong>扩展方式不同</strong>——流量大多是读；写才需要事务</li>
+<li><strong>测试变重</strong>——查一条数据也得把整条调用链模拟出来</li>
+<li><strong>API 说不清</strong>——一个 POST 静默返回仪表盘聚合，调用方会困惑</li>
+</ul>
+<p>CQRS 的要求是：<strong>一种消息，一个处理器，一件事。</strong></p>
+<h2 id="section">命令与查询</h2>
+<table class="table">
+<thead>
+<tr>
+<th></th>
+<th>命令</th>
+<th>查询</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>意图</strong></td>
+<td>改变系统状态</td>
+<td>把数据交回来</td>
+</tr>
+<tr>
+<td><strong>副作用</strong></td>
+<td>本来就会有</td>
+<td>理想情况下没有</td>
+</tr>
+<tr>
+<td><strong>命名</strong></td>
+<td><code>CreateOrderCommand</code>、<code>ResizeImageCommand</code></td>
+<td><code>GetOrderSummaryQuery</code>、<code>GetImageInfoQuery</code></td>
+</tr>
+<tr>
+<td><strong>返回</strong></td>
+<td>结果 DTO，或 <code>Unit</code>（相当于 void）</td>
+<td>读模型 / DTO</td>
+</tr>
+<tr>
+<td><strong>HTTP 对应</strong></td>
+<td>POST、PUT、DELETE</td>
+<td>GET（复杂查询也可以用 POST）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>严格的 CQRS</strong> 让读和写使用不同的模型（不同的 DTO，有时还是不同的数据库）。<strong>轻量 CQRS</strong>（本书里更常见）共用一套存储，但把<strong>处理器</strong>和<strong>消息类型</strong>分开。</p>
+<h2 id="lightmediator">LightMediator 的消息分类</h2>
+<p><strong>LightMediator</strong> 用三种消息实现应用层 CQRS：</p>
+<h3 id="irequesttresponse">1. IRequest&lt;TResponse&gt;——带结果的命令或查询</h3>
+<pre><code class="language-csharp">public interface IRequest&lt;out TResponse&gt; { }
+</code></pre>
+<ul>
+<li><code>CreateOrderCommand : IRequest&lt;CreateOrderResult&gt;</code>——<strong>命令</strong>（写入）</li>
+<li><code>GetOrderSummaryQuery : IRequest&lt;GetOrderSummaryResponse&gt;</code>——<strong>查询</strong>（读取）</li>
+</ul>
+<p>意图靠命名区分；接口本身是同一个。</p>
+<h3 id="irequest">2. IRequest——没有结果的命令</h3>
+<pre><code class="language-csharp">public interface IRequest : IRequest&lt;Unit&gt; { }
+</code></pre>
+<p><code>DeleteOrderCommand : IRequest</code>——删除成功，或者抛异常；不返回业务载荷。</p>
+<h3 id="inotification">3. INotification——副作用向外扇出</h3>
+<pre><code class="language-csharp">public interface INotification { }
+</code></pre>
+<p><code>OrderCreatedNotification</code>——可以有多个处理器（记日志、做分析），不必把这些塞进 <code>CreateOrderHandler</code>。</p>
+<p><strong>Send 与 Publish：</strong></p>
+<table class="table">
+<thead>
+<tr>
+<th>方法</th>
+<th>有几个处理器</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SendAsync(command)</code></td>
+<td>恰好一个</td>
+<td>命令或查询</td>
+</tr>
+<tr>
+<td><code>PublishAsync(notification)</code></td>
+<td>零个或多个</td>
+<td>领域事件、副作用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-1">处理器契约</h2>
+<pre><code class="language-csharp">public interface IRequestHandler&lt;in TRequest, TResponse&gt;
+    where TRequest : IRequest&lt;TResponse&gt;
+{
+    Task&lt;TResponse&gt; HandleAsync(TRequest request, CancellationToken cancellationToken);
+}
+</code></pre>
+<p><strong>一种请求类型对应一个处理器</strong>——注册时就会卡住违反这条的写法。通知则相反，可以有很多处理器。</p>
+<p>处理器要做的事：</p>
+<ol>
+<li>校验请求（或者交给管道里的中间件）</li>
+<li>执行用例（调用端口，不碰 HTTP / UI）</li>
+<li>返回响应 DTO</li>
+</ol>
+<p>处理器<strong>不宜</strong>在同一个方法里顺便发邮件、打分析日志、更新缓存——这些改成发布通知。</p>
+<h2 id="section-2">中介者——分发的枢纽</h2>
+<pre><code class="language-csharp">public interface IMediator
+{
+    Task&lt;TResponse&gt; SendAsync&lt;TResponse&gt;(IRequest&lt;TResponse&gt; request, CancellationToken ct);
+    Task PublishAsync&lt;TNotification&gt;(TNotification notification, CancellationToken ct)
+        where TNotification : INotification;
+}
+</code></pre>
+<p>控制器和视图模型依赖 <code>IMediator</code>，不用各自握住十个处理器接口。<strong>中介者模式</strong>（第 4 部分）在这里负责把 <strong>CQRS</strong> 的消息送到该去的地方。</p>
+<h2 id="section-3">中间件管道</h2>
+<pre><code class="language-csharp">public interface IRequestMiddleware&lt;TRequest, TResponse&gt;
+    where TRequest : IRequest&lt;TResponse&gt;
+{
+    Task&lt;TResponse&gt; InvokeAsync(TRequest request, RequestHandlerDelegate&lt;TResponse&gt; next, CancellationToken ct);
+}
+</code></pre>
+<p>横切关注点像洋葱一样包在处理器外面：</p>
+<ul>
+<li>记录耗时（<code>ElapsedRequestLoggingMiddleware</code>）</li>
+<li>校验、缓存、授权</li>
+</ul>
+<p>业务处理器只留一个用例。</p>
+<h2 id="section-4">读模型与写模型</h2>
+<h3 id="lightmediator-1">共用存储（LightMediator 示例）</h3>
+<p><code>IOrderStore</code> 同时服务 <code>CreateOrderHandler</code>（写）和 <code>GetOrderSummaryHandler</code>（读）。处理器是分开的，存储是共用的。适合先把处理器拆开学会，以后再谈事件溯源。</p>
+<h3 id="imgkit">分层模型（ImgKit）</h3>
+<pre><code>HTTP 请求 DTO
+→ 命令 / 查询（契约）
+  → 规格（领域，经由 LightMapper）
+    → ProcessedImageModel（内部）
+      → ProcessedImageResult（契约响应）
+        → API 响应 DTO
+</code></pre>
+<p>每一层的形状都不一样——查询会跳过那些描述「如何修改」的规格。</p>
+<h2 id="cqrs-2">CQRS 不是……</h2>
+<table class="table">
+<thead>
+<tr>
+<th>容易混成</th>
+<th>差别在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>界面上的 <code>ICommand</code></strong>（模型-视图-视图模型，MVVM）</td>
+<td>那是按钮绑定；CQRS 的消息活在应用边界</td>
+</tr>
+<tr>
+<td><strong>GoF 命令模式</strong></td>
+<td>CQRS 在应用边界使用「命令」这个概念；常见形态是 <code>record</code> 类型加上处理器</td>
+</tr>
+<tr>
+<td><strong>流水线</strong>（<code>IGenerationStep</code>）</td>
+<td>流水线按顺序改同一份上下文；CQRS 是一次请求对一次响应</td>
+</tr>
+<tr>
+<td><strong>CRUD 仓储</strong></td>
+<td>CQRS 拆开的是读操作和写操作，不只是「怎么访问一张表」</td>
+</tr>
+</tbody>
+</table>
+<p>模型-视图-视图模型（MVVM）把界面标记、可绑定的表现状态和领域数据分开。SkyUI 的 <code>FilterEditorRelayCommand</code> 绑的是界面，不是 CQRS。MDWeb 的流水线改的是共享的 <code>SiteContext</code>，也不是 CQRS。</p>
+<h2 id="cqrs-3">什么时候采用 CQRS</h2>
+<table class="table">
+<thead>
+<tr>
+<th>信号</th>
+<th>要不要考虑 CQRS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>处理器里堆着互不相干的读写逻辑</td>
+<td>要</td>
+</tr>
+<tr>
+<td>读模型和写模型差得很远</td>
+<td>要</td>
+</tr>
+<tr>
+<td>读需要单独扩展</td>
+<td>要（有时会单独做读库）</td>
+</tr>
+<tr>
+<td>五个端点的简单 CRUD</td>
+<td>多半过重</td>
+</tr>
+<tr>
+<td>无状态的变换 API（ImgKit）</td>
+<td>命令占多数、查询很少——仍然值得</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">下一章</h2>
+<p><a href="08-cqrs-practice.html">用 LightMediator 与 ImgKit 实践 CQRS →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#cqrs">命令查询职责分离（CQRS）基础</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#cqrs">CQRS 要解开的结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">命令与查询</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#lightmediator">LightMediator 的消息分类</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1-irequesttresponse">1. IRequestTResponse——带结果的命令或查询</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2-irequest">2. IRequest——没有结果的命令</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3-inotification">3. INotification——副作用向外扇出</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">处理器契约</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">中介者——分发的枢纽</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">中间件管道</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">读模型与写模型</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#lightmediator">共用存储（LightMediator 示例）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#imgkit">分层模型（ImgKit）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#cqrs">CQRS 不是……</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#cqrs">什么时候采用 CQRS</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

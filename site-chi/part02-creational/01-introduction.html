@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>创建型模式导论 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>创建型模式导论</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">创建型模式导论</h1>
+<p>每个程序迟早都会问：<strong>这个对象我该怎么造出来？</strong> 这话听起来很轻，直到构造本身变成难处——某个类型带着几十个可选参数，具体类取决于平台或后端，某个子系统必须恰好有一个协调者，或者照着一份现成配置复制，比从零重新拼一遍更稳妥。</p>
+<p>创建型模式（Creational Patterns）处理的是<strong>对象如何诞生</strong>：实例怎样被构造、怎样被配置、怎样被接进调用方，好让其余代码不必绑在具体类型上。它们并不代替程序其他部分的设计；它们把创建逻辑收拢到可预期的地方，其余代码就可以依赖抽象。</p>
+<h2 id="section-1">创建型模式要解决的核心问题</h2>
+<p>创建边界如果没人管，程序里就会堆满散落各处的 <code>new</code>。每一个调用点都得自己知道：</p>
+<ul>
+<li>该实例化哪一个具体类</li>
+<li>该走哪一个构造函数重载</li>
+<li>哪些可选依赖可以同时成立</li>
+<li>这个对象该共享、该克隆，还是该重建</li>
+</ul>
+<p>这种耦合让后续改动很贵。按钮和面板若在每个调用点各自构造，要把 Spark 的原生界面换成 Dear ImGui，就得改每一个面板。PDF 导出、页脚 HTML、修链接开关若都得在一开始塞进构造函数，搭一个文档站点就会撞上一个 12 个参数的构造函数。</p>
+<p>创建型模式要回答的是：<strong>谁决定类型，谁组装部件，谁掌管这份实例活多久？</strong></p>
+<h2 id="gof">五种 GoF 创建型模式</h2>
+<table class="table">
+<thead>
+<tr>
+<th>模式</th>
+<th>意图</th>
+<th>关键问题</th>
+<th>解开的是哪一层耦合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单例（Singleton）</strong></td>
+<td>只保留一份共享实例</td>
+<td>全局访问点归谁管？</td>
+<td><em>是否存在</em>——保证协调者只有一个</td>
+</tr>
+<tr>
+<td><strong>工厂方法（Factory Method）</strong></td>
+<td>由子类或模块决定造哪一种产品</td>
+<td>我该构造哪种类型？</td>
+<td><em>具体产品类型</em>——调用方只依赖接口</td>
+</tr>
+<tr>
+<td><strong>抽象工厂（Abstract Factory）</strong></td>
+<td>创建一整族相关产品</td>
+<td>要的是哪<em>一族</em>对象？</td>
+<td><em>产品族</em>——相关对象保持同一套来源</td>
+</tr>
+<tr>
+<td><strong>生成器（Builder）</strong></td>
+<td>按步骤拼装复杂对象</td>
+<td>那么多可选部件怎么装到一起？</td>
+<td><em>构造步骤</em>——组装过程与使用分开</td>
+</tr>
+<tr>
+<td><strong>原型（Prototype）</strong></td>
+<td>克隆已经存在的实例</td>
+<td>能不能复制，而不必重做？</td>
+<td><em>构造成本</em>——复制已有结果，而不是重新推导</td>
+</tr>
+</tbody>
+</table>
+<p>每种模式都用一小段间接层，换取对象诞生处的弹性——变化真正发生的地方。</p>
+<h2 id="solid">创建型模式与 SOLID</h2>
+<p>创建型模式不是 SOLID 旁边的另一套说法。它们就是 SOLID 出现在构造时刻的方式。</p>
+<h3 id="dip">依赖倒置（DIP）</h3>
+<p>工厂交出去的是接口（<code>IShape2D</code>、<code>IUiButton</code>、<code>ISpillWriter</code>），不是具体类。Spark 物理管线里的调用方依赖 <code>IShape2D</code>，它们的源文件里不会出现 <code>BoxShape2D.hpp</code>。RainDB 的哈希聚合算子依赖 <code>ISpillWriter</code>；测试把同一个接口换成什么都不做的实现再注进去。</p>
+<h3 id="ocp">开闭原则（OCP）</h3>
+<p>新产品以新的工厂类型或新的工厂方法出现，而不是去改业务逻辑里到处散落的 <code>new</code>。给 <code>ShapeFactory2D</code> 加上 <code>CreateCapsule()</code>，窄相位碰撞代码不用动。加上 <code>DearImguiControlsFactory</code>，编辑器面板不用重写——只有组合根（composition root）负责选定后端。</p>
+<h3 id="srp">单一职责（SRP）</h3>
+<p>生成器把<em>构造</em>和<em>使用</em>拆开。<code>SiteBuilder</code> 收集命令行开关并校验；<code>SiteGenerator</code> 只消费一份不可变的 <code>SiteConfiguration</code>。<code>SiteGenerator</code> 从不解析命令行参数；<code>SiteBuilder</code> 从不渲染 HTML。</p>
+<h3 id="section-2">接口隔离与里氏替换</h3>
+<p>这两条在创建型模式里不占中心，但工厂若交出过于肥大的接口，它们就会起作用。Spark 的 <code>IUiControlsFactory</code> 按控件类型各留一个方法，而不是每种控件再套一个巨型工厂——这一族保持内聚，又不必把互不相干的创建 API 捆在同一个类型上。</p>
+<h2 id="section-3">怎样读后面的模式章节</h2>
+<p>第 2 部分的每一章都按同一套结构来写：</p>
+<ol>
+<li><strong>意图与结构</strong>——UML 层面的角色（Creator、Product、ConcreteFactory、Builder、Prototype）</li>
+<li><strong>放回上下文里的问题</strong>——这个例子里为什么单靠 <code>new</code> 不够</li>
+<li><strong>类的职责</strong>——每个类型做什么，和相邻类型怎样配合</li>
+<li><strong>对象创建流程</strong>——从调用方发起，到实例做完，一步一步怎么走</li>
+<li><strong>参与者对应</strong>——GoF 角色名对到这套示例里的真实类</li>
+<li><strong>在真实项目里会看到</strong>——说明这个模式贴切的生产环境信号</li>
+<li><strong>常见错误</strong>——反模式，以及名字贴错的陷阱</li>
+<li><strong>项目示例</strong>——取自 MDWeb、Spark、RainDB、SkyUI、ImgKit、LightMapper、LightMediator</li>
+</ol>
+<h2 id="section-4">项目覆盖一览</h2>
+<table class="table">
+<thead>
+<tr>
+<th>模式</th>
+<th>这套示例里最贴切的例子</th>
+<th>为什么算得上典型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例</td>
+<td>Spark <code>UiSystem</code>，RainDB <code>NoOpSpillWriter</code></td>
+<td>进程范围内的协调者，以及空对象服务</td>
+</tr>
+<tr>
+<td>工厂方法</td>
+<td>Spark <code>ShapeFactory2D</code>，<code>Mesh::CreateUnitCube</code></td>
+<td>返回接口的创建者，构造过程并不平凡</td>
+</tr>
+<tr>
+<td>抽象工厂</td>
+<td>Spark <code>IUiControlsFactory</code></td>
+<td>按 UI 后端划分的一整族控件</td>
+</tr>
+<tr>
+<td>生成器</td>
+<td>MDWeb <code>SiteBuilder</code></td>
+<td>链式组装，并在 <code>Build()</code> 处设置校验关口</td>
+</tr>
+<tr>
+<td>原型</td>
+<td>RainDB <code>CompositeJoinKey.DeepClone</code>，SkyUI <code>CloneProto</code></td>
+<td>为哈希键和剪贴板状态准备彼此独立的副本</td>
+</tr>
+</tbody>
+</table>
+<p>挑这些例子，是因为源码里写明了意图（<code>/// Builder pattern</code>、<code>/** Factory Method */</code>、<code>/** Abstract Factory */</code>），或者因为结构在代码评审里已经一眼能认出来。</p>
+<h2 id="section-5">在几种创建型模式之间怎么选</h2>
+<p>不止一种模式看起来都适用时，按下面的判断走：</p>
+<pre class="mermaid">flowchart TD
+    START[需要一个对象] --&gt; ONE{恰好只要&lt;br/&gt;一份共享实例？}
+    ONE --&gt;|是| SINGLE[单例，或 DI 的单例生命周期]
+    ONE --&gt;|否| FAMILY{多种彼此相关的&lt;br/&gt;产品类型？}
+    FAMILY --&gt;|是| AF[抽象工厂]
+    FAMILY --&gt;|否| COMPLEX{有很多可选的&lt;br/&gt;组装步骤？}
+    COMPLEX --&gt;|是| BUILD[生成器]
+    COMPLEX --&gt;|否| COPY{复制现有实例&lt;br/&gt;更划算？}
+    COPY --&gt;|是| PROTO[原型]
+    COPY --&gt;|否| FM[工厂方法]
+</pre>
+<p>模式可以叠在一起用。Spark 的 <code>UiSystem</code>（单例）选定一个 <code>IUiBackend</code>，后者再暴露 <code>IUiControlsFactory</code>（抽象工厂）。RainDB 的 <code>RainDbEngine.CreateDefault()</code>（工厂方法）把 <code>NoOpSpillWriter.Instance</code>（单例）接进引擎的对象图。</p>
+<h2 id="section-6">反模式：伪装成工厂的服务定位器</h2>
+<pre><code class="language-csharp">var renderer = ServiceLocator.Get&lt;IMarkdownRenderer&gt;(); // hides dependencies
+</code></pre>
+<p>服务定位器（Service Locator）看起来像工厂，依赖方向却反了：调用方伸手去一个全局登记处里取东西，而不是在自己的构造函数上声明需要什么。依赖因此从构造函数里消失，测试变得困难，调用图也无法再靠静态阅读追下去。</p>
+<p><strong>优先使用构造函数注入。</strong> 工厂放在组合根（<code>RainDbEngine.CreateDefault</code>、MDWeb 的 DI 注册、Spark 的 <code>Engine.cpp</code> 启动过程），或者放在调用方明确依赖的接口后面（<code>DiagramSurface</code> 上的 <code>IDiagramNodePresenterFactory</code>）。</p>
+<p>MDWeb 对 <code>IMarkdownRenderer</code> 这类服务使用的是 DI 的单例<em>生命周期</em>——这<strong>不是</strong> GoF 的单例。容器在一个作用域里持有一份实例；拿到它靠的是构造函数参数，不是 <code>Class.Instance</code>。审查代码时要把这个区别讲明白。</p>
+<h2 id="new">反模式：业务逻辑里四处散落的 <code>new</code></h2>
+<pre><code class="language-csharp">// scattered through handlers
+var pipeline = new MarkdownPipelineBuilder().UseAdvancedExtensions()...Build();
+var shape = new BoxShape2D(ComputeAabb(owner, collider));
+</code></pre>
+<p>构造若需要领域知识（从碰撞体算出世界空间的 AABB，按输出渠道挑选 Markdig 扩展集），这些知识属于工厂或生成器，不该在每个调用点各抄一份。</p>
+<h2 id="section-7">在真实项目里会看到</h2>
+<ul>
+<li><strong>启动阶段 / 组合根</strong>——<code>Program.cs</code>、<code>Engine.cpp</code>、<code>RainDbEngine.CreateDefault()</code>：对象图在这里接好</li>
+<li><strong>插件或后端切换</strong>——选择 UI 工具包、选择 Markdown 渲染器、注入溢写器</li>
+<li><strong>测试替身</strong>——<code>NoOpSpillWriter.Instance</code>、假的 <code>IDiagramNodePresenterFactory</code>、无界面运行的 <code>DearImguiControlsFactory</code></li>
+<li><strong>生成出来的代码</strong>——LightMapper 会发出单例映射器；那个源生成器本身就在充当工厂</li>
+<li><strong>静态便利 API</strong>——<code>Mesh::CreateUnitCube()</code>、<code>SkyValidators.Email()</code>：构造方式稳定、返回的又是抽象时，这样可以接受</li>
+</ul>
+<h2 id="section-8">常见错误</h2>
+<table class="table">
+<thead>
+<tr>
+<th>错误</th>
+<th>为什么会伤到代码</th>
+<th>更好的做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把每个静态方法都叫成“工厂”</td>
+<td>词汇被稀释，结构上的意图被看丢</td>
+<td>“工厂方法”留给那些返回接口、并把不平凡的构造包起来的创建者</td>
+</tr>
+<tr>
+<td>把每个链式 API 都叫成“生成器”</td>
+<td><code>NavigationBuilder</code> 可能是在遍历，不是在组装</td>
+<td>要找的是复杂产品，外加 <code>Build()</code> 处的校验关口</td>
+</tr>
+<tr>
+<td>图方便就上单例</td>
+<td>全局状态藏起来，测试还会撞上顺序依赖</td>
+<td>用 DI 的单例生命周期，再显式注入</td>
+</tr>
+<tr>
+<td>把不同产品族混在一起</td>
+<td>Spark 的按钮配上 ImGui 的面板</td>
+<td>在后端这一层划出抽象工厂的边界</td>
+</tr>
+<tr>
+<td>该深拷贝时只做了浅拷贝</td>
+<td>哈希表里共享着可变数组</td>
+<td>像 RainDB 那样，对组合键提供明确的 <code>DeepClone()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-9">值得了解的现代做法</h2>
+<table class="table">
+<thead>
+<tr>
+<th>做法</th>
+<th>它在什么场合接替创建型模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DI 容器</strong>（<code>AddSingleton</code>、<code>AddTransient</code>）</td>
+<td>管理生命周期，而不用静态 <code>Get()</code></td>
+</tr>
+<tr>
+<td><strong>源生成器</strong>（LightMapper）</td>
+<td>在编译期发出工厂或注册表</td>
+</tr>
+<tr>
+<td><strong>主构造函数与 record</strong></td>
+<td>生成器组装完成之后，产品本身简单且不可变</td>
+</tr>
+<tr>
+<td><strong>函数式工厂</strong>（<code>Func&lt;T&gt;</code>）</td>
+<td>在 DI 里推迟创建；这不是一个模式名字，而是一种机制</td>
+</tr>
+</tbody>
+</table>
+<p>这些做法没有换掉那些<em>想法</em>，它们是同一组解耦目标的实现方式。</p>
+<h2 id="section-10">下一章</h2>
+<p><a href="02-singleton.html">单例（Singleton）→</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#">创建型模式导论</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">创建型模式要解决的核心问题</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#gof">五种 GoF 创建型模式</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solid">创建型模式与 SOLID</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dip">依赖倒置（DIP）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#ocp">开闭原则（OCP）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#srp">单一职责（SRP）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">接口隔离与里氏替换</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">怎样读后面的模式章节</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">项目覆盖一览</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">在几种创建型模式之间怎么选</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">反模式：伪装成工厂的服务定位器</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">反模式：业务逻辑里四处散落的 </a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">在真实项目里会看到</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">值得了解的现代做法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

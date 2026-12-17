@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RainDB 查询引擎 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>RainDB 查询引擎</h1>
+          </header>
+          <div class="doc-body"><h1 id="raindb">RainDB：查询引擎的组合</h1>
+<p>RainDB 是一个列式分析数据库。它的架构强调 <strong>SOLID 的分离</strong>，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。</p>
+<p>这一章跟着分析师在 RainDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 RainDB 在什么时候<strong>故意不给</strong>一种做法贴上模式的名字。</p>
+<h2 id="section">端到端的用户旅程</h2>
+<pre class="mermaid">sequenceDiagram
+    participant Analyst as 分析师
+    participant Engine as RainDbEngine
+    participant SQL as DefaultSqlCompiler
+    participant Plan as IPhysicalPlan
+    participant Exec as DefaultQueryExecutor
+    participant Ctx as IExecutionContext
+    participant Scan as VectorizedScanEngine
+
+    Analyst-&gt;&gt;Engine: ExecuteSqlAsync("SELECT …")
+    Engine-&gt;&gt;Engine: CreateSession() 得到 RainDbExecutionContext
+    Engine-&gt;&gt;SQL: CompileAsync(sql, catalog)
+    SQL--&gt;&gt;Engine: IPhysicalPlan（例如 VectorizedScanPhysicalPlan）
+    Engine-&gt;&gt;Exec: ExecuteAsync(plan, ctx)
+    Exec-&gt;&gt;Exec: 按计划类型做模式匹配
+    Exec-&gt;&gt;Scan: ExecuteAsync(plan, columnarTable, ctx)
+    Scan-&gt;&gt;Ctx: BufferPool、AlignedBufferPool、Catalog
+    Scan--&gt;&gt;Analyst: IColumnarQueryResult（批次）
+</pre>
+<p><strong>分析师实际经历的是：</strong></p>
+<ol>
+<li><code>RainDbEngine.CreateDefault()</code> 或 <code>OpenPersistent("./data")</code>。一次调用，不必手工接上目录、缓冲池、编译器和执行器。</li>
+<li><code>await engine.ExecuteSqlAsync("SELECT sum(amount) FROM sales WHERE region = 'EU' GROUP BY product")</code>。</li>
+<li>结果以列式批次到达。这对分析很高效，不是一行一行的 ORM 对象。</li>
+<li><code>CancellationToken</code> 的取消会穿过 <code>IExecutionContext</code> 传播下去。</li>
+</ol>
+<p>引擎盖下面：SQL 文本变成逻辑计划，再变成物理计划，再变成引擎专用的向量化执行。每个阶段都是单独一层，接口写得很明确。</p>
+<h2 id="section-1">子系统地图：各层如何交互</h2>
+<pre class="mermaid">flowchart LR
+    SQL[SQL 文本] --&gt; COMPILER[ISqlCompiler：DefaultSqlCompiler]
+    LINQ[表达式树] --&gt; LCOMP[ILinqCompiler：DefaultLinqCompiler]
+    COMPILER --&gt; PLAN[IPhysicalPlan]
+    LCOMP --&gt; PLAN
+    PLAN --&gt; EXEC[IQueryExecutor：DefaultQueryExecutor]
+    EXEC --&gt; ENGINES[执行引擎]
+    ENGINES --&gt; CTX[IExecutionContext]
+    CTX --&gt; CAT[ICatalog]
+    CTX --&gt; POOL[IBufferPool / IAlignedBufferPool]
+    CTX --&gt; SPILL[ISpillWriter]
+    FACADE[RainDbEngine] --&gt; COMPILER
+    FACADE --&gt; EXEC
+    FACADE --&gt; CTX
+</pre>
+<p><strong>编译路径</strong>从不分配查询缓冲。<strong>执行路径</strong>从不解析 SQL。<strong>外观</strong>把两者都露出来，却不泄漏这张图。<strong>上下文</strong>把每次查询的资源捆在一起，这样引擎就不必自己去构造目录或缓冲池。</p>
+<h2 id="raindbengine">外观：RainDbEngine</h2>
+<h3 id="section-2">作用力</h3>
+<p>把 RainDB 嵌进去，需要目录、混合缓冲池、对齐的 SIMD 缓冲、SQL 编译器、LINQ 编译器、查询执行器、溢出写入器，以及可选的文件数据库。应用代码不该手工接十个服务，也不该知道构造顺序。</p>
+<h3 id="section-3">为什么用外观</h3>
+<pre><code class="language-csharp">public sealed class RainDbEngine
+{
+    public static RainDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
+    public static RainDbEngine OpenPersistent(string directoryPath) { … }
+
+    public IExecutionContext CreateSession(CancellationToken cancellationToken = default);
+    public async ValueTask&lt;IQueryResult&gt; ExecuteSqlAsync(string sql, …);
+    public async ValueTask&lt;IQueryResult&gt; ExecutePhysicalAsync(IPhysicalPlan plan, …);
+}
+</code></pre>
+<p><strong>类一级的细节：</strong></p>
+<ul>
+<li><code>CreateDefault()</code> 构造 <code>HybridBufferPool</code>（同时实现 <code>IBufferPool</code> 和 <code>IAlignedBufferPool</code>）、<code>DefaultQueryExecutor</code>、<code>DefaultSqlCompiler</code>、<code>DefaultLinqCompiler</code>、<code>NoOpSpillWriter.Instance</code> 和 <code>InMemoryCatalog</code>。</li>
+<li><code>OpenPersistent(path)</code> 打开 <code>RainDbFileDatabase</code>，使用它的目录，并保留 <code>FileDatabase</code> 引用，这样垃圾回收就不会把底层存储收走。</li>
+<li><code>ExecuteSqlAsync</code> 是<strong>方便路径</strong>：<code>CreateSession</code>，然后 <code>CompileAsync</code>，然后 <code>ExecuteAsync</code>。三行藏起编译与执行的边界。</li>
+<li><code>ExecutePhysicalAsync</code> 绕过 SQL，给测试和那些直接构造计划的高级调用方用。</li>
+</ul>
+<p><code>RainDbEngine</code> 自身的构造函数注入，让测试可以替换任意协作者。外观并不是到处硬编码 <code>new</code>，工厂才做那件事。</p>
+<h3 id="section-4">与单一职责拆分的交互</h3>
+<p>外观<strong>协调</strong>，但它既不编译也不执行。<code>ExecuteSqlAsync</code> 委托给 <code>SqlCompiler</code> 和 <code>Executor</code>。外观是薄的编排，不是装着解析器代码的上帝对象。</p>
+<h3 id="section-5">如果去掉外观</h3>
+<p>每个示例和测试都要重复：</p>
+<pre><code class="language-csharp">var catalog = new InMemoryCatalog();
+var buffers = new HybridBufferPool();
+var executor = new DefaultQueryExecutor();
+var sql = new DefaultSqlCompiler();
+var ctx = new RainDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
+var plan = await sql.CompileAsync(…);
+await executor.ExecuteAsync(plan, ctx);
+</code></pre>
+<p>默认值一变，构造上的漂移就会把示例弄坏。</p>
+<h2 id="section-6">单一职责：编译与执行</h2>
+<h3 id="section-7">作用力</h3>
+<p>SQL 解析、名称绑定、逻辑计划和物理计划，它们变化的理由，和向量化扫描内核、哈希聚合、连接的探测与构建逻辑不一样。混在一起，就没法用手工打造的计划来测试执行，也没法在不跑内核的情况下测试编译。</p>
+<h3 id="section-8">为什么要严格拆开</h3>
+<table class="table">
+<thead>
+<tr>
+<th>层</th>
+<th>项目</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解析 + 绑定 + 计划</td>
+<td><code>RainDB.Sql</code>、<code>RainDB.Linq</code></td>
+<td>文本或表达式变成 <code>IPhysicalPlan</code></td>
+</tr>
+<tr>
+<td>执行算子</td>
+<td><code>RainDB.Query</code></td>
+<td><code>IPhysicalPlan</code> 加 <code>IExecutionContext</code> 变成 <code>IQueryResult</code></td>
+</tr>
+<tr>
+<td>存储与类型</td>
+<td><code>RainDB.Core</code></td>
+<td>目录、列块、持久化</td>
+</tr>
+</tbody>
+</table>
+<p><code>IQueryExecutor</code> 的文档写明范围只到执行。解析住在别处。</p>
+<p><strong>类一级的细节：</strong> <code>DefaultSqlCompiler.CompileAsync</code> 跑词法分析，然后语法分析，然后逻辑绑定器（<code>LogicalTableScanBinder</code>、<code>LogicalJoinBinder</code>），再由物理计划构建器产出 <code>VectorizedScanPhysicalPlan</code>、<code>HashAggregatePhysicalPlan</code>、<code>JoinPhysicalPlan</code> 等。编译器为了模式而去读 <code>ICatalog</code>，但从不分配结果批次。</p>
+<p><code>DefaultQueryExecutor.ExecuteAsync</code> 收到的是已经就绪的物理计划。没有 SQL 字符串，重试时也不会重新解析。</p>
+<h3 id="section-9">与外观、上下文的交互</h3>
+<pre><code>ExecuteSqlAsync
+→ SqlCompiler.CompileAsync(sql, Catalog)   // 只读目录
+→ Executor.ExecuteAsync(plan, session)     // 会话携带可变的缓冲池
+</code></pre>
+<p>目录是共享的；缓冲池按会话走，经 <code>IExecutionContext</code>。</p>
+<h3 id="section-10">如果去掉这层拆分</h3>
+<p>优化器实验会在每一次执行迭代里重新解析 SQL。哈希聚合的单元测试就得用 SQL 字符串，而不能用 <code>HashAggregatePhysicalPlan</code> 夹具。</p>
+<h2 id="defaultqueryexecutor">类似策略的分发：DefaultQueryExecutor</h2>
+<h3 id="section-11">作用力</h3>
+<p>每种物理计划类型跑一种不同的算法：向量化扫描、哈希聚合、哈希连接、排序与 Top-N、分组连接（先连接，再在临时表上聚合）。执行代码必须把计划路由到引擎。</p>
+<h3 id="section-12">为什么用模式匹配来分发（类似策略，但不是正式的策略）</h3>
+<pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
+{
+    if (plan is VectorizedScanPhysicalPlan vs) { … return await VectorizedScanEngine.ExecuteAsync(vs, cols, context); }
+    if (plan is HashAggregatePhysicalPlan ha) { … return await HashAggregateEngine.ExecuteAsync(ha, cols2, context); }
+    if (plan is JoinPhysicalPlan join) { … return await JoinExecutionEngine.ExecuteAsync(…); }
+    // SortTopNPhysicalPlan, JoinSortTopNPhysicalPlan, GroupedJoinPhysicalPlan …
+}
+</code></pre>
+<p>每个 <code>*Engine</code> 类都是一种专门算法。它们是<strong>策略对象，但没有共享的 <code>IExecutionStrategy</code> 接口</strong>。</p>
+<p><strong>类一级的细节：</strong></p>
+<ul>
+<li>执行器按表标识从 <code>context.Catalog</code> 解析 <code>IColumnarTableSource</code>。表缺失或不是列式的，就尽快失败。</li>
+<li><code>GroupedJoinPhysicalPlan</code> 先跑连接，把结果包进 <code>EphemeralColumnarTableSource</code>，再跑哈希聚合，并在 <code>finally</code> 里释放连接结果。这是执行器内部、针对一种计划类型的<strong>引擎组合</strong>。</li>
+<li>不认识的计划返回 <code>EmptyQueryResult(0)</code>，给将来的计划类型留个占位。</li>
+</ul>
+<h3 id="section-13">为什么（目前）不用正式的策略接口</h3>
+<p>今天已经满足的作用力：</p>
+<ul>
+<li>计划类型是<strong>封闭集合</strong>（大约七种变体），而且稳定。</li>
+<li>引擎是静态类，不需要运行时的插件注册。</li>
+<li>模式匹配在一个文件里就读得懂，调试时也方便单步。</li>
+</ul>
+<p>会触发重构、改成显式策略加注册表的作用力：</p>
+<ul>
+<li>第三方可插拔算子（用户定义聚合、自定义连接算法）。</li>
+<li>从序列化的计划文件加载计划节点。</li>
+</ul>
+<p>RainDB 把这记成<strong>务实分发</strong>。模式是被满足的作用力，不是徽章。</p>
+<h3 id="iexecutioncontext">与 IExecutionContext 的交互</h3>
+<p>每个引擎收到同一个 <code>IExecutionContext</code>。更换溢出写入器或缓冲池，不必改执行器的分发，也不必改引擎的签名。</p>
+<h3 id="section-14">如果去掉分发层</h3>
+<p>就会有一个 <code>ExecuteEverything()</code> 方法，扫描、连接和聚合的逻辑缠在一起。没法测试，加 <code>SortTopNPhysicalPlan</code> 时也会违反开闭原则。</p>
+<h2 id="section-15">接口隔离：接口分层</h2>
+<h3 id="section-16">作用力</h3>
+<p>不是每个调用方都需要列式批次或 SIMD 对齐的缓冲。浏览目录的人需要表元数据；向量化内核需要对齐的池；持久化层需要批次编解码器。客户不同，表面也不同。</p>
+<h3 id="section-17">为什么把接口分层</h3>
+<pre><code class="language-csharp">ITableSource              // 只有元数据
+IColumnarTableSource      // 再加上列式批次
+IBufferPool               // 一般的字节缓冲
+IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切）
+</code></pre>
+<p><strong>类一级的细节：</strong> <code>VectorizedScanEngine</code> 从上下文请求 <code>IAlignedBufferPool</code>，给 SIMD 内核用。演示里的目录列表使用 <code>ICatalog.TryGetTable</code>，返回 <code>ITableSource</code>，不会把列式依赖拉进来。</p>
+<p><code>HybridBufferPool</code> 同时实现两种池接口。一个对象，多种角色，但客户只依赖自己需要的那一面。</p>
+<h3 id="section-18">与依赖倒置的交互</h3>
+<p><code>IExecutionContext</code> 把全部执行依赖捆成一包，是为了<strong>算子用起来方便</strong>。接口隔离则作用在<strong>类型定义</strong>这一层。只读目录的算子，如果用不到 <code>IAlignedBufferPool</code>，就不会把它当成单独的参数；它们只是不去用那个属性。</p>
+<h2 id="iexecutioncontext-1">依赖倒置：IExecutionContext</h2>
+<h3 id="section-19">作用力</h3>
+<p>执行引擎需要目录、内存池、溢出写入器和取消，但不该在内部 <code>new InMemoryCatalog()</code>。否则测试就换不了假对象。</p>
+<h3 id="section-20">为什么用上下文包</h3>
+<pre><code class="language-csharp">public interface IExecutionContext
+{
+    ICatalog Catalog { get; }
+    IBufferPool BufferPool { get; }
+    IAlignedBufferPool AlignedBufferPool { get; }
+    ISpillWriter SpillWriter { get; }
+    CancellationToken CancellationToken { get; }
+}
+</code></pre>
+<p><code>RainDbExecutionContext</code> 是具体实现。<code>RainDbEngine.CreateSession()</code> 为每次查询造出一个。</p>
+<p><strong>类一级的细节：</strong> 测试注入 <code>NoOpSpillWriter.Instance</code>。这是<strong>空对象</strong>单例，内存中的引擎就可以跳过磁盘溢出，而不必在每个引擎里做空检查。测试使用预装了 <code>MemoryTable</code> 数据的 <code>InMemoryCatalog</code>。</p>
+<h3 id="section-21">与外观的交互</h3>
+<p>外观创建会话，把它传给执行器。编译器<strong>不</strong>接收上下文。编译阶段不需要溢出和缓冲。阶段分得很干净。</p>
+<h3 id="section-22">如果去掉上下文包</h3>
+<p>每个引擎方法都会长出 <code>(catalog, bufferPool, alignedPool, spill, ct)</code> 这样的参数列表。再加追踪或内存上限时，签名就会来回折腾。</p>
+<h2 id="section-23">原型：连接聚合的键</h2>
+<h3 id="section-24">作用力</h3>
+<p>哈希聚合和连接的构建阶段使用复合键，里面混着定宽数值和 UTF-8 字符串载荷。合并部分聚合，或插入哈希表时，键必须是<strong>彼此独立的副本</strong>。改动其中一个，不能影响字典桶。</p>
+<h3 id="deepclone">为什么用原型（DeepClone）</h3>
+<pre><code class="language-csharp">public CompositeJoinKey DeepClone()
+{
+    var nums = (ulong[])NumericParts.Clone();
+    byte[]?[] utf = new byte[Utf8Payloads.Length][];
+    for (var i = 0; i &lt; Utf8Payloads.Length; i++)
+        utf[i] = Utf8Payloads[i] is { } u ? (byte[])u.Clone() : null;
+    return new CompositeJoinKey(NullMask, nums, utf);
+}
+</code></pre>
+<p><strong>类一级的细节：</strong> <code>CompositeJoinKeyBuilder.Build</code> 从列式批次的行构造键：读取空位图，把 UTF-8 载荷区间复制进自己拥有的字节数组。<code>CompositeJoinKeyComparer</code> 为排序合并比较这些键。<code>DeepClone</code> 保证：批次内存被回收之后，已经存进哈希表的键仍然稳定。</p>
+<p>这是<strong>最起码的 GoF 意义上的原型</strong>：克隆昂贵的复合状态，并没有一个公开的 <code>IPrototype</code> 接口。</p>
+<h3 id="section-25">与执行引擎的交互</h3>
+<p><code>HashAggregateEngine</code> 和 <code>JoinExecutionEngine</code> 在内部使用这些键。原型是执行内部的<strong>值对象关切</strong>，SQL 调用方看不见。</p>
+<h3 id="deepclone-1">如果去掉 DeepClone</h3>
+<p>批次内存被复用时，会出现隐蔽的哈希损坏。键共享可变的 <code>byte[]</code> 底层数组。</p>
+<h2 id="section-26">单例：空对象</h2>
+<pre><code class="language-csharp">NoOpSpillWriter.Instance
+</code></pre>
+<p>内存中的默认引擎关掉溢出到磁盘，而不必在每个算子里写 <code>if (spillWriter != null)</code>。<strong>单例</strong>用来共享唯一一份空操作；<strong>空对象</strong>用来提供那种行为。</p>
+<h2 id="section-27">里氏替换：查询结果</h2>
+<p><code>IColumnarQueryResult</code> 和 <code>IAggregateQueryResult</code> 扩展 <code>IQueryResult</code>。只用 <code>RowCount</code> 或 <code>DisposeAsync</code> 的调用方，可以跟任何结果类型一起工作。测试和演示里的通用结果处理因此具有可替换性。</p>
+<h2 id="raindb-1">RainDB 对模式组合教了什么</h2>
+<p>不是每个子系统都需要贴上名字的模式。RainDB 优先做这几件事：</p>
+<ol>
+<li><strong>清楚的编译与执行边界</strong>（单一职责）。在这里，它比任何单个 GoF 模式都更强。</li>
+<li><strong>执行上下文包</strong>（依赖倒置）。算子依赖的是抽象包，不是具体类。</li>
+<li><strong>分层的表与内存接口</strong>（接口隔离）。客户只取最小的表面。</li>
+<li><strong>务实分发</strong>，而不是仪式。在插件还不是真实作用力之前，用类似策略的想法，却不给它配上策略的类型。</li>
+</ol>
+<p>模式是<strong>被满足的作用力</strong>。外观和上下文包是这里最清楚的模式贡献；分发是策略的<strong>思路</strong>，还没有策略的<strong>类型</strong>。</p>
+<h2 id="section-28">与第五部分其他系统的比较</h2>
+<table class="table">
+<thead>
+<tr>
+<th>方面</th>
+<th>MDWeb</th>
+<th>RainDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流水线</td>
+<td>显式职责链（<code>IGenerationStep</code>）</td>
+<td>隐式的编译到执行阶段</td>
+</tr>
+<tr>
+<td>共享状态</td>
+<td><code>SiteContext</code> 可变累加器</td>
+<td><code>IExecutionContext</code> 依赖包</td>
+</tr>
+<tr>
+<td>变化</td>
+<td>经由依赖注入的策略（渲染器）</td>
+<td>按计划类型对引擎做模式匹配</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>注册一个新的依赖注入步骤</td>
+<td>若要插件，就需要策略注册表</td>
+</tr>
+</tbody>
+</table>
+<p>两者都用外观当入口。MDWeb 的职责链是显式的，因为阶段多，而且顺序是用户看得见的。RainDB 的阶段是两道稳定的闸门，编译器和执行器，所以再上职责链就是过度设计。</p>
+<h2 id="section-29">扩展路线图（模式的机会）</h2>
+<table class="table">
+<thead>
+<tr>
+<th>将来的功能</th>
+<th>可能的模式</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可插拔的存储后端</td>
+<td>策略 + 工厂</td>
+<td>多种 <code>ITableSource</code> 实现</td>
+</tr>
+<tr>
+<td>查询优化器规则</td>
+<td>职责链</td>
+<td>改写逻辑计划的规则管线</td>
+</tr>
+<tr>
+<td>计划节点插件</td>
+<td>在计划树上的访问者</td>
+<td>对稳定的计划中间表示做操作</td>
+</tr>
+<tr>
+<td>自定义聚合函数</td>
+<td>策略注册表</td>
+<td>类似 Spark 的 <code>ComponentSnapshotRegistry</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-30">影响分析</h2>
+<table class="table">
+<thead>
+<tr>
+<th>去掉的部分</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RainDbEngine 外观</strong></td>
+<td>构造样板；默认值一变，示例就坏</td>
+</tr>
+<tr>
+<td><strong>编译与执行的拆分</strong></td>
+<td>不能用物理计划测试引擎；优化器和 I/O 耦在一起</td>
+</tr>
+<tr>
+<td><strong>IExecutionContext</strong></td>
+<td>引擎签名爆炸；测试需要真实的文件溢出</td>
+</tr>
+<tr>
+<td><strong>表接口上的接口隔离</strong></td>
+<td>只要元数据的调用方也被链上列式和 SIMD 依赖</td>
+</tr>
+<tr>
+<td><strong>键上的 DeepClone</strong></td>
+<td>间歇性的错误聚合结果，这是最糟的一类 bug</td>
+</tr>
+<tr>
+<td><strong>NoOpSpillWriter</strong></td>
+<td>空检查，或在内存模式下意外溢出到磁盘</td>
+</tr>
+</tbody>
+</table>
+<p>去掉<strong>编译与执行的拆分</strong>，造成的架构损伤最深。它比缺一个外观更难发现，以后修起来也更贵。</p>
+<h2 id="section-31">下一章</h2>
+<p><a href="07-choosing-patterns.html">为真实问题选择模式 →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#raindb">RainDB：查询引擎的组合</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">端到端的用户旅程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">子系统地图：各层如何交互</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#raindbengine">外观：RainDbEngine</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用外观</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与单一职责拆分的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉外观</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">单一职责：编译与执行</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么要严格拆开</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与外观、上下文的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉这层拆分</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#defaultqueryexecutor">类似策略的分发：DefaultQueryExecutor</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用模式匹配来分发（类似策略，但不是正式的策略）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么（目前）不用正式的策略接口</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#iexecutioncontext">与 IExecutionContext 的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉分发层</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">接口隔离：接口分层</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么把接口分层</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与依赖倒置的交互</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#iexecutioncontext">依赖倒置：IExecutionContext</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用上下文包</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与外观的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉上下文包</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">原型：连接聚合的键</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#deepclone">为什么用原型（DeepClone）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与执行引擎的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#deepclone">如果去掉 DeepClone</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">单例：空对象</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">里氏替换：查询结果</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#raindb">RainDB 对模式组合教了什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">与第五部分其他系统的比较</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">扩展路线图（模式的机会）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">影响分析</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

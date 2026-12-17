@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spark 游戏引擎分层 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Spark 游戏引擎分层</h1>
+          </header>
+          <div class="doc-body"><h1 id="spark">Spark：游戏引擎分层</h1>
+<p>Spark 是一套 C++ 游戏引擎，带编辑器、物理、UI、音频和脚本。它的架构把模式叠在各个子系统上，因为游戏引擎面对的作用力是同时到来的：要能更换渲染和 UI 后端，要能序列化异构组件，要能驱动 AI 而不让 <code>switch</code> 爆炸，还要让游戏代码在庞大的运行时面前保持薄。</p>
+<p>这一章跟着开发者的一段旅程：启动一个演示，更换 UI 后端，保存场景，看着 AI 巡逻。旅程穿过 Spark 的各层模式。</p>
+<h2 id="section">端到端的用户旅程</h2>
+<pre class="mermaid">sequenceDiagram
+    participant Dev as 游戏开发者
+    participant Demo as Platformer2DDemo
+    participant Ctx as IEngineContext
+    participant UI as UiSystem
+    participant Backend as IUiBackend
+    participant Factory as IUiControlsFactory
+    participant Scene as SceneSerializer
+    participant Registry as ComponentSnapshotRegistry
+    participant FSM as FsmStateMachine
+
+    Dev-&gt;&gt;Demo: 启动游戏 / 打开编辑器
+    Demo-&gt;&gt;Ctx: GetInput()、TryGetScene()
+    Note over Ctx: 外观藏起 Engine 这块巨石
+    Dev-&gt;&gt;UI: SetActiveBackend(SparkNative 或 DearImGui)
+    UI-&gt;&gt;Backend: GetActiveBackendPtr()
+    Backend-&gt;&gt;Factory: GetControlsFactory()
+    Dev-&gt;&gt;Demo: 编辑器面板 CreateButton(…)
+    Factory--&gt;&gt;Demo: IUiButton（随后端而异）
+    Dev-&gt;&gt;Scene: Capture(world) 得到 SceneDocument
+    Scene-&gt;&gt;Registry: 每个组件 Find(ComponentKind)
+    Registry--&gt;&gt;Scene: IComponentSnapshotHandler（策略）
+    Note over FSM: AI 实体 Tick，再 SendEvent，然后状态转移
+</pre>
+<p><strong>开发者实际经历的是：</strong></p>
+<ol>
+<li><p><strong>启动。</strong> 游戏代码拿到的是 <code>IEngineContext&amp;</code>，不是裸的 <code>Engine</code> 指针。输入、场景、音频和帧缓冲尺寸，都从几个小的接口方法进来。</p>
+</li>
+<li><p><strong>编辑器 UI。</strong> 开发者或演示代码调用 <code>UiSystem::Get().SetActiveBackend(UiBackendKind::DearImGui)</code>，再用 <code>GetContext(frame).GetControlsFactory().CreateButton(…)</code> 搭面板。控件的外观和行为跟着当前后端走，面板代码里没有 <code>#ifdef IMGUI</code>。</p>
+</li>
+<li><p><strong>保存场景。</strong> 编辑器调用 <code>SceneSerializer::Capture(world, ctx, includeFilter)</code>，得到 <code>SceneDocument</code>（备忘录）。每种组件类型由已注册的处理器序列化。写文件走 <code>WriteToFile</code>。</p>
+</li>
+<li><p><strong>AI 节拍。</strong> 敌方实体运行 <code>FsmStateMachine::Tick(timing, blackboard)</code>。“发现玩家”这类事件触发转移；当前状态的 <code>OnEnter</code> / <code>OnExit</code> 通过 <code>IFsmState</code> 多态执行。</p>
+</li>
+</ol>
+<p>每一段旅程用的模式不同，但主题相同：<strong>边界上是稳定抽象，里面是可插拔的实现</strong>。</p>
+<h2 id="section-1">分层总览：模式怎样相互作用</h2>
+<pre class="mermaid">flowchart TB
+    DEMO[游戏 / 演示代码] --&gt; CTX[IEngineContext：外观]
+    CTX --&gt; SCENE[Scene / ECS]
+    CTX --&gt; UI[UiSystem：外观]
+    CTX --&gt; PHYS[PhysicsSubsystem：外观]
+    UI --&gt; BRIDGE[IUiBackend：桥接]
+    BRIDGE --&gt; AF[IUiControlsFactory：抽象工厂]
+    AF --&gt; BTN[IUiButton / ISlider / …]
+    SCENE --&gt; MEMENTO[SceneSerializer]
+    MEMENTO --&gt; DOC[SceneDocument：备忘录]
+    MEMENTO --&gt; REG[ComponentSnapshotRegistry]
+    REG --&gt; STRAT[IComponentSnapshotHandler：按种类的策略]
+    AI[AI 代理] --&gt; FSM[FsmStateMachine：状态]
+    FSM --&gt; ISTATE[IFsmState 的各个实现]
+    PHYS --&gt; SHAPE[IShape2D：里氏替换的多态]
+</pre>
+<p>纵向的分层很要紧：<strong>面向游戏的外观</strong>（<code>IEngineContext</code>、<code>UiSystem</code>）坐在<strong>变化机制</strong>上面（桥接、抽象工厂、策略注册表、状态机）。游戏代码应当依赖上面那一行；只有引擎内部才碰下面那一行。</p>
+<h2 id="ienginecontext">外观：IEngineContext 与子系统外观</h2>
+<h3 id="section-2">作用力</h3>
+<p><code>Engine</code> 类协调窗口、Vulkan 呈现、ECS、音频、输入，以及可选的 ImGui。游戏代码一旦包含 <code>Engine.hpp</code> 并调用内部方法，就会和一切耦在一起，引擎一重构就坏。</p>
+<h3 id="section-3">为什么用外观</h3>
+<p><code>IEngineContext</code> 露出一块最小的稳定表面：</p>
+<pre><code class="language-cpp">class IEngineContext {
+public:
+    [[nodiscard]] virtual Window&amp; GetWindow() = 0;
+    [[nodiscard]] virtual IInput&amp; GetInput() = 0;
+    [[nodiscard]] virtual Scene* TryGetScene() noexcept = 0;
+    [[nodiscard]] virtual SoundEngine* TryGetSoundEngine() noexcept = 0;
+    virtual void GetFramebufferSize(int&amp; outWidth, int&amp; outHeight) const = 0;
+    // …
+};
+</code></pre>
+<p><strong>类一级的细节：</strong> 方法返回的是<strong>小的接口类型</strong>（<code>IInput&amp;</code>、<code>Scene*</code>），不是具体类。这是把接口隔离用在外观内部。<code>TryGetScene()</code> 返回可空指针，因为不是每个宿主都绑定 ECS 场景（外壳演示和完整游戏不一样）。<code>TryGetSoundEngine()</code> 同样是可选的。</p>
+<p><code>UiSystem</code>、<code>PhysicsSubsystem</code> 和 <code>SoundEngine</code> 是<strong>嵌套的外观</strong>，各自藏起子系统内部的那张图。<code>UiSystem::Get()</code> 是保留式 UI 的全局入口；除非是在配置后端，游戏从不直接碰 <code>SparkUiBackend</code> 或 <code>DearImguiUiBackend</code>。</p>
+<h3 id="section-4">与桥接的交互</h3>
+<p>游戏代码调用 <code>UiSystem</code> 的方法（<code>ProcessInput</code>、<code>Paint</code>、<code>GetContext</code>）。<code>UiSystem</code> 再委托给当前的 <code>IUiBackend*</code>。游戏不知道面板是 Spark 原生画的还是 ImGui 画的。外观包住了桥接。</p>
+<h3 id="section-5">如果去掉外观</h3>
+<p>每个演示都会包含引擎内部。重构 <code>Engine</code> 会打断所有游戏。单元测试输入处理就得把整台引擎构造起来。外观是引擎团队和游戏团队之间的<strong>契约</strong>。</p>
+<h2 id="ui">桥接 + 抽象工厂：UI 技术栈</h2>
+<h3 id="section-6">作用力</h3>
+<p>Spark 带两套 UI 后端：<strong>Spark 原生</strong>（保留模式，游戏风格的控件）和 <strong>Dear ImGui</strong>（立即模式，适合编辑器）。编辑器面板必须能创建按钮、滑块、树视图和停靠工作区。控件类型在各后端之间是平行的（每个后端都有<em>某种</em>按钮），但实现完全不同。</p>
+<p>有两根彼此独立的变化轴：</p>
+<ol>
+<li><strong>渲染与输入后端</strong>（Spark 与 ImGui）</li>
+<li><strong>控件产品族</strong>（按钮、滑块、树视图……）</li>
+</ol>
+<h3 id="section-7">为什么用桥接</h3>
+<p><code>IUiBackend</code> 把“UI 工具包”这个抽象和实现分开：</p>
+<pre><code class="language-cpp">class SparkUiBackend final : public IUiBackend {
+    [[nodiscard]] UiBackendKind GetKind() const noexcept override;
+    [[nodiscard]] IUiControlsFactory&amp; GetControlsFactory() noexcept override;
+    void ProcessInput(…);
+    void Paint(…);
+};
+</code></pre>
+<p><code>UiSystem::SetActiveBackend(UiBackendKind kind)</code> 换掉当前后端指针。<code>ProcessInput</code> 和 <code>Paint</code> 转发到 <code>activeBackend</code>。这是典型的桥接结构：抽象（<code>UiSystem</code> / <code>IUiBackend</code>）在一根轴上，实现（<code>SparkUiBackend</code>、<code>DearImguiUiBackend</code>）在另一根轴上。</p>
+<h3 id="section-8">为什么用抽象工厂</h3>
+<p><code>IUiControlsFactory</code> 为某一个后端创建<strong>一整族</strong>相关控件：</p>
+<pre><code class="language-cpp">class IUiControlsFactory {
+    virtual UniquePtr&lt;IUiButton&gt; CreateButton(const ButtonDesc&amp; desc) = 0;
+    virtual UniquePtr&lt;ISlider&gt; CreateSlider(const SliderDesc&amp; desc) = 0;
+    virtual UniquePtr&lt;ITreeView&gt; CreateTreeView(const TreeViewDesc&amp; desc) = 0;
+    // …
+};
+</code></pre>
+<p><code>SparkUiControlsFactory</code> 返回 Spark 原生控件；<code>DearImguiControlsFactory</code> 返回 ImGui 支撑的控件。编辑器代码调用 <code>GetControlsFactory().CreateButton(desc)</code>，它不会把 Spark 按钮和 ImGui 布局代码混在一起。</p>
+<p><strong>类一级的细节：</strong> <code>ControlDesc</code> 结构体（例如 <code>ButtonDesc</code>）以与后端无关的方式携带布局和标签数据。每个工厂把描述符解释成后端自己的控件。<code>HierarchyPanel</code> 和 <code>InspectorPanel</code> 依赖 <code>IUiButton*</code>，不依赖 <code>SparkButton</code> 或 <code>ImGui::Button</code>。</p>
+<h3 id="section-9">桥接与工厂之间的交互</h3>
+<pre><code>UiSystem.SetActiveBackend(DearImGui)
+→ activeBackend = dearImguiBackend
+→ GetContext(frame).GetControlsFactory()
+    → dearImguiBackend.GetControlsFactory()
+        → DearImguiControlsFactory.CreateTreeView(…)
+</code></pre>
+<p>桥接选定<strong>当前哪一族工厂</strong>在工作。抽象工厂保证<strong>一个面板里的全部控件</strong>来自同一族。只用桥接、不用工厂，面板代码还是得自己挑具体控件类型。只用工厂、不用桥接，面板代码就得在每次调用时自己挑工厂。</p>
+<h3 id="section-10">如果去掉桥接</h3>
+<p><code>#ifdef SPARK_UI_NATIVE</code> / <code>#elif IMGUI</code> 会散落在各个编辑器面板里。再加第三个后端（例如控制台 UI），就得改每一个面板文件。</p>
+<h3 id="section-11">如果去掉抽象工厂</h3>
+<p>面板代码会直接调用 <code>SparkUiBackend::CreateButton</code> 或 <code>ImguiControls::Button</code>，后端就漏出来了。一个面板里混用两套后端会变得可能，而且容易出 bug。</p>
+<h2 id="section-12">备忘录 + 策略：场景的保存与加载</h2>
+<h3 id="section-13">作用力</h3>
+<p>ECS 场景里有几十种组件（<code>Transform</code>、<code>Mesh</code>、<code>RigidBody</code>、<code>Animator</code>……）。保存格式必须抓住所有在场的组件，加载时再还原它们。新增一种组件类型，不应当要求重写 <code>SceneSerializer</code>。</p>
+<h3 id="section-14">为什么用备忘录</h3>
+<p><code>SceneDocument</code> 就是备忘录：一份可以序列化的快照，和活着的 <code>GameWorld</code> 状态脱开：</p>
+<pre><code>SceneSerializer::Capture(world, ctx, includeEntity)
+    → SceneDocument（实体、组件记录、层次）
+SceneSerializer::WriteToFile(document, path)
+</code></pre>
+<p><code>SceneDeserializer::Apply(document, world, ctx)</code> 把快照还原进一个活的世界。活场景和已保存的文档是两套独立表示。你可以先捕获，再改文件，以后再应用。</p>
+<h3 id="section-15">为什么用策略（经由注册表）</h3>
+<p>每种组件都有一个 <code>IComponentSnapshotHandler</code>：</p>
+<pre><code class="language-cpp">class IComponentSnapshotHandler {
+    [[nodiscard]] virtual ComponentKind GetKind() const noexcept = 0;
+    [[nodiscard]] virtual bool TryCapture(const GameObject&amp; owner, …, ComponentRecord&amp; out) const = 0;
+    [[nodiscard]] virtual bool TryRestore(GameObject&amp; owner, const ComponentRecord&amp; record, …) const = 0;
+};
+</code></pre>
+<p>处理器是<strong>无状态的策略对象</strong>，一种组件一个策略。<code>TransformSnapshotHandler</code> 知道怎么读写变换数据；<code>MeshSnapshotHandler</code> 通过 <code>SceneCaptureContext</code> 的回调解析资源路径。</p>
+<p><code>ComponentSnapshotRegistry</code> 持有处理器，并提供查找：</p>
+<pre><code class="language-cpp">void Register(UniquePtr&lt;IComponentSnapshotHandler&gt; handler);
+[[nodiscard]] const IComponentSnapshotHandler* Find(ComponentKind kind) const noexcept;
+[[nodiscard]] static ComponentSnapshotRegistry&amp; Default();
+</code></pre>
+<p><strong>类一级的细节：</strong> <code>SceneSerializer</code> 遍历实体，按 <code>ComponentKind</code> 向注册表要处理器，再调用 <code>TryCapture</code>。不认识的种类被跳过；新种类只要注册一个处理器，不必改序列化器的代码。这是<strong>经由注册表的开闭原则</strong>。</p>
+<p><code>SceneCaptureContext</code> 和 <code>SceneApplyContext</code> 携带可选的钩子（网格资源路径解析、经 <code>GameWorldAssetLoader</code> 的延迟加载），这样处理器可以保持无状态，同时仍然访问引擎服务。</p>
+<h3 id="section-16">交互</h3>
+<p>备忘录定义<strong>存的是什么</strong>（<code>SceneDocument</code>）。策略定义<strong>每种组件类型怎样</strong>在活的 ECS 和记录之间转换。注册表在运行时把两者接上。没有备忘录，处理器会直接写磁盘格式，并和活对象的修改搅在一起。没有策略，<code>SceneSerializer</code> 里就会有一个巨大的 <code>switch(ComponentKind)</code>。</p>
+<h3 id="section-17">如果去掉备忘录</h3>
+<p>保存和加载会在捕获过程中直接修改或读取活对象。没有撤销，不能在应用之前检查已保存的文件，也不能把快照拿去做网络复制。</p>
+<h3 id="section-18">如果去掉策略注册表</h3>
+<p>每加一种组件都要改 <code>SceneSerializer.cpp</code>。合并冲突和回归风险会随着组件数量一起涨。</p>
+<h2 id="ai">状态：AI 与动画</h2>
+<h3 id="section-19">作用力</h3>
+<p>AI 行为（巡逻，然后追击，然后攻击）和动画状态，会在 <code>OnTick</code> 里长出 <code>if (state == Patrol) … else if (state == Chase)</code> 这样的块。转移越来越多；计时逻辑和进入、退出逻辑缠在一起。</p>
+<h3 id="section-20">为什么用状态</h3>
+<p><code>FsmStateMachine</code> 持有多态状态，以及一张数据驱动的转移表：</p>
+<pre><code class="language-cpp">struct FsmTransition {
+    std::uint32_t fromState = 0;
+    std::uint32_t eventId = 0;
+    std::uint32_t toState = 0;
+};
+
+class FsmStateMachine {
+    void AddState(UniquePtr&lt;IFsmState&gt; state);
+    void AddTransition(const FsmTransition&amp; rule);
+    bool SendEvent(std::uint32_t eventId, AiBlackboard&amp; board);
+    void Tick(const FrameTiming&amp; timing, AiBlackboard&amp; board);
+};
+</code></pre>
+<p><strong>类一级的细节：</strong> 状态实现 <code>IFsmState</code>，带有 <code>OnEnter</code>、<code>OnExit</code>、<code>OnTick</code>。机器在转移时调用 <code>EnterState_</code>。进入和退出逻辑住在状态对象里，不住在机器里。<code>AiBlackboard</code> 共享数据（玩家最后已知位置、路径路点），状态之间不必互相持有直接引用。</p>
+<p>转移是 <code>(fromState, eventId) → toState</code> 这样的三元组。设计师可以数据驱动 AI 图，不必重新编译。动画状态机用同一套机器做待机、行走、跳跃的循环。</p>
+<h3 id="section-21">与外观的交互</h3>
+<p>游戏 AI 代码把 <code>FsmStateMachine</code> 当作成员持有；它在碰撞回调里调用 <code>SendEvent</code>，在 <code>GameObject::Update</code> 里调用 <code>Tick</code>。它不和 UI 桥接或场景序列化交互。状态是一种独立的行为型模式，专门处理<strong>有模式的行为</strong>。</p>
+<h3 id="section-22">如果去掉状态</h3>
+<p>一个 <code>EnemyAI::Update()</code> 方法会堆起各种模式、转移守卫和动画标志，既没法测，也很脆。加一个“逃跑”模式就得去改中央那支 switch。</p>
+<h2 id="section-23">策略：物理与碰撞体</h2>
+<h3 id="section-24">作用力</h3>
+<p>二维物理支持多种形状（圆、盒、多边形），烘焙算法和窄相算法各不相同。碰撞配对测试同时取决于两个形状。</p>
+<h3 id="section-25">为什么用策略 + 工厂方法</h3>
+<ul>
+<li><code>ShapeFactory2D</code>：工厂方法，从描述符创建 <code>IShape2D</code> 产品。</li>
+<li><code>IColliderBakeStrategy2D</code>：烘焙管线里按碰撞体类型的策略（网格变成碰撞几何）。</li>
+<li><code>NarrowPhase2D</code>：在 <code>(shapeA, shapeB)</code> 配对上的分发表，调用专门的重叠测试。</li>
+</ul>
+<p><strong>类一级的细节：</strong> 碰撞代码多态地使用 <code>IShape2D&amp;</code>，这是<strong>里氏替换</strong>。每种形状都遵守重叠、射线检测和接触生成的契约，所以宽相代码可以统一对待各种形状。</p>
+<h3 id="section-26">交互</h3>
+<p>物理策略比 AI 的状态<strong>更靠近底层</strong>。它们作用在数据形状上，不作用在实体的行为模式上。两者都是策略，但粒度不同。形状策略不像组件快照那样用注册表，因为形状的数量少，而且是固定的。</p>
+<h2 id="ecs">观察者：ECS 信号</h2>
+<p>同一个 <code>GameObject</code> 上的组件通过 <code>EmitSignal</code> / <code>OnSignal</code> 通信，不必互相直接引用。这是实体局部的观察者。生命值组件发出 <code>Damaged</code>；UI 和声音组件订阅。这样 <code>HealthComponent</code> 就不会和 <code>HealthHud</code>、<code>SoundEngine</code> 耦在一起。</p>
+<p><strong>与外观的交互：</strong> 演示里的 HUD 外观（<code>HealthHud</code>）订阅信号，再调用 <code>IEngineContext</code> 做呈现。观察者把组件彼此解开；外观把 HUD 和引擎内部解开。</p>
+<h2 id="section-27">单例：协调者</h2>
+<p><code>UiSystem::Get()</code> 和 <code>RenderLayerRegistry::Instance()</code> 提供进程范围的协调者。在 C++ 游戏循环里，依赖注入容器不如 C# 那么惯用。单例（小心使用）给那些必须恰好存在一份的注册表一个全局入口。</p>
+<p><strong>要注意：</strong> 这里的单例是<strong>协调者的访问方式</strong>，不是“把全部游戏状态存成全局”。游戏状态住在 ECS 里；单例拥有的是基础设施注册表。</p>
+<h2 id="managedgamebridge">跨语言适配器：ManagedGameBridge</h2>
+<p><code>ManagedGameBridge</code> 把 C# 脚本回调适配到原生 <code>Game</code> 的生命周期上，这样脚本层就不会污染引擎核心。这是跨语言边界的<strong>适配器</strong>：C# 期望的是托管委托；引擎期望的是 C 函数指针或原生虚表。</p>
+<h2 id="platformer2ddemo">演示外观：Platformer2DDemo</h2>
+<p>教程演示把战斗、HUD 和生成包在小型外观后面（<code>PlayerCombat</code>、<code>HealthHud</code>），头文件里把它们记成模式示例。这些是游戏逻辑粒度上的<strong>教学用外观</strong>，和引擎级的 <code>IEngineContext</code> 不是一回事。</p>
+<h2 id="section-28">影响分析</h2>
+<table class="table">
+<thead>
+<tr>
+<th>去掉的模式</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IEngineContext 外观</strong></td>
+<td>游戏耦到巨石般的 <code>Engine</code> 上；重构会打断所有演示</td>
+</tr>
+<tr>
+<td><strong>桥接（IUiBackend）</strong></td>
+<td>每个编辑器面板里都是后端 <code>#ifdef</code>；不能在运行时更换 UI</td>
+</tr>
+<tr>
+<td><strong>抽象工厂</strong></td>
+<td>后端控件混用；面板知道具体的控件类</td>
+</tr>
+<tr>
+<td><strong>备忘录（SceneDocument）</strong></td>
+<td>没有可检查的保存格式；捕获和活对象的修改绑在一起</td>
+</tr>
+<tr>
+<td><strong>策略注册表</strong></td>
+<td>序列化器变成巨石；每改一种组件类型都有回归风险</td>
+</tr>
+<tr>
+<td><strong>状态（有限状态机）</strong></td>
+<td>AI 和动画的 <code>switch</code> 在单个 Update 方法里爆炸</td>
+</tr>
+<tr>
+<td><strong>IShape2D 上的里氏替换</strong></td>
+<td>碰撞代码按类型检查形状；新形状会打断调用方</td>
+</tr>
+</tbody>
+</table>
+<p>把<strong>桥接和抽象工厂一起去掉</strong>，整段 UI 可扩展性的故事就塌了。这是 Spark 这套代码里最强的一组模式组合。</p>
+<h2 id="section-29">给引擎作者的教训</h2>
+<table class="table">
+<thead>
+<tr>
+<th>问题</th>
+<th>模式堆叠</th>
+<th>锚点类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>更换 UI 后端</td>
+<td>桥接 + 抽象工厂</td>
+<td><code>UiSystem</code>、<code>IUiBackend</code>、<code>IUiControlsFactory</code></td>
+</tr>
+<tr>
+<td>保存任意组件集合</td>
+<td>备忘录 + 策略注册表</td>
+<td><code>SceneSerializer</code>、<code>ComponentSnapshotRegistry</code></td>
+</tr>
+<tr>
+<td>AI 行为持续增长</td>
+<td>状态</td>
+<td><code>FsmStateMachine</code>、<code>IFsmState</code></td>
+</tr>
+<tr>
+<td>让游戏代码保持薄</td>
+<td>外观</td>
+<td><code>IEngineContext</code></td>
+</tr>
+<tr>
+<td>形状算法的变化</td>
+<td>策略 + 里氏替换</td>
+<td><code>IShape2D</code>、<code>ShapeFactory2D</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-30">下一章</h2>
+<p><a href="04-imgkit-stack.html">ImgKit 全栈 CQRS →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#spark">Spark：游戏引擎分层</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">端到端的用户旅程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">分层总览：模式怎样相互作用</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ienginecontext">外观：IEngineContext 与子系统外观</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用外观</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与桥接的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉外观</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ui">桥接 + 抽象工厂：UI 技术栈</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用桥接</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用抽象工厂</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">桥接与工厂之间的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉桥接</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉抽象工厂</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">备忘录 + 策略：场景的保存与加载</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用备忘录</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用策略（经由注册表）</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉备忘录</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉策略注册表</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ai">状态：AI 与动画</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用状态</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">与外观的交互</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">如果去掉状态</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">策略：物理与碰撞体</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">作用力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么用策略 + 工厂方法</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">交互</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#ecs">观察者：ECS 信号</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">单例：协调者</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#managedgamebridge">跨语言适配器：ManagedGameBridge</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#platformer2ddemo">演示外观：Platformer2DDemo</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">影响分析</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">给引擎作者的教训</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

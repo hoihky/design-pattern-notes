@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型-视图-视图模型（MVVM）基础 · 设计模式与 SOLID 实践</title>
+  <meta name="description" content="Generated documentation site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="../index.html" class="brand">设计模式与 SOLID 实践</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../index.html" class="nav-link">设计模式与 SOLID 实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="../README.html" class="nav-link">README</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part01 solid</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/01-introduction.html" class="nav-link">SOLID 导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/02-single-responsibility.html" class="nav-link">单一职责原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/03-open-closed.html" class="nav-link">开闭原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/04-liskov-substitution.html" class="nav-link">里氏替换原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/05-interface-segregation.html" class="nav-link">接口隔离原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/06-dependency-inversion.html" class="nav-link">依赖倒置原则</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part01-solid/07-solid-in-practice.html" class="nav-link">实践中的 SOLID</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part02 creational</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/01-introduction.html" class="nav-link">创建型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/02-singleton.html" class="nav-link">单例（Singleton）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/03-factory-method.html" class="nav-link">工厂方法（Factory Method）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/04-abstract-factory.html" class="nav-link">抽象工厂（Abstract Factory）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/05-builder.html" class="nav-link">生成器（Builder）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part02-creational/06-prototype.html" class="nav-link">原型（Prototype）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part03 structural</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/01-introduction.html" class="nav-link">结构型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/02-adapter.html" class="nav-link">适配器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/03-bridge.html" class="nav-link">桥接</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/04-composite.html" class="nav-link">组合</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/05-decorator.html" class="nav-link">装饰器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/06-facade.html" class="nav-link">外观</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/07-flyweight.html" class="nav-link">享元</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part03-structural/08-proxy.html" class="nav-link">代理</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part04 behavioral</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/01-introduction.html" class="nav-link">行为型模式导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/02-chain-of-responsibility.html" class="nav-link">责任链</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/03-command.html" class="nav-link">命令</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/04-iterator.html" class="nav-link">迭代器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/05-mediator.html" class="nav-link">中介者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/06-memento.html" class="nav-link">备忘录</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/07-observer.html" class="nav-link">观察者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/08-state.html" class="nav-link">状态</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/09-strategy.html" class="nav-link">策略</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/10-template-method.html" class="nav-link">模板方法</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part04-behavioral/11-visitor.html" class="nav-link">访问者</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part05 combining</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/01-introduction.html" class="nav-link">模式组合导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/02-mdweb-pipeline.html" class="nav-link">MDWeb 流水线架构</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/04-imgkit-stack.html" class="nav-link">ImgKit 全栈 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part05-combining/07-choosing-patterns.html" class="nav-link">为真实问题选择模式</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-group">
+                          
+                            <span class="nav-group">part06 architecture</span>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/01-introduction.html" class="nav-link">应用架构导论</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1 is-active">
+                          
+                            <a href="../part06-architecture/02-mvvm-fundamentals.html" class="nav-link">模型-视图-视图模型（MVVM）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/04-mvvm-spark-studio.html" class="nav-link">应用规模的模型-视图-视图模型（MVVM）</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/05-clean-architecture.html" class="nav-link">整洁架构（Clean Architecture）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/06-clean-architecture-projects.html" class="nav-link">整洁架构实践</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/07-cqrs-fundamentals.html" class="nav-link">命令查询职责分离（CQRS）基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/08-cqrs-practice.html" class="nav-link">用 LightMediator 与 ImgKit 实践 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-1">
+                          
+                            <a href="../part06-architecture/10-combining-architecture.html" class="nav-link">组合 MVVM、整洁架构与 CQRS</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>模型-视图-视图模型（MVVM）基础</h1>
+          </header>
+          <div class="doc-body"><h1 id="mvvm">模型-视图-视图模型（MVVM）基础</h1>
+<p><strong>模型-视图-视图模型（MVVM）</strong> 是一种表现层的拆法：界面标记、屏幕上的状态与动作、领域数据各放一处。它后来成了 WPF、Xamarin、Avalonia 和 MAUI 的通行做法，因为界面因此<strong>测得到</strong>，设计人员也可以<strong>单独改标记</strong>，不必和逻辑挤在同一个文件里。</p>
+<h2 id="mvvm-1">MVVM 要解决的问题</h2>
+<p>不这样拆的话，逻辑会堆进视图：</p>
+<pre><code class="language-csharp">// Anti-pattern: logic in code-behind
+private void SaveButton_Click(object sender, RoutedEventArgs e)
+{
+    if (string.IsNullOrWhiteSpace(EmailTextBox.Text)) { /* show error */ return; }
+    _api.SaveUser(EmailTextBox.Text, NameTextBox.Text);
+    StatusLabel.Text = "Saved!";
+}
+</code></pre>
+<p>问题在于：</p>
+<ul>
+<li><strong>没法单测</strong>——要测保存逻辑，就得把控件实例化出来</li>
+<li><strong>耦得太死</strong>——视图认识 API 客户端、校验和格式化</li>
+<li><strong>设计人员施展不开</strong>——XAML 和 C# 逻辑缠在一起</li>
+</ul>
+<p>MVVM 把逻辑挪进<strong>视图模型</strong>。视图用声明式绑定去连它，而不是在事件函数里直接写规则。</p>
+<h2 id="section">三个层</h2>
+<pre class="mermaid">flowchart LR
+    VIEW[视图 - XAML 与极薄的代码隐藏]
+    VM[视图模型 - 表现状态与命令]
+    MODEL[模型 - 领域数据 / 服务]
+    VIEW --&gt;|绑定| VM
+    VM --&gt;|使用| MODEL
+</pre>
+<table class="table">
+<thead>
+<tr>
+<th>层</th>
+<th>职责</th>
+<th>不该做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>模型</strong></td>
+<td>领域实体、服务、普通数据</td>
+<td>引用界面框架</td>
+</tr>
+<tr>
+<td><strong>视图</strong></td>
+<td>布局、样式、接住用户输入</td>
+<td>装进业务规则</td>
+</tr>
+<tr>
+<td><strong>视图模型</strong></td>
+<td>暴露可绑定的状态；把用户动作翻译出去</td>
+<td>引用具体控件（<code>TextBox</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数据怎么走：</strong> 视图绑定到视图模型的属性。用户改动以<strong>双向</strong>方式流进视图模型。视图模型再去调用模型或服务。模型一侧有变化时通知视图模型；视图模型引发 <code>PropertyChanged</code>；视图自己刷新。</p>
+<h2 id="inotifypropertychanged">INotifyPropertyChanged — 绑定契约</h2>
+<p>界面框架得知道视图模型里的数据什么时候变了。.NET 提供的是：</p>
+<pre><code class="language-csharp">public interface INotifyPropertyChanged
+{
+    event PropertyChangedEventHandler? PropertyChanged;
+}
+</code></pre>
+<p><code>Email</code> 一变，视图模型就这样通知：</p>
+<pre><code class="language-csharp">PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Email)));
+</code></pre>
+<p>绑了 <code>TextBox.Text="{Binding Email}"</code> 之后，不必在代码隐藏里手写 <code>textBox.Text = ...</code>。</p>
+<h3 id="setfield">SetField 辅助写法</h3>
+<p>SkyUI 和 Spark Studio 都是把一小段辅助代码重复写在各处，而不是抽一个共用基类：</p>
+<pre><code class="language-csharp">private string _email = "";
+public string Email
+{
+    get =&gt; _email;
+    set
+    {
+        if (SetField(ref _email, value))
+            OnPropertyChanged(nameof(EmailError)); // dependent property
+    }
+}
+
+private bool SetField&lt;T&gt;(ref T field, T value, [CallerMemberName] string? name = null)
+{
+    if (EqualityComparer&lt;T&gt;.Default.Equals(field, value)) return false;
+    field = value;
+    OnPropertyChanged(name);
+    return true;
+}
+</code></pre>
+<p><strong>为什么没有 ViewModelBase？</strong> 每个演示用的视图模型都自己收着这段逻辑。库也不强迫使用方去继承某个基类。</p>
+<h2 id="icommand">ICommand — 把用户动作包起来</h2>
+<p>按钮需要一个能执行的动作，并且和事件处理函数脱开。WPF 和 Avalonia 露出的是 <code>ICommand</code>：</p>
+<pre><code class="language-csharp">public interface ICommand
+{
+    bool CanExecute(object? parameter);
+    void Execute(object? parameter);
+    event EventHandler? CanExecuteChanged;
+}
+</code></pre>
+<p>视图模型把命令做成属性：</p>
+<pre><code class="language-csharp">public ICommand SaveCommand { get; }
+</code></pre>
+<p>XAML 这样绑：</p>
+<pre><code class="language-xml">&lt;Button Content="Save" Command="{Binding SaveCommand}" /&gt;
+</code></pre>
+<p>视图并不知道保存<em>具体做什么</em>——它只知道视图模型提供了一个命令。</p>
+<h3 id="relaycommand">RelayCommand — 轻量实现</h3>
+<p>SkyUI 的 <code>FilterEditorRelayCommand</code> 包住一个 <code>Action</code>：</p>
+<pre><code class="language-csharp">public sealed class FilterEditorRelayCommand : ICommand
+{
+    private readonly Action _execute;
+    private readonly Func&lt;bool&gt;? _canExecute;
+
+    public FilterEditorRelayCommand(Action execute, Func&lt;bool&gt;? canExecute = null)
+    {
+        _execute = execute ?? throw new ArgumentNullException(nameof(execute));
+        _canExecute = canExecute;
+    }
+
+    public bool CanExecute(object? parameter) =&gt; _canExecute?.Invoke() ?? true;
+    public void Execute(object? parameter) =&gt; _execute();
+    public event EventHandler? CanExecuteChanged;
+
+    public void RaiseCanExecuteChanged() =&gt;
+        CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+}
+</code></pre>
+<p><strong>CanExecute</strong> 在异步工作进行时把按钮关掉（<code>IsSaving == true</code>）。<strong>RaiseCanExecuteChanged</strong> 告诉界面重新判断按钮能不能点。</p>
+<h2 id="section-1">数据绑定的几种方式</h2>
+<table class="table">
+<thead>
+<tr>
+<th>绑定</th>
+<th>示例</th>
+<th>用在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单向</td>
+<td><code>Text="{Binding Title}"</code></td>
+<td>只显示的标签</td>
+</tr>
+<tr>
+<td>双向</td>
+<td><code>Text="{Binding Email}"</code></td>
+<td>表单字段</td>
+</tr>
+<tr>
+<td>命令</td>
+<td><code>Command="{Binding SaveCommand}"</code></td>
+<td>按钮、菜单项</td>
+</tr>
+<tr>
+<td>集合</td>
+<td><code>ItemsSource="{Binding Items}"</code></td>
+<td>列表、树</td>
+</tr>
+</tbody>
+</table>
+<p>Avalonia 可以用 <code>x:DataType</code> 做编译期绑定——属性名写错，生成时就能抓住。</p>
+<h2 id="section-2">视图怎么接上</h2>
+<p><strong>演示页</strong>（SkyUI.Demo）在代码隐藏里设置 DataContext：</p>
+<pre><code class="language-csharp">public FormsDemo()
+{
+    InitializeComponent();
+    DataContext = new FormsDemoViewModel();
+}
+</code></pre>
+<p><strong>应用程序</strong>（Spark Studio）通过依赖注入拿到视图模型：</p>
+<pre><code class="language-csharp">desktop.MainWindow = new MainWindow
+{
+    DataContext = Services.GetRequiredService&lt;MainWindowViewModel&gt;(),
+};
+</code></pre>
+<p>有了依赖注入，测试视图模型时可以换成假的 <code>IMediator</code> 和服务。</p>
+<h2 id="mvvmmvc-mvp">MVVM、MVC 与 MVP</h2>
+<table class="table">
+<thead>
+<tr>
+<th>模式</th>
+<th>视图何时更新</th>
+<th>控制器 / 呈现器做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MVC</strong></td>
+<td>模型变了；视图也可能自己去拉</td>
+<td>控制器分发请求</td>
+</tr>
+<tr>
+<td><strong>MVP</strong></td>
+<td>呈现器把数据推给被动的视图</td>
+<td>呈现器握着全部逻辑</td>
+</tr>
+<tr>
+<td><strong>MVVM</strong></td>
+<td>绑定让视图和视图模型保持同步</td>
+<td>视图模型暴露状态；视图靠绑定自己更新</td>
+</tr>
+</tbody>
+</table>
+<p>MVVM 最合声明式的 XAML 这一路。</p>
+<h2 id="mvvm-2">控件内部的 MVVM（不只是页面）</h2>
+<p>可复用控件可以自己带一个视图模型：</p>
+<ul>
+<li><code>FilterEditor</code> 控件在 <code>Document</code> 被赋值时创建 <code>FilterEditorViewModel</code></li>
+<li><code>CheckedListRowModel</code> 是虚拟化列表里每一行的微型视图模型</li>
+</ul>
+<p><strong>页面</strong>的视图模型和<strong>控件</strong>的视图模型可以同时在。控件露出可绑定的表面；页面负责把导航编排起来。</p>
+<h2 id="section-3">常见错误</h2>
+<table class="table">
+<thead>
+<tr>
+<th>错误</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视图模型直接引用 <code>TextBox</code></td>
+<td>改成暴露 <code>string Email</code> 属性</td>
+</tr>
+<tr>
+<td>模型什么都去实现 <code>INotifyPropertyChanged</code></td>
+<td>让视图模型包住模型；简单场合模型可以保持普通对象</td>
+</tr>
+<tr>
+<td>把界面上的 <code>ICommand</code> 和命令查询职责分离（CQRS）的 <code>IRequest</code> 混为一谈</td>
+<td>界面命令 = 按钮动作；CQRS 命令 = 应用消息（第 6 部分第 7 章）</td>
+</tr>
+<tr>
+<td>一个视图模型堆 50 个属性</td>
+<td>按屏幕或功能拆开</td>
+</tr>
+</tbody>
+</table>
+<p>界面上的 <code>ICommand</code> 只代表“用户按了这个按钮”。CQRS 里的请求则是穿过应用边界的一条消息，两者名字都叫命令，装的不是同一层的东西。</p>
+<h2 id="mvvm-3">没有 MVVM 会坏在哪里？</h2>
+<ul>
+<li>界面每次改动，都要去改代码隐藏里的事件处理</li>
+<li>单元测试得备好界面线程和控件树</li>
+<li>设计人员没法单独改 XAML</li>
+<li>同一套表现逻辑要在桌面和移动端之间复用时，只能复制粘贴</li>
+</ul>
+<h2 id="section-4">下一章</h2>
+<p><a href="03-mvvm-skyui.html">SkyUI 中的 MVVM →</a></p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#mvvm">模型-视图-视图模型（MVVM）基础</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#mvvm">MVVM 要解决的问题</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">三个层</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#inotifypropertychanged">INotifyPropertyChanged — 绑定契约</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#setfield">SetField 辅助写法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#icommand">ICommand — 把用户动作包起来</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#relaycommand">RelayCommand — 轻量实现</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">数据绑定的几种方式</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">视图怎么接上</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#mvvmmvc-mvp">MVVM、MVC 与 MVP</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#mvvm">控件内部的 MVVM（不只是页面）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#mvvm">没有 MVVM 会坏在哪里？</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+  <script src="../assets/vendor/highlight.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
