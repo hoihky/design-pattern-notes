@@ -73,7 +73,7 @@ flowchart LR
 |---------|------------------------|---------------------------|
 | MDWeb | 管线步骤上的 SRP、后处理器上的 OCP、贯穿各处的 DIP | `IGenerationStep`、`IHtmlPostProcessor`、`IMarkdownRenderer` |
 | RainDB | 编译与执行分开的 SRP、分层表接口上的 ISP | `ISqlCompiler`、`IQueryExecutor`、`ITableSource`、`IColumnarTableSource` |
-| Spark | UI 控件上的 ISP、物理形状上的 LSP、引擎门面上的 DIP | `IShape2D`、`IEditorPanel`、`IEngineContext`、`IComponentSnapshotHandler` |
+| Afire | UI 控件上的 ISP、物理形状上的 LSP、引擎门面上的 DIP | `IShape2D`、`IEditorPanel`、`IEngineContext`、`IComponentSnapshotHandler` |
 | LightMediator | 每个处理器一条 SRP、通知发布器上的 LSP | `IMediator`、`IRequestHandler<T,R>`、`INotificationPublisher` |
 | LightMapper | 生成出来的映射器注册所体现的 DIP | `ILightMapper<TSource,TDestination>` |
 | ImgKit | 策略族上的 OCP、工厂彼此分开的 ISP | `IImageFilterStrategyFactory`、`IImageEnhancementStrategyFactory` |
@@ -95,7 +95,7 @@ flowchart LR
 └─────────────────────────────────────┘
 ```
 
-MDWeb 的 `MDWeb.Core` 和 RainDB 的 `RainDB.Abstractions` 坐在中心。Spark 用头文件目录在 C++ 里做出同样的分层（`include/spark/engine/` 相对于 `src/spark/`）。原则是同一条：**高层代码除非经过一条窄接口，否则不去包含低层头文件**。
+MDWeb 的 `MDWeb.Core` 和 RainDB 的 `RainDB.Abstractions` 坐在中心。Afire 用头文件目录在 C++ 里做出同样的分层（`include/afire/engine/` 相对于 `src/afire/`）。原则是同一条：**高层代码除非经过一条窄接口，否则不去包含低层头文件**。
 
 ## 这本书里“能用”是什么意思
 
@@ -122,13 +122,13 @@ MDWeb 的 `MDWeb.Core` 和 RainDB 的 `RainDB.Abstractions` 坐在中心。Spark
 
 ### 建议的阅读速度
 
-读一章时，把对应项目在编辑器里打开。第 2 章（SRP）打开 `MDWeb/src/MDWeb.Application/Pipeline/`，一节对一个步骤文件。第 4 章（LSP）读完形状接口后，去跑 Spark 的物理测试 `spark/tests/physics/ShapeNarrowPhaseTest.cpp`。顺着调用路径走一遍，比眼睛扫过去有用。
+读一章时，把对应项目在编辑器里打开。第 2 章（SRP）打开 `MDWeb/src/MDWeb.Application/Pipeline/`，一节对一个步骤文件。第 4 章（LSP）读完形状接口后，去跑 Afire 的物理测试 `afire/tests/physics/ShapeNarrowPhaseTest.cpp`。顺着调用路径走一遍，比眼睛扫过去有用。
 
 ## 关于 C# 和 C++
 
-C# 的例子靠接口、`IServiceCollection`，以及 `async` / `await`。C++ 的例子（Spark）用纯虚接口、`UniquePtr` 和显式的注册表。原则不绑语言；说法和手法会变。
+C# 的例子靠接口、`IServiceCollection`，以及 `async` / `await`。C++ 的例子（Afire）用纯虚接口、`UniquePtr` 和显式的注册表。原则不绑语言；说法和手法会变。
 
-| 概念 | C# 里常见的写法 | C++ 里的写法（Spark） |
+| 概念 | C# 里常见的写法 | C++ 里的写法（Afire） |
 |---------|----------|-------------------|
 | 抽象 | `interface IMarkdownRenderer` | `class IShape2D { virtual … = 0; }` |
 | 组合根 | `DependencyInjection.cs`、`Program.cs` | 引擎启动过程、静态 `Register()` |

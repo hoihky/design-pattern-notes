@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -609,7 +609,7 @@ await ProcessAsync(request.Image, image =&gt; strategy.Apply(image, options), ..
 <li>整条工作流都不同（查看和修改）→ 分成两个模板方法（<code>InspectAsync</code> 与 <code>ProcessAsync</code>），而不是塞进同一个策略接口。</li>
 </ul>
 <hr>
-<h2 id="spark-ifsmstate">示例 3：Spark — IFsmState 生命周期（边界上的模板方法）</h2>
+<h2 id="afire-ifsmstate">示例 3：Afire — IFsmState 生命周期（边界上的模板方法）</h2>
 <p><code>FsmStateMachine::Tick</code> 和 <code>SendEvent</code> 规定了不变的调用顺序：</p>
 <ol>
 <li>第一次 tick：对初始状态 <code>OnEnter</code></li>
@@ -751,7 +751,7 @@ await ProcessAsync(request.Image, image =&gt; strategy.Apply(image, options), ..
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3spark-ifsmstate">示例 3：Spark — IFsmState 生命周期（边界上的模板方法）</a>
+                          <a href="#3afire-ifsmstate">示例 3：Afire — IFsmState 生命周期（边界上的模板方法）</a>
                         </li>
                         
                         <li class="toc-h2">

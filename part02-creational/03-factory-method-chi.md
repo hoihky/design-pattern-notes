@@ -40,16 +40,16 @@ classDiagram
 1. **虚工厂方法**——在子类里重写（经典 GoF）
 2. **静态工厂方法**——产品的伴随类型上的 `Mesh::CreateUnitCube()`
 3. **接口工厂**——`IDiagramNodePresenterFactory.CreatePresenter()`
-4. **模板工厂**——`GameObject::AddComponent<T>()`（Spark 的 ECS）
+4. **模板工厂**——`GameObject::AddComponent<T>()`（Afire 的 ECS）
 5. **组合根工厂**——`RainDbEngine.CreateDefault()` 把整张对象图接好
 
 ---
 
-## 示例 1：Spark — ShapeFactory2D
+## 示例 1：Afire — ShapeFactory2D
 
 ### 问题
 
-Spark 的二维物理窄相位操作的是 `IShape2D`——轴对齐盒子、圆、凸多边形。形状的来源很多：原始 AABB、烘焙好的瓦片地图碰撞体、活着的 `GameObject` 上的 ECS 组件 `BoxCollider2DComponent`。每种来源要的数学不一样（世界空间变换、多边形烘焙）。如果每个调用点都写 `new BoxShape2D(...)`，碰撞体转换逻辑就会在 `DynamicCollider2D`、`ColliderBakeStrategies2D` 和测试里各抄一份。
+Afire 的二维物理窄相位操作的是 `IShape2D`——轴对齐盒子、圆、凸多边形。形状的来源很多：原始 AABB、烘焙好的瓦片地图碰撞体、活着的 `GameObject` 上的 ECS 组件 `BoxCollider2DComponent`。每种来源要的数学不一样（世界空间变换、多边形烘焙）。如果每个调用点都写 `new BoxShape2D(...)`，碰撞体转换逻辑就会在 `DynamicCollider2D`、`ColliderBakeStrategies2D` 和测试里各抄一份。
 
 ### 类与职责
 
@@ -98,7 +98,7 @@ public:
 
 ### 参与者对应
 
-| GoF | Spark |
+| GoF | Afire |
 |-----|-------|
 | 创建者 | `ShapeFactory2D` |
 | 产品 | `IShape2D` |
@@ -115,7 +115,7 @@ public:
 
 ---
 
-## 示例 2：Spark — Mesh 的静态创建函数
+## 示例 2：Afire — Mesh 的静态创建函数
 
 ### 问题
 
@@ -145,7 +145,7 @@ static Mesh CreateSkySphere(float radius);
 
 ### 参与者对应
 
-| GoF | Spark |
+| GoF | Afire |
 |-----|-------|
 | 创建者 | `Mesh`（静态方法） |
 | 产品 | `Mesh` |
@@ -163,7 +163,7 @@ static Mesh CreateSkySphere(float radius);
 
 ---
 
-## 示例 3：Spark — ImGuiLayerFactory
+## 示例 3：Afire — ImGuiLayerFactory
 
 ### 问题
 

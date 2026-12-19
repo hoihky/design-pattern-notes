@@ -206,7 +206,7 @@ sequenceDiagram
 
 ---
 
-## Example 3: Spark — Collider Bake Strategies
+## Example 3: Afire — Collider Bake Strategies
 
 Physics broad-phase rebuild walks ECS objects and **bakes** collider shapes into acceleration structures. Each collider component type has different bake logic.
 
@@ -271,7 +271,7 @@ sequenceDiagram
 
 ---
 
-## Example 4: Spark — Component Snapshot Handlers (Stateless Strategies)
+## Example 4: Afire — Component Snapshot Handlers (Stateless Strategies)
 
 `IComponentSnapshotHandler` (chapter 6) is labeled in source as **stateless strategy objects**:
 

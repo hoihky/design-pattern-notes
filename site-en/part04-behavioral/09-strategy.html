@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -591,7 +591,7 @@ var model = await ProcessAsync(
 </table>
 <p><strong>Alternatives:</strong> Single <code>switch</code> in handler (OK for 2 filters); plugin assemblies loading strategies dynamically (heavier).</p>
 <hr>
-<h2 id="example-3-spark-collider-bake-strategies">Example 3: Spark — Collider Bake Strategies</h2>
+<h2 id="example-3-afire-collider-bake-strategies">Example 3: Afire — Collider Bake Strategies</h2>
 <p>Physics broad-phase rebuild walks ECS objects and <strong>bakes</strong> collider shapes into acceleration structures. Each collider component type has different bake logic.</p>
 <h3 id="strategy-interface">Strategy interface</h3>
 <pre><code class="language-cpp">class IColliderBakeStrategy2D {
@@ -639,7 +639,7 @@ private:
 <h3 id="testing">Testing</h3>
 <p><code>ColliderBakePipelineTest</code> registers <code>NeverContributesStrategy2D</code> — verifies pipeline extensibility without baking unwanted shapes.</p>
 <hr>
-<h2 id="example-4-spark-component-snapshot-handlers-stateless-strategies">Example 4: Spark — Component Snapshot Handlers (Stateless Strategies)</h2>
+<h2 id="example-4-afire-component-snapshot-handlers-stateless-strategies">Example 4: Afire — Component Snapshot Handlers (Stateless Strategies)</h2>
 <p><code>IComponentSnapshotHandler</code> (chapter 6) is labeled in source as <strong>stateless strategy objects</strong>:</p>
 <ul>
 <li>One handler per <code>ComponentKind</code></li>
@@ -804,7 +804,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-spark-collider-bake-strategies">Example 3: Spark — Collider Bake Strategies</a>
+                          <a href="#example-3-afire-collider-bake-strategies">Example 3: Afire — Collider Bake Strategies</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -824,7 +824,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-4-spark-component-snapshot-handlers-stateless-strategies">Example 4: Spark — Component Snapshot Handlers (Stateless Strategies)</a>
+                          <a href="#example-4-afire-component-snapshot-handlers-stateless-strategies">Example 4: Afire — Component Snapshot Handlers (Stateless Strategies)</a>
                         </li>
                         
                         <li class="toc-h2">

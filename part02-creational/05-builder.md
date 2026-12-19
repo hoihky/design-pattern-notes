@@ -248,7 +248,7 @@ If you need concurrent configuration, either synchronize the builder or give eac
 | One complex product | Many related products |
 | Steps are optional parts of same object | Each `Create*` is a finished control |
 | Validation at `Build()` | Products valid per factory method |
-| MDWeb `SiteBuilder` | Spark `IUiControlsFactory` |
+| MDWeb `SiteBuilder` | Afire `IUiControlsFactory` |
 
 ## When You See This in the Wild (Summary)
 

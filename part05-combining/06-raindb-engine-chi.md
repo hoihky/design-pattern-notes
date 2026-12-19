@@ -320,7 +320,7 @@ NoOpSpillWriter.Instance
 | 可插拔的存储后端 | 策略 + 工厂 | 多种 `ITableSource` 实现 |
 | 查询优化器规则 | 职责链 | 改写逻辑计划的规则管线 |
 | 计划节点插件 | 在计划树上的访问者 | 对稳定的计划中间表示做操作 |
-| 自定义聚合函数 | 策略注册表 | 类似 Spark 的 `ComponentSnapshotRegistry` |
+| 自定义聚合函数 | 策略注册表 | 类似 Afire 的 `ComponentSnapshotRegistry` |
 
 ## 影响分析
 

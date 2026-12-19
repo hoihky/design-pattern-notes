@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -425,13 +425,13 @@
 <li><strong>Virtual factory method</strong> — override in subclass (classic GoF)</li>
 <li><strong>Static factory method</strong> — <code>Mesh::CreateUnitCube()</code> on the product's companion type</li>
 <li><strong>Interface factory</strong> — <code>IDiagramNodePresenterFactory.CreatePresenter()</code></li>
-<li><strong>Template factory</strong> — <code>GameObject::AddComponent&lt;T&gt;()</code> (Spark ECS)</li>
+<li><strong>Template factory</strong> — <code>GameObject::AddComponent&lt;T&gt;()</code> (Afire ECS)</li>
 <li><strong>Composition-root factory</strong> — <code>RainDbEngine.CreateDefault()</code> wires a full object graph</li>
 </ol>
 <hr>
-<h2 id="example-1-spark-shapefactory2d">Example 1: Spark — ShapeFactory2D</h2>
+<h2 id="example-1-afire-shapefactory2d">Example 1: Afire — ShapeFactory2D</h2>
 <h3 id="the-problem">The Problem</h3>
-<p>Spark's 2D physics narrow phase operates on <code>IShape2D</code> — axis-aligned boxes, circles, convex polygons. Shapes are built from many sources: raw AABBs, baked tilemap colliders, ECS <code>BoxCollider2DComponent</code> on live <code>GameObject</code>s. Each source requires different math (world-space transform, polygon bake). If every callsite did <code>new BoxShape2D(...)</code>, collider conversion logic would duplicate across <code>DynamicCollider2D</code>, <code>ColliderBakeStrategies2D</code>, and tests.</p>
+<p>Afire's 2D physics narrow phase operates on <code>IShape2D</code> — axis-aligned boxes, circles, convex polygons. Shapes are built from many sources: raw AABBs, baked tilemap colliders, ECS <code>BoxCollider2DComponent</code> on live <code>GameObject</code>s. Each source requires different math (world-space transform, polygon bake). If every callsite did <code>new BoxShape2D(...)</code>, collider conversion logic would duplicate across <code>DynamicCollider2D</code>, <code>ColliderBakeStrategies2D</code>, and tests.</p>
 <h3 id="classes-and-responsibilities">Classes and Responsibilities</h3>
 <table class="table">
 <thead>
@@ -513,7 +513,7 @@ public:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark</th>
+<th>Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -539,7 +539,7 @@ public:
 <li>Putting business logic unrelated to creation in the factory — keep conversion/bake rules; don't add simulation steps</li>
 </ul>
 <hr>
-<h2 id="example-2-spark-mesh-static-creators">Example 2: Spark — Mesh Static Creators</h2>
+<h2 id="example-2-afire-mesh-static-creators">Example 2: Afire — Mesh Static Creators</h2>
 <h3 id="the-problem-1">The Problem</h3>
 <p>Demos and the Vulkan renderer need procedural meshes (unit cube, ground plane, sky sphere) with correct vertex layouts, normals, and index topology. Hand-building vertex buffers at every demo duplicates error-prone geometry code.</p>
 <h3 id="classes-and-responsibilities-1">Classes and Responsibilities</h3>
@@ -590,7 +590,7 @@ static Mesh CreateSkySphere(float radius);
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark</th>
+<th>Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -616,7 +616,7 @@ static Mesh CreateSkySphere(float radius);
 <li>One mega-method with enum parameter (<code>CreateMesh(MeshKind kind)</code>) when named methods are clearer and type-safe</li>
 </ul>
 <hr>
-<h2 id="example-3-spark-imguilayerfactory">Example 3: Spark — ImGuiLayerFactory</h2>
+<h2 id="example-3-afire-imguilayerfactory">Example 3: Afire — ImGuiLayerFactory</h2>
 <h3 id="the-problem-2">The Problem</h3>
 <p>The engine bootstrap needs an <code>IImGuiLayer</code> for Vulkan-backed Dear ImGui, but the concrete class ties to renderer internals. Bootstrap code should call one function, not include backend headers.</p>
 <h3 id="classes-and-responsibilities-2">Classes and Responsibilities</h3>
@@ -1031,7 +1031,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-shapefactory2d">Example 1: Spark — ShapeFactory2D</a>
+                          <a href="#example-1-afire-shapefactory2d">Example 1: Afire — ShapeFactory2D</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -1059,7 +1059,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-mesh-static-creators">Example 2: Spark — Mesh Static Creators</a>
+                          <a href="#example-2-afire-mesh-static-creators">Example 2: Afire — Mesh Static Creators</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -1087,7 +1087,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-spark-imguilayerfactory">Example 3: Spark — ImGuiLayerFactory</a>
+                          <a href="#example-3-afire-imguilayerfactory">Example 3: Afire — ImGuiLayerFactory</a>
                         </li>
                         
                         <li class="toc-h3">

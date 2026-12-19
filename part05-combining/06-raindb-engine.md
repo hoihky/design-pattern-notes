@@ -320,7 +320,7 @@ Both use Facade as entry point. MDWeb's Chain is explicit because stage count is
 | Pluggable storage backends | Strategy + Factory | Multiple `ITableSource` implementations |
 | Query optimizer rules | Chain of Responsibility | Rule pipeline rewriting logical plan |
 | Plan node plugins | Visitor over plan tree | Operations on stable plan IR |
-| Custom aggregate functions | Strategy registry | Like Spark's `ComponentSnapshotRegistry` |
+| Custom aggregate functions | Strategy registry | Like Afire's `ComponentSnapshotRegistry` |
 
 ## Impact Analysis
 

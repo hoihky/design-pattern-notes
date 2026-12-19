@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -513,7 +513,7 @@ manifest.PublishMode == PublishMode.WeChat
 <li><code>ExportPdfStep</code> → <code>IDocumentExporter.Export</code> → PDF on disk</li>
 </ol>
 <p>Each arrow crosses an abstraction boundary. Swapping Markdig for another engine touches Infrastructure registration only.</p>
-<h2 id="example-2-spark-ienginecontext">Example 2: Spark — IEngineContext</h2>
+<h2 id="example-2-afire-ienginecontext">Example 2: Afire — IEngineContext</h2>
 <p>Game and demo code depend on a stable facade, not the monolithic <code>Engine</code> class.</p>
 <h3 id="ienginecontext-engine-facade-for-game-code"><code>IEngineContext</code> — engine facade for game code</h3>
 <p><strong>What it does:</strong> Exposes window, frame presenter, input, framebuffer size, scene render params, optional sound engine, scene pointer, and ImGui layer through virtual methods.</p>
@@ -640,7 +640,7 @@ public:
 <td>Catalog, compiler, executor, buffer pools</td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>Engine bootstrap / editor startup</td>
 <td>Context facade, UI backend, snapshot handlers</td>
 </tr>
@@ -663,7 +663,7 @@ public:
 <li><strong>DI</strong> is a technique (constructor injection, service locator, factory)</li>
 <li><strong>IoC container</strong> is a tool (<code>IServiceCollection</code>, manual wiring)</li>
 </ul>
-<p>You can follow DIP without a container — pass interfaces via constructors and construct the graph in <code>Main</code>. Spark does this with manual registries and constructor injection in C++.</p>
+<p>You can follow DIP without a container — pass interfaces via constructors and construct the graph in <code>Main</code>. Afire does this with manual registries and constructor injection in C++.</p>
 <h2 id="review-checklist">Review Checklist</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input disabled="disabled" type="checkbox"> Do high-level modules import only abstractions from Core/Abstractions assemblies?</li>
@@ -717,7 +717,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-ienginecontext">Example 2: Spark — IEngineContext</a>
+                          <a href="#example-2-afire-ienginecontext">Example 2: Afire — IEngineContext</a>
                         </li>
                         
                         <li class="toc-h3">

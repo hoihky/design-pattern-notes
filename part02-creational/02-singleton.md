@@ -46,18 +46,18 @@ In this corpus, Singleton often combines with other patterns: `NoOpSpillWriter` 
 
 ---
 
-## Example 1: Spark — UiSystem (Meyers Singleton)
+## Example 1: Afire — UiSystem (Meyers Singleton)
 
 ### The Problem
 
-Spark supports two retained UI backends: native Spark controls and Dear ImGui wrappers. Game code, editor panels, and demos all need to route input, schedule paint, and obtain the active control factory — but they cannot each construct their own UI root. Two `UiSystem` instances would mean two active backends, duplicated input routing, and inconsistent frame lifecycle hooks.
+Afire supports two retained UI backends: native Afire controls and Dear ImGui wrappers. Game code, editor panels, and demos all need to route input, schedule paint, and obtain the active control factory — but they cannot each construct their own UI root. Two `UiSystem` instances would mean two active backends, duplicated input routing, and inconsistent frame lifecycle hooks.
 
 ### Classes and Responsibilities
 
 | Class | Role | Responsibility |
 |-------|------|----------------|
 | **`UiSystem`** | Singleton | Owns registered backends, tracks active backend, forwards input/paint/engine hooks |
-| **`SparkUiBackend`** | Concrete backend | Spark-native input, paint, and `SparkUiControlsFactory` |
+| **`AfireUiBackend`** | Concrete backend | Afire-native input, paint, and `AfireUiControlsFactory` |
 | **`DearImguiUiBackend`** | Concrete backend | ImGui input, paint, and `DearImguiControlsFactory` |
 | **`IUiBackend`** | Strategy interface | Backend contract: factory access, frame lifecycle |
 | **`IImGuiLayer`** | External dependency | Vulkan ImGui layer bound once at engine startup |
@@ -68,8 +68,8 @@ Spark supports two retained UI backends: native Spark controls and Dear ImGui wr
 
 1. First call to `UiSystem::Get()` runs in any thread after C++11 static init rules apply
 2. Function-local `static UiSystem instance{}` is zero-initialized once (Meyers singleton)
-3. Engine startup (`Engine.cpp`) calls `RegisterSparkNativeBackend()` and `RegisterDearImguiBackend()`
-4. `RegisterSparkNativeBackend()` allocates `SparkUiBackend` and sets it active if none is set
+3. Engine startup (`Engine.cpp`) calls `RegisterAfireNativeBackend()` and `RegisterDearImguiBackend()`
+4. `RegisterAfireNativeBackend()` allocates `AfireUiBackend` and sets it active if none is set
 5. `SetActiveBackend(UiBackendKind::DearImGui)` swaps `activeBackend` to the ImGui backend
 6. Panel code calls `Get().GetActiveBackendPtr()->GetControlsFactory()` — always the same `UiSystem`, possibly different backend
 
@@ -89,7 +89,7 @@ public:
     // ProcessInput, Paint, OnEnginePreRender, ...
 private:
     UiSystem() = default;
-    UniquePtr<SparkUiBackend> sparkNativeBackend;
+    UniquePtr<AfireUiBackend> afireNativeBackend;
     UniquePtr<DearImguiUiBackend> dearImguiBackend;
     IUiBackend* activeBackend = nullptr;
 };
@@ -97,10 +97,10 @@ private:
 
 ### Participant Mapping
 
-| GoF | Spark class |
+| GoF | Afire class |
 |-----|-------------|
 | Singleton | `UiSystem` |
-| (Related) Strategy | `IUiBackend` / `SparkUiBackend` / `DearImguiUiBackend` |
+| (Related) Strategy | `IUiBackend` / `AfireUiBackend` / `DearImguiUiBackend` |
 
 ### When You See This in the Wild
 
@@ -113,7 +113,7 @@ Engine subsystems with a single coordinator: audio device manager, input stack, 
 
 ---
 
-## Example 2: Spark — RenderLayerRegistry
+## Example 2: Afire — RenderLayerRegistry
 
 ### The Problem
 
@@ -136,7 +136,7 @@ Drawables must sort by a global layer order (`Background`, `Default`, `UI`, cust
 
 ### Participant Mapping
 
-| GoF | Spark class |
+| GoF | Afire class |
 |-----|-------------|
 | Singleton | `RenderLayerRegistry` |
 | (Related) Registry | Layer name → `RenderLayerId` map inside the singleton |

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -453,8 +453,8 @@
 </li>
 </ul>
 <p><strong>What would break without this?</strong> Resize handler would transitively depend on filter and enhancement types. DI registration would require all strategies for every handler. Unit tests for crop would mock filter methods they never call.</p>
-<h2 id="example-1-spark-ui-control-interfaces">Example 1: Spark — UI Control Interfaces</h2>
-<p>Spark avoids a monolithic <code>IUiControl</code> with every possible widget API. Instead, segregated interfaces inherit a minimal <code>IUiElement</code> base.</p>
+<h2 id="example-1-afire-ui-control-interfaces">Example 1: Afire — UI Control Interfaces</h2>
+<p>Afire avoids a monolithic <code>IUiControl</code> with every possible widget API. Instead, segregated interfaces inherit a minimal <code>IUiElement</code> base.</p>
 <h3 id="interface-hierarchy">Interface hierarchy</h3>
 <p><strong><code>IUiElement</code></strong> — base layout/visibility/hierarchy operations shared by all widgets.</p>
 <p><strong><code>IUiButton</code></strong> — <strong>What it does:</strong> Label text, click callback, click-state query. <strong>Why it exists:</strong> Button clients need click semantics, not slider range APIs. <strong>ISP role:</strong> Code creating buttons depends on <code>IUiButton</code>, not the entire widget surface.</p>
@@ -650,7 +650,7 @@ public interface IColumnarTableSource : ITableSource
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-ui-control-interfaces">Example 1: Spark — UI Control Interfaces</a>
+                          <a href="#example-1-afire-ui-control-interfaces">Example 1: Afire — UI Control Interfaces</a>
                         </li>
                         
                         <li class="toc-h3">

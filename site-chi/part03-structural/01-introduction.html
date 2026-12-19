@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -485,7 +485,7 @@
 </ol>
 <p>如果某个模式在这套代码里没有出现，或者被一种更现代的写法取代（本语料里的装饰器、享元、代理就是这样），那一章会如实说明，并解释<strong>为什么</strong>选了替代方案。</p>
 <h2 id="section-2">本书项目中的覆盖情况</h2>
-<p>本书的七个项目（MDWeb、SkyUI、Spark、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：</p>
+<p>本书的七个项目（MDWeb、SkyUI、Afire、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：</p>
 <table class="table">
 <thead>
 <tr>
@@ -498,12 +498,12 @@
 <tr>
 <td><strong>适配器</strong></td>
 <td>很充分</td>
-<td>SkyUI 的 <code>ICheckedListItemAdapter</code>，MDWeb 的 <code>MarkdigMarkdownRenderer</code>，Spark 的 <code>ManagedGameBridge</code></td>
+<td>SkyUI 的 <code>ICheckedListItemAdapter</code>，MDWeb 的 <code>MarkdigMarkdownRenderer</code>，Afire 的 <code>ManagedGameBridge</code></td>
 </tr>
 <tr>
 <td><strong>桥接</strong></td>
 <td>很充分</td>
-<td>Spark 的 <code>IUiBackend</code>，加上 <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+<td>Afire 的 <code>IUiBackend</code>，加上 <code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></td>
 </tr>
 <tr>
 <td><strong>组合</strong></td>
@@ -518,7 +518,7 @@
 <tr>
 <td><strong>外观</strong></td>
 <td>很充分</td>
-<td>MDWeb 的 <code>SiteGenerator</code>，Spark 的 <code>IEngineContext</code>，RainDB 的 <code>RainDbEngine</code></td>
+<td>MDWeb 的 <code>SiteGenerator</code>，Afire 的 <code>IEngineContext</code>，RainDB 的 <code>RainDbEngine</code></td>
 </tr>
 <tr>
 <td><strong>享元</strong></td>
@@ -528,7 +528,7 @@
 <tr>
 <td><strong>代理</strong></td>
 <td>有讨论——依赖注入、闸门和 <code>Lazy&lt;T&gt;</code> 取代了经典包装类</td>
-<td>ImgKit 的 <code>IPillowNetProcessingGate</code>，Spark 的 <code>TryGet*</code> 访问器</td>
+<td>ImgKit 的 <code>IPillowNetProcessingGate</code>，Afire 的 <code>TryGet*</code> 访问器</td>
 </tr>
 </tbody>
 </table>
@@ -540,7 +540,7 @@
 <p>有些模式会跨过分类的线：</p>
 <ul>
 <li><strong>组合 + 访问者（Visitor）</strong>——SkyUI 的筛选树用组合表达结构，用访问者（<code>IFilterNodeVisitor&lt;T&gt;</code>）做 SQL 导出这类操作。组合在第 3 部分；访问者在第 4 部分。</li>
-<li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Spark 的后端暴露 <code>IUiControlsFactory</code>；每个后端配上一套匹配的控件族。桥接握住这层关系；工厂负责造出产品。</li>
+<li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Afire 的后端暴露 <code>IUiControlsFactory</code>；每个后端配上一套匹配的控件族。桥接握住这层关系；工厂负责造出产品。</li>
 <li><strong>外观与中介者（Mediator）</strong>——<code>SiteGenerator</code> 为命令行简化对子系统的访问（外观）。<code>LightMediator.Mediator</code> 在处理器之间转发消息（中介者，第 4 部分）。</li>
 </ul>
 <p>拿不准时问一句：<em>这个模式主要是在处理对象的形状和组装（结构型），还是在处理通信和算法（行为型）？</em></p>

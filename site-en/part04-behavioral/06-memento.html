@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -389,12 +389,12 @@
 </ul>
 <p>The caretaker can stack mementos for undo; the originator remains the only class that interprets snapshot bytes/records.</p>
 <hr>
-<h2 id="gof-participants-spark-scene-serialization">GoF Participants → Spark Scene Serialization</h2>
+<h2 id="gof-participants-afire-scene-serialization">GoF Participants → Afire Scene Serialization</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF role</th>
-<th>Spark class</th>
+<th>Afire class</th>
 <th>State held</th>
 <th>Who calls whom</th>
 </tr>
@@ -440,7 +440,7 @@
     subgraph Caretaker["Caretaker"]
         SER[SceneSerializer]
         DES[SceneDeserializer]
-        FILE[(.spark scene file)]
+        FILE[(.afirescene scene file)]
     end
 
     GW --&gt; GO
@@ -451,8 +451,8 @@
     DES --&gt;|Apply| GW
 </pre>
 <hr>
-<h2 id="example-1-spark-scene-serialization">Example 1: Spark — Scene Serialization</h2>
-<p>Spark's editor and runtime load scenes from text <strong>scene documents</strong> while simulation uses ECS entities. Serialization is Memento at engine scale: the live world is originator; the document is memento; serializer/deserializer are caretakers.</p>
+<h2 id="example-1-afire-scene-serialization">Example 1: Afire — Scene Serialization</h2>
+<p>Afire's editor and runtime load scenes from text <strong>scene documents</strong> while simulation uses ECS entities. Serialization is Memento at engine scale: the live world is originator; the document is memento; serializer/deserializer are caretakers.</p>
 <h3 id="sceneserializer-caretaker-capture-side">SceneSerializer (caretaker — capture side)</h3>
 <p>Public API:</p>
 <pre><code class="language-cpp">class SceneSerializer {
@@ -526,7 +526,7 @@ public:
         Reg-&gt;&gt;H: TryCapture(owner, ctx, record)
         H-&gt;&gt;Doc: append ComponentRecord
     end
-    Ed-&gt;&gt;Ser: WriteToFile(doc, "level.spark")
+    Ed-&gt;&gt;Ser: WriteToFile(doc, "level.afirescene")
     Ser-&gt;&gt;FS: text lines H/E/C records
 </pre>
 <h2 id="sequence-walkthrough-load-scene-into-play-mode">Sequence walkthrough: Load scene into play mode</h2>
@@ -566,7 +566,7 @@ public:
 <td>Client calls <code>Clone()</code> on originator</td>
 </tr>
 <tr>
-<td>Spark <code>.spark</code> scene files</td>
+<td>Afire <code>.afirescene</code> scene files</td>
 <td>RainDB <code>DeepClone</code> on keys</td>
 </tr>
 <tr>
@@ -578,7 +578,7 @@ public:
 <p>Scene save <strong>restores into</strong> a world (possibly empty); prototype <strong>creates another</strong> object with copied state.</p>
 <hr>
 <h2 id="legacy-collider-snapshots">Legacy Collider Snapshots</h2>
-<p>Spark physics colliders expose <code>FromLegacySnapshot</code> / <code>ToLegacySnapshot</code> — <strong>migration mementos</strong> between API versions. Same pattern: opaque blob + originator knows interpretation; tools convert old files without upgrading live gameplay code paths.</p>
+<p>Afire physics colliders expose <code>FromLegacySnapshot</code> / <code>ToLegacySnapshot</code> — <strong>migration mementos</strong> between API versions. Same pattern: opaque blob + originator knows interpretation; tools convert old files without upgrading live gameplay code paths.</p>
 <hr>
 <h2 id="undoredo-future-editor-feature">Undo/Redo (Future Editor Feature)</h2>
 <p>Interactive undo would use the <strong>same</strong> <code>SceneDocument</code> mementos:</p>
@@ -665,11 +665,11 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#gof-participants-spark-scene-serialization">GoF Participants → Spark Scene Serialization</a>
+                          <a href="#gof-participants-afire-scene-serialization">GoF Participants → Afire Scene Serialization</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-scene-serialization">Example 1: Spark — Scene Serialization</a>
+                          <a href="#example-1-afire-scene-serialization">Example 1: Afire — Scene Serialization</a>
                         </li>
                         
                         <li class="toc-h3">

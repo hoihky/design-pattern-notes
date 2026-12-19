@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -388,7 +388,7 @@
 <li>哪些可选依赖可以同时成立</li>
 <li>这个对象该共享、该克隆，还是该重建</li>
 </ul>
-<p>这种耦合让后续改动很贵。按钮和面板若在每个调用点各自构造，要把 Spark 的原生界面换成 Dear ImGui，就得改每一个面板。PDF 导出、页脚 HTML、修链接开关若都得在一开始塞进构造函数，搭一个文档站点就会撞上一个 12 个参数的构造函数。</p>
+<p>这种耦合让后续改动很贵。按钮和面板若在每个调用点各自构造，要把 Afire 的原生界面换成 Dear ImGui，就得改每一个面板。PDF 导出、页脚 HTML、修链接开关若都得在一开始塞进构造函数，搭一个文档站点就会撞上一个 12 个参数的构造函数。</p>
 <p>创建型模式要回答的是：<strong>谁决定类型，谁组装部件，谁掌管这份实例活多久？</strong></p>
 <h2 id="gof">五种 GoF 创建型模式</h2>
 <table class="table">
@@ -437,13 +437,13 @@
 <h2 id="solid">创建型模式与 SOLID</h2>
 <p>创建型模式不是 SOLID 旁边的另一套说法。它们就是 SOLID 出现在构造时刻的方式。</p>
 <h3 id="dip">依赖倒置（DIP）</h3>
-<p>工厂交出去的是接口（<code>IShape2D</code>、<code>IUiButton</code>、<code>ISpillWriter</code>），不是具体类。Spark 物理管线里的调用方依赖 <code>IShape2D</code>，它们的源文件里不会出现 <code>BoxShape2D.hpp</code>。RainDB 的哈希聚合算子依赖 <code>ISpillWriter</code>；测试把同一个接口换成什么都不做的实现再注进去。</p>
+<p>工厂交出去的是接口（<code>IShape2D</code>、<code>IUiButton</code>、<code>ISpillWriter</code>），不是具体类。Afire 物理管线里的调用方依赖 <code>IShape2D</code>，它们的源文件里不会出现 <code>BoxShape2D.hpp</code>。RainDB 的哈希聚合算子依赖 <code>ISpillWriter</code>；测试把同一个接口换成什么都不做的实现再注进去。</p>
 <h3 id="ocp">开闭原则（OCP）</h3>
 <p>新产品以新的工厂类型或新的工厂方法出现，而不是去改业务逻辑里到处散落的 <code>new</code>。给 <code>ShapeFactory2D</code> 加上 <code>CreateCapsule()</code>，窄相位碰撞代码不用动。加上 <code>DearImguiControlsFactory</code>，编辑器面板不用重写——只有组合根（composition root）负责选定后端。</p>
 <h3 id="srp">单一职责（SRP）</h3>
 <p>生成器把<em>构造</em>和<em>使用</em>拆开。<code>SiteBuilder</code> 收集命令行开关并校验；<code>SiteGenerator</code> 只消费一份不可变的 <code>SiteConfiguration</code>。<code>SiteGenerator</code> 从不解析命令行参数；<code>SiteBuilder</code> 从不渲染 HTML。</p>
 <h3 id="section-2">接口隔离与里氏替换</h3>
-<p>这两条在创建型模式里不占中心，但工厂若交出过于肥大的接口，它们就会起作用。Spark 的 <code>IUiControlsFactory</code> 按控件类型各留一个方法，而不是每种控件再套一个巨型工厂——这一族保持内聚，又不必把互不相干的创建 API 捆在同一个类型上。</p>
+<p>这两条在创建型模式里不占中心，但工厂若交出过于肥大的接口，它们就会起作用。Afire 的 <code>IUiControlsFactory</code> 按控件类型各留一个方法，而不是每种控件再套一个巨型工厂——这一族保持内聚，又不必把互不相干的创建 API 捆在同一个类型上。</p>
 <h2 id="section-3">怎样读后面的模式章节</h2>
 <p>第 2 部分的每一章都按同一套结构来写：</p>
 <ol>
@@ -454,7 +454,7 @@
 <li><strong>参与者对应</strong>——GoF 角色名对到这套示例里的真实类</li>
 <li><strong>在真实项目里会看到</strong>——说明这个模式贴切的生产环境信号</li>
 <li><strong>常见错误</strong>——反模式，以及名字贴错的陷阱</li>
-<li><strong>项目示例</strong>——取自 MDWeb、Spark、RainDB、SkyUI、ImgKit、LightMapper、LightMediator</li>
+<li><strong>项目示例</strong>——取自 MDWeb、Afire、RainDB、SkyUI、ImgKit、LightMapper、LightMediator</li>
 </ol>
 <h2 id="section-4">项目覆盖一览</h2>
 <table class="table">
@@ -468,17 +468,17 @@
 <tbody>
 <tr>
 <td>单例</td>
-<td>Spark <code>UiSystem</code>，RainDB <code>NoOpSpillWriter</code></td>
+<td>Afire <code>UiSystem</code>，RainDB <code>NoOpSpillWriter</code></td>
 <td>进程范围内的协调者，以及空对象服务</td>
 </tr>
 <tr>
 <td>工厂方法</td>
-<td>Spark <code>ShapeFactory2D</code>，<code>Mesh::CreateUnitCube</code></td>
+<td>Afire <code>ShapeFactory2D</code>，<code>Mesh::CreateUnitCube</code></td>
 <td>返回接口的创建者，构造过程并不平凡</td>
 </tr>
 <tr>
 <td>抽象工厂</td>
-<td>Spark <code>IUiControlsFactory</code></td>
+<td>Afire <code>IUiControlsFactory</code></td>
 <td>按 UI 后端划分的一整族控件</td>
 </tr>
 <tr>
@@ -507,12 +507,12 @@
     COPY --&gt;|是| PROTO[原型]
     COPY --&gt;|否| FM[工厂方法]
 </pre>
-<p>模式可以叠在一起用。Spark 的 <code>UiSystem</code>（单例）选定一个 <code>IUiBackend</code>，后者再暴露 <code>IUiControlsFactory</code>（抽象工厂）。RainDB 的 <code>RainDbEngine.CreateDefault()</code>（工厂方法）把 <code>NoOpSpillWriter.Instance</code>（单例）接进引擎的对象图。</p>
+<p>模式可以叠在一起用。Afire 的 <code>UiSystem</code>（单例）选定一个 <code>IUiBackend</code>，后者再暴露 <code>IUiControlsFactory</code>（抽象工厂）。RainDB 的 <code>RainDbEngine.CreateDefault()</code>（工厂方法）把 <code>NoOpSpillWriter.Instance</code>（单例）接进引擎的对象图。</p>
 <h2 id="section-6">反模式：伪装成工厂的服务定位器</h2>
 <pre><code class="language-csharp">var renderer = ServiceLocator.Get&lt;IMarkdownRenderer&gt;(); // hides dependencies
 </code></pre>
 <p>服务定位器（Service Locator）看起来像工厂，依赖方向却反了：调用方伸手去一个全局登记处里取东西，而不是在自己的构造函数上声明需要什么。依赖因此从构造函数里消失，测试变得困难，调用图也无法再靠静态阅读追下去。</p>
-<p><strong>优先使用构造函数注入。</strong> 工厂放在组合根（<code>RainDbEngine.CreateDefault</code>、MDWeb 的 DI 注册、Spark 的 <code>Engine.cpp</code> 启动过程），或者放在调用方明确依赖的接口后面（<code>DiagramSurface</code> 上的 <code>IDiagramNodePresenterFactory</code>）。</p>
+<p><strong>优先使用构造函数注入。</strong> 工厂放在组合根（<code>RainDbEngine.CreateDefault</code>、MDWeb 的 DI 注册、Afire 的 <code>Engine.cpp</code> 启动过程），或者放在调用方明确依赖的接口后面（<code>DiagramSurface</code> 上的 <code>IDiagramNodePresenterFactory</code>）。</p>
 <p>MDWeb 对 <code>IMarkdownRenderer</code> 这类服务使用的是 DI 的单例<em>生命周期</em>——这<strong>不是</strong> GoF 的单例。容器在一个作用域里持有一份实例；拿到它靠的是构造函数参数，不是 <code>Class.Instance</code>。审查代码时要把这个区别讲明白。</p>
 <h2 id="new">反模式：业务逻辑里四处散落的 <code>new</code></h2>
 <pre><code class="language-csharp">// scattered through handlers
@@ -555,7 +555,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 </tr>
 <tr>
 <td>把不同产品族混在一起</td>
-<td>Spark 的按钮配上 ImGui 的面板</td>
+<td>Afire 的按钮配上 ImGui 的面板</td>
 <td>在后端这一层划出抽象工厂的边界</td>
 </tr>
 <tr>

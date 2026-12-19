@@ -1,13 +1,13 @@
 ---
-title: Spark 游戏引擎分层
+title: Afire 游戏引擎分层
 order: 3
 ---
 
-# Spark：游戏引擎分层
+# Afire：游戏引擎分层
 
-Spark 是一套 C++ 游戏引擎，带编辑器、物理、UI、音频和脚本。它的架构把模式叠在各个子系统上，因为游戏引擎面对的作用力是同时到来的：要能更换渲染和 UI 后端，要能序列化异构组件，要能驱动 AI 而不让 `switch` 爆炸，还要让游戏代码在庞大的运行时面前保持薄。
+Afire 是一套 C++ 游戏引擎，带编辑器、物理、UI、音频和脚本。它的架构把模式叠在各个子系统上，因为游戏引擎面对的作用力是同时到来的：要能更换渲染和 UI 后端，要能序列化异构组件，要能驱动 AI 而不让 `switch` 爆炸，还要让游戏代码在庞大的运行时面前保持薄。
 
-这一章跟着开发者的一段旅程：启动一个演示，更换 UI 后端，保存场景，看着 AI 巡逻。旅程穿过 Spark 的各层模式。
+这一章跟着开发者的一段旅程：启动一个演示，更换 UI 后端，保存场景，看着 AI 巡逻。旅程穿过 Afire 的各层模式。
 
 ## 端到端的用户旅程
 
@@ -26,7 +26,7 @@ sequenceDiagram
     Dev->>Demo: 启动游戏 / 打开编辑器
     Demo->>Ctx: GetInput()、TryGetScene()
     Note over Ctx: 外观藏起 Engine 这块巨石
-    Dev->>UI: SetActiveBackend(SparkNative 或 DearImGui)
+    Dev->>UI: SetActiveBackend(AfireNative 或 DearImGui)
     UI->>Backend: GetActiveBackendPtr()
     Backend->>Factory: GetControlsFactory()
     Dev->>Demo: 编辑器面板 CreateButton(…)
@@ -95,11 +95,11 @@ public:
 
 **类一级的细节：** 方法返回的是**小的接口类型**（`IInput&`、`Scene*`），不是具体类。这是把接口隔离用在外观内部。`TryGetScene()` 返回可空指针，因为不是每个宿主都绑定 ECS 场景（外壳演示和完整游戏不一样）。`TryGetSoundEngine()` 同样是可选的。
 
-`UiSystem`、`PhysicsSubsystem` 和 `SoundEngine` 是**嵌套的外观**，各自藏起子系统内部的那张图。`UiSystem::Get()` 是保留式 UI 的全局入口；除非是在配置后端，游戏从不直接碰 `SparkUiBackend` 或 `DearImguiUiBackend`。
+`UiSystem`、`PhysicsSubsystem` 和 `SoundEngine` 是**嵌套的外观**，各自藏起子系统内部的那张图。`UiSystem::Get()` 是保留式 UI 的全局入口；除非是在配置后端，游戏从不直接碰 `AfireUiBackend` 或 `DearImguiUiBackend`。
 
 ### 与桥接的交互
 
-游戏代码调用 `UiSystem` 的方法（`ProcessInput`、`Paint`、`GetContext`）。`UiSystem` 再委托给当前的 `IUiBackend*`。游戏不知道面板是 Spark 原生画的还是 ImGui 画的。外观包住了桥接。
+游戏代码调用 `UiSystem` 的方法（`ProcessInput`、`Paint`、`GetContext`）。`UiSystem` 再委托给当前的 `IUiBackend*`。游戏不知道面板是 Afire 原生画的还是 ImGui 画的。外观包住了桥接。
 
 ### 如果去掉外观
 
@@ -109,11 +109,11 @@ public:
 
 ### 作用力
 
-Spark 带两套 UI 后端：**Spark 原生**（保留模式，游戏风格的控件）和 **Dear ImGui**（立即模式，适合编辑器）。编辑器面板必须能创建按钮、滑块、树视图和停靠工作区。控件类型在各后端之间是平行的（每个后端都有*某种*按钮），但实现完全不同。
+Afire 带两套 UI 后端：**Afire 原生**（保留模式，游戏风格的控件）和 **Dear ImGui**（立即模式，适合编辑器）。编辑器面板必须能创建按钮、滑块、树视图和停靠工作区。控件类型在各后端之间是平行的（每个后端都有*某种*按钮），但实现完全不同。
 
 有两根彼此独立的变化轴：
 
-1. **渲染与输入后端**（Spark 与 ImGui）
+1. **渲染与输入后端**（Afire 与 ImGui）
 2. **控件产品族**（按钮、滑块、树视图……）
 
 ### 为什么用桥接
@@ -121,7 +121,7 @@ Spark 带两套 UI 后端：**Spark 原生**（保留模式，游戏风格的控
 `IUiBackend` 把“UI 工具包”这个抽象和实现分开：
 
 ```cpp
-class SparkUiBackend final : public IUiBackend {
+class AfireUiBackend final : public IUiBackend {
     [[nodiscard]] UiBackendKind GetKind() const noexcept override;
     [[nodiscard]] IUiControlsFactory& GetControlsFactory() noexcept override;
     void ProcessInput(…);
@@ -129,7 +129,7 @@ class SparkUiBackend final : public IUiBackend {
 };
 ```
 
-`UiSystem::SetActiveBackend(UiBackendKind kind)` 换掉当前后端指针。`ProcessInput` 和 `Paint` 转发到 `activeBackend`。这是典型的桥接结构：抽象（`UiSystem` / `IUiBackend`）在一根轴上，实现（`SparkUiBackend`、`DearImguiUiBackend`）在另一根轴上。
+`UiSystem::SetActiveBackend(UiBackendKind kind)` 换掉当前后端指针。`ProcessInput` 和 `Paint` 转发到 `activeBackend`。这是典型的桥接结构：抽象（`UiSystem` / `IUiBackend`）在一根轴上，实现（`AfireUiBackend`、`DearImguiUiBackend`）在另一根轴上。
 
 ### 为什么用抽象工厂
 
@@ -144,9 +144,9 @@ class IUiControlsFactory {
 };
 ```
 
-`SparkUiControlsFactory` 返回 Spark 原生控件；`DearImguiControlsFactory` 返回 ImGui 支撑的控件。编辑器代码调用 `GetControlsFactory().CreateButton(desc)`，它不会把 Spark 按钮和 ImGui 布局代码混在一起。
+`AfireUiControlsFactory` 返回 Afire 原生控件；`DearImguiControlsFactory` 返回 ImGui 支撑的控件。编辑器代码调用 `GetControlsFactory().CreateButton(desc)`，它不会把 Afire 按钮和 ImGui 布局代码混在一起。
 
-**类一级的细节：** `ControlDesc` 结构体（例如 `ButtonDesc`）以与后端无关的方式携带布局和标签数据。每个工厂把描述符解释成后端自己的控件。`HierarchyPanel` 和 `InspectorPanel` 依赖 `IUiButton*`，不依赖 `SparkButton` 或 `ImGui::Button`。
+**类一级的细节：** `ControlDesc` 结构体（例如 `ButtonDesc`）以与后端无关的方式携带布局和标签数据。每个工厂把描述符解释成后端自己的控件。`HierarchyPanel` 和 `InspectorPanel` 依赖 `IUiButton*`，不依赖 `AfireButton` 或 `ImGui::Button`。
 
 ### 桥接与工厂之间的交互
 
@@ -162,11 +162,11 @@ UiSystem.SetActiveBackend(DearImGui)
 
 ### 如果去掉桥接
 
-`#ifdef SPARK_UI_NATIVE` / `#elif IMGUI` 会散落在各个编辑器面板里。再加第三个后端（例如控制台 UI），就得改每一个面板文件。
+`#ifdef AFIRE_UI_NATIVE` / `#elif IMGUI` 会散落在各个编辑器面板里。再加第三个后端（例如控制台 UI），就得改每一个面板文件。
 
 ### 如果去掉抽象工厂
 
-面板代码会直接调用 `SparkUiBackend::CreateButton` 或 `ImguiControls::Button`，后端就漏出来了。一个面板里混用两套后端会变得可能，而且容易出 bug。
+面板代码会直接调用 `AfireUiBackend::CreateButton` 或 `ImguiControls::Button`，后端就漏出来了。一个面板里混用两套后端会变得可能，而且容易出 bug。
 
 ## 备忘录 + 策略：场景的保存与加载
 
@@ -311,7 +311,7 @@ class FsmStateMachine {
 | **状态（有限状态机）** | AI 和动画的 `switch` 在单个 Update 方法里爆炸 |
 | **IShape2D 上的里氏替换** | 碰撞代码按类型检查形状；新形状会打断调用方 |
 
-把**桥接和抽象工厂一起去掉**，整段 UI 可扩展性的故事就塌了。这是 Spark 这套代码里最强的一组模式组合。
+把**桥接和抽象工厂一起去掉**，整段 UI 可扩展性的故事就塌了。这是 Afire 这套代码里最强的一组模式组合。
 
 ## 给引擎作者的教训
 

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -453,8 +453,8 @@
 </li>
 </ul>
 <p><strong>没有这一层会坏掉什么？</strong> 缩放处理器会间接依赖滤镜和增强的类型。DI 登记会要求每个处理器都带上全部策略。裁剪的单元测试会去模拟它们从未调用的滤镜方法。</p>
-<h2 id="sparkui">例子 1：Spark——UI 控件接口</h2>
-<p>Spark 没有做一个包揽所有控件 API 的 <code>IUiControl</code>。隔离后的接口继承一个极小的 <code>IUiElement</code> 基类。</p>
+<h2 id="afireui">例子 1：Afire——UI 控件接口</h2>
+<p>Afire 没有做一个包揽所有控件 API 的 <code>IUiControl</code>。隔离后的接口继承一个极小的 <code>IUiElement</code> 基类。</p>
 <h3 id="section-4">接口层次</h3>
 <p><strong><code>IUiElement</code></strong>——所有控件共享的布局、可见性和层次操作。</p>
 <p><strong><code>IUiButton</code></strong>——<strong>它做什么：</strong> 标签文本、点击回调、点击状态查询。<strong>它为什么存在：</strong> 按钮的客户端要的是点击语义，不是滑块的范围 API。<strong>在 ISP 里的角色：</strong> 创建按钮的代码依赖 <code>IUiButton</code>，不是整个控件表面。</p>
@@ -650,7 +650,7 @@ public interface IColumnarTableSource : ITableSource
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1sparkui">例子 1：Spark——UI 控件接口</a>
+                          <a href="#1afireui">例子 1：Afire——UI 控件接口</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -388,7 +388,7 @@
 <li>Which optional dependencies are valid together</li>
 <li>Whether the object should be shared, cloned, or rebuilt</li>
 </ul>
-<p>That coupling makes change expensive. Swapping Spark's native UI for Dear ImGui would require editing every panel if buttons and panels were constructed independently at each call site. Building a documentation site would require a 12-parameter constructor if PDF export, footer HTML, and link-fix flags were all required up front.</p>
+<p>That coupling makes change expensive. Swapping Afire's native UI for Dear ImGui would require editing every panel if buttons and panels were constructed independently at each call site. Building a documentation site would require a 12-parameter constructor if PDF export, footer HTML, and link-fix flags were all required up front.</p>
 <p>Creational patterns answer: <strong>who decides the type, who assembles the parts, and who owns the lifetime?</strong></p>
 <h2 id="the-five-gof-creational-patterns">The Five GoF Creational Patterns</h2>
 <table class="table">
@@ -437,13 +437,13 @@
 <h2 id="creational-patterns-and-solid">Creational Patterns and SOLID</h2>
 <p>Creational patterns are not separate from SOLID — they are how SOLID shows up at construction time.</p>
 <h3 id="dependency-inversion-dip">Dependency Inversion (DIP)</h3>
-<p>Factories return interfaces (<code>IShape2D</code>, <code>IUiButton</code>, <code>ISpillWriter</code>), not concretions. Callers in Spark's physics pipeline depend on <code>IShape2D</code>; they never include <code>BoxShape2D.hpp</code>. RainDB's hash-aggregate operators depend on <code>ISpillWriter</code>; tests inject the same interface with a no-op implementation.</p>
+<p>Factories return interfaces (<code>IShape2D</code>, <code>IUiButton</code>, <code>ISpillWriter</code>), not concretions. Callers in Afire's physics pipeline depend on <code>IShape2D</code>; they never include <code>BoxShape2D.hpp</code>. RainDB's hash-aggregate operators depend on <code>ISpillWriter</code>; tests inject the same interface with a no-op implementation.</p>
 <h3 id="openclosed-ocp">Open/Closed (OCP)</h3>
 <p>New products arrive as new factory types or new factory methods, not edited <code>new</code> calls scattered through business logic. Adding a <code>CreateCapsule()</code> to <code>ShapeFactory2D</code> does not require changing narrow-phase collision code. Adding <code>DearImguiControlsFactory</code> does not require rewriting editor panels — only the composition root selects the backend.</p>
 <h3 id="single-responsibility-srp">Single Responsibility (SRP)</h3>
 <p>Builders separate <em>construction</em> from <em>use</em>. <code>SiteBuilder</code> accumulates CLI flags and validates them; <code>SiteGenerator</code> consumes an immutable <code>SiteConfiguration</code>. The generator never parses command-line arguments; the builder never renders HTML.</p>
 <h3 id="interface-segregation-and-liskov">Interface Segregation and Liskov</h3>
-<p>Less central to creational patterns, but relevant when factories return fat interfaces. Spark's <code>IUiControlsFactory</code> exposes one method per control type rather than one mega-factory per control — the family stays cohesive without forcing unrelated creation APIs together.</p>
+<p>Less central to creational patterns, but relevant when factories return fat interfaces. Afire's <code>IUiControlsFactory</code> exposes one method per control type rather than one mega-factory per control — the family stays cohesive without forcing unrelated creation APIs together.</p>
 <h2 id="how-to-read-the-pattern-chapters">How to Read the Pattern Chapters</h2>
 <p>Each pattern chapter in Part 2 follows a consistent structure:</p>
 <ol>
@@ -454,7 +454,7 @@
 <li><strong>Participant mapping</strong> — GoF names mapped to real classes in this corpus</li>
 <li><strong>When you see this in the wild</strong> — production signals that the pattern fits</li>
 <li><strong>Common mistakes</strong> — anti-patterns and mislabeling traps</li>
-<li><strong>Project examples</strong> from MDWeb, Spark, RainDB, SkyUI, ImgKit, LightMapper, LightMediator</li>
+<li><strong>Project examples</strong> from MDWeb, Afire, RainDB, SkyUI, ImgKit, LightMapper, LightMediator</li>
 </ol>
 <h2 id="project-coverage-summary">Project Coverage Summary</h2>
 <table class="table">
@@ -468,17 +468,17 @@
 <tbody>
 <tr>
 <td>Singleton</td>
-<td>Spark <code>UiSystem</code>, RainDB <code>NoOpSpillWriter</code></td>
+<td>Afire <code>UiSystem</code>, RainDB <code>NoOpSpillWriter</code></td>
 <td>Process-wide coordinators and null-object services</td>
 </tr>
 <tr>
 <td>Factory Method</td>
-<td>Spark <code>ShapeFactory2D</code>, <code>Mesh::CreateUnitCube</code></td>
+<td>Afire <code>ShapeFactory2D</code>, <code>Mesh::CreateUnitCube</code></td>
 <td>Interface-returning creators with non-trivial construction</td>
 </tr>
 <tr>
 <td>Abstract Factory</td>
-<td>Spark <code>IUiControlsFactory</code></td>
+<td>Afire <code>IUiControlsFactory</code></td>
 <td>Backend-scoped families of UI controls</td>
 </tr>
 <tr>
@@ -507,12 +507,12 @@
     COPY --&gt;|Yes| PROTO[Prototype]
     COPY --&gt;|No| FM[Factory Method]
 </pre>
-<p>Patterns compose. Spark's <code>UiSystem</code> (Singleton) selects an <code>IUiBackend</code>, which exposes an <code>IUiControlsFactory</code> (Abstract Factory). RainDB's <code>RainDbEngine.CreateDefault()</code> (Factory Method) wires <code>NoOpSpillWriter.Instance</code> (Singleton) into the engine graph.</p>
+<p>Patterns compose. Afire's <code>UiSystem</code> (Singleton) selects an <code>IUiBackend</code>, which exposes an <code>IUiControlsFactory</code> (Abstract Factory). RainDB's <code>RainDbEngine.CreateDefault()</code> (Factory Method) wires <code>NoOpSpillWriter.Instance</code> (Singleton) into the engine graph.</p>
 <h2 id="anti-pattern-service-locator-disguised-as-factory">Anti-Pattern: Service Locator Disguised as Factory</h2>
 <pre><code class="language-csharp">var renderer = ServiceLocator.Get&lt;IMarkdownRenderer&gt;(); // hides dependencies
 </code></pre>
 <p>A service locator looks like a factory but inverts the dependency direction: the client reaches into a global registry instead of declaring what it needs. That hides dependencies from constructors, breaks testability, and makes call graphs impossible to trace statically.</p>
-<p><strong>Prefer constructor injection.</strong> Factories belong at the composition root (<code>RainDbEngine.CreateDefault</code>, MDWeb DI registration, Spark's <code>Engine.cpp</code> bootstrap) or behind interfaces the client explicitly depends on (<code>IDiagramNodePresenterFactory</code> on <code>DiagramSurface</code>).</p>
+<p><strong>Prefer constructor injection.</strong> Factories belong at the composition root (<code>RainDbEngine.CreateDefault</code>, MDWeb DI registration, Afire's <code>Engine.cpp</code> bootstrap) or behind interfaces the client explicitly depends on (<code>IDiagramNodePresenterFactory</code> on <code>DiagramSurface</code>).</p>
 <p>MDWeb uses DI singleton <em>lifetime</em> for services like <code>IMarkdownRenderer</code> — that is <strong>not</strong> GoF Singleton. The container owns one instance per scope; access is through constructor parameters, not <code>Class.Instance</code>. Teach the distinction explicitly when reviewing code.</p>
 <h2 id="anti-pattern-omnibus-new-in-business-logic">Anti-Pattern: Omnibus <code>new</code> in Business Logic</h2>
 <pre><code class="language-csharp">// scattered through handlers
@@ -555,7 +555,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 </tr>
 <tr>
 <td>Mixing product families</td>
-<td>Spark button + ImGui panel</td>
+<td>Afire button + ImGui panel</td>
 <td>Abstract Factory boundary at backend</td>
 </tr>
 <tr>

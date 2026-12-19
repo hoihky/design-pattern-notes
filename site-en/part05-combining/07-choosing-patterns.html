@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -416,13 +416,13 @@
 <tr>
 <td>Families of related products</td>
 <td>Abstract Factory</td>
-<td>Spark UI controls</td>
+<td>Afire UI controls</td>
 <td><code>IUiControlsFactory</code></td>
 </tr>
 <tr>
 <td>One product, many creators</td>
 <td>Factory Method</td>
-<td>Spark 2D shapes</td>
+<td>Afire 2D shapes</td>
 <td><code>ShapeFactory2D</code></td>
 </tr>
 <tr>
@@ -434,7 +434,7 @@
 <tr>
 <td>Global coordinator (use sparingly)</td>
 <td>Singleton</td>
-<td>Spark UI runtime</td>
+<td>Afire UI runtime</td>
 <td><code>UiSystem::Get()</code></td>
 </tr>
 <tr>
@@ -446,7 +446,7 @@
 <tr>
 <td>Two independent variation axes</td>
 <td>Bridge</td>
-<td>Spark UI backend</td>
+<td>Afire UI backend</td>
 <td><code>IUiBackend</code></td>
 </tr>
 <tr>
@@ -482,19 +482,19 @@
 <tr>
 <td>Save/restore snapshots</td>
 <td>Memento</td>
-<td>Spark scenes</td>
+<td>Afire scenes</td>
 <td><code>SceneDocument</code></td>
 </tr>
 <tr>
 <td>Notify dependents of changes</td>
 <td>Observer</td>
-<td>SkyUI bindings, Spark signals</td>
+<td>SkyUI bindings, Afire signals</td>
 <td><code>INotifyPropertyChanged</code></td>
 </tr>
 <tr>
 <td>Behavior modes with transitions</td>
 <td>State</td>
-<td>Spark AI FSM</td>
+<td>Afire AI FSM</td>
 <td><code>FsmStateMachine</code></td>
 </tr>
 <tr>
@@ -545,7 +545,7 @@ ImageProcessingHandlerBase.ProcessAsync → transform lambda or IImageFilterStra
 <p><strong>Handoff objects:</strong> Command records (input), <code>ProcessedImageModel</code> (output), <code>Func&lt;Image,Image&gt;</code> or strategy (variation point).</p>
 <p><strong>LightMediator</strong> supplies Mediator + middleware Chain infrastructure so ImgKit focuses on domain Template Method and Strategy.</p>
 <h3 id="recipe-3-bridge-abstract-factory">Recipe 3: Bridge → Abstract Factory</h3>
-<p><strong>Spark UI</strong>:</p>
+<p><strong>Afire UI</strong>:</p>
 <pre><code>UiSystem.SetActiveBackend → IUiBackend → IUiControlsFactory → IUiButton*, ISlider*, …
 </code></pre>
 <p><strong>Forces:</strong> two variation axes — backend technology and control product family.</p>
@@ -559,7 +559,7 @@ FilterEditorViewModel wires PropertyChanged (Observer)
 <p><strong>Forces:</strong> stable tree structure, multiple operations on tree, live UI binding.</p>
 <p><strong>Rule:</strong> Composite without Visitor leads to duplicated tree walks. Visitor without Composite leads to <code>is</code> checks on non-uniform structure.</p>
 <h3 id="recipe-5-memento-strategy-registry">Recipe 5: Memento → Strategy registry</h3>
-<p><strong>Spark scene serialization</strong>:</p>
+<p><strong>Afire scene serialization</strong>:</p>
 <pre><code>SceneSerializer.Capture → SceneDocument (Memento)
 Per component: ComponentSnapshotRegistry.Find(kind) → IComponentSnapshotHandler (Strategy)
 </code></pre>
@@ -670,7 +670,7 @@ IExecutionContext → catalog, pools, spill
 <td>Singleton for all shared services</td>
 <td>Global hidden state, untestable</td>
 <td>DI singleton lifetime in C#</td>
-<td>Spark uses Singleton only for C++ coordinators</td>
+<td>Afire uses Singleton only for C++ coordinators</td>
 </tr>
 <tr>
 <td>God Mediator (all logic in one handler)</td>
@@ -719,7 +719,7 @@ IExecutionContext → catalog, pools, spill
 </li>
 <li><p><strong>Would a junior understand the pattern from the type names?</strong> — <code>IGenerationStep</code>, <code>IFilterNodeVisitor</code>, <code>IImageFilterStrategy</code> are self-describing. <code>IHelper</code>, <code>IManager</code> are not.</p>
 </li>
-<li><p><strong>Do tests cover extension points?</strong> — New MDWeb step: register in DI, test in isolation. New ImgKit filter: register strategy, factory resolves by name. New Spark component: register snapshot handler.</p>
+<li><p><strong>Do tests cover extension points?</strong> — New MDWeb step: register in DI, test in isolation. New ImgKit filter: register strategy, factory resolves by name. New Afire component: register snapshot handler.</p>
 </li>
 <li><p><strong>Where does state hand off between patterns?</strong> — <code>SiteContext</code>, <code>IExecutionContext</code>, <code>SceneDocument</code>, <code>FilterDocument</code> — if unclear, boundaries need documentation or refactoring.</p>
 </li>
@@ -739,9 +739,9 @@ IExecutionContext → catalog, pools, spill
 <tbody>
 <tr>
 <td>1</td>
-<td>Spark</td>
+<td>Afire</td>
 <td>Widest variety: UI Bridge+Factory, Memento+registry, State, physics Strategy, ECS Observer</td>
-<td><code>include/spark/ui/runtime/UiSystem.hpp</code></td>
+<td><code>include/afire/ui/runtime/UiSystem.hpp</code></td>
 </tr>
 <tr>
 <td>2</td>
@@ -838,7 +838,7 @@ IExecutionContext → catalog, pools, spill
 </tr>
 </tbody>
 </table>
-<p>ImgKit filter is Strategy — handler picks algorithm once per request. Spark AI is State — entity stays in chase mode until event transitions to attack.</p>
+<p>ImgKit filter is Strategy — handler picks algorithm once per request. Afire AI is State — entity stays in chase mode until event transitions to attack.</p>
 <h3 id="chain-of-responsibility-vs-mediator-middleware">Chain of Responsibility vs Mediator middleware</h3>
 <p>Both chain handlers. <strong>Chain (MDWeb pipeline):</strong> each step always runs in order; shared accumulator. <strong>Middleware (ImgKit):</strong> wraps one handler; optional short-circuit; onion delegation. Choose pipeline Chain for <strong>batch stages</strong>; choose middleware Chain for <strong>request wrap</strong>.</p>
 <h3 id="composite-vs-nested-dto-lists">Composite vs nested DTO lists</h3>
@@ -850,7 +850,7 @@ IExecutionContext → catalog, pools, spill
 </li>
 <li><p><strong>One ImgKit command end-to-end</strong> — start at <code>ImagesController.Filter</code>, follow through middleware to <code>ApplyFilterHandler</code>, into <code>ImageFilterStrategyFactory.GetStrategy</code>. Time: one hour.</p>
 </li>
-<li><p><strong>Spark UI Bridge + Factory</strong> — open <code>IUiControlsFactory.hpp</code>, <code>SparkUiControlsFactory</code>, <code>DearImguiControlsFactory</code>. Find one editor panel calling <code>CreateTreeView</code>.</p>
+<li><p><strong>Afire UI Bridge + Factory</strong> — open <code>IUiControlsFactory.hpp</code>, <code>AfireUiControlsFactory</code>, <code>DearImguiControlsFactory</code>. Find one editor panel calling <code>CreateTreeView</code>.</p>
 </li>
 <li><p><strong>SkyUI filter tree</strong> — build tree in demo, set breakpoint in <code>BasicFilterSqlExporter.Visitor.VisitGroup</code>, watch double dispatch.</p>
 </li>
@@ -890,7 +890,7 @@ IExecutionContext → catalog, pools, spill
 <li><strong>Structures</strong> that need new operations → Visitor + Composite.</li>
 <li><strong>Requests</strong> that need routing and cross-cutting → Command + Mediator + middleware.</li>
 <li><strong>Phases</strong> that change independently → split compile/execute, read/transform/write (RainDB, MDWeb Chain).</li>
-<li><strong>Ceremony</strong> must earn its cost → RainDB dispatch, LightMapper codegen, Spark Singleton coordinators — each justified by a listed force.</li>
+<li><strong>Ceremony</strong> must earn its cost → RainDB dispatch, LightMapper codegen, Afire Singleton coordinators — each justified by a listed force.</li>
 </ol>
 <p>Use this book as a map back to real code. When you face a design problem:</p>
 <ol>

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -513,7 +513,7 @@ manifest.PublishMode == PublishMode.WeChat
 <li><code>ExportPdfStep</code> → <code>IDocumentExporter.Export</code> → 磁盘上的 PDF</li>
 </ol>
 <p>每一箭都跨过一道抽象边界。把 Markdig 换成另一个引擎，只动基础设施的登记。</p>
-<h2 id="sparkienginecontext">例子 2：Spark——IEngineContext</h2>
+<h2 id="afireienginecontext">例子 2：Afire——IEngineContext</h2>
 <p>游戏和演示代码依赖一份稳定的门面，而不是那个庞大的 <code>Engine</code> 类。</p>
 <h3 id="ienginecontext"><code>IEngineContext</code>——给游戏代码用的引擎门面</h3>
 <p><strong>它做什么：</strong> 通过虚方法暴露窗口、帧呈现器、输入、帧缓冲尺寸、场景渲染参数、可选的声音引擎、场景指针，以及 ImGui 层。</p>
@@ -640,7 +640,7 @@ public:
 <td>目录、编译器、执行器、缓冲池</td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>引擎启动 / 编辑器启动</td>
 <td>上下文门面、UI 后端、快照处理器</td>
 </tr>
@@ -663,7 +663,7 @@ public:
 <li><strong>DI</strong> 是一种手法（构造函数注入、服务定位器、工厂）</li>
 <li><strong>IoC 容器</strong> 是一个工具（<code>IServiceCollection</code>、手工接线）</li>
 </ul>
-<p>没有容器也可以遵守 DIP——通过构造函数传入接口，在 <code>Main</code> 里把对象图建起来。Spark 在 C++ 里就是这样做的：手工注册表，加上构造函数注入。</p>
+<p>没有容器也可以遵守 DIP——通过构造函数传入接口，在 <code>Main</code> 里把对象图建起来。Afire 在 C++ 里就是这样做的：手工注册表，加上构造函数注入。</p>
 <h2 id="section-3">评审检查清单</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input disabled="disabled" type="checkbox"> 高层模块是不是只从 Core / Abstractions 程序集引入抽象？</li>
@@ -717,7 +717,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2sparkienginecontext">例子 2：Spark——IEngineContext</a>
+                          <a href="#2afireienginecontext">例子 2：Afire——IEngineContext</a>
                         </li>
                         
                         <li class="toc-h3">

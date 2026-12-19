@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -568,9 +568,9 @@ item is ICheckedListBoxItem i ? i.IsChecked : false;
 </ol>
 <p>The adapter <strong>hides</strong> slug generation, syntax-highlight pipeline configuration, and Markdig inline traversal. Adding a new markdown engine means a new adapter class, not pipeline surgery.</p>
 <hr>
-<h2 id="example-3-spark-managedgamebridge">Example 3: Spark — ManagedGameBridge</h2>
+<h2 id="example-3-afire-managedgamebridge">Example 3: Afire — ManagedGameBridge</h2>
 <h3 id="the-mismatch-2">The mismatch</h3>
-<p>Spark's native engine drives games through the <code>Game</code> base class: virtual methods <code>OnAttach</code>, <code>OnUpdate</code>, <code>OnRender</code>, etc. C# scripts cannot inherit from C++ vtables directly. The engine needs a <strong>native <code>Game</code> instance</strong> that forwards lifecycle events to <strong>managed function pointers</strong> registered at startup.</p>
+<p>Afire's native engine drives games through the <code>Game</code> base class: virtual methods <code>OnAttach</code>, <code>OnUpdate</code>, <code>OnRender</code>, etc. C# scripts cannot inherit from C++ vtables directly. The engine needs a <strong>native <code>Game</code> instance</strong> that forwards lifecycle events to <strong>managed function pointers</strong> registered at startup.</p>
 <h3 id="class-roles-2">Class roles</h3>
 <table class="table">
 <thead>
@@ -591,28 +591,28 @@ item is ICheckedListBoxItem i ? i.IsChecked : false;
 <tr>
 <td><strong><code>ManagedGameBridge</code></strong></td>
 <td>Adapter</td>
-<td><code>SparkManagedGameCallbacks callbacks</code> struct</td>
+<td><code>AfireManagedGameCallbacks callbacks</code> struct</td>
 <td>Implements <code>Game</code>; each override forwards to the matching C callback</td>
 </tr>
 <tr>
 <td><strong>C# script / host</strong></td>
 <td>Adaptee</td>
-<td>Registers callbacks via <code>SparkHostApi</code></td>
+<td>Registers callbacks via <code>AfireHostApi</code></td>
 <td>Managed code never subclasses C++ <code>Game</code></td>
 </tr>
 </tbody>
 </table>
 <pre><code class="language-cpp">class ManagedGameBridge final : public Game {
 public:
-    void SetCallbacks(SparkManagedGameCallbacks callbacks);
+    void SetCallbacks(AfireManagedGameCallbacks callbacks);
     void OnAttach(IEngineContext&amp; context) override;
     void OnUpdate(const FrameTiming&amp; timing, IEngineContext&amp; context) override;
     void OnRender(IRenderFrame&amp; frame, IEngineContext&amp; context) override;
 private:
-    SparkManagedGameCallbacks callbacks{};
+    AfireManagedGameCallbacks callbacks{};
 };
 </code></pre>
-<p><strong>Note on naming:</strong> Spark source files sometimes say "bridge" in filenames (<code>ManagedGameBridge</code>). That reflects the <strong>cross-language boundary</strong>, not necessarily the GoF Bridge pattern. Here the fix is <strong>retrofit compatibility</strong> (managed API → native <code>Game</code>), which is classic <strong>Adapter</strong>. See the Bridge chapter for intentional abstraction/implementation separation (<code>IUiBackend</code>).</p>
+<p><strong>Note on naming:</strong> Afire source files sometimes say "bridge" in filenames (<code>ManagedGameBridge</code>). That reflects the <strong>cross-language boundary</strong>, not necessarily the GoF Bridge pattern. Here the fix is <strong>retrofit compatibility</strong> (managed API → native <code>Game</code>), which is classic <strong>Adapter</strong>. See the Bridge chapter for intentional abstraction/implementation separation (<code>IUiBackend</code>).</p>
 <hr>
 <h2 id="example-4-lightmapper-ilightmapper">Example 4: LightMapper — ILightMapper</h2>
 <p>Generated mapping code adapts DTO property layouts to domain entity shapes:</p>
@@ -789,7 +789,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-spark-managedgamebridge">Example 3: Spark — ManagedGameBridge</a>
+                          <a href="#example-3-afire-managedgamebridge">Example 3: Afire — ManagedGameBridge</a>
                         </li>
                         
                         <li class="toc-h3">

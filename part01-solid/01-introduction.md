@@ -73,7 +73,7 @@ This book uses seven projects that share a common architectural style:
 |---------|------------------------|---------------------------|
 | MDWeb | SRP pipeline steps, OCP post-processors, DIP throughout | `IGenerationStep`, `IHtmlPostProcessor`, `IMarkdownRenderer` |
 | RainDB | SRP compile vs execute, ISP layered table interfaces | `ISqlCompiler`, `IQueryExecutor`, `ITableSource`, `IColumnarTableSource` |
-| Spark | ISP UI controls, LSP physics shapes, DIP engine facade | `IShape2D`, `IEditorPanel`, `IEngineContext`, `IComponentSnapshotHandler` |
+| Afire | ISP UI controls, LSP physics shapes, DIP engine facade | `IShape2D`, `IEditorPanel`, `IEngineContext`, `IComponentSnapshotHandler` |
 | LightMediator | SRP per-handler, LSP notification publishers | `IMediator`, `IRequestHandler<T,R>`, `INotificationPublisher` |
 | LightMapper | DIP generated mapper registrations | `ILightMapper<TSource,TDestination>` |
 | ImgKit | OCP strategy families, ISP separate factories | `IImageFilterStrategyFactory`, `IImageEnhancementStrategyFactory` |
@@ -95,7 +95,7 @@ All seven follow a similar **onion**:
 └─────────────────────────────────────┘
 ```
 
-MDWeb's `MDWeb.Core` and RainDB's `RainDB.Abstractions` sit at the center. Spark achieves the same layering in C++ via header directories (`include/spark/engine/` vs `src/spark/`). The principle is identical: **high-level code never includes low-level headers unless through a narrow interface**.
+MDWeb's `MDWeb.Core` and RainDB's `RainDB.Abstractions` sit at the center. Afire achieves the same layering in C++ via header directories (`include/afire/engine/` vs `src/afire/`). The principle is identical: **high-level code never includes low-level headers unless through a narrow interface**.
 
 ## What "Practical" Means in This Book
 
@@ -122,13 +122,13 @@ After all five principles, Chapter 7 surveys how SOLID appears across all seven 
 
 ### Suggested reading pace
 
-Read each chapter with the corresponding project open in your editor. For Chapter 2 (SRP), open `MDWeb/src/MDWeb.Application/Pipeline/` and read one step file per section. For Chapter 4 (LSP), run Spark's physics tests in `spark/tests/physics/ShapeNarrowPhaseTest.cpp` after reading the shape interface. Active reading — tracing call paths — beats passive skimming.
+Read each chapter with the corresponding project open in your editor. For Chapter 2 (SRP), open `MDWeb/src/MDWeb.Application/Pipeline/` and read one step file per section. For Chapter 4 (LSP), run Afire's physics tests in `afire/tests/physics/ShapeNarrowPhaseTest.cpp` after reading the shape interface. Active reading — tracing call paths — beats passive skimming.
 
 ## A Note on C# and C++
 
-C# examples lean on interfaces, `IServiceCollection`, and `async`/`await`. C++ examples (Spark) use pure virtual interfaces, `UniquePtr`, and explicit registries. The principles are language-agnostic; the idioms differ.
+C# examples lean on interfaces, `IServiceCollection`, and `async`/`await`. C++ examples (Afire) use pure virtual interfaces, `UniquePtr`, and explicit registries. The principles are language-agnostic; the idioms differ.
 
-| Concept | C# idiom | C++ idiom (Spark) |
+| Concept | C# idiom | C++ idiom (Afire) |
 |---------|----------|-------------------|
 | Abstraction | `interface IMarkdownRenderer` | `class IShape2D { virtual … = 0; }` |
 | Composition root | `DependencyInjection.cs`, `Program.cs` | Engine bootstrap, static `Register()` |

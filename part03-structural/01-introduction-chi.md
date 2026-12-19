@@ -48,17 +48,17 @@ GoF（四人组）结构型模式一共七个。下表按意图和核心想法�
 
 ## 本书项目中的覆盖情况
 
-本书的七个项目（MDWeb、SkyUI、Spark、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：
+本书的七个项目（MDWeb、SkyUI、Afire、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：
 
 | 模式 | 在语料中的强度 | 主要例子 |
 |---------|-------------------|------------------|
-| **适配器** | 很充分 | SkyUI 的 `ICheckedListItemAdapter`，MDWeb 的 `MarkdigMarkdownRenderer`，Spark 的 `ManagedGameBridge` |
-| **桥接** | 很充分 | Spark 的 `IUiBackend`，加上 `SparkUiBackend` / `DearImguiUiBackend` |
+| **适配器** | 很充分 | SkyUI 的 `ICheckedListItemAdapter`，MDWeb 的 `MarkdigMarkdownRenderer`，Afire 的 `ManagedGameBridge` |
+| **桥接** | 很充分 | Afire 的 `IUiBackend`，加上 `AfireUiBackend` / `DearImguiUiBackend` |
 | **组合** | 很充分 | MDWeb 的 `ContentNode` 树，SkyUI 的 `FilterGroupNode`、`CompositeSkyValidator` |
 | **装饰器** | 弱——改用了策略和流水线步骤 | MDWeb 的 `IHtmlPostProcessor`，LightMediator 的中间件 |
-| **外观** | 很充分 | MDWeb 的 `SiteGenerator`，Spark 的 `IEngineContext`，RainDB 的 `RainDbEngine` |
+| **外观** | 很充分 | MDWeb 的 `SiteGenerator`，Afire 的 `IEngineContext`，RainDB 的 `RainDbEngine` |
 | **享元** | 有讨论——用的是池化和单例调色板，不是严格的享元 | SkyUI 的 `SkyDarkColorPalette.Instance`，RainDB 的 `IBufferPool` |
-| **代理** | 有讨论——依赖注入、闸门和 `Lazy<T>` 取代了经典包装类 | ImgKit 的 `IPillowNetProcessingGate`，Spark 的 `TryGet*` 访问器 |
+| **代理** | 有讨论——依赖注入、闸门和 `Lazy<T>` 取代了经典包装类 | ImgKit 的 `IPillowNetProcessingGate`，Afire 的 `TryGet*` 访问器 |
 
 ### 贯穿各章的主题
 
@@ -73,7 +73,7 @@ GoF（四人组）结构型模式一共七个。下表按意图和核心想法�
 有些模式会跨过分类的线：
 
 - **组合 + 访问者（Visitor）**——SkyUI 的筛选树用组合表达结构，用访问者（`IFilterNodeVisitor<T>`）做 SQL 导出这类操作。组合在第 3 部分；访问者在第 4 部分。
-- **桥接 + 抽象工厂（Abstract Factory）**——Spark 的后端暴露 `IUiControlsFactory`；每个后端配上一套匹配的控件族。桥接握住这层关系；工厂负责造出产品。
+- **桥接 + 抽象工厂（Abstract Factory）**——Afire 的后端暴露 `IUiControlsFactory`；每个后端配上一套匹配的控件族。桥接握住这层关系；工厂负责造出产品。
 - **外观与中介者（Mediator）**——`SiteGenerator` 为命令行简化对子系统的访问（外观）。`LightMediator.Mediator` 在处理器之间转发消息（中介者，第 4 部分）。
 
 拿不准时问一句：*这个模式主要是在处理对象的形状和组装（结构型），还是在处理通信和算法（行为型）？*

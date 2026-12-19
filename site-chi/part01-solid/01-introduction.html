@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -473,7 +473,7 @@
 <td><code>ISqlCompiler</code>、<code>IQueryExecutor</code>、<code>ITableSource</code>、<code>IColumnarTableSource</code></td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>UI 控件上的 ISP、物理形状上的 LSP、引擎门面上的 DIP</td>
 <td><code>IShape2D</code>、<code>IEditorPanel</code>、<code>IEngineContext</code>、<code>IComponentSnapshotHandler</code></td>
 </tr>
@@ -511,7 +511,7 @@
 │  基础设施 / 引擎内部                │  ← Markdig、PillowNet、Vulkan……
 └─────────────────────────────────────┘
 </code></pre>
-<p>MDWeb 的 <code>MDWeb.Core</code> 和 RainDB 的 <code>RainDB.Abstractions</code> 坐在中心。Spark 用头文件目录在 C++ 里做出同样的分层（<code>include/spark/engine/</code> 相对于 <code>src/spark/</code>）。原则是同一条：<strong>高层代码除非经过一条窄接口，否则不去包含低层头文件</strong>。</p>
+<p>MDWeb 的 <code>MDWeb.Core</code> 和 RainDB 的 <code>RainDB.Abstractions</code> 坐在中心。Afire 用头文件目录在 C++ 里做出同样的分层（<code>include/afire/engine/</code> 相对于 <code>src/afire/</code>）。原则是同一条：<strong>高层代码除非经过一条窄接口，否则不去包含低层头文件</strong>。</p>
 <h2 id="section-2">这本书里“能用”是什么意思</h2>
 <p>我们不用课本里的 <code>Animal</code> / <code>Dog</code> 继承树。每个例子都：</p>
 <ul>
@@ -532,15 +532,15 @@
 </ol>
 <p>五条原则都过完之后，第 7 章看 SOLID 在七个项目里分别落在哪里，并列出常踩的坑（上帝类、漏风的抽象、拆得过碎）。</p>
 <h3 id="section-4">建议的阅读速度</h3>
-<p>读一章时，把对应项目在编辑器里打开。第 2 章（SRP）打开 <code>MDWeb/src/MDWeb.Application/Pipeline/</code>，一节对一个步骤文件。第 4 章（LSP）读完形状接口后，去跑 Spark 的物理测试 <code>spark/tests/physics/ShapeNarrowPhaseTest.cpp</code>。顺着调用路径走一遍，比眼睛扫过去有用。</p>
+<p>读一章时，把对应项目在编辑器里打开。第 2 章（SRP）打开 <code>MDWeb/src/MDWeb.Application/Pipeline/</code>，一节对一个步骤文件。第 4 章（LSP）读完形状接口后，去跑 Afire 的物理测试 <code>afire/tests/physics/ShapeNarrowPhaseTest.cpp</code>。顺着调用路径走一遍，比眼睛扫过去有用。</p>
 <h2 id="c-c">关于 C# 和 C++</h2>
-<p>C# 的例子靠接口、<code>IServiceCollection</code>，以及 <code>async</code> / <code>await</code>。C++ 的例子（Spark）用纯虚接口、<code>UniquePtr</code> 和显式的注册表。原则不绑语言；说法和手法会变。</p>
+<p>C# 的例子靠接口、<code>IServiceCollection</code>，以及 <code>async</code> / <code>await</code>。C++ 的例子（Afire）用纯虚接口、<code>UniquePtr</code> 和显式的注册表。原则不绑语言；说法和手法会变。</p>
 <table class="table">
 <thead>
 <tr>
 <th>概念</th>
 <th>C# 里常见的写法</th>
-<th>C++ 里的写法（Spark）</th>
+<th>C++ 里的写法（Afire）</th>
 </tr>
 </thead>
 <tbody>

@@ -200,7 +200,7 @@ Choosing between them:
 
 ---
 
-## Example 3: Spark — IFsmState Lifecycle (Borderline Template Method)
+## Example 3: Afire — IFsmState Lifecycle (Borderline Template Method)
 
 `FsmStateMachine::Tick` and `SendEvent` define invariant call order:
 

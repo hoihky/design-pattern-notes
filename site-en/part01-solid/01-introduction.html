@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -473,7 +473,7 @@
 <td><code>ISqlCompiler</code>, <code>IQueryExecutor</code>, <code>ITableSource</code>, <code>IColumnarTableSource</code></td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>ISP UI controls, LSP physics shapes, DIP engine facade</td>
 <td><code>IShape2D</code>, <code>IEditorPanel</code>, <code>IEngineContext</code>, <code>IComponentSnapshotHandler</code></td>
 </tr>
@@ -511,7 +511,7 @@
 │  Infrastructure / engine internals  │  ← Markdig, PillowNet, Vulkan, …
 └─────────────────────────────────────┘
 </code></pre>
-<p>MDWeb's <code>MDWeb.Core</code> and RainDB's <code>RainDB.Abstractions</code> sit at the center. Spark achieves the same layering in C++ via header directories (<code>include/spark/engine/</code> vs <code>src/spark/</code>). The principle is identical: <strong>high-level code never includes low-level headers unless through a narrow interface</strong>.</p>
+<p>MDWeb's <code>MDWeb.Core</code> and RainDB's <code>RainDB.Abstractions</code> sit at the center. Afire achieves the same layering in C++ via header directories (<code>include/afire/engine/</code> vs <code>src/afire/</code>). The principle is identical: <strong>high-level code never includes low-level headers unless through a narrow interface</strong>.</p>
 <h2 id="what-practical-means-in-this-book">What "Practical" Means in This Book</h2>
 <p>We avoid textbook <code>Animal</code> / <code>Dog</code> hierarchies. Every example:</p>
 <ul>
@@ -532,15 +532,15 @@
 </ol>
 <p>After all five principles, Chapter 7 surveys how SOLID appears across all seven projects and lists frequent pitfalls (god classes, leaky abstractions, over-segregation).</p>
 <h3 id="suggested-reading-pace">Suggested reading pace</h3>
-<p>Read each chapter with the corresponding project open in your editor. For Chapter 2 (SRP), open <code>MDWeb/src/MDWeb.Application/Pipeline/</code> and read one step file per section. For Chapter 4 (LSP), run Spark's physics tests in <code>spark/tests/physics/ShapeNarrowPhaseTest.cpp</code> after reading the shape interface. Active reading — tracing call paths — beats passive skimming.</p>
+<p>Read each chapter with the corresponding project open in your editor. For Chapter 2 (SRP), open <code>MDWeb/src/MDWeb.Application/Pipeline/</code> and read one step file per section. For Chapter 4 (LSP), run Afire's physics tests in <code>afire/tests/physics/ShapeNarrowPhaseTest.cpp</code> after reading the shape interface. Active reading — tracing call paths — beats passive skimming.</p>
 <h2 id="a-note-on-c-and-c">A Note on C# and C++</h2>
-<p>C# examples lean on interfaces, <code>IServiceCollection</code>, and <code>async</code>/<code>await</code>. C++ examples (Spark) use pure virtual interfaces, <code>UniquePtr</code>, and explicit registries. The principles are language-agnostic; the idioms differ.</p>
+<p>C# examples lean on interfaces, <code>IServiceCollection</code>, and <code>async</code>/<code>await</code>. C++ examples (Afire) use pure virtual interfaces, <code>UniquePtr</code>, and explicit registries. The principles are language-agnostic; the idioms differ.</p>
 <table class="table">
 <thead>
 <tr>
 <th>Concept</th>
 <th>C# idiom</th>
-<th>C++ idiom (Spark)</th>
+<th>C++ idiom (Afire)</th>
 </tr>
 </thead>
 <tbody>

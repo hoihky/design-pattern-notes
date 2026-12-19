@@ -259,11 +259,11 @@ Could iterate tree with Iterator and switch on types — loses compiler-enforced
 |---------|-------------|------------------|
 | Chain of Responsibility | MDWeb pipeline, LightMediator middleware | Decouple sender from handler chain |
 | Command | LightMediator + ImgKit commands | Encapsulate requests as objects |
-| Iterator | Spark `LinkedList::Iterator` | Traverse without exposing storage |
+| Iterator | Afire `LinkedList::Iterator` | Traverse without exposing storage |
 | Mediator | `LightMediator.Mediator` | Hub routing among colleagues |
-| Memento | Spark scene serialization | Opaque snapshots + caretaker |
+| Memento | Afire scene serialization | Opaque snapshots + caretaker |
 | Observer | Notifications, ECS signals, MVVM | One-to-many update propagation |
-| State | Spark `FsmStateMachine` | Polymorphic lifecycle modes |
+| State | Afire `FsmStateMachine` | Polymorphic lifecycle modes |
 | Strategy | ImgKit filters, MDWeb renderers | Interchangeable algorithms |
 | Template Method | `ImageProcessingHandlerBase` | Fixed skeleton, hook for variation |
 | Visitor | SkyUI `IFilterNodeVisitor` | Operations over stable composite |

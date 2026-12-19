@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -384,7 +384,7 @@
 <p>第二到第四部分一次只教一种模式，每种都配一个最小例子。教学上必须如此：你得先见过 <code>Strategy</code>，才认得出 ImgKit 里面的三族策略。真实子系统会把模式组合起来，因为<strong>真实的作用力是结伴而来的</strong>：</p>
 <ul>
 <li>MDWeb 既要接受许多可选的 CLI 标志，又要按顺序跑完九个阶段，还要把文件系统当成导航，并按发布模式更换 Markdown 引擎。</li>
-<li>Spark 既要整套更换 UI 后端，又要序列化异构的 ECS 组件，还要驱动 AI，同时避免 <code>switch</code> 爆炸。</li>
+<li>Afire 既要整套更换 UI 后端，又要序列化异构的 ECS 组件，还要驱动 AI，同时避免 <code>switch</code> 爆炸。</li>
 <li>SkyUI 既要编辑一棵嵌套的过滤树，又要导出 SQL，还要让 Avalonia 绑定保持有效。这是同一套稳定结构上的三族不同操作。</li>
 </ul>
 <p>第五部分把这些子系统从头走到尾。每一章都顺着一个<strong>用户看得见的功能</strong>，穿过每一层模式，并说明抽掉某一层之后会坏在哪里。</p>
@@ -429,7 +429,7 @@
 <td>一条 CLI 命令变成已校验的配置，再变成有序生成、文件夹形态的导航，以及可替换的渲染器</td>
 </tr>
 <tr>
-<td>Spark 引擎</td>
+<td>Afire 引擎</td>
 <td>游戏与编辑器运行时</td>
 <td>外观、桥接、抽象工厂、状态、备忘录、策略</td>
 <td>游戏代码只看见 <code>IEngineContext</code>；编辑器可更换 UI 后端；场景保存与加载不必靠一块巨型序列化器</td>
@@ -524,7 +524,7 @@
 <p>行为可以独立变化的每一根轴，都是策略或抽象工厂的候选：</p>
 <ul>
 <li><strong>发布模式</strong>（普通站点与微信文章）对应 MDWeb 里的 <code>IMarkdownRenderer</code> 与 <code>IHtmlPostProcessor</code> 策略。</li>
-<li><strong>UI 后端</strong>（Spark 原生与 Dear ImGui）对应 Spark 里的 <code>IUiBackend</code> 桥接，以及 <code>IUiControlsFactory</code> 抽象工厂。</li>
+<li><strong>UI 后端</strong>（Afire 原生与 Dear ImGui）对应 Afire 里的 <code>IUiBackend</code> 桥接，以及 <code>IUiControlsFactory</code> 抽象工厂。</li>
 <li><strong>滤镜名称</strong>（Blur 与 GaussianBlur）对应 ImgKit 里的 <code>IImageFilterStrategy</code> 与 <code>ImageFilterStrategyFactory</code>。</li>
 </ul>
 <p>如果两根轴一起变（控件类型<strong>以及</strong>渲染风格），就考虑抽象工厂，而不是单独一个策略。</p>
@@ -533,7 +533,7 @@
 <ul>
 <li>MDWeb：文件夹里有页面，也有子文件夹。</li>
 <li>SkyUI：AND/OR 分组里有条件，也有嵌套分组。</li>
-<li>Spark（以后）：场景图、UI 树。</li>
+<li>Afire（以后）：场景图、UI 树。</li>
 </ul>
 <p>树一旦稳定，<strong>访问者</strong>就能在不修改节点类的前提下增加操作，例如 SQL 导出、校验、JSON 导出。SkyUI 的 <code>IFilterNodeVisitor&lt;T&gt;</code> 就是这样做的。</p>
 <h3 id="section-9">4. 认出请求流</h3>

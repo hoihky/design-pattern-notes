@@ -45,7 +45,7 @@ flowchart TB
     PORTS --> API
 ```
 
-**Spark Studio**（Spark 引擎的 Avalonia 编辑器）把这套叠法摆了出来：`MainWindowViewModel` 绑到 XAML，通过 `IMediator` 调用用例，并依赖在组合根里注册好的服务——上面是 MVVM，底下是整洁架构，消息经 LightMediator 传递，风格接近 CQRS。
+**Spark Studio**（Afire 引擎的 Avalonia 编辑器）把这套叠法摆了出来：`MainWindowViewModel` 绑到 XAML，通过 `IMediator` 调用用例，并依赖在组合根里注册好的服务——上面是 MVVM，底下是整洁架构，消息经 LightMediator 传递，风格接近 CQRS。
 
 ## 第 6 部分和前面各部分的关系
 
@@ -72,7 +72,7 @@ flowchart TB
 2. [SkyUI 中的 MVVM](03-mvvm-skyui-chi.md) — 控件库里的筛选编辑器、表单、行模型
 3. [应用规模的 MVVM](04-mvvm-spark-studio-chi.md) — Spark Studio 的外壳、依赖注入、中介者集成
 4. [整洁架构基础](05-clean-architecture-chi.md) — 同心环、依赖规则、端口与适配器
-5. [整洁架构实践](06-clean-architecture-projects-chi.md) — MDWeb、ImgKit、RainDB、Spark
+5. [整洁架构实践](06-clean-architecture-projects-chi.md) — MDWeb、ImgKit、RainDB、Afire
 6. [命令查询职责分离（CQRS）基础](07-cqrs-fundamentals-chi.md) — 命令、查询、通知，以及读写分离
 7. [用 LightMediator 与 ImgKit 实践 CQRS](08-cqrs-practice-chi.md) — 端到端的处理器流程
 8. [RainDB 中的存储层 CQRS](09-cqrs-raindb-chi.md) — 没有中介者时的追加与执行

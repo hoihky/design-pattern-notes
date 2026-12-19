@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -416,13 +416,13 @@
 <tr>
 <td>一族相关产品</td>
 <td>抽象工厂</td>
-<td>Spark 的 UI 控件</td>
+<td>Afire 的 UI 控件</td>
 <td><code>IUiControlsFactory</code></td>
 </tr>
 <tr>
 <td>一种产品，多个创建者</td>
 <td>工厂方法</td>
-<td>Spark 的二维形状</td>
+<td>Afire 的二维形状</td>
 <td><code>ShapeFactory2D</code></td>
 </tr>
 <tr>
@@ -434,7 +434,7 @@
 <tr>
 <td>全局协调者（少用）</td>
 <td>单例</td>
-<td>Spark 的 UI 运行时</td>
+<td>Afire 的 UI 运行时</td>
 <td><code>UiSystem::Get()</code></td>
 </tr>
 <tr>
@@ -446,7 +446,7 @@
 <tr>
 <td>两根独立的变化轴</td>
 <td>桥接</td>
-<td>Spark 的 UI 后端</td>
+<td>Afire 的 UI 后端</td>
 <td><code>IUiBackend</code></td>
 </tr>
 <tr>
@@ -482,19 +482,19 @@
 <tr>
 <td>保存和还原快照</td>
 <td>备忘录</td>
-<td>Spark 的场景</td>
+<td>Afire 的场景</td>
 <td><code>SceneDocument</code></td>
 </tr>
 <tr>
 <td>把变化通知依赖方</td>
 <td>观察者</td>
-<td>SkyUI 绑定、Spark 信号</td>
+<td>SkyUI 绑定、Afire 信号</td>
 <td><code>INotifyPropertyChanged</code></td>
 </tr>
 <tr>
 <td>带转移的行为模式</td>
 <td>状态</td>
-<td>Spark 的 AI 状态机</td>
+<td>Afire 的 AI 状态机</td>
 <td><code>FsmStateMachine</code></td>
 </tr>
 <tr>
@@ -545,7 +545,7 @@ ImageProcessingHandlerBase.ProcessAsync → transform lambda 或 IImageFilterStr
 <p><strong>交接对象：</strong> 命令记录（输入），<code>ProcessedImageModel</code>（输出），<code>Func&lt;Image,Image&gt;</code> 或策略（变化点）。</p>
 <p><strong>LightMediator</strong> 提供中介者和中间件职责链的基础设施，这样 ImgKit 就可以专注于领域里的模板方法和策略。</p>
 <h3 id="section-6">配方 3：桥接，然后抽象工厂</h3>
-<p><strong>Spark 的 UI</strong>：</p>
+<p><strong>Afire 的 UI</strong>：</p>
 <pre><code>UiSystem.SetActiveBackend → IUiBackend → IUiControlsFactory → IUiButton*、ISlider*……
 </code></pre>
 <p><strong>作用力：</strong> 两根变化轴，后端技术，以及控件产品族。</p>
@@ -559,7 +559,7 @@ FilterEditorViewModel 接上 PropertyChanged（观察者）
 <p><strong>作用力：</strong> 树结构稳定，树上有多种操作，界面绑定是实时的。</p>
 <p><strong>规则：</strong> 有组合没有访问者，树遍历会被复制。有访问者没有组合，就会在不均匀的结构上做 <code>is</code> 检查。</p>
 <h3 id="section-8">配方 5：备忘录，然后策略注册表</h3>
-<p><strong>Spark 的场景序列化</strong>：</p>
+<p><strong>Afire 的场景序列化</strong>：</p>
 <pre><code>SceneSerializer.Capture → SceneDocument（备忘录）
 每个组件：ComponentSnapshotRegistry.Find(kind) → IComponentSnapshotHandler（策略）
 </code></pre>
@@ -670,7 +670,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <td>所有共享服务都用单例</td>
 <td>全局的隐藏状态，无法测试</td>
 <td>C# 里用依赖注入的单例生命周期</td>
-<td>Spark 只对 C++ 协调者使用单例</td>
+<td>Afire 只对 C++ 协调者使用单例</td>
 </tr>
 <tr>
 <td>上帝中介者（全部逻辑在一个处理器里）</td>
@@ -719,7 +719,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </li>
 <li><p><strong>初级开发者能从类型名看懂这个模式吗？</strong> <code>IGenerationStep</code>、<code>IFilterNodeVisitor</code>、<code>IImageFilterStrategy</code> 是自描述的。<code>IHelper</code>、<code>IManager</code> 不是。</p>
 </li>
-<li><p><strong>测试覆盖了扩展点吗？</strong> 新的 MDWeb 步骤：在依赖注入里注册，单独测试。新的 ImgKit 滤镜：注册策略，工厂按名称解析。新的 Spark 组件：注册快照处理器。</p>
+<li><p><strong>测试覆盖了扩展点吗？</strong> 新的 MDWeb 步骤：在依赖注入里注册，单独测试。新的 ImgKit 滤镜：注册策略，工厂按名称解析。新的 Afire 组件：注册快照处理器。</p>
 </li>
 <li><p><strong>状态在模式之间从哪里交接？</strong> <code>SiteContext</code>、<code>IExecutionContext</code>、<code>SceneDocument</code>、<code>FilterDocument</code>。如果这一点不清楚，边界就需要文档，或者需要重构。</p>
 </li>
@@ -739,9 +739,9 @@ IExecutionContext → 目录、缓冲池、溢出
 <tbody>
 <tr>
 <td>1</td>
-<td>Spark</td>
+<td>Afire</td>
 <td>种类最宽：UI 的桥接加工厂、备忘录加注册表、状态、物理策略、ECS 观察者</td>
-<td><code>include/spark/ui/runtime/UiSystem.hpp</code></td>
+<td><code>include/afire/ui/runtime/UiSystem.hpp</code></td>
 </tr>
 <tr>
 <td>2</td>
@@ -838,7 +838,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </tr>
 </tbody>
 </table>
-<p>ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Spark 的 AI 是状态：实体停在追击模式里，直到事件把它转移到攻击。</p>
+<p>ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire 的 AI 是状态：实体停在追击模式里，直到事件把它转移到攻击。</p>
 <h3 id="section-17">职责链与中介者中间件</h3>
 <p>两者都把处理器串起来。<strong>职责链（MDWeb 流水线）：</strong> 每一步总是按顺序运行；有共享的累加器。<strong>中间件（ImgKit）：</strong> 包住一个处理器；可以提前短路；委托是洋葱式的。批处理阶段选流水线式的职责链；请求包裹选中间件式的职责链。</p>
 <h3 id="section-18">组合与嵌套的数据传输对象列表</h3>
@@ -850,7 +850,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </li>
 <li><p><strong>一条 ImgKit 命令，从头到尾。</strong> 从 <code>ImagesController.Filter</code> 开始，穿过中间件，到 <code>ApplyFilterHandler</code>，再进 <code>ImageFilterStrategyFactory.GetStrategy</code>。时间：一小时。</p>
 </li>
-<li><p><strong>Spark 的 UI 桥接加工厂。</strong> 打开 <code>IUiControlsFactory.hpp</code>、<code>SparkUiControlsFactory</code>、<code>DearImguiControlsFactory</code>。找一个调用 <code>CreateTreeView</code> 的编辑器面板。</p>
+<li><p><strong>Afire 的 UI 桥接加工厂。</strong> 打开 <code>IUiControlsFactory.hpp</code>、<code>AfireUiControlsFactory</code>、<code>DearImguiControlsFactory</code>。找一个调用 <code>CreateTreeView</code> 的编辑器面板。</p>
 </li>
 <li><p><strong>SkyUI 的过滤树。</strong> 在演示里建一棵树，在 <code>BasicFilterSqlExporter.Visitor.VisitGroup</code> 里下断点，看双分派。</p>
 </li>
@@ -890,7 +890,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <li><strong>结构</strong>需要新的操作，就用访问者加组合。</li>
 <li><strong>请求</strong>需要路由和横切，就用命令加中介者加中间件。</li>
 <li><strong>阶段</strong>各自独立地变化，就把编译和执行拆开，把读取、变换、写出拆开（RainDB，以及 MDWeb 的职责链）。</li>
-<li><strong>仪式</strong>必须挣回它的成本。RainDB 的分发、LightMapper 的代码生成、Spark 的单例协调者，每一项都有一条写得出来的作用力。</li>
+<li><strong>仪式</strong>必须挣回它的成本。RainDB 的分发、LightMapper 的代码生成、Afire 的单例协调者，每一项都有一条写得出来的作用力。</li>
 </ol>
 <p>把这本书当作回到真实代码的地图。遇到设计问题时：</p>
 <ol>

@@ -26,7 +26,7 @@ Every chapter draws examples from these repositories
 | Project | Language | Role in This Book |
 |---------|----------|-------------------|
 | **[MDWeb](https://github.com/hoihky/MDWeb)** | C# | Static site generator — pipeline, Composite, Builder, Strategy |
-| **[Spark](https://github.com/hoihky/spark)** | C++ | Game engine — Abstract Factory, State, Facade, Memento |
+| **[Afire](https://github.com/hoihky/AfireGame)** | C++ | Game engine — Abstract Factory, State, Facade, Memento |
 | **[SkyUI](https://github.com/hoihky/skyui)** | C# | Avalonia UI toolkit — Visitor, Composite, Adapter |
 | **[RainDB](https://github.com/hoihky/RainDB)** | C# | Columnar query engine — SRP compile/execute, Prototype |
 | **[ImgKit](https://github.com/hoihky/imgkit)** | C# | Image processing API — Command, Strategy, Template Method |
@@ -41,7 +41,7 @@ Every chapter draws examples from these repositories
 | **Part 2 — Creational Patterns** | 6 | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
 | **Part 3 — Structural Patterns** | 8 | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
 | **Part 4 — Behavioral Patterns** | 11 | Chain, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor |
-| **Part 5 — Combining Patterns** | 7 | MDWeb pipeline, Spark layering, ImgKit stack, SkyUI filter editor, RainDB engine, cross-library integration |
+| **Part 5 — Combining Patterns** | 7 | MDWeb pipeline, Afire layering, ImgKit stack, SkyUI filter editor, RainDB engine, cross-library integration |
 | **Part 6 — Application Architecture** | 10 | MVVM, Clean Architecture, CQRS, and how they combine in real projects |
 
 ```mermaid
@@ -103,7 +103,7 @@ flowchart TB
 
 1. [Introduction to Pattern Composition](part05-combining/01-introduction.md)
 2. [MDWeb — Pipeline Architecture](part05-combining/02-mdweb-pipeline.md)
-3. [Spark — Game Engine Layering](part05-combining/03-spark-engine.md)
+3. [Afire — Game Engine Layering](part05-combining/03-afire-engine.md)
 4. [ImgKit — Full-Stack CQRS](part05-combining/04-imgkit-stack.md)
 5. [SkyUI — Filter Editor (Composite + Visitor)](part05-combining/05-skyui-filter-editor.md)
 6. [RainDB — Query Engine Composition](part05-combining/06-raindb-engine.md)

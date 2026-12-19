@@ -76,7 +76,7 @@ These repositories appear repeatedly because they exercise multiple patterns wit
 
 2. **MDWeb** — Chain (site generation pipeline), Strategy (markdown renderers, template engines, exporters). Every build step is an `IGenerationStep` mutating shared `SiteContext`; renderer choice is injected strategy.
 
-3. **Spark** — State (`FsmStateMachine`), Strategy (collider bake, component snapshot handlers), Memento (`SceneSerializer` / `SceneDocument`), Observer (ECS `EmitSignal` / `OnSignal`). Gameplay and tooling share the same behavioral vocabulary.
+3. **Afire** — State (`FsmStateMachine`), Strategy (collider bake, component snapshot handlers), Memento (`SceneSerializer` / `SceneDocument`), Observer (ECS `EmitSignal` / `OnSignal`). Gameplay and tooling share the same behavioral vocabulary.
 
 4. **ImgKit** — Command, Strategy, Template Method, Chain (middleware). End-to-end from multipart upload to PillowNet transform, with cross-cutting concerns in the base handler.
 

@@ -37,7 +37,7 @@ flowchart LR
 |----------|----------------|----------|
 | **Facade** | Simple API; delegates to subsystem | `SiteGenerator`, `RainDbEngine`, `IEngineContext` |
 | **Subsystem classes** | Do real work | Pipeline steps, compilers, executors, engine internals |
-| **Client** | Uses facade only | MDWeb CLI, RainDB samples, Spark game `OnAttach` |
+| **Client** | Uses facade only | MDWeb CLI, RainDB samples, Afire game `OnAttach` |
 
 A facade **must delegate**. If it reimplements parsing, compilation, or rendering logic, it becomes a **God object** and violates Single Responsibility.
 
@@ -101,7 +101,7 @@ The **pipeline** is subsystem internals. The **facade** is the product API. Test
 
 ---
 
-## Example 2: Spark — IEngineContext
+## Example 2: Afire — IEngineContext
 
 ### The problem
 
@@ -139,7 +139,7 @@ public:
 
 `TryGet*` methods expose optional subsystems without throwing — facade simplifies **capability discovery**, not just hiding names.
 
-### Other Spark facades
+### Other Afire facades
 
 | Facade | Subsystem hidden |
 |--------|------------------|

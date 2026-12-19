@@ -25,9 +25,9 @@ switch (_state) {
 
 ---
 
-## 四人组参与者 → Spark 的 FsmStateMachine
+## 四人组参与者 → Afire 的 FsmStateMachine
 
-| GoF 角色 | Spark 类 | 持有的状态 |
+| GoF 角色 | Afire 类 | 持有的状态 |
 |----------|----------|------------|
 | **上下文（Context）** | `FsmStateMachine` | 当前状态 id、`initial`、`booted`，以及状态数组和转移数组 |
 | **状态** | `IFsmState` | 通常没有（只负责行为）；可以读取 `AiBlackboard` |
@@ -47,7 +47,7 @@ stateDiagram-v2
 
 ---
 
-## 示例 1：Spark — FiniteStateMachine
+## 示例 1：Afire — FiniteStateMachine
 
 ### IFsmState（状态接口）
 
@@ -147,7 +147,7 @@ sequenceDiagram
     FSM->>S1: OnTick(timing, board)
 ```
 
-### Spark 中的用法
+### Afire 中的用法
 
 - **AI 智能体** — 巡逻 → 追击 → 攻击 → 逃离
 - **SpriteAnimationFsmComponent** — 由玩法事件驱动的动画状态
@@ -174,7 +174,7 @@ sequenceDiagram
 
 ## 名叫 “State” 却不是四人组状态模式的枚举
 
-Spark 的资源加载枚举、UI 的指针捕获状态——它们是**标志或阶段**，背后没有多态的状态对象。一个方法里两个分支，并不需要状态模式。下面这些情况才适合用状态：
+Afire 的资源加载枚举、UI 的指针捕获状态——它们是**标志或阶段**，背后没有多态的状态对象。一个方法里两个分支，并不需要状态模式。下面这些情况才适合用状态：
 
 - 多种行为，并且带进入/退出/tick 的生命周期
 - 转移表或规则在变长
@@ -211,7 +211,7 @@ Spark 的资源加载枚举、UI 的指针捕获状态——它们是**标志或
 - **行为树 / GOAP** — AI 更丰富，工具更重。
 - **状态图（层次状态）** — 状态之间还共享子状态时，用嵌套的有限状态机。
 
-Spark 的有限状态机故意做得很小——一张表加上多态状态——适合教学，也够动画和中等复杂度的 AI 用。
+Afire 的有限状态机故意做得很小——一张表加上多态状态——适合教学，也够动画和中等复杂度的 AI 用。
 
 ---
 

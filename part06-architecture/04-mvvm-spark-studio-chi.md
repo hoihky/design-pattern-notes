@@ -5,7 +5,7 @@ order: 4
 
 # 应用规模的模型-视图-视图模型（MVVM）—— Spark Studio
 
-**Spark Studio** 是 Spark 游戏引擎的 Avalonia 桌面编辑器。**模型-视图-视图模型（MVVM）** 在这里超出了演示页：界面标记归视图，屏幕状态和用户动作归视图模型，于是外壳可以单独测。它有独立的 **ViewModels 项目**、依赖注入、异步加载层级，并用 **LightMediator** 把用例派发出去。
+**Spark Studio** 是 Afire 游戏引擎的 Avalonia 桌面编辑器。**模型-视图-视图模型（MVVM）** 在这里超出了演示页：界面标记归视图，屏幕状态和用户动作归视图模型，于是外壳可以单独测。它有独立的 **ViewModels 项目**、依赖注入、异步加载层级，并用 **LightMediator** 把用例派发出去。
 
 ## 放到应用规模上会遇到什么
 

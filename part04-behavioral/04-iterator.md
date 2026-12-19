@@ -22,7 +22,7 @@ This is fundamentally a **behavioral** pattern: it assigns responsibility for "h
 
 ## GoF Participants → Real Classes
 
-| GoF role | Spark `LinkedList` | C# `foreach` / LINQ | MDWeb navigation |
+| GoF role | Afire `LinkedList` | C# `foreach` / LINQ | MDWeb navigation |
 |----------|-------------------|----------------------|------------------|
 | **Iterator** | `LinkedList<T>::Iterator` | `IEnumerator<T>` | (implicit recursion in `NavigationBuilder`) |
 | **ConcreteIterator** | Holds `LinkedListNode<T>* current` | Enumerator over collection | — |
@@ -31,9 +31,9 @@ This is fundamentally a **behavioral** pattern: it assigns responsibility for "h
 
 ---
 
-## Example 1: Spark — LinkedList::Iterator (Classic External Iterator)
+## Example 1: Afire — LinkedList::Iterator (Classic External Iterator)
 
-Spark's standard library includes a doubly linked list used where `std::list` might appear, with explicit iterators for C++ range-for compatibility.
+Afire's standard library includes a doubly linked list used where `std::list` might appear, with explicit iterators for C++ range-for compatibility.
 
 ### Aggregate state
 
@@ -105,7 +105,7 @@ Parallel `ConstIterator` and `Begin() const` allow read-only traversal without m
 
 ---
 
-## Example 2: Spark — Utf8String::ConstIterator (Traversal Logic as Iterator)
+## Example 2: Afire — Utf8String::ConstIterator (Traversal Logic as Iterator)
 
 UTF-8 strings are **not** one codepoint per byte. Naive `for (i = 0; i < length; i++)` breaks on multibyte sequences.
 
@@ -173,12 +173,12 @@ RainDB execution engines iterate `IColumnarBatch` rows without exposing column b
 
 ## External vs Internal Iterator
 
-| External (Spark C++) | Internal (C# foreach) |
+| External (Afire C++) | Internal (C# foreach) |
 |---------------------|------------------------|
 | Client drives `++` | Enumerator drives `MoveNext` |
 | Multiple traversal strategies possible | Single protocol per `GetEnumerator` |
 | Explicit end sentinel | `MoveNext` returns false |
-| Spark `LinkedList::Iterator` | MDWeb `foreach (var page in ...)` |
+| Afire `LinkedList::Iterator` | MDWeb `foreach (var page in ...)` |
 
 GoF catalog emphasizes external iterators; modern C# favors internal. Both satisfy "traverse without exposing representation."
 
@@ -192,7 +192,7 @@ Both walk structures; responsibilities differ:
 |----------|---------|
 | **Question:** "What is the next element?" | **Question:** "What operation applies to each element type?" |
 | One traversal mechanism | Many operations (`VisitGroup`, `VisitCondition`) |
-| Spark list walk | SkyUI filter tree → SQL |
+| Afire list walk | SkyUI filter tree → SQL |
 | Client supplies loop body | Visitor supplies per-type methods |
 
 SkyUI filter editor uses **Visitor** for SQL export and could use Iterator for "list all conditions" — complementary.

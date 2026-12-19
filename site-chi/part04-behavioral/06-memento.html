@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -389,12 +389,12 @@
 </ul>
 <p>看管者可以把备忘录堆成栈来做撤销；只有原发者这个类才解释快照里的字节或记录。</p>
 <hr>
-<h2 id="gof-spark">四人组（GoF）参与者 → Spark 的场景序列化</h2>
+<h2 id="gof-afire">四人组（GoF）参与者 → Afire 的场景序列化</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF 角色</th>
-<th>Spark 的类</th>
+<th>Afire 的类</th>
 <th>持有的状态</th>
 <th>谁调用谁</th>
 </tr>
@@ -440,7 +440,7 @@
     subgraph CaretakerBox["看管者"]
         SER[SceneSerializer]
         DES[SceneDeserializer]
-        FILE[(.spark 场景文件)]
+        FILE[(.afirescene 场景文件)]
     end
 
     GW --&gt; GO
@@ -451,8 +451,8 @@
     DES --&gt;|Apply| GW
 </pre>
 <hr>
-<h2 id="spark">示例 1：Spark —— 场景序列化</h2>
-<p>Spark 的编辑器和运行时从文本<strong>场景文档</strong>加载场景，模拟时用的是 ECS 实体。序列化就是引擎尺度上的备忘录：活着的世界是原发者；文档是备忘录；序列化器和反序列化器是看管者。</p>
+<h2 id="afire">示例 1：Afire —— 场景序列化</h2>
+<p>Afire 的编辑器和运行时从文本<strong>场景文档</strong>加载场景，模拟时用的是 ECS 实体。序列化就是引擎尺度上的备忘录：活着的世界是原发者；文档是备忘录；序列化器和反序列化器是看管者。</p>
 <h3 id="sceneserializer">SceneSerializer（看管者——捕获一侧）</h3>
 <p>公开 API：</p>
 <pre><code class="language-cpp">class SceneSerializer {
@@ -526,7 +526,7 @@ public:
         Reg-&gt;&gt;H: TryCapture(owner, ctx, record)
         H-&gt;&gt;Doc: 追加 ComponentRecord
     end
-    Ed-&gt;&gt;Ser: WriteToFile(doc, "level.spark")
+    Ed-&gt;&gt;Ser: WriteToFile(doc, "level.afirescene")
     Ser-&gt;&gt;FS: 文本行：H/E/C 记录
 </pre>
 <h2 id="section-3">时序走读：把场景载入游玩模式</h2>
@@ -566,7 +566,7 @@ public:
 <td>客户在原发者上调用 <code>Clone()</code></td>
 </tr>
 <tr>
-<td>Spark 的 <code>.spark</code> 场景文件</td>
+<td>Afire 的 <code>.afirescene</code> 场景文件</td>
 <td>RainDB 在键上做 <code>DeepClone</code></td>
 </tr>
 <tr>
@@ -578,7 +578,7 @@ public:
 <p>场景保存是<strong>恢复进</strong>一个世界（这个世界可能是空的）；原型是<strong>另造一个</strong>对象，并带上复制过来的状态。</p>
 <hr>
 <h2 id="section-5">遗留的碰撞体快照</h2>
-<p>Spark 的物理碰撞体暴露 <code>FromLegacySnapshot</code> / <code>ToLegacySnapshot</code>——这是 API 版本之间的<strong>迁移备忘录</strong>。做法相同：一块不透明的数据，由原发者知道怎么解释；工具去转换旧文件，而不必把还在跑的玩法代码路径一起升级。</p>
+<p>Afire 的物理碰撞体暴露 <code>FromLegacySnapshot</code> / <code>ToLegacySnapshot</code>——这是 API 版本之间的<strong>迁移备忘录</strong>。做法相同：一块不透明的数据，由原发者知道怎么解释；工具去转换旧文件，而不必把还在跑的玩法代码路径一起升级。</p>
 <hr>
 <h2 id="section-6">撤销 / 重做（编辑器以后的功能）</h2>
 <p>交互式撤销会使用<strong>同一份</strong> <code>SceneDocument</code> 备忘录：</p>
@@ -665,11 +665,11 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#gof-spark">四人组（GoF）参与者 → Spark 的场景序列化</a>
+                          <a href="#gof-afire">四人组（GoF）参与者 → Afire 的场景序列化</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark">示例 1：Spark —— 场景序列化</a>
+                          <a href="#1afire">示例 1：Afire —— 场景序列化</a>
                         </li>
                         
                         <li class="toc-h3">

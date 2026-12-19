@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -591,7 +591,7 @@ var model = await ProcessAsync(
 </table>
 <p><strong>替代方案：</strong> 处理者里一个 <code>switch</code>（两种滤镜时够用）；用插件程序集动态加载策略（更重）。</p>
 <hr>
-<h2 id="spark">示例 3：Spark — 碰撞体烘焙策略</h2>
+<h2 id="afire">示例 3：Afire — 碰撞体烘焙策略</h2>
 <p>物理宽相位重建会遍历 ECS 对象，把碰撞体形状<strong>烘焙</strong>进加速结构。每种碰撞体组件的烘焙逻辑不同。</p>
 <h3 id="section-9">策略接口</h3>
 <pre><code class="language-cpp">class IColliderBakeStrategy2D {
@@ -639,7 +639,7 @@ private:
 <h3 id="section-11">测试</h3>
 <p><code>ColliderBakePipelineTest</code> 注册 <code>NeverContributesStrategy2D</code>——用来确认管道可以扩展，同时不会烘焙不该出现的形状。</p>
 <hr>
-<h2 id="spark-1">示例 4：Spark — 组件快照处理者（无状态策略）</h2>
+<h2 id="afire-1">示例 4：Afire — 组件快照处理者（无状态策略）</h2>
 <p><code>IComponentSnapshotHandler</code>（第 6 章）在源码里被标成<strong>无状态的策略对象</strong>：</p>
 <ul>
 <li>每种 <code>ComponentKind</code> 一个处理者</li>
@@ -804,7 +804,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3spark">示例 3：Spark — 碰撞体烘焙策略</a>
+                          <a href="#3afire">示例 3：Afire — 碰撞体烘焙策略</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -824,7 +824,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#4spark">示例 4：Spark — 组件快照处理者（无状态策略）</a>
+                          <a href="#4afire">示例 4：Afire — 组件快照处理者（无状态策略）</a>
                         </li>
                         
                         <li class="toc-h2">

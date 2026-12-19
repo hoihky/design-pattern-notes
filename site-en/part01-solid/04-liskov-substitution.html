@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -396,8 +396,8 @@
 <h2 id="smell-the-squarerectangle-problem">Smell: The Square/Rectangle Problem</h2>
 <p>Classic teaching example: <code>Square</code> inherits <code>Rectangle</code> and overrides <code>setWidth</code> to also set height. Code that expects independent width/height breaks when given a <code>Square</code>.</p>
 <p>Real codebases rarely use geometry — but the same failure mode appears with "special" implementations that don't fully support the base interface. The .NET framework's <code>ReadOnlyCollection&lt;T&gt;</code> wrapping <code>IList&lt;T&gt;</code> and throwing on <code>Add</code> is the canonical C# example.</p>
-<h2 id="example-1-spark-physics-shapes">Example 1: Spark — Physics Shapes</h2>
-<p>Spark's 2D collision system accepts <code>IShape2D&amp;</code> everywhere — narrow phase, broad phase, raycasts, contact generation. Every concrete shape must implement the full contract.</p>
+<h2 id="example-1-afire-physics-shapes">Example 1: Afire — Physics Shapes</h2>
+<p>Afire's 2D collision system accepts <code>IShape2D&amp;</code> everywhere — narrow phase, broad phase, raycasts, contact generation. Every concrete shape must implement the full contract.</p>
 <h3 id="ishape2d-collision-geometry-contract"><code>IShape2D</code> — collision geometry contract</h3>
 <p><strong>What it does:</strong> Defines the complete set of geometric queries a 2D physics shape must answer: bounding AABB, overlap tests against other shapes/AABBs/circles, raycasts, and contact manifold computation.</p>
 <p><strong>Why it exists:</strong> Collision detection code (<code>NarrowPhase2D</code>, <code>Collider2D</code>, tilemap baking) should not know whether it is testing a circle or a convex polygon. Polymorphism replaces type switches.</p>
@@ -435,7 +435,7 @@ public:
 </li>
 </ul>
 <p><strong>LSP test:</strong> pass any <code>IShape2D</code> to <code>Overlaps</code>, <code>Raycast</code>, and <code>ComputeContact</code>; behavior is shape-appropriate but never violates the interface's implicit guarantees (e.g., raycast returns false with <code>outDistance</code> unchanged when no hit).</p>
-<p><strong>What would break without this?</strong> A <code>MeshShape2D</code> that throws on <code>ComputeContact</code> would crash the physics step when broad phase pairs it with a circle. Callers would need <code>dynamic_cast</code> guards — polymorphism defeated. Tests in <code>spark/tests/physics/ShapeNarrowPhaseTest.cpp</code> assume all shapes are fully substitutable.</p>
+<p><strong>What would break without this?</strong> A <code>MeshShape2D</code> that throws on <code>ComputeContact</code> would crash the physics step when broad phase pairs it with a circle. Callers would need <code>dynamic_cast</code> guards — polymorphism defeated. Tests in <code>afire/tests/physics/ShapeNarrowPhaseTest.cpp</code> assume all shapes are fully substitutable.</p>
 <h2 id="example-2-raindb-query-result-hierarchy">Example 2: RainDB — Query Result Hierarchy</h2>
 <p>Query results form a small hierarchy rooted at <code>IQueryResult</code>. Callers that only need row counts work with any subtype; callers that need columnar batches opt into the richer interface.</p>
 <h3 id="interface-layering">Interface layering</h3>
@@ -567,7 +567,7 @@ public interface IColumnarQueryResult : IQueryResult
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-physics-shapes">Example 1: Spark — Physics Shapes</a>
+                          <a href="#example-1-afire-physics-shapes">Example 1: Afire — Physics Shapes</a>
                         </li>
                         
                         <li class="toc-h3">

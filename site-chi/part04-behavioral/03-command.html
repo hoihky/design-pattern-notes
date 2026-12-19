@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -732,7 +732,7 @@ public sealed partial class ApplyFilterCommand : IRequest&lt;ProcessedImageResul
 <li>节点上的 <code>INotifyPropertyChanged</code>（观察者——第 7 章）刷新已经绑定的 UI。</li>
 </ol>
 <h3 id="section-13">撤销</h3>
-<p>这些例子都没有实现撤销栈。命令<strong>使撤销成为可能</strong>：每次 Execute 时，把 <code>(command, inverseCommand)</code> 或备忘录（Memento）快照压上栈。Spark 的场景编辑器可以在滤镜编辑器的命令改树时，压入 <code>SceneDocument</code> 备忘录（第 6 章）。</p>
+<p>这些例子都没有实现撤销栈。命令<strong>使撤销成为可能</strong>：每次 Execute 时，把 <code>(command, inverseCommand)</code> 或备忘录（Memento）快照压上栈。Afire 的场景编辑器可以在滤镜编辑器的命令改树时，压入 <code>SceneDocument</code> 备忘录（第 6 章）。</p>
 <hr>
 <h2 id="section-14">命令与事件 / 通知</h2>
 <table class="table">

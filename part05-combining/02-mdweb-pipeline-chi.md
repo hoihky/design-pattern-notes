@@ -344,4 +344,4 @@ MDWeb.Cli           → 组合根（Host + 依赖注入注册）
 
 ## 下一章
 
-[Spark 游戏引擎分层 →](03-spark-engine-chi.md)
+[Afire 游戏引擎分层 →](03-afire-engine-chi.md)

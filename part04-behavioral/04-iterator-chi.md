@@ -22,7 +22,7 @@ order: 4
 
 ## 四人组（GoF）参与者 → 真实的类
 
-| GoF 角色 | Spark 的 `LinkedList` | C# 的 `foreach` / LINQ | MDWeb 导航 |
+| GoF 角色 | Afire 的 `LinkedList` | C# 的 `foreach` / LINQ | MDWeb 导航 |
 |----------|-------------------|----------------------|------------------|
 | **迭代器** | `LinkedList<T>::Iterator` | `IEnumerator<T>` | （`NavigationBuilder` 里的隐式递归） |
 | **具体迭代器（ConcreteIterator）** | 持有 `LinkedListNode<T>* current` | 集合上的枚举器 | — |
@@ -31,9 +31,9 @@ order: 4
 
 ---
 
-## 示例 1：Spark —— LinkedList::Iterator（经典外部迭代器）
+## 示例 1：Afire —— LinkedList::Iterator（经典外部迭代器）
 
-Spark 的标准库包含一份双向链表，用在可能出现 `std::list` 的地方，并带有显式迭代器，以便兼容 C++ 的 range-for。
+Afire 的标准库包含一份双向链表，用在可能出现 `std::list` 的地方，并带有显式迭代器，以便兼容 C++ 的 range-for。
 
 ### 聚合的状态
 
@@ -105,7 +105,7 @@ sequenceDiagram
 
 ---
 
-## 示例 2：Spark —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）
+## 示例 2：Afire —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）
 
 UTF-8 字符串**不是**一个字节对应一个码点。朴素的 `for (i = 0; i < length; i++)` 会在多字节序列上出错。
 
@@ -173,12 +173,12 @@ RainDB 的执行引擎迭代 `IColumnarBatch` 的行，而不暴露列缓冲区�
 
 ## 外部迭代器与内部迭代器
 
-| 外部（Spark 的 C++） | 内部（C# 的 foreach） |
+| 外部（Afire 的 C++） | 内部（C# 的 foreach） |
 |---------------------|------------------------|
 | 客户驱动 `++` | 枚举器驱动 `MoveNext` |
 | 可以有多种遍历策略 | 每个 `GetEnumerator` 只有一套协议 |
 | 显式的结束哨兵 | `MoveNext` 返回 false |
-| Spark 的 `LinkedList::Iterator` | MDWeb 的 `foreach (var page in ...)` |
+| Afire 的 `LinkedList::Iterator` | MDWeb 的 `foreach (var page in ...)` |
 
 四人组的目录强调外部迭代器；现代 C# 偏向内部迭代器。两者都满足「遍历，而不把表示暴露出去」。
 
@@ -192,7 +192,7 @@ RainDB 的执行引擎迭代 `IColumnarBatch` 的行，而不暴露列缓冲区�
 |----------|---------|
 | **问题：**「下一个元素是什么？」 | **问题：**「对每一种元素类型施加什么操作？」 |
 | 一种遍历机制 | 多种操作（`VisitGroup`、`VisitCondition`） |
-| Spark 的链表行走 | SkyUI 的滤镜树导出 SQL |
+| Afire 的链表行走 | SkyUI 的滤镜树导出 SQL |
 | 客户提供循环体 | 访问者提供按类型划分的方法 |
 
 SkyUI 的滤镜编辑器用**访问者**做 SQL 导出，也可以用迭代器做「列出全部条件」——二者互补。

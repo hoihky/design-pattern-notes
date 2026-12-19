@@ -16,7 +16,7 @@ When object **A** changes, objects **B**, **C**, and **D** may need to react —
 Variations in this repo:
 
 1. **Mediator-mediated Observer** — LightMediator `INotification` + handlers (central dispatch).
-2. **Entity-local Observer** — Spark `GameObject::EmitSignal` / `OnSignal` among sibling components.
+2. **Entity-local Observer** — Afire `GameObject::EmitSignal` / `OnSignal` among sibling components.
 3. **Property Observer** — .NET `INotifyPropertyChanged` for MVVM data binding.
 4. **Polling "observer"** — demos that read model state each frame (weaker form, still dependency on model).
 
@@ -107,9 +107,9 @@ sequenceDiagram
 
 ---
 
-## Example 2: Spark — ECS Signals (Entity-Scoped Observer)
+## Example 2: Afire — ECS Signals (Entity-Scoped Observer)
 
-Spark components on the **same GameObject** communicate via signals without referencing each other by concrete type.
+Afire components on the **same GameObject** communicate via signals without referencing each other by concrete type.
 
 ### GameObject as subject
 
@@ -160,7 +160,7 @@ sequenceDiagram
 
 ### Comparison to LightMediator Observer
 
-| Spark signals | LightMediator notifications |
+| Afire signals | LightMediator notifications |
 |---------------|----------------------------|
 | Same entity, synchronous | Process-wide, async Task |
 | No DI registration | Handlers in DI |
@@ -169,7 +169,7 @@ sequenceDiagram
 
 ---
 
-## Example 3: Spark — HealthHud (View Mirrors Model)
+## Example 3: Afire — HealthHud (View Mirrors Model)
 
 Platformer demos include HUD that displays player health. Pattern documentation describes **Observer**: view reads or subscribes to model state and updates display when health changes.
 

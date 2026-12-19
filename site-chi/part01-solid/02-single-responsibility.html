@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -570,8 +570,8 @@ public interface IQueryExecutor
 </li>
 </ul>
 <p><strong>没有这一层会坏掉什么？</strong> 改 SQL 的 <code>GROUP BY</code> 语法，就得去改连接执行的代码。给向量化扫描做基准测试时，测试里就得拼 SQL 字符串，而不能直接造计划。编译和执行分开之后，测试可以把手工拼好的 <code>IPhysicalPlan</code> 喂给执行器。</p>
-<h2 id="spark">例子 3：Spark——编辑器面板</h2>
-<p>Spark 的编辑器把界面分成<strong>面板</strong>，每一块都实现 <code>IEditorPanel</code>。编辑器外壳（<code>EditorApplication</code>）负责停靠、布局和输入路由；面板负责各自领域的界面。</p>
+<h2 id="afire">例子 3：Afire——编辑器面板</h2>
+<p>Afire 的编辑器把界面分成<strong>面板</strong>，每一块都实现 <code>IEditorPanel</code>。编辑器外壳（<code>EditorApplication</code>）负责停靠、布局和输入路由；面板负责各自领域的界面。</p>
 <h3 id="ieditorpanel"><code>IEditorPanel</code>——停靠区域的契约</h3>
 <p><strong>它做什么：</strong> 定义一块编辑器区域的生命周期和身份（Hierarchy、Inspector、Project Browser 等）。面板暴露一个根 <code>IUiElement</code>，响应挂上、卸下、逐帧回调，也可以释放自己的控件子树。</p>
 <p><strong>它为什么存在：</strong> 没有这个接口，<code>EditorApplication</code> 就会把层级树、属性网格和资源浏览器的逻辑全嵌进一个类——这就是上帝管线的 C++ 版本。</p>
@@ -721,7 +721,7 @@ RainDB.Abstractions/        ← 两边共同依赖的接口
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3spark">例子 3：Spark——编辑器面板</a>
+                          <a href="#3afire">例子 3：Afire——编辑器面板</a>
                         </li>
                         
                         <li class="toc-h3">

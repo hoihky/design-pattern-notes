@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -379,7 +379,7 @@
           </header>
           <div class="doc-body"><h1 id="abstract-factory">Abstract Factory</h1>
 <p><strong>Intent:</strong> Provide an interface for creating <strong>families</strong> of related or dependent objects without specifying their concrete classes.</p>
-<p>Abstract Factory solves the <strong>consistency problem</strong> across related products. A UI panel, its buttons, and its list view must share layout assumptions, styling hooks, and input behavior. Creating each control through an independent factory method would allow accidental mixing — Spark buttons inside ImGui panel wrappers — that breaks rendering and hit-testing.</p>
+<p>Abstract Factory solves the <strong>consistency problem</strong> across related products. A UI panel, its buttons, and its list view must share layout assumptions, styling hooks, and input behavior. Creating each control through an independent factory method would allow accidental mixing — Afire buttons inside ImGui panel wrappers — that breaks rendering and hit-testing.</p>
 <p>The key distinction from Factory Method: <strong>multiple product types</strong> that must stay consistent within a family.</p>
 <h2 id="structure">Structure</h2>
 <pre class="mermaid">classDiagram
@@ -422,7 +422,7 @@
 </tr>
 <tr>
 <td><strong>ConcreteProduct</strong></td>
-<td>Family-specific implementation (<code>SparkButton</code>, <code>ImGuiButton</code>)</td>
+<td>Family-specific implementation (<code>AfireButton</code>, <code>ImGuiButton</code>)</td>
 </tr>
 <tr>
 <td><strong>Client</strong></td>
@@ -431,10 +431,10 @@
 </tbody>
 </table>
 <hr>
-<h2 id="example-1-spark-iuicontrolsfactory-canonical">Example 1: Spark — IUiControlsFactory (Canonical)</h2>
+<h2 id="example-1-afire-iuicontrolsfactory-canonical">Example 1: Afire — IUiControlsFactory (Canonical)</h2>
 <h3 id="the-problem">The Problem</h3>
-<p>Spark ships two retained UI stacks: <strong>Spark native</strong> (themed HUD, editor chrome) and <strong>Dear ImGui retained</strong> (docking tools, rapid internal panels). Editor panels build trees of buttons, sliders, panels, lists, tree views, and dock workspaces. Each control type has a Spark implementation and an ImGui-wrapped implementation.</p>
-<p>If <code>HierarchyPanel</code> called <code>new SparkButton(...)</code> directly, switching to ImGui would require rewriting every panel. If buttons and panels were created from unrelated factories, a developer could mix backends — Spark layout metrics with ImGui input routing — producing subtle bugs.</p>
+<p>Afire ships two retained UI stacks: <strong>Afire native</strong> (themed HUD, editor chrome) and <strong>Dear ImGui retained</strong> (docking tools, rapid internal panels). Editor panels build trees of buttons, sliders, panels, lists, tree views, and dock workspaces. Each control type has a Afire implementation and an ImGui-wrapped implementation.</p>
+<p>If <code>HierarchyPanel</code> called <code>new AfireButton(...)</code> directly, switching to ImGui would require rewriting every panel. If buttons and panels were created from unrelated factories, a developer could mix backends — Afire layout metrics with ImGui input routing — producing subtle bugs.</p>
 <h3 id="classes-and-responsibilities">Classes and Responsibilities</h3>
 <table class="table">
 <thead>
@@ -451,9 +451,9 @@
 <td>One <code>Create*</code> method per control type; pure virtual</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiControlsFactory</code></strong></td>
+<td><strong><code>AfireUiControlsFactory</code></strong></td>
 <td>ConcreteFactory</td>
-<td>Returns <code>SparkButton</code>, <code>SparkPanel</code>, <code>SparkList</code>, …</td>
+<td>Returns <code>AfireButton</code>, <code>AfirePanel</code>, <code>AfireList</code>, …</td>
 </tr>
 <tr>
 <td><strong><code>DearImguiControlsFactory</code></strong></td>
@@ -466,7 +466,7 @@
 <td>Control interfaces in <code>IUiControls.hpp</code></td>
 </tr>
 <tr>
-<td><strong><code>SparkButton</code>, <code>ImGuiButton</code>, …</strong></td>
+<td><strong><code>AfireButton</code>, <code>ImGuiButton</code>, …</strong></td>
 <td>ConcreteProduct</td>
 <td>Backend-specific implementations</td>
 </tr>
@@ -476,7 +476,7 @@
 <td>Exposes <code>GetControlsFactory()</code> for the active stack</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></strong></td>
+<td><strong><code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></strong></td>
 <td>ConcreteFactory owner</td>
 <td>Holds the matching factory instance</td>
 </tr>
@@ -506,7 +506,7 @@
 <h3 id="object-creation-flow">Object Creation Flow</h3>
 <ol>
 <li>Engine startup registers backends on <code>UiSystem::Get()</code></li>
-<li><code>SetActiveBackend(UiBackendKind::SparkNative)</code> sets <code>activeBackend</code> to <code>SparkUiBackend</code></li>
+<li><code>SetActiveBackend(UiBackendKind::AfireNative)</code> sets <code>activeBackend</code> to <code>AfireUiBackend</code></li>
 <li><code>HierarchyPanel</code> obtains factory:
 <code>UiSystem::Get().GetActiveBackendPtr()-&gt;GetControlsFactory()</code></li>
 <li>Panel builds UI:
@@ -516,13 +516,13 @@ auto tree = factory.CreateTreeView({ .rootLabel = "Scene" });
 panel-&gt;AddChild(tree.get());
 </code></pre>
 </li>
-<li><code>SparkUiControlsFactory::CreateTreeView</code> returns <code>UniquePtr&lt;ITreeView&gt;</code> owning <code>SparkTreeView</code></li>
+<li><code>AfireUiControlsFactory::CreateTreeView</code> returns <code>UniquePtr&lt;ITreeView&gt;</code> owning <code>AfireTreeView</code></li>
 <li>User switches backend via <code>UiToolkitSettings</code> → <code>SetActiveBackend(DearImGui)</code></li>
 <li>Same panel code runs; step 3 now returns <code>DearImguiControlsFactory</code>; step 5 creates ImGui wrappers instead</li>
 </ol>
 <pre><code class="language-cpp">/**
  * Abstract Factory: creates families of UI controls for a single backend
- * (Spark native or Dear ImGui).
+ * (Afire native or Dear ImGui).
  */
 class IUiControlsFactory {
 public:
@@ -547,7 +547,7 @@ public:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark</th>
+<th>Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -557,7 +557,7 @@ public:
 </tr>
 <tr>
 <td>ConcreteFactory</td>
-<td><code>SparkUiControlsFactory</code>, <code>DearImguiControlsFactory</code></td>
+<td><code>AfireUiControlsFactory</code>, <code>DearImguiControlsFactory</code></td>
 </tr>
 <tr>
 <td>AbstractProduct</td>
@@ -565,7 +565,7 @@ public:
 </tr>
 <tr>
 <td>ConcreteProduct</td>
-<td><code>SparkButton</code>, ImGui-wrapped controls</td>
+<td><code>AfireButton</code>, ImGui-wrapped controls</td>
 </tr>
 <tr>
 <td>Client</td>
@@ -583,15 +583,15 @@ public:
 <ul>
 <li>One factory method per control type spread across unrelated classes — use Abstract Factory when products are <strong>used together</strong></li>
 <li>Passing backend-specific types into <code>*Desc</code> structs — descriptors must stay backend-neutral</li>
-<li>Creating some controls via factory and others via raw <code>ImGui::</code> — breaks family consistency (Spark docs allow raw ImGui for debug overlays <em>alongside</em> retained family, but not mixed within one retained tree)</li>
+<li>Creating some controls via factory and others via raw <code>ImGui::</code> — breaks family consistency (Afire docs allow raw ImGui for debug overlays <em>alongside</em> retained family, but not mixed within one retained tree)</li>
 </ul>
 <hr>
 <h2 id="why-not-factory-method-per-control">Why Not Factory Method Per Control?</h2>
 <p>You <em>could</em> have <code>IButtonFactory</code>, <code>IPanelFactory</code>, etc. Abstract Factory groups them because:</p>
 <ul>
-<li>Spark buttons assume Spark panels for layout metrics and child attachment</li>
+<li>Afire buttons assume Afire panels for layout metrics and child attachment</li>
 <li>ImGui buttons assume ImGui panel wrappers for scroll and dock behavior</li>
-<li>Mixing Spark buttons with ImGui panels breaks hit-testing and layout</li>
+<li>Mixing Afire buttons with ImGui panels breaks hit-testing and layout</li>
 <li>Backend switch must swap <strong>all</strong> control creators atomically — one <code>IUiControlsFactory</code> reference</li>
 </ul>
 <p>Factory Method answers "which button type?"; Abstract Factory answers "which <strong>consistent set</strong> of control types?"</p>
@@ -754,7 +754,7 @@ public:
 <td>Whole family via one factory reference</td>
 </tr>
 <tr>
-<td>Spark example</td>
+<td>Afire example</td>
 <td><code>ShapeFactory2D::CreateBox</code></td>
 <td><code>IUiControlsFactory::CreateButton</code> + <code>CreatePanel</code> + …</td>
 </tr>
@@ -772,11 +772,11 @@ public:
 </ul>
 <p>Do not confuse <code>MarkdownPipelineFactory</code> (two independent pipelines — Factory Method / Simple Factory) with <code>IUiControlsFactory</code> (coordinated control set).</p>
 <h2 id="testing">Testing</h2>
-<p>Inject or select <code>DearImguiControlsFactory</code> in headless tests; use <code>SparkUiControlsFactory</code> in editor builds. Same panel source code, different family:</p>
+<p>Inject or select <code>DearImguiControlsFactory</code> in headless tests; use <code>AfireUiControlsFactory</code> in editor builds. Same panel source code, different family:</p>
 <ol>
 <li>Test host calls <code>UiSystem::Get().SetActiveBackend(UiBackendKind::DearImGui)</code></li>
 <li>Panel builds tree through factory</li>
-<li>Assert on <code>IUiTreeView</code> behavior without GPU-native Spark chrome</li>
+<li>Assert on <code>IUiTreeView</code> behavior without GPU-native Afire chrome</li>
 </ol>
 <h2 id="when-you-see-this-in-the-wild-summary">When You See This in the Wild (Summary)</h2>
 <ul>
@@ -795,7 +795,7 @@ public:
 <tbody>
 <tr>
 <td>Leaking concrete products from factory</td>
-<td>Return <code>UniquePtr&lt;IUiButton&gt;</code>, not <code>SparkButton*</code></td>
+<td>Return <code>UniquePtr&lt;IUiButton&gt;</code>, not <code>AfireButton*</code></td>
 </tr>
 <tr>
 <td>Partial family swap</td>
@@ -807,7 +807,7 @@ public:
 </tr>
 <tr>
 <td>Fat factory interface violating ISP</td>
-<td>Group by real family boundaries (Spark's control set is genuinely co-used)</td>
+<td>Group by real family boundaries (Afire's control set is genuinely co-used)</td>
 </tr>
 </tbody>
 </table>
@@ -837,7 +837,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-iuicontrolsfactory-canonical">Example 1: Spark — IUiControlsFactory (Canonical)</a>
+                          <a href="#example-1-afire-iuicontrolsfactory-canonical">Example 1: Afire — IUiControlsFactory (Canonical)</a>
                         </li>
                         
                         <li class="toc-h3">

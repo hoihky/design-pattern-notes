@@ -164,9 +164,9 @@ public interface IQueryExecutor
 
 **What would break without this?** Changing SQL `GROUP BY` syntax would require editing join execution code. Benchmarking vectorized scans would require constructing SQL strings in tests instead of building plans directly. The compile/execute split lets tests feed hand-crafted `IPhysicalPlan` instances to the executor.
 
-## Example 3: Spark — Editor Panels
+## Example 3: Afire — Editor Panels
 
-Spark's editor divides the UI into **panels**, each implementing `IEditorPanel`. The editor shell (`EditorApplication`) handles docking, layout, and input routing; panels handle domain-specific UI.
+Afire's editor divides the UI into **panels**, each implementing `IEditorPanel`. The editor shell (`EditorApplication`) handles docking, layout, and input routing; panels handle domain-specific UI.
 
 ### `IEditorPanel` — dock region contract
 

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -420,9 +420,9 @@
 <li>对象只是一块缓存——作用域服务，或延迟的 DI 注册，往往就够了</li>
 </ul>
 <hr>
-<h2 id="spark-uisystemmeyers">示例 1：Spark — UiSystem（Meyers 单例）</h2>
+<h2 id="afire-uisystemmeyers">示例 1：Afire — UiSystem（Meyers 单例）</h2>
 <h3 id="section-3">问题</h3>
-<p>Spark 有两套保留模式的 UI 后端：原生 Spark 控件，以及 Dear ImGui 的包装。游戏代码、编辑器面板和演示程序都要把输入送进去、把绘制排进帧循环、还要拿到当前生效的控件工厂——但它们不能各自再造一个 UI 根。两份 <code>UiSystem</code> 意味着两套同时活动的后端、两套输入路由，以及互不一致的帧生命周期钩子。</p>
+<p>Afire 有两套保留模式的 UI 后端：原生 Afire 控件，以及 Dear ImGui 的包装。游戏代码、编辑器面板和演示程序都要把输入送进去、把绘制排进帧循环、还要拿到当前生效的控件工厂——但它们不能各自再造一个 UI 根。两份 <code>UiSystem</code> 意味着两套同时活动的后端、两套输入路由，以及互不一致的帧生命周期钩子。</p>
 <h3 id="section-4">类与职责</h3>
 <table class="table">
 <thead>
@@ -439,9 +439,9 @@
 <td>持有已注册的后端，记录当前后端，转发输入、绘制和引擎钩子</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiBackend</code></strong></td>
+<td><strong><code>AfireUiBackend</code></strong></td>
 <td>具体后端</td>
-<td>Spark 原生的输入、绘制，以及 <code>SparkUiControlsFactory</code></td>
+<td>Afire 原生的输入、绘制，以及 <code>AfireUiControlsFactory</code></td>
 </tr>
 <tr>
 <td><strong><code>DearImguiUiBackend</code></strong></td>
@@ -465,8 +465,8 @@
 <ol>
 <li>第一次调用 <code>UiSystem::Get()</code> 可以发生在任意线程上，只要 C++11 的静态初始化规则已经生效</li>
 <li>函数局部的 <code>static UiSystem instance{}</code> 只做一次零初始化（Meyers 单例）</li>
-<li>引擎启动（<code>Engine.cpp</code>）调用 <code>RegisterSparkNativeBackend()</code> 和 <code>RegisterDearImguiBackend()</code></li>
-<li><code>RegisterSparkNativeBackend()</code> 分配 <code>SparkUiBackend</code>，若当前还没有活动后端，就把它设为活动</li>
+<li>引擎启动（<code>Engine.cpp</code>）调用 <code>RegisterAfireNativeBackend()</code> 和 <code>RegisterDearImguiBackend()</code></li>
+<li><code>RegisterAfireNativeBackend()</code> 分配 <code>AfireUiBackend</code>，若当前还没有活动后端，就把它设为活动</li>
 <li><code>SetActiveBackend(UiBackendKind::DearImGui)</code> 把 <code>activeBackend</code> 换成 ImGui 后端</li>
 <li>面板代码调用 <code>Get().GetActiveBackendPtr()-&gt;GetControlsFactory()</code>——始终是同一份 <code>UiSystem</code>，后端则可能不同</li>
 </ol>
@@ -483,7 +483,7 @@ public:
     // ProcessInput, Paint, OnEnginePreRender, ...
 private:
     UiSystem() = default;
-    UniquePtr&lt;SparkUiBackend&gt; sparkNativeBackend;
+    UniquePtr&lt;AfireUiBackend&gt; afireNativeBackend;
     UniquePtr&lt;DearImguiUiBackend&gt; dearImguiBackend;
     IUiBackend* activeBackend = nullptr;
 };
@@ -493,7 +493,7 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark 中的类</th>
+<th>Afire 中的类</th>
 </tr>
 </thead>
 <tbody>
@@ -503,7 +503,7 @@ private:
 </tr>
 <tr>
 <td>（相关）策略（Strategy）</td>
-<td><code>IUiBackend</code> / <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+<td><code>IUiBackend</code> / <code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></td>
 </tr>
 </tbody>
 </table>
@@ -515,7 +515,7 @@ private:
 <li>把测试用的可变状态塞进单例，又没有复位钩子——测试里切换后端时，优先用 <code>SetActiveBackend</code>，不要整份单例换掉</li>
 </ul>
 <hr>
-<h2 id="spark-renderlayerregistry">示例 2：Spark — RenderLayerRegistry</h2>
+<h2 id="afire-renderlayerregistry">示例 2：Afire — RenderLayerRegistry</h2>
 <h3 id="section-9">问题</h3>
 <p>可绘制对象必须按全局图层顺序排序（<code>Background</code>、<code>Default</code>、<code>UI</code>，以及脚本注册的自定义图层）。如果每个 <code>SpriteRenderer</code> 自己留一张图层名表，图层 ID 在场景图、序列化和脚本互操作之间就没法一致比较。</p>
 <h3 id="section-10">类与职责</h3>
@@ -557,7 +557,7 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark 中的类</th>
+<th>Afire 中的类</th>
 </tr>
 </thead>
 <tbody>
@@ -912,7 +912,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark-uisystemmeyers">示例 1：Spark — UiSystem（Meyers 单例）</a>
+                          <a href="#1afire-uisystemmeyers">示例 1：Afire — UiSystem（Meyers 单例）</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -940,7 +940,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark-renderlayerregistry">示例 2：Spark — RenderLayerRegistry</a>
+                          <a href="#2afire-renderlayerregistry">示例 2：Afire — RenderLayerRegistry</a>
                         </li>
                         
                         <li class="toc-h3">

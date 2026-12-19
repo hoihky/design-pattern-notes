@@ -331,7 +331,7 @@ internal sealed class FilterEditorRelayCommand : ICommand
 
 ### Undo
 
-None of these examples implement undo stacks. Command **enables** undo: push `(command, inverseCommand)` or memento snapshots onto a stack on each Execute. Spark scene editor could push `SceneDocument` mementos (chapter 6) when filter editor commands mutate the tree.
+None of these examples implement undo stacks. Command **enables** undo: push `(command, inverseCommand)` or memento snapshots onto a stack on each Execute. Afire scene editor could push `SceneDocument` mementos (chapter 6) when filter editor commands mutate the tree.
 
 ---
 

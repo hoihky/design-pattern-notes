@@ -248,7 +248,7 @@ public abstract class ImageOperationRequestBuilderBase : IImageOperationRequestB
 | 一个复杂产品 | 多个相关产品 |
 | 步骤是同一对象的可选部件 | 每个 `Create*` 是一个完成的控件 |
 | 校验发生在 `Build()` | 每个工厂方法交出的产品各自有效 |
-| MDWeb 的 `SiteBuilder` | Spark 的 `IUiControlsFactory` |
+| MDWeb 的 `SiteBuilder` | Afire 的 `IUiControlsFactory` |
 
 ## 在真实项目里会看到（小结）
 

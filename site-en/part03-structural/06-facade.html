@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -422,7 +422,7 @@
 <tr>
 <td><strong>Client</strong></td>
 <td>Uses facade only</td>
-<td>MDWeb CLI, RainDB samples, Spark game <code>OnAttach</code></td>
+<td>MDWeb CLI, RainDB samples, Afire game <code>OnAttach</code></td>
 </tr>
 </tbody>
 </table>
@@ -511,7 +511,7 @@
 <h3 id="facade-vs-pipeline">Facade vs pipeline</h3>
 <p>The <strong>pipeline</strong> is subsystem internals. The <strong>facade</strong> is the product API. Tests can mock <code>ISiteGenerator</code>; integration tests hit the real facade to exercise the full subsystem.</p>
 <hr>
-<h2 id="example-2-spark-ienginecontext">Example 2: Spark — IEngineContext</h2>
+<h2 id="example-2-afire-ienginecontext">Example 2: Afire — IEngineContext</h2>
 <h3 id="the-problem-1">The problem</h3>
 <p>Games and demos need window dimensions, input, scene access, audio, and optional ImGui — without including half of <code>Engine.hpp</code> or linking every subsystem header.</p>
 <h3 id="class-roles-1">Class roles</h3>
@@ -571,7 +571,7 @@ public:
 <li>Game never allocates <code>SoundEngine</code> directly; uses <code>TryGetSoundEngine()</code> if audio needed.</li>
 </ol>
 <p><code>TryGet*</code> methods expose optional subsystems without throwing — facade simplifies <strong>capability discovery</strong>, not just hiding names.</p>
-<h3 id="other-spark-facades">Other Spark facades</h3>
+<h3 id="other-afire-facades">Other Afire facades</h3>
 <table class="table">
 <thead>
 <tr>
@@ -796,7 +796,7 @@ public static void MapTo&lt;TSource, TDestination&gt;(TSource source, TDestinati
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-ienginecontext">Example 2: Spark — IEngineContext</a>
+                          <a href="#example-2-afire-ienginecontext">Example 2: Afire — IEngineContext</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -812,7 +812,7 @@ public static void MapTo&lt;TSource, TDestination&gt;(TSource source, TDestinati
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#other-spark-facades">Other Spark facades</a>
+                          <a href="#other-afire-facades">Other Afire facades</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -398,7 +398,7 @@
         ABSTR[IUiBackend interface]
     end
     subgraph implementor [Implementor hierarchy]
-        IMPL1[SparkUiBackend]
+        IMPL1[AfireUiBackend]
         IMPL2[DearImguiUiBackend]
     end
     CLIENT --&gt; ABSTR
@@ -433,17 +433,17 @@
 <tr>
 <td><strong>Example here</strong></td>
 <td><code>MarkdigMarkdownRenderer</code></td>
-<td><code>IUiBackend</code> + <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+<td><code>IUiBackend</code> + <code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>ManagedGameBridge</code> in Spark is an <strong>Adapter</strong> (managed callbacks → native <code>Game</code>), despite the word "bridge" in its name.</p>
-<h2 id="uml-roles-spark-ui">UML Roles → Spark UI</h2>
+<p><code>ManagedGameBridge</code> in Afire is an <strong>Adapter</strong> (managed callbacks → native <code>Game</code>), despite the word "bridge" in its name.</p>
+<h2 id="uml-roles-afire-ui">UML Roles → Afire UI</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF role</th>
-<th>Spark type</th>
+<th>Afire type</th>
 <th>Responsibility</th>
 </tr>
 </thead>
@@ -460,8 +460,8 @@
 </tr>
 <tr>
 <td><strong>ConcreteImplementor A</strong></td>
-<td><code>SparkUiBackend</code></td>
-<td>Retained-mode native control tree + <code>SparkUiControlsFactory</code></td>
+<td><code>AfireUiBackend</code></td>
+<td>Retained-mode native control tree + <code>AfireUiControlsFactory</code></td>
 </tr>
 <tr>
 <td><strong>ConcreteImplementor B</strong></td>
@@ -476,11 +476,11 @@
 </tbody>
 </table>
 <hr>
-<h2 id="example-1-spark-iuibackend-excellent">Example 1: Spark — IUiBackend (Excellent)</h2>
+<h2 id="example-1-afire-iuibackend-excellent">Example 1: Afire — IUiBackend (Excellent)</h2>
 <h3 id="why-bridge-fits">Why Bridge fits</h3>
-<p>Spark ships two UI stacks:</p>
+<p>Afire ships two UI stacks:</p>
 <ul>
-<li><strong>Spark native</strong> — retained widget tree, <code>SparkUiControlsFactory</code>, <code>UiInputRouter</code>.</li>
+<li><strong>Afire native</strong> — retained widget tree, <code>AfireUiControlsFactory</code>, <code>UiInputRouter</code>.</li>
 <li><strong>Dear ImGui</strong> — immediate-mode panels, <code>DearImguiControlsFactory</code>, bound to <code>IImGuiLayer</code>.</li>
 </ul>
 <p>Editor demos and tools should compile against <strong>one</strong> set of panel APIs regardless of which stack is active. That is intentional dual hierarchy design — Bridge, not a one-off wrapper.</p>
@@ -502,10 +502,10 @@
 <td>Stable seam between UI policy and backend mechanics. Header comment says "Strategy" — both patterns share delegation; <strong>parallel hierarchies</strong> make Bridge the clearer label.</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiBackend</code></strong></td>
+<td><strong><code>AfireUiBackend</code></strong></td>
 <td>ConcreteImplementor</td>
-<td><code>SparkUiControlsFactory controlsFactory</code>, <code>UiInputRouter inputRouter</code></td>
-<td>Native retained UI: routes input through <code>UiInputRouter</code>, paints via Spark's widget tree.</td>
+<td><code>AfireUiControlsFactory controlsFactory</code>, <code>UiInputRouter inputRouter</code></td>
+<td>Native retained UI: routes input through <code>UiInputRouter</code>, paints via Afire's widget tree.</td>
 </tr>
 <tr>
 <td><strong><code>DearImguiUiBackend</code></strong></td>
@@ -538,10 +538,10 @@ public:
     virtual bool WantsCaptureKeyboard() const noexcept = 0;
 };
 </code></pre>
-<p><code>SparkUiBackend</code> returns <code>UiBackendKind::SparkNative</code>; <code>DearImguiUiBackend</code> returns <code>UiBackendKind::DearImGui</code>. Kind queries let diagnostics and settings UI show which stack is active without <code>dynamic_cast</code>.</p>
+<p><code>AfireUiBackend</code> returns <code>UiBackendKind::AfireNative</code>; <code>DearImguiUiBackend</code> returns <code>UiBackendKind::DearImGui</code>. Kind queries let diagnostics and settings UI show which stack is active without <code>dynamic_cast</code>.</p>
 <h3 id="step-by-step-one-frame-with-bridge">Step-by-step: one frame with Bridge</h3>
 <ol>
-<li>Engine calls <code>UiSystem::Get().GetActiveBackend()</code> — returns <code>SparkUiBackend</code> or <code>DearImguiUiBackend</code>.</li>
+<li>Engine calls <code>UiSystem::Get().GetActiveBackend()</code> — returns <code>AfireUiBackend</code> or <code>DearImguiUiBackend</code>.</li>
 <li><strong>Input phase:</strong> engine passes <code>GameWorld</code>, <code>IInput</code>, framebuffer dimensions to <code>ProcessInput</code>.
 <ul>
 <li>Native backend: <code>UiInputRouter</code> hit-tests retained widgets.</li>
@@ -559,7 +559,7 @@ public:
 </ol>
 <p>Switching backends at runtime (<code>SetActiveBackend(UiBackendKind::DearImGui)</code>) changes implementation <strong>without recompiling</strong> panel sources, as long as they use the shared factory interface.</p>
 <hr>
-<h2 id="example-2-spark-rendering-imgui-integration">Example 2: Spark — Rendering / ImGui Integration</h2>
+<h2 id="example-2-afire-rendering-imgui-integration">Example 2: Afire — Rendering / ImGui Integration</h2>
 <p>A second Bridge appears at the GPU boundary: <code>IImGuiVulkanBackend</code> (and <code>ImGuiVulkanLayer</code>) keep the Vulkan renderer's core headers free of ImGui types while still recording ImGui draw data each frame.</p>
 <table class="table">
 <thead>
@@ -586,7 +586,7 @@ public:
 <p><strong>Bridge benefit:</strong> the rendering engine and ImGui version/integration can ship on different cadences. Upgrading ImGui should not require rewriting scene graph rendering.</p>
 <hr>
 <h2 id="example-3-skyui-listvirtualgriddatasource-lightweight-bridge">Example 3: SkyUI — ListVirtualGridDataSource (Lightweight Bridge)</h2>
-<p><code>ListVirtualGridDataSource</code> adapts <code>IList</code> to <code>IVirtualGridDataSource</code>. It is simpler than Spark's full dual hierarchy — one adapter class, no deep implementor tree — but the <strong>decoupling intent</strong> matches Bridge:</p>
+<p><code>ListVirtualGridDataSource</code> adapts <code>IList</code> to <code>IVirtualGridDataSource</code>. It is simpler than Afire's full dual hierarchy — one adapter class, no deep implementor tree — but the <strong>decoupling intent</strong> matches Bridge:</p>
 <ul>
 <li><strong>Abstraction side:</strong> virtual grid expects row count + random row access + structure change events.</li>
 <li><strong>Implementor side:</strong> arbitrary in-memory lists, including <code>ObservableCollection</code>.</li>
@@ -594,7 +594,7 @@ public:
 <p>Grid controls depend on <code>IVirtualGridDataSource</code>; view-models keep using <code>IList</code>. The bridge class is the only place that knows both protocols.</p>
 <hr>
 <h2 id="bridge-and-strategy-when-labels-collide">Bridge and Strategy — When Labels Collide</h2>
-<p>Spark's <code>IUiBackend</code> header says "Strategy." Both patterns use <strong>composition and delegation</strong>:</p>
+<p>Afire's <code>IUiBackend</code> header says "Strategy." Both patterns use <strong>composition and delegation</strong>:</p>
 <table class="table">
 <thead>
 <tr>
@@ -660,11 +660,11 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#uml-roles-spark-ui">UML Roles → Spark UI</a>
+                          <a href="#uml-roles-afire-ui">UML Roles → Afire UI</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-iuibackend-excellent">Example 1: Spark — IUiBackend (Excellent)</a>
+                          <a href="#example-1-afire-iuibackend-excellent">Example 1: Afire — IUiBackend (Excellent)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -684,7 +684,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-rendering-imgui-integration">Example 2: Spark — Rendering / ImGui Integration</a>
+                          <a href="#example-2-afire-rendering-imgui-integration">Example 2: Afire — Rendering / ImGui Integration</a>
                         </li>
                         
                         <li class="toc-h2">

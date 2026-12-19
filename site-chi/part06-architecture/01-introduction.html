@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -433,7 +433,7 @@
     PORTS --&gt; DB
     PORTS --&gt; API
 </pre>
-<p><strong>Spark Studio</strong>（Spark 引擎的 Avalonia 编辑器）把这套叠法摆了出来：<code>MainWindowViewModel</code> 绑到 XAML，通过 <code>IMediator</code> 调用用例，并依赖在组合根里注册好的服务——上面是 MVVM，底下是整洁架构，消息经 LightMediator 传递，风格接近 CQRS。</p>
+<p><strong>Spark Studio</strong>（Afire 引擎的 Avalonia 编辑器）把这套叠法摆了出来：<code>MainWindowViewModel</code> 绑到 XAML，通过 <code>IMediator</code> 调用用例，并依赖在组合根里注册好的服务——上面是 MVVM，底下是整洁架构，消息经 LightMediator 传递，风格接近 CQRS。</p>
 <h2 id="section-1">第 6 部分和前面各部分的关系</h2>
 <table class="table">
 <thead>
@@ -482,7 +482,7 @@
 <li><a href="03-mvvm-skyui.html">SkyUI 中的 MVVM</a> — 控件库里的筛选编辑器、表单、行模型</li>
 <li><a href="04-mvvm-spark-studio.html">应用规模的 MVVM</a> — Spark Studio 的外壳、依赖注入、中介者集成</li>
 <li><a href="05-clean-architecture.html">整洁架构基础</a> — 同心环、依赖规则、端口与适配器</li>
-<li><a href="06-clean-architecture-projects.html">整洁架构实践</a> — MDWeb、ImgKit、RainDB、Spark</li>
+<li><a href="06-clean-architecture-projects.html">整洁架构实践</a> — MDWeb、ImgKit、RainDB、Afire</li>
 <li><a href="07-cqrs-fundamentals.html">命令查询职责分离（CQRS）基础</a> — 命令、查询、通知，以及读写分离</li>
 <li><a href="08-cqrs-practice.html">用 LightMediator 与 ImgKit 实践 CQRS</a> — 端到端的处理器流程</li>
 <li><a href="09-cqrs-raindb.html">RainDB 中的存储层 CQRS</a> — 没有中介者时的追加与执行</li>

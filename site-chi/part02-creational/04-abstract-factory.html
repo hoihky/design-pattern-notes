@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -379,7 +379,7 @@
           </header>
           <div class="doc-body"><h1 id="abstract-factory">抽象工厂（Abstract Factory）</h1>
 <p><strong>意图：</strong> 给出一套创建接口，用来产出彼此相关或互相依赖的<strong>一族</strong>对象，调用方不用写出它们的具体类。</p>
-<p>抽象工厂解决的是相关产品之间的<strong>一致性</strong>。一块 UI 面板、它上面的按钮、它里面的列表，必须共享布局假设、样式钩子和输入行为。若每种控件都走各自独立的工厂方法，就可能不小心混用——Spark 的按钮装进 ImGui 的面板包装里——渲染和命中测试都会坏。</p>
+<p>抽象工厂解决的是相关产品之间的<strong>一致性</strong>。一块 UI 面板、它上面的按钮、它里面的列表，必须共享布局假设、样式钩子和输入行为。若每种控件都走各自独立的工厂方法，就可能不小心混用——Afire 的按钮装进 ImGui 的面板包装里——渲染和命中测试都会坏。</p>
 <p>它和工厂方法的关键差别在于：<strong>多种产品类型</strong>必须在同一族里保持一致。</p>
 <h2 id="section">结构</h2>
 <pre class="mermaid">classDiagram
@@ -422,7 +422,7 @@
 </tr>
 <tr>
 <td><strong>具体产品（ConcreteProduct）</strong></td>
-<td>某一族自己的实现（<code>SparkButton</code>、<code>ImGuiButton</code>）</td>
+<td>某一族自己的实现（<code>AfireButton</code>、<code>ImGuiButton</code>）</td>
 </tr>
 <tr>
 <td><strong>客户端（Client）</strong></td>
@@ -431,10 +431,10 @@
 </tbody>
 </table>
 <hr>
-<h2 id="spark-iuicontrolsfactory">示例 1：Spark — IUiControlsFactory（典型）</h2>
+<h2 id="afire-iuicontrolsfactory">示例 1：Afire — IUiControlsFactory（典型）</h2>
 <h3 id="section-1">问题</h3>
-<p>Spark 带了两套保留模式的 UI 栈：<strong>Spark 原生</strong>（有主题的 HUD、编辑器外框）和 <strong>Dear ImGui 保留模式</strong>（停靠工具、快速搭出来的内部面板）。编辑器面板要建出按钮、滑条、面板、列表、树视图和停靠工作区组成的树。每种控件都有一份 Spark 实现，和一份 ImGui 包装实现。</p>
-<p>如果 <code>HierarchyPanel</code> 直接 <code>new SparkButton(...)</code>，换成 ImGui 就得重写每一个面板。如果按钮和面板来自互不相关的工厂，开发者就可能把后端混在一起——Spark 的布局度量配上 ImGui 的输入路由——冒出来的缺陷很隐蔽。</p>
+<p>Afire 带了两套保留模式的 UI 栈：<strong>Afire 原生</strong>（有主题的 HUD、编辑器外框）和 <strong>Dear ImGui 保留模式</strong>（停靠工具、快速搭出来的内部面板）。编辑器面板要建出按钮、滑条、面板、列表、树视图和停靠工作区组成的树。每种控件都有一份 Afire 实现，和一份 ImGui 包装实现。</p>
+<p>如果 <code>HierarchyPanel</code> 直接 <code>new AfireButton(...)</code>，换成 ImGui 就得重写每一个面板。如果按钮和面板来自互不相关的工厂，开发者就可能把后端混在一起——Afire 的布局度量配上 ImGui 的输入路由——冒出来的缺陷很隐蔽。</p>
 <h3 id="section-2">类与职责</h3>
 <table class="table">
 <thead>
@@ -451,9 +451,9 @@
 <td>每种控件一个 <code>Create*</code> 方法；纯虚</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiControlsFactory</code></strong></td>
+<td><strong><code>AfireUiControlsFactory</code></strong></td>
 <td>具体工厂</td>
-<td>返回 <code>SparkButton</code>、<code>SparkPanel</code>、<code>SparkList</code> 等</td>
+<td>返回 <code>AfireButton</code>、<code>AfirePanel</code>、<code>AfireList</code> 等</td>
 </tr>
 <tr>
 <td><strong><code>DearImguiControlsFactory</code></strong></td>
@@ -466,7 +466,7 @@
 <td><code>IUiControls.hpp</code> 里的控件接口</td>
 </tr>
 <tr>
-<td><strong><code>SparkButton</code>、<code>ImGuiButton</code> 等</strong></td>
+<td><strong><code>AfireButton</code>、<code>ImGuiButton</code> 等</strong></td>
 <td>具体产品</td>
 <td>各后端自己的实现</td>
 </tr>
@@ -476,7 +476,7 @@
 <td>为当前栈暴露 <code>GetControlsFactory()</code></td>
 </tr>
 <tr>
-<td><strong><code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></strong></td>
+<td><strong><code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></strong></td>
 <td>具体工厂的持有者</td>
 <td>持有与自己匹配的那份工厂实例</td>
 </tr>
@@ -506,7 +506,7 @@
 <h3 id="section-3">对象创建流程</h3>
 <ol>
 <li>引擎启动时在 <code>UiSystem::Get()</code> 上注册各个后端</li>
-<li><code>SetActiveBackend(UiBackendKind::SparkNative)</code> 把 <code>activeBackend</code> 设为 <code>SparkUiBackend</code></li>
+<li><code>SetActiveBackend(UiBackendKind::AfireNative)</code> 把 <code>activeBackend</code> 设为 <code>AfireUiBackend</code></li>
 <li><code>HierarchyPanel</code> 取得工厂：
 <code>UiSystem::Get().GetActiveBackendPtr()-&gt;GetControlsFactory()</code></li>
 <li>面板搭建 UI：
@@ -516,13 +516,13 @@ auto tree = factory.CreateTreeView({ .rootLabel = "Scene" });
 panel-&gt;AddChild(tree.get());
 </code></pre>
 </li>
-<li><code>SparkUiControlsFactory::CreateTreeView</code> 返回 <code>UniquePtr&lt;ITreeView&gt;</code>，里面拥有 <code>SparkTreeView</code></li>
+<li><code>AfireUiControlsFactory::CreateTreeView</code> 返回 <code>UniquePtr&lt;ITreeView&gt;</code>，里面拥有 <code>AfireTreeView</code></li>
 <li>用户经 <code>UiToolkitSettings</code> 切换后端 → <code>SetActiveBackend(DearImGui)</code></li>
 <li>面板代码不变；第 3 步现在返回 <code>DearImguiControlsFactory</code>；第 5 步改为创建 ImGui 包装</li>
 </ol>
 <pre><code class="language-cpp">/**
  * Abstract Factory: creates families of UI controls for a single backend
- * (Spark native or Dear ImGui).
+ * (Afire native or Dear ImGui).
  */
 class IUiControlsFactory {
 public:
@@ -547,7 +547,7 @@ public:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark</th>
+<th>Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -557,7 +557,7 @@ public:
 </tr>
 <tr>
 <td>具体工厂</td>
-<td><code>SparkUiControlsFactory</code>、<code>DearImguiControlsFactory</code></td>
+<td><code>AfireUiControlsFactory</code>、<code>DearImguiControlsFactory</code></td>
 </tr>
 <tr>
 <td>抽象产品</td>
@@ -565,7 +565,7 @@ public:
 </tr>
 <tr>
 <td>具体产品</td>
-<td><code>SparkButton</code>、ImGui 包装的控件</td>
+<td><code>AfireButton</code>、ImGui 包装的控件</td>
 </tr>
 <tr>
 <td>客户端</td>
@@ -583,15 +583,15 @@ public:
 <ul>
 <li>每种控件的工厂方法散落在互不相关的类里——产品是<strong>一起使用</strong>的时候，才用抽象工厂</li>
 <li>把后端专属类型塞进 <code>*Desc</code> 结构体——描述符必须保持与后端无关</li>
-<li>有的控件走工厂，有的控件直接调 <code>ImGui::</code>——族的一致性就破了（Spark 的文档允许调试覆盖层<em>旁边</em>使用原始 ImGui，但不允许在同一棵保留模式树里混用）</li>
+<li>有的控件走工厂，有的控件直接调 <code>ImGui::</code>——族的一致性就破了（Afire 的文档允许调试覆盖层<em>旁边</em>使用原始 ImGui，但不允许在同一棵保留模式树里混用）</li>
 </ul>
 <hr>
 <h2 id="section-7">为什么不按控件各做一个工厂方法？</h2>
 <p>你<em>可以</em>拆成 <code>IButtonFactory</code>、<code>IPanelFactory</code> 等等。抽象工厂把它们收在一起，是因为：</p>
 <ul>
-<li>Spark 按钮假定父级是 Spark 面板，布局度量和子节点挂接才对得上</li>
+<li>Afire 按钮假定父级是 Afire 面板，布局度量和子节点挂接才对得上</li>
 <li>ImGui 按钮假定父级是 ImGui 面板包装，滚动和停靠行为才对得上</li>
-<li>Spark 按钮配 ImGui 面板，命中测试和布局都会坏</li>
+<li>Afire 按钮配 ImGui 面板，命中测试和布局都会坏</li>
 <li>切换后端必须<strong>原子地</strong>换掉全部控件创建者——靠的是同一份 <code>IUiControlsFactory</code> 引用</li>
 </ul>
 <p>工厂方法回答“要哪一种按钮？”；抽象工厂回答“要哪<strong>一整套彼此一致</strong>的控件类型？”</p>
@@ -754,7 +754,7 @@ public:
 <td>经一份工厂引用看到整族</td>
 </tr>
 <tr>
-<td>Spark 中的例子</td>
+<td>Afire 中的例子</td>
 <td><code>ShapeFactory2D::CreateBox</code></td>
 <td><code>IUiControlsFactory::CreateButton</code> + <code>CreatePanel</code> + …</td>
 </tr>
@@ -772,11 +772,11 @@ public:
 </ul>
 <p>不要把 <code>MarkdownPipelineFactory</code>（两条彼此独立的管线——工厂方法 / 简单工厂）和 <code>IUiControlsFactory</code>（一整套要配合的控件）看成同一种东西。</p>
 <h2 id="section-20">测试</h2>
-<p>无界面测试里注入或选中 <code>DearImguiControlsFactory</code>；编辑器构建里用 <code>SparkUiControlsFactory</code>。面板源码相同，产品族不同：</p>
+<p>无界面测试里注入或选中 <code>DearImguiControlsFactory</code>；编辑器构建里用 <code>AfireUiControlsFactory</code>。面板源码相同，产品族不同：</p>
 <ol>
 <li>测试宿主调用 <code>UiSystem::Get().SetActiveBackend(UiBackendKind::DearImGui)</code></li>
 <li>面板经工厂建树</li>
-<li>对 <code>IUiTreeView</code> 的行为做断言，不依赖带 GPU 的 Spark 原生外框</li>
+<li>对 <code>IUiTreeView</code> 的行为做断言，不依赖带 GPU 的 Afire 原生外框</li>
 </ol>
 <h2 id="section-21">在真实项目里会看到（小结）</h2>
 <ul>
@@ -795,7 +795,7 @@ public:
 <tbody>
 <tr>
 <td>工厂泄漏具体产品</td>
-<td>返回 <code>UniquePtr&lt;IUiButton&gt;</code>，不要返回 <code>SparkButton*</code></td>
+<td>返回 <code>UniquePtr&lt;IUiButton&gt;</code>，不要返回 <code>AfireButton*</code></td>
 </tr>
 <tr>
 <td>只换了族的一部分</td>
@@ -807,7 +807,7 @@ public:
 </tr>
 <tr>
 <td>工厂接口过肥，违反接口隔离（ISP）</td>
-<td>按真实的族边界分组（Spark 的控件集确实是一起用的）</td>
+<td>按真实的族边界分组（Afire 的控件集确实是一起用的）</td>
 </tr>
 </tbody>
 </table>
@@ -837,7 +837,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark-iuicontrolsfactory">示例 1：Spark — IUiControlsFactory（典型）</a>
+                          <a href="#1afire-iuicontrolsfactory">示例 1：Afire — IUiControlsFactory（典型）</a>
                         </li>
                         
                         <li class="toc-h3">

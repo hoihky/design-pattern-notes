@@ -31,9 +31,9 @@ LSP 是让 `interface` 和继承值得信任的那条原则。没有它，每个
 
 真实代码库很少拿几何形状做这事——但同一种失败会出现在那些“特殊”实现上：它们并没有完整支持基接口。.NET 里用 `ReadOnlyCollection<T>` 去包 `IList<T>`，却在 `Add` 上抛异常，就是 C# 里最典型的例子。
 
-## 例子 1：Spark——物理形状
+## 例子 1：Afire——物理形状
 
-Spark 的二维碰撞系统到处接受 `IShape2D&`——窄相位、宽相位、射线检测、接触生成。每一种具体形状都必须实现完整契约。
+Afire 的二维碰撞系统到处接受 `IShape2D&`——窄相位、宽相位、射线检测、接触生成。每一种具体形状都必须实现完整契约。
 
 ### `IShape2D`——碰撞几何的契约
 
@@ -82,7 +82,7 @@ public:
 
 **LSP 测试：** 把任意 `IShape2D` 传给 `Overlaps`、`Raycast` 和 `ComputeContact`；行为会因形状而异，但绝不破坏接口上那些没写出来、却被默认保证的事（例如没有命中时，射线检测返回 false，且 `outDistance` 不变）。
 
-**没有这一层会坏掉什么？** 一个在 `ComputeContact` 上抛异常的 `MeshShape2D`，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 `dynamic_cast` 守卫——多态被废掉。`spark/tests/physics/ShapeNarrowPhaseTest.cpp` 里的测试假定所有形状都可以完整替换。
+**没有这一层会坏掉什么？** 一个在 `ComputeContact` 上抛异常的 `MeshShape2D`，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 `dynamic_cast` 守卫——多态被废掉。`afire/tests/physics/ShapeNarrowPhaseTest.cpp` 里的测试假定所有形状都可以完整替换。
 
 ## 例子 2：RainDB——查询结果的层次
 

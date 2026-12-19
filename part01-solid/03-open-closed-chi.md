@@ -102,9 +102,9 @@ foreach (var page in context.AllPages)
 
 **没有这一层会坏掉什么？** 每来一个新的发布目标，都要改 `PostProcessHtmlStep`。打印模式每改一次，微信的回归测试都得跑。这一步会把 AngleSharp、打印 CSS 和 AMP 逻辑堆进同一个文件——SRP 的违反叠在 OCP 的违反上面。
 
-## 例子 2：Spark——组件快照处理器
+## 例子 2：Afire——组件快照处理器
 
-Spark 把 ECS 组件序列化进场景文档。每种组件（Transform、Mesh、Rigidbody、SpriteAnimator 等）的捕获和还原逻辑都不一样。序列化方法里按组件类型写一个巨大的 switch，你再加一种组件，OCP 立刻破掉。
+Afire 把 ECS 组件序列化进场景文档。每种组件（Transform、Mesh、Rigidbody、SpriteAnimator 等）的捕获和还原逻辑都不一样。序列化方法里按组件类型写一个巨大的 switch，你再加一种组件，OCP 立刻破掉。
 
 ### `IComponentSnapshotHandler`——按组件的策略
 
@@ -197,7 +197,7 @@ ImgKit 对 **`IImageEnhancementStrategyFactory`**（亮度、对比度）和 **`
 | 手法 | 项目 | 扩展怎样发生 |
 |-----------|----------|---------------------|
 | 接口 + DI | MDWeb、ImgKit、LightMediator | 新实现，用 `AddSingleton` 登记 |
-| 注册表 | Spark 的快照处理器、碰撞体烘焙 | 静态初始化或启动时 `Register()` |
+| 注册表 | Afire 的快照处理器、碰撞体烘焙 | 静态初始化或启动时 `Register()` |
 | 源生成器 | LightMapper | 新的 `[LightMapFrom]` 配对 → 生成映射器 + 一行 DI |
 | 管线步骤列表 | MDWeb | 在有序登记里加一个新的 `IGenerationStep` |
 | 中间件链 | LightMediator | 新的 `IRequestMiddleware<TRequest,TResponse>` |

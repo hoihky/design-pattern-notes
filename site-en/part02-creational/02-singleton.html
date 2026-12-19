@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -420,9 +420,9 @@
 <li>The object is just a cache — a scoped service or lazy DI registration may suffice</li>
 </ul>
 <hr>
-<h2 id="example-1-spark-uisystem-meyers-singleton">Example 1: Spark — UiSystem (Meyers Singleton)</h2>
+<h2 id="example-1-afire-uisystem-meyers-singleton">Example 1: Afire — UiSystem (Meyers Singleton)</h2>
 <h3 id="the-problem">The Problem</h3>
-<p>Spark supports two retained UI backends: native Spark controls and Dear ImGui wrappers. Game code, editor panels, and demos all need to route input, schedule paint, and obtain the active control factory — but they cannot each construct their own UI root. Two <code>UiSystem</code> instances would mean two active backends, duplicated input routing, and inconsistent frame lifecycle hooks.</p>
+<p>Afire supports two retained UI backends: native Afire controls and Dear ImGui wrappers. Game code, editor panels, and demos all need to route input, schedule paint, and obtain the active control factory — but they cannot each construct their own UI root. Two <code>UiSystem</code> instances would mean two active backends, duplicated input routing, and inconsistent frame lifecycle hooks.</p>
 <h3 id="classes-and-responsibilities">Classes and Responsibilities</h3>
 <table class="table">
 <thead>
@@ -439,9 +439,9 @@
 <td>Owns registered backends, tracks active backend, forwards input/paint/engine hooks</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiBackend</code></strong></td>
+<td><strong><code>AfireUiBackend</code></strong></td>
 <td>Concrete backend</td>
-<td>Spark-native input, paint, and <code>SparkUiControlsFactory</code></td>
+<td>Afire-native input, paint, and <code>AfireUiControlsFactory</code></td>
 </tr>
 <tr>
 <td><strong><code>DearImguiUiBackend</code></strong></td>
@@ -465,8 +465,8 @@
 <ol>
 <li>First call to <code>UiSystem::Get()</code> runs in any thread after C++11 static init rules apply</li>
 <li>Function-local <code>static UiSystem instance{}</code> is zero-initialized once (Meyers singleton)</li>
-<li>Engine startup (<code>Engine.cpp</code>) calls <code>RegisterSparkNativeBackend()</code> and <code>RegisterDearImguiBackend()</code></li>
-<li><code>RegisterSparkNativeBackend()</code> allocates <code>SparkUiBackend</code> and sets it active if none is set</li>
+<li>Engine startup (<code>Engine.cpp</code>) calls <code>RegisterAfireNativeBackend()</code> and <code>RegisterDearImguiBackend()</code></li>
+<li><code>RegisterAfireNativeBackend()</code> allocates <code>AfireUiBackend</code> and sets it active if none is set</li>
 <li><code>SetActiveBackend(UiBackendKind::DearImGui)</code> swaps <code>activeBackend</code> to the ImGui backend</li>
 <li>Panel code calls <code>Get().GetActiveBackendPtr()-&gt;GetControlsFactory()</code> — always the same <code>UiSystem</code>, possibly different backend</li>
 </ol>
@@ -483,7 +483,7 @@ public:
     // ProcessInput, Paint, OnEnginePreRender, ...
 private:
     UiSystem() = default;
-    UniquePtr&lt;SparkUiBackend&gt; sparkNativeBackend;
+    UniquePtr&lt;AfireUiBackend&gt; afireNativeBackend;
     UniquePtr&lt;DearImguiUiBackend&gt; dearImguiBackend;
     IUiBackend* activeBackend = nullptr;
 };
@@ -493,7 +493,7 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark class</th>
+<th>Afire class</th>
 </tr>
 </thead>
 <tbody>
@@ -503,7 +503,7 @@ private:
 </tr>
 <tr>
 <td>(Related) Strategy</td>
-<td><code>IUiBackend</code> / <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+<td><code>IUiBackend</code> / <code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></td>
 </tr>
 </tbody>
 </table>
@@ -515,7 +515,7 @@ private:
 <li>Storing mutable test state in the singleton without reset hooks — prefer <code>SetActiveBackend</code> for backend swaps in tests rather than replacing the whole singleton</li>
 </ul>
 <hr>
-<h2 id="example-2-spark-renderlayerregistry">Example 2: Spark — RenderLayerRegistry</h2>
+<h2 id="example-2-afire-renderlayerregistry">Example 2: Afire — RenderLayerRegistry</h2>
 <h3 id="the-problem-1">The Problem</h3>
 <p>Drawables must sort by a global layer order (<code>Background</code>, <code>Default</code>, <code>UI</code>, custom script-registered layers). If every <code>SpriteRenderer</code> kept its own layer name table, layer IDs would not compare consistently across the scene graph, serialization, and scripting interop.</p>
 <h3 id="classes-and-responsibilities-1">Classes and Responsibilities</h3>
@@ -557,7 +557,7 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark class</th>
+<th>Afire class</th>
 </tr>
 </thead>
 <tbody>
@@ -912,7 +912,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-uisystem-meyers-singleton">Example 1: Spark — UiSystem (Meyers Singleton)</a>
+                          <a href="#example-1-afire-uisystem-meyers-singleton">Example 1: Afire — UiSystem (Meyers Singleton)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -940,7 +940,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-renderlayerregistry">Example 2: Spark — RenderLayerRegistry</a>
+                          <a href="#example-2-afire-renderlayerregistry">Example 2: Afire — RenderLayerRegistry</a>
                         </li>
                         
                         <li class="toc-h3">

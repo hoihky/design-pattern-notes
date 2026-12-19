@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -678,7 +678,7 @@ void MapTo(TSource source, TDestination destination);  // fills existing
 <li>Serialization into pre-sized buffers</li>
 </ul>
 <hr>
-<h2 id="spark-scene-snapshots-related-not-pure-prototype">Spark — Scene Snapshots (Related, Not Pure Prototype)</h2>
+<h2 id="afire-scene-snapshots-related-not-pure-prototype">Afire — Scene Snapshots (Related, Not Pure Prototype)</h2>
 <h3 id="the-problem-3">The Problem</h3>
 <p>Save/load and undo need captured scene state.</p>
 <h3 id="why-it-is-memento-not-prototype">Why It Is Memento, Not Prototype</h3>
@@ -690,7 +690,7 @@ void MapTo(TSource source, TDestination destination);  // fills existing
 <pre><code class="language-csharp">prototypes["circle"] = new CirclePrototype();
 var shape = prototypes["circle"].Clone();
 </code></pre>
-<p>Spark's <code>ShapeFactory2D</code> uses <strong>Factory Method</strong> instead — explicit creation from parameters, not clone-from-template. Choose Prototype when:</p>
+<p>Afire's <code>ShapeFactory2D</code> uses <strong>Factory Method</strong> instead — explicit creation from parameters, not clone-from-template. Choose Prototype when:</p>
 <ul>
 <li>Instances vary at runtime and are already configured</li>
 <li>Copying preserves invariants better than reconstructing</li>
@@ -947,7 +947,7 @@ var shape = prototypes["circle"].Clone();
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-scene-snapshots-related-not-pure-prototype">Spark — Scene Snapshots (Related, Not Pure Prototype)</a>
+                          <a href="#afire-scene-snapshots-related-not-pure-prototype">Afire — Scene Snapshots (Related, Not Pure Prototype)</a>
                         </li>
                         
                         <li class="toc-h3">

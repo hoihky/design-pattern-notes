@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -452,7 +452,7 @@
 </tr>
 <tr>
 <td>Asset deduplication</td>
-<td>Spark rendering</td>
+<td>Afire rendering</td>
 <td>Same texture ID referenced many times</td>
 <td><strong>Cache / interning</strong> — no extrinsic/intrinsic API split</td>
 </tr>
@@ -592,8 +592,8 @@ return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 <p><strong>Why pooling fits databases:</strong> query batches are <strong>short-lived mutable scratch space</strong>. Flyweight would imply immutable shared column chunks — wrong semantics when each scan produces different rows.</p>
 <p><strong>Teaching point:</strong> when profiling shows allocation pressure, reach for <strong>pools</strong> first. Reach for <strong>Flyweight</strong> when profiling shows <strong>duplicate immutable identity data</strong> (glyphs, tiles, icon definitions, repeated AST nodes).</p>
 <hr>
-<h2 id="spark-asset-ids-and-batching-cache-not-flyweight-api">Spark — Asset IDs and Batching (Cache, Not Flyweight API)</h2>
-<p>Spark likely references textures and sprites by <strong>asset ID</strong> with deduplication in asset management. Many <code>Sprite</code> components may reference the same texture handle — shared intrinsic GPU resource, extrinsic transform per entity.</p>
+<h2 id="afire-asset-ids-and-batching-cache-not-flyweight-api">Afire — Asset IDs and Batching (Cache, Not Flyweight API)</h2>
+<p>Afire likely references textures and sprites by <strong>asset ID</strong> with deduplication in asset management. Many <code>Sprite</code> components may reference the same texture handle — shared intrinsic GPU resource, extrinsic transform per entity.</p>
 <p>The engine does not necessarily expose a <code>TileFlyweightFactory</code>. Modern engines achieve the same memory profile through:</p>
 <ul>
 <li><strong>Interned asset paths → ID</strong></li>
@@ -602,8 +602,8 @@ return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 </ul>
 <p>Valid engineering — Flyweight is the <strong>conceptual label</strong> for what's happening, not a class you must name <code>FlyweightFactory</code>.</p>
 <hr>
-<h2 id="hypothetical-flyweight-in-spark-tilemaps">Hypothetical: Flyweight in Spark Tilemaps</h2>
-<p>If Spark needed explicit teaching example:</p>
+<h2 id="hypothetical-flyweight-in-afire-tilemaps">Hypothetical: Flyweight in Afire Tilemaps</h2>
+<p>If Afire needed explicit teaching example:</p>
 <pre><code class="language-cpp">struct TileFlyweight {
     TextureId texture;
     Rect uv;
@@ -641,7 +641,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <li>For each row, calls <code>flyweight.Paint(canvas, x, y, color)</code> — <strong>extrinsic</strong> position and tint passed per call.</li>
 <li>Memory: one flyweight + 1,000 lightweight row models — not 1,000 copies of SVG path strings.</li>
 </ol>
-<p>No project in this book implements that loop verbatim; SkyUI palettes approximate step 1 with static instances; RainDB and Spark use other optimizations.</p>
+<p>No project in this book implements that loop verbatim; SkyUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.</p>
 <hr>
 <h2 id="summary">Summary</h2>
 <table class="table">
@@ -664,7 +664,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <td>Object pool</td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>Asset ID + GPU batching</td>
 <td>Cache / sharing without Flyweight API</td>
 </tr>
@@ -730,11 +730,11 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-asset-ids-and-batching-cache-not-flyweight-api">Spark — Asset IDs and Batching (Cache, Not Flyweight API)</a>
+                          <a href="#afire-asset-ids-and-batching-cache-not-flyweight-api">Afire — Asset IDs and Batching (Cache, Not Flyweight API)</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#hypothetical-flyweight-in-spark-tilemaps">Hypothetical: Flyweight in Spark Tilemaps</a>
+                          <a href="#hypothetical-flyweight-in-afire-tilemaps">Hypothetical: Flyweight in Afire Tilemaps</a>
                         </li>
                         
                         <li class="toc-h2">

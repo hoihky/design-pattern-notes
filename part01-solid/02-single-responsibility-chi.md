@@ -164,9 +164,9 @@ public interface IQueryExecutor
 
 **没有这一层会坏掉什么？** 改 SQL 的 `GROUP BY` 语法，就得去改连接执行的代码。给向量化扫描做基准测试时，测试里就得拼 SQL 字符串，而不能直接造计划。编译和执行分开之后，测试可以把手工拼好的 `IPhysicalPlan` 喂给执行器。
 
-## 例子 3：Spark——编辑器面板
+## 例子 3：Afire——编辑器面板
 
-Spark 的编辑器把界面分成**面板**，每一块都实现 `IEditorPanel`。编辑器外壳（`EditorApplication`）负责停靠、布局和输入路由；面板负责各自领域的界面。
+Afire 的编辑器把界面分成**面板**，每一块都实现 `IEditorPanel`。编辑器外壳（`EditorApplication`）负责停靠、布局和输入路由；面板负责各自领域的界面。
 
 ### `IEditorPanel`——停靠区域的契约
 

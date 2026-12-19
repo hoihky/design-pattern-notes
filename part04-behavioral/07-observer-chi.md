@@ -16,7 +16,7 @@ order: 7
 本仓库里的几种变体：
 
 1. **由中介者（Mediator）居中转发的观察者** — LightMediator 的 `INotification` 加上各个处理者（集中分发）。
-2. **实体内部的观察者** — Spark 里同一 `GameObject` 上兄弟组件之间的 `EmitSignal` / `OnSignal`。
+2. **实体内部的观察者** — Afire 里同一 `GameObject` 上兄弟组件之间的 `EmitSignal` / `OnSignal`。
 3. **属性观察者** — .NET 的 `INotifyPropertyChanged`，供 MVVM 数据绑定使用。
 4. **轮询式「观察者」** — 演示程序每帧去读模型状态（较弱的形式，仍然依赖模型）。
 
@@ -107,9 +107,9 @@ sequenceDiagram
 
 ---
 
-## 示例 2：Spark — ECS 信号（实体范围内的观察者）
+## 示例 2：Afire — ECS 信号（实体范围内的观察者）
 
-同一个 **GameObject** 上的 Spark 组件通过信号通信，不必按具体类型互相引用。
+同一个 **GameObject** 上的 Afire 组件通过信号通信，不必按具体类型互相引用。
 
 ### GameObject 作为主题
 
@@ -160,7 +160,7 @@ sequenceDiagram
 
 ### 与 LightMediator 观察者的对照
 
-| Spark 信号 | LightMediator 通知 |
+| Afire 信号 | LightMediator 通知 |
 |------------|-------------------|
 | 同一实体，同步 | 进程范围，异步 `Task` |
 | 不经 DI 注册 | 处理者在 DI 中 |
@@ -169,7 +169,7 @@ sequenceDiagram
 
 ---
 
-## 示例 3：Spark — HealthHud（视图映出模型）
+## 示例 3：Afire — HealthHud（视图映出模型）
 
 平台跳跃演示里有显示玩家生命值的 HUD。模式说明把它写成**观察者**：视图读取或订阅模型状态，生命值变化时更新显示。
 

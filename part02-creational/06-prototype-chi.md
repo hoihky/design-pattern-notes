@@ -228,7 +228,7 @@ void MapTo(TSource source, TDestination destination);  // fills existing
 
 ---
 
-## Spark — 场景快照（相关，但不是纯粹的原型）
+## Afire — 场景快照（相关，但不是纯粹的原型）
 
 ### 问题
 
@@ -251,7 +251,7 @@ prototypes["circle"] = new CirclePrototype();
 var shape = prototypes["circle"].Clone();
 ```
 
-Spark 的 `ShapeFactory2D` 用的是**工厂方法**——按参数显式创建，不是从模板克隆。下列情况选原型：
+Afire 的 `ShapeFactory2D` 用的是**工厂方法**——按参数显式创建，不是从模板克隆。下列情况选原型：
 
 - 实例在运行时各不相同，而且已经配置好
 - 复制比重建更能保住不变量

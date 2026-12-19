@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -425,13 +425,13 @@
 <li><strong>虚工厂方法</strong>——在子类里重写（经典 GoF）</li>
 <li><strong>静态工厂方法</strong>——产品的伴随类型上的 <code>Mesh::CreateUnitCube()</code></li>
 <li><strong>接口工厂</strong>——<code>IDiagramNodePresenterFactory.CreatePresenter()</code></li>
-<li><strong>模板工厂</strong>——<code>GameObject::AddComponent&lt;T&gt;()</code>（Spark 的 ECS）</li>
+<li><strong>模板工厂</strong>——<code>GameObject::AddComponent&lt;T&gt;()</code>（Afire 的 ECS）</li>
 <li><strong>组合根工厂</strong>——<code>RainDbEngine.CreateDefault()</code> 把整张对象图接好</li>
 </ol>
 <hr>
-<h2 id="spark-shapefactory2d">示例 1：Spark — ShapeFactory2D</h2>
+<h2 id="afire-shapefactory2d">示例 1：Afire — ShapeFactory2D</h2>
 <h3 id="section-2">问题</h3>
-<p>Spark 的二维物理窄相位操作的是 <code>IShape2D</code>——轴对齐盒子、圆、凸多边形。形状的来源很多：原始 AABB、烘焙好的瓦片地图碰撞体、活着的 <code>GameObject</code> 上的 ECS 组件 <code>BoxCollider2DComponent</code>。每种来源要的数学不一样（世界空间变换、多边形烘焙）。如果每个调用点都写 <code>new BoxShape2D(...)</code>，碰撞体转换逻辑就会在 <code>DynamicCollider2D</code>、<code>ColliderBakeStrategies2D</code> 和测试里各抄一份。</p>
+<p>Afire 的二维物理窄相位操作的是 <code>IShape2D</code>——轴对齐盒子、圆、凸多边形。形状的来源很多：原始 AABB、烘焙好的瓦片地图碰撞体、活着的 <code>GameObject</code> 上的 ECS 组件 <code>BoxCollider2DComponent</code>。每种来源要的数学不一样（世界空间变换、多边形烘焙）。如果每个调用点都写 <code>new BoxShape2D(...)</code>，碰撞体转换逻辑就会在 <code>DynamicCollider2D</code>、<code>ColliderBakeStrategies2D</code> 和测试里各抄一份。</p>
 <h3 id="section-3">类与职责</h3>
 <table class="table">
 <thead>
@@ -513,7 +513,7 @@ public:
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark</th>
+<th>Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -539,7 +539,7 @@ public:
 <li>把与创建无关的业务逻辑塞进工厂——转换和烘焙规则可以留；模拟步骤不要加</li>
 </ul>
 <hr>
-<h2 id="spark-mesh">示例 2：Spark — Mesh 的静态创建函数</h2>
+<h2 id="afire-mesh">示例 2：Afire — Mesh 的静态创建函数</h2>
 <h3 id="section-8">问题</h3>
 <p>演示程序和 Vulkan 渲染器需要程序化网格（单位立方体、地面、天空球），顶点布局、法线和索引拓扑都得正确。每个演示都手写顶点缓冲，几何代码既重复又容易出错。</p>
 <h3 id="section-9">类与职责</h3>
@@ -590,7 +590,7 @@ static Mesh CreateSkySphere(float radius);
 <thead>
 <tr>
 <th>GoF</th>
-<th>Spark</th>
+<th>Afire</th>
 </tr>
 </thead>
 <tbody>
@@ -616,7 +616,7 @@ static Mesh CreateSkySphere(float radius);
 <li>用一个带枚举参数的巨型方法（<code>CreateMesh(MeshKind kind)</code>），而具名方法更清楚，类型也更安全</li>
 </ul>
 <hr>
-<h2 id="spark-imguilayerfactory">示例 3：Spark — ImGuiLayerFactory</h2>
+<h2 id="afire-imguilayerfactory">示例 3：Afire — ImGuiLayerFactory</h2>
 <h3 id="section-14">问题</h3>
 <p>引擎启动需要一个 <code>IImGuiLayer</code>，给基于 Vulkan 的 Dear ImGui 用，但具体类绑在渲染器内部。启动代码应该只调用一个函数，不必包含后端头文件。</p>
 <h3 id="section-15">类与职责</h3>
@@ -1031,7 +1031,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark-shapefactory2d">示例 1：Spark — ShapeFactory2D</a>
+                          <a href="#1afire-shapefactory2d">示例 1：Afire — ShapeFactory2D</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -1059,7 +1059,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark-mesh">示例 2：Spark — Mesh 的静态创建函数</a>
+                          <a href="#2afire-mesh">示例 2：Afire — Mesh 的静态创建函数</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -1087,7 +1087,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3spark-imguilayerfactory">示例 3：Spark — ImGuiLayerFactory</a>
+                          <a href="#3afire-imguilayerfactory">示例 3：Afire — ImGuiLayerFactory</a>
                         </li>
                         
                         <li class="toc-h3">

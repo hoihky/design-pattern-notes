@@ -29,7 +29,7 @@ flowchart TB
         ABSTR[IUiBackend 接口]
     end
     subgraph implementor [实现者层次]
-        IMPL1[SparkUiBackend]
+        IMPL1[AfireUiBackend]
         IMPL2[DearImguiUiBackend]
     end
     CLIENT --> ABSTR
@@ -44,29 +44,29 @@ flowchart TB
 | **目的** | 事后补上不兼容 | 事先就把两边分开 |
 | **典型触发** | “这个库和我们的接口不合” | “我们知道会交付多套后端” |
 | **结构** | 一个适配器包住一个被适配者 | 抽象层次 + 实现者层次 |
-| **本章例子** | `MarkdigMarkdownRenderer` | `IUiBackend` + `SparkUiBackend` / `DearImguiUiBackend` |
+| **本章例子** | `MarkdigMarkdownRenderer` | `IUiBackend` + `AfireUiBackend` / `DearImguiUiBackend` |
 
-Spark 里的 `ManagedGameBridge` 是**适配器**（托管回调 → 原生 `Game`），尽管名字里有 “bridge” 这个词。
+Afire 里的 `ManagedGameBridge` 是**适配器**（托管回调 → 原生 `Game`），尽管名字里有 “bridge” 这个词。
 
-## UML 角色 → Spark 的 UI
+## UML 角色 → Afire 的 UI
 
-| GoF 角色 | Spark 类型 | 职责 |
+| GoF 角色 | Afire 类型 | 职责 |
 |----------|------------|----------------|
 | **抽象（Abstraction）** | `UiSystem`，以及使用 `IUiControlsFactory` 的编辑器代码 | 帧循环、面板布局、输入路由策略 |
 | **实现者（Implementor）** | `IUiBackend` | 与后端相关的输入、绘制、工厂访问 |
-| **具体实现者 A** | `SparkUiBackend` | 保留模式的原生控件树 + `SparkUiControlsFactory` |
+| **具体实现者 A** | `AfireUiBackend` | 保留模式的原生控件树 + `AfireUiControlsFactory` |
 | **具体实现者 B** | `DearImguiUiBackend` | 立即模式的 ImGui + `DearImguiControlsFactory` |
 | **细化抽象（RefinedAbstraction）** | （可选）专门化的编辑器 | 可以扩展 UI 行为，而不必新增后端 |
 
 ---
 
-## 例子 1：Spark — IUiBackend（很充分）
+## 例子 1：Afire — IUiBackend（很充分）
 
 ### 为什么桥接合适
 
-Spark 带了两套 UI 栈：
+Afire 带了两套 UI 栈：
 
-- **Spark 原生**——保留模式的控件树，`SparkUiControlsFactory`，`UiInputRouter`。
+- **Afire 原生**——保留模式的控件树，`AfireUiControlsFactory`，`UiInputRouter`。
 - **Dear ImGui**——立即模式面板，`DearImguiControlsFactory`，绑在 `IImGuiLayer` 上。
 
 编辑器示例和工具应当对着**同一套**面板 API 编译，无论当前激活的是哪一栈。这是有意设计的双重层次——桥接，而不是一次性的包装。
@@ -76,7 +76,7 @@ Spark 带了两套 UI 栈：
 | 类 | 模式角色 | 它包含什么 | 为什么 |
 |-------|--------------|------------------|-----|
 | **`IUiBackend`** | 实现者接口 | 纯虚函数：`GetKind`、`GetControlsFactory`、`ProcessInput`、`Paint`、捕获标志 | UI 策略和后端机制之间的稳定接缝。头文件注释写的是 “Strategy”——两种模式都靠委托；**平行的层次**让桥接成为更清楚的标签。 |
-| **`SparkUiBackend`** | 具体实现者 | `SparkUiControlsFactory controlsFactory`、`UiInputRouter inputRouter` | 原生保留式 UI：输入经 `UiInputRouter` 路由，绘制走 Spark 的控件树。 |
+| **`AfireUiBackend`** | 具体实现者 | `AfireUiControlsFactory controlsFactory`、`UiInputRouter inputRouter` | 原生保留式 UI：输入经 `UiInputRouter` 路由，绘制走 Afire 的控件树。 |
 | **`DearImguiUiBackend`** | 具体实现者 | `DearImguiControlsFactory`、`ImguiUiRenderer`、指向 `IImGuiLayer*` 的指针 | 立即模式路径：`ProcessInput` 喂给 ImGui；`Paint` 把绘制列表录进场景参数。 |
 | **`UiSystem`** | 抽象 / 上下文 | 当前的 `IUiBackend*`（经 `SetActiveBackend`） | 客户端代码询问 `GetActiveBackend().GetControlsFactory()`——不必在每个面板里写 `#ifdef IMGUI`。 |
 | **`IUiControlsFactory`** | 相关的抽象工厂（Abstract Factory） | 各后端的按钮、标签、面板构造器 | 每个实现者返回**配套的控件族**——桥接和工厂一起工作。 |
@@ -95,11 +95,11 @@ public:
 };
 ```
 
-`SparkUiBackend` 返回 `UiBackendKind::SparkNative`；`DearImguiUiBackend` 返回 `UiBackendKind::DearImGui`。查询种类可以让诊断界面和设置界面显示当前是哪一栈，而不必 `dynamic_cast`。
+`AfireUiBackend` 返回 `UiBackendKind::AfireNative`；`DearImguiUiBackend` 返回 `UiBackendKind::DearImGui`。查询种类可以让诊断界面和设置界面显示当前是哪一栈，而不必 `dynamic_cast`。
 
 ### 逐步：桥接下的一帧
 
-1. 引擎调用 `UiSystem::Get().GetActiveBackend()`——得到 `SparkUiBackend` 或 `DearImguiUiBackend`。
+1. 引擎调用 `UiSystem::Get().GetActiveBackend()`——得到 `AfireUiBackend` 或 `DearImguiUiBackend`。
 2. **输入阶段：** 引擎把 `GameWorld`、`IInput`、帧缓冲尺寸传给 `ProcessInput`。
    - 原生后端：`UiInputRouter` 对保留控件做命中测试。
    - ImGui 后端：把输入翻译进 ImGui 的 IO，更新焦点和悬停。
@@ -113,7 +113,7 @@ public:
 
 ---
 
-## 例子 2：Spark — 渲染 / ImGui 集成
+## 例子 2：Afire — 渲染 / ImGui 集成
 
 GPU 边界上还有第二处桥接：`IImGuiVulkanBackend`（以及 `ImGuiVulkanLayer`）让 Vulkan 渲染器的核心头文件不出现 ImGui 类型，同时仍能在每一帧录制 ImGui 的绘制数据。
 
@@ -129,7 +129,7 @@ GPU 边界上还有第二处桥接：`IImGuiVulkanBackend`（以及 `ImGuiVulkan
 
 ## 例子 3：SkyUI — ListVirtualGridDataSource（轻量桥接）
 
-`ListVirtualGridDataSource` 把 `IList` 适配到 `IVirtualGridDataSource`。它比 Spark 那套完整的双重层次更简单——一个适配器类，没有很深的实现者树——但**拆开两边的意图**与桥接一致：
+`ListVirtualGridDataSource` 把 `IList` 适配到 `IVirtualGridDataSource`。它比 Afire 那套完整的双重层次更简单——一个适配器类，没有很深的实现者树——但**拆开两边的意图**与桥接一致：
 
 - **抽象一侧：** 虚拟网格期望行数、随机按行访问，以及结构变化事件。
 - **实现者一侧：** 任意的内存列表，包括 `ObservableCollection`。
@@ -140,7 +140,7 @@ GPU 边界上还有第二处桥接：`IImGuiVulkanBackend`（以及 `ImGuiVulkan
 
 ## 桥接与策略——标签撞在一起时
 
-Spark 的 `IUiBackend` 头文件写着 “Strategy”。两种模式都使用**对象组合和委托**：
+Afire 的 `IUiBackend` 头文件写着 “Strategy”。两种模式都使用**对象组合和委托**：
 
 | | 桥接 | 策略（Strategy） |
 |---|--------|----------|

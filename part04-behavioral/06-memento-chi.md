@@ -21,9 +21,9 @@ order: 6
 
 ---
 
-## 四人组（GoF）参与者 → Spark 的场景序列化
+## 四人组（GoF）参与者 → Afire 的场景序列化
 
-| GoF 角色 | Spark 的类 | 持有的状态 | 谁调用谁 |
+| GoF 角色 | Afire 的类 | 持有的状态 | 谁调用谁 |
 |----------|-------------|------------|----------------|
 | **原发者** | `GameWorld` 里活着的 `GameObject`，以及挂在上面的 `GameComponent` | 运行时的变换、网格、物理、生命值…… | 捕获时被序列化器查询；恢复时被改写 |
 | **备忘录** | `SceneDocument`、`ComponentRecord`、实体头 | 序列化后的文本或二进制结构——没有活指针 | 由 `SceneSerializer` 产出；由 `SceneDeserializer` 消费 |
@@ -45,7 +45,7 @@ flowchart LR
     subgraph CaretakerBox["看管者"]
         SER[SceneSerializer]
         DES[SceneDeserializer]
-        FILE[(.spark 场景文件)]
+        FILE[(.afirescene 场景文件)]
     end
 
     GW --> GO
@@ -58,9 +58,9 @@ flowchart LR
 
 ---
 
-## 示例 1：Spark —— 场景序列化
+## 示例 1：Afire —— 场景序列化
 
-Spark 的编辑器和运行时从文本**场景文档**加载场景，模拟时用的是 ECS 实体。序列化就是引擎尺度上的备忘录：活着的世界是原发者；文档是备忘录；序列化器和反序列化器是看管者。
+Afire 的编辑器和运行时从文本**场景文档**加载场景，模拟时用的是 ECS 实体。序列化就是引擎尺度上的备忘录：活着的世界是原发者；文档是备忘录；序列化器和反序列化器是看管者。
 
 ### SceneSerializer（看管者——捕获一侧）
 
@@ -156,7 +156,7 @@ sequenceDiagram
         Reg->>H: TryCapture(owner, ctx, record)
         H->>Doc: 追加 ComponentRecord
     end
-    Ed->>Ser: WriteToFile(doc, "level.spark")
+    Ed->>Ser: WriteToFile(doc, "level.afirescene")
     Ser->>FS: 文本行：H/E/C 记录
 ```
 
@@ -189,7 +189,7 @@ sequenceDiagram
 |---------|-----------|
 | 为了撤销或保存而做的外部快照 | 克隆活着的对象，得到一个**新**实例 |
 | 看管者存放一份不透明的文档 | 客户在原发者上调用 `Clone()` |
-| Spark 的 `.spark` 场景文件 | RainDB 在键上做 `DeepClone` |
+| Afire 的 `.afirescene` 场景文件 | RainDB 在键上做 `DeepClone` |
 | 时间这一维：以后把**同一个**实体身份恢复回来 | 空间这一维：复制一份，用来分叉 |
 
 场景保存是**恢复进**一个世界（这个世界可能是空的）；原型是**另造一个**对象，并带上复制过来的状态。
@@ -198,7 +198,7 @@ sequenceDiagram
 
 ## 遗留的碰撞体快照
 
-Spark 的物理碰撞体暴露 `FromLegacySnapshot` / `ToLegacySnapshot`——这是 API 版本之间的**迁移备忘录**。做法相同：一块不透明的数据，由原发者知道怎么解释；工具去转换旧文件，而不必把还在跑的玩法代码路径一起升级。
+Afire 的物理碰撞体暴露 `FromLegacySnapshot` / `ToLegacySnapshot`——这是 API 版本之间的**迁移备忘录**。做法相同：一块不透明的数据，由原发者知道怎么解释；工具去转换旧文件，而不必把还在跑的玩法代码路径一起升级。
 
 ---
 

@@ -102,9 +102,9 @@ foreach (var page in context.AllPages)
 
 **What would break without this?** Every new publish target edits `PostProcessHtmlStep`. WeChat regression tests run on every print-mode change. The step accumulates AngleSharp, print CSS, and AMP logic in one file — an SRP violation stacked on an OCP violation.
 
-## Example 2: Spark — Component Snapshot Handlers
+## Example 2: Afire — Component Snapshot Handlers
 
-Spark serializes ECS components to scene documents. Each component type (Transform, Mesh, Rigidbody, SpriteAnimator, …) has different capture/restore logic. A single serializer method with a giant switch on component type would violate OCP the moment you add a new component.
+Afire serializes ECS components to scene documents. Each component type (Transform, Mesh, Rigidbody, SpriteAnimator, …) has different capture/restore logic. A single serializer method with a giant switch on component type would violate OCP the moment you add a new component.
 
 ### `IComponentSnapshotHandler` — per-component strategy
 
@@ -197,7 +197,7 @@ ImgKit mirrors this pattern for **`IImageEnhancementStrategyFactory`** (brightne
 | Mechanism | Projects | How extension works |
 |-----------|----------|---------------------|
 | Interface + DI | MDWeb, ImgKit, LightMediator | New implementation, register in `AddSingleton` |
-| Registry | Spark snapshot handlers, collider bake | `Register()` at static init or startup |
+| Registry | Afire snapshot handlers, collider bake | `Register()` at static init or startup |
 | Source generator | LightMapper | New `[LightMapFrom]` pair → generated mapper + DI line |
 | Pipeline step list | MDWeb | New `IGenerationStep` in ordered registration |
 | Middleware chain | LightMediator | New `IRequestMiddleware<TRequest,TResponse>` |

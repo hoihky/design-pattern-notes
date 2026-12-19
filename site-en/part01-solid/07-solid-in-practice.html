@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -409,7 +409,7 @@
 <td><code>IExecutionContext</code></td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>Editor panels, subsystems</td>
 <td>Snapshot handlers, bake strategies</td>
 <td>Physics shapes</td>
@@ -450,7 +450,7 @@
 </tr>
 </tbody>
 </table>
-<p>The table is a map, not a scorecard. No project "implements all five perfectly" — each optimizes for its domain. MDWeb prioritizes pipeline SRP and DIP; Spark prioritizes ISP for UI and LSP for physics; LightMapper pushes OCP through codegen.</p>
+<p>The table is a map, not a scorecard. No project "implements all five perfectly" — each optimizes for its domain. MDWeb prioritizes pipeline SRP and DIP; Afire prioritizes ISP for UI and LSP for physics; LightMapper pushes OCP through codegen.</p>
 <h2 id="project-deep-dives">Project Deep Dives</h2>
 <h3 id="mdweb-solid-as-a-static-site-pipeline">MDWeb — SOLID as a static site pipeline</h3>
 <p><strong>Architecture:</strong> <code>MDWeb.Core</code> (abstractions + models) ← <code>MDWeb.Application</code> (pipeline, building) ← <code>MDWeb.Infrastructure</code> (Markdig, Scriban, Puppeteer, filesystem).</p>
@@ -486,7 +486,7 @@
 <p><strong>What would break without SOLID?</strong> Vectorized kernel tuning would require SQL parser changes. Tests could not inject plans directly. Metadata APIs would drag in columnar batch types.</p>
 <p><strong>Key files:</strong> <code>RainDB.Abstractions/Execution/IQueryExecutor.cs</code>, <code>RainDB.Query/Execution/DefaultQueryExecutor.cs</code>, <code>RainDB.Abstractions/Catalog/ITableSource.cs</code>.</p>
 <hr>
-<h3 id="spark-solid-in-a-c-game-engine">Spark — SOLID in a C++ game engine</h3>
+<h3 id="afire-solid-in-a-c-game-engine">Afire — SOLID in a C++ game engine</h3>
 <p><strong>SRP:</strong> <code>IEditorPanel</code> per dock region; physics subsystems separate from rendering subsystems; scene serialization split across handler files.</p>
 <p><strong>OCP:</strong> <code>IComponentSnapshotHandler</code> + registry — new ECS components extend serialization without editing <code>SceneSerializer</code>. Collider bake strategies follow the same pattern in <code>ColliderBakeStrategies2D.cpp</code>.</p>
 <p><strong>LSP:</strong> <code>IShape2D</code> — every shape implements full collision contract. <code>NarrowPhase2D</code> never handles "unsupported shape."</p>
@@ -501,7 +501,7 @@
 <li>Document written to disk; load reverses via <code>TryRestore</code> with <code>SceneApplyContext</code> for asset resolution.</li>
 </ol>
 <p><strong>What would break without SOLID?</strong> New tilemap components would edit a monolithic serializer. Physics demos would link Vulkan. UI demos would recompile when unrelated widget APIs change.</p>
-<p><strong>Key files:</strong> <code>include/spark/scene/serialization/IComponentSnapshotHandler.hpp</code>, <code>include/spark/physics/shapes/IShape2D.hpp</code>, <code>include/spark/engine/IEngineContext.hpp</code>.</p>
+<p><strong>Key files:</strong> <code>include/afire/scene/serialization/IComponentSnapshotHandler.hpp</code>, <code>include/afire/physics/shapes/IShape2D.hpp</code>, <code>include/afire/engine/IEngineContext.hpp</code>.</p>
 <hr>
 <h3 id="lightmediator-solid-as-requestnotification-dispatch">LightMediator — SOLID as request/notification dispatch</h3>
 <p><strong>SRP:</strong> One class per <code>IRequestHandler&lt;TRequest,TResponse&gt;</code> — <code>CreateOrderHandler</code>, <code>GetOrderSummaryHandler</code>, each handles one command.</p>
@@ -601,7 +601,7 @@
 </tr>
 </tbody>
 </table>
-<p>Teach Singleton from Spark's static subsystems or RainDB's <code>NoOpSpillWriter.Instance</code> — explicit single-instance types with documented test purpose — not from <code>AddSingleton</code>.</p>
+<p>Teach Singleton from Afire's static subsystems or RainDB's <code>NoOpSpillWriter.Instance</code> — explicit single-instance types with documented test purpose — not from <code>AddSingleton</code>.</p>
 <p><strong>What would break if confused?</strong> Developers avoid <code>AddSingleton</code> thinking it is an anti-pattern, then create static globals that are harder to test than container-managed singletons.</p>
 <h2 id="pitfall-3-lsp-ignored-in-read-only-implementations">Pitfall 3: LSP Ignored in "Read-Only" Implementations</h2>
 <p>Implementing full <code>IList&lt;T&gt;</code> but throwing on mutators breaks substitutability. Prefer <code>IReadOnlyList&lt;T&gt;</code> at API boundaries.</p>
@@ -648,17 +648,17 @@
 <tr>
 <td>OCP</td>
 <td>Abstract Factory</td>
-<td>Spark <code>IUiControlsFactory</code></td>
+<td>Afire <code>IUiControlsFactory</code></td>
 </tr>
 <tr>
 <td>LSP</td>
 <td>Strategy (safe swap)</td>
-<td>Spark <code>IShape2D</code>, LightMediator publishers</td>
+<td>Afire <code>IShape2D</code>, LightMediator publishers</td>
 </tr>
 <tr>
 <td>ISP</td>
 <td>Adapter</td>
-<td>Spark segregated UI controls</td>
+<td>Afire segregated UI controls</td>
 </tr>
 <tr>
 <td>ISP</td>
@@ -703,22 +703,22 @@
 <tr>
 <td>OCP</td>
 <td>Strategy, Abstract Factory</td>
-<td>ImgKit strategies, Spark UI factory</td>
+<td>ImgKit strategies, Afire UI factory</td>
 </tr>
 <tr>
 <td>SRP + DIP</td>
 <td>Chain of Responsibility, Facade</td>
-<td>MDWeb pipeline, Spark <code>IEngineContext</code></td>
+<td>MDWeb pipeline, Afire <code>IEngineContext</code></td>
 </tr>
 <tr>
 <td>ISP</td>
 <td>Adapter, Composite</td>
-<td>Spark UI controls, SkyUI validators</td>
+<td>Afire UI controls, SkyUI validators</td>
 </tr>
 <tr>
 <td>LSP</td>
 <td>State, Strategy</td>
-<td>Spark shapes, LightMediator publishers</td>
+<td>Afire shapes, LightMediator publishers</td>
 </tr>
 <tr>
 <td>All</td>
@@ -771,7 +771,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#spark-solid-in-a-c-game-engine">Spark — SOLID in a C++ game engine</a>
+                          <a href="#afire-solid-in-a-c-game-engine">Afire — SOLID in a C++ game engine</a>
                         </li>
                         
                         <li class="toc-h3">

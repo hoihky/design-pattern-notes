@@ -5,7 +5,7 @@ order: 6
 
 # 整洁架构实践
 
-整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 RainDB，再到用头文件划边界的 Spark。
+整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 RainDB，再到用头文件划边界的 Afire。
 
 ---
 
@@ -205,15 +205,15 @@ public interface IExecutionContext
 
 ---
 
-## Spark——C++ 里的整洁架构
+## Afire——C++ 里的整洁架构
 
-Spark 不用 .NET 程序集，用**头文件充当公开契约**。
+Afire 不用 .NET 程序集，用**头文件充当公开契约**。
 
 ### 布局
 
 ```
-include/spark/     ← 公开 API（IEngineContext、IGame、IShape2D、IUiBackend）
-src/spark/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这里）
+include/afire/     ← 公开 API（IEngineContext、IGame、IShape2D、IUiBackend）
+src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这里）
 ```
 
 ### 给游戏用的依赖倒置
@@ -232,7 +232,7 @@ class IEngineContext {
 
 ### 文档里写明的取舍
 
-Spark 的编程指南写着：**游戏依赖 `IGame` / `IEngineContext`，不依赖 `VulkanRenderer`。**
+Afire 的编程指南写着：**游戏依赖 `IGame` / `IEngineContext`，不依赖 `VulkanRenderer`。**
 
 依赖规则相同，只是换成了本地代码的写法。
 
@@ -259,7 +259,7 @@ SkyUI.Core → SkyUI → SkyUI.Data / SkyUI.Diagram
 | MDWeb | `MDWeb.Core` | `MDWeb.Cli/Program.cs` | 严格的四层整洁架构 |
 | ImgKit | Application 中的抽象 | `ImgKit.Api/Program.cs` | 命令查询职责分离（CQRS）与务实的六边形 |
 | RainDB | `RainDB.Abstractions` | `RainDbEngine.CreateDefault` | 引擎 / 库形态的整洁架构 |
-| Spark | `include/spark/` | `main.cpp` / `Engine` 构造函数 | C++ 中的依赖倒置 |
+| Afire | `include/afire/` | `main.cpp` / `Engine` 构造函数 | C++ 中的依赖倒置 |
 | SkyUI | `SkyUI.Core` | 演示项目的 `App.axaml` | UI 包怎样模块化 |
 
 命令查询职责分离（CQRS）把「改变状态」和「读取状态」拆成不同的操作。ImgKit 用处理器把这两类操作分开，同时仍保持端口在内、技术细节在外。

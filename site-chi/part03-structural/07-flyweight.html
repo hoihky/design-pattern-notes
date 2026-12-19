@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -452,7 +452,7 @@
 </tr>
 <tr>
 <td>资源去重</td>
-<td>Spark 渲染</td>
+<td>Afire 渲染</td>
 <td>同一个纹理 ID 被引用许多次</td>
 <td><strong>缓存 / 驻留</strong>——没有外在/内在的 API 拆分</td>
 </tr>
@@ -592,8 +592,8 @@ return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 <p><strong>为什么数据库适合池化：</strong> 查询批次是<strong>短命的可变草稿空间</strong>。享元意味着不可变的共享列块——每次扫描产出的行都不同，这种语义是错的。</p>
 <p><strong>教学要点：</strong> 性能分析显示分配压力时，先伸手去拿<strong>池</strong>。性能分析显示的是<strong>重复的不可变身份数据</strong>（字形、瓦片、图标定义、重复的语法树节点）时，再伸手去拿<strong>享元</strong>。</p>
 <hr>
-<h2 id="spark-id-api">Spark — 资源 ID 与合批（缓存，不是享元 API）</h2>
-<p>Spark 很可能按<strong>资源 ID</strong> 引用纹理和精灵，并在资源管理里做去重。许多 <code>Sprite</code> 组件可以引用同一个纹理句柄——共享的是内在的 GPU 资源，每个实体有自己的外在变换。</p>
+<h2 id="afire-id-api">Afire — 资源 ID 与合批（缓存，不是享元 API）</h2>
+<p>Afire 很可能按<strong>资源 ID</strong> 引用纹理和精灵，并在资源管理里做去重。许多 <code>Sprite</code> 组件可以引用同一个纹理句柄——共享的是内在的 GPU 资源，每个实体有自己的外在变换。</p>
 <p>引擎并不一定暴露 <code>TileFlyweightFactory</code>。现代引擎用下面这些手段达到同样的内存画像：</p>
 <ul>
 <li><strong>驻留的资源路径 → ID</strong></li>
@@ -602,8 +602,8 @@ return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 </ul>
 <p>这是站得住的工程做法——享元是对正在发生的事的<strong>概念标签</strong>，并不是你必须把某个类命名为 <code>FlyweightFactory</code>。</p>
 <hr>
-<h2 id="spark">假设：Spark 瓦片地图里的享元</h2>
-<p>如果 Spark 需要一个显式的教学例子：</p>
+<h2 id="afire">假设：Afire 瓦片地图里的享元</h2>
+<p>如果 Afire 需要一个显式的教学例子：</p>
 <pre><code class="language-cpp">struct TileFlyweight {
     TextureId texture;
     Rect uv;
@@ -641,7 +641,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <li>对每一行调用 <code>flyweight.Paint(canvas, x, y, color)</code>——每次调用传入<strong>外在的</strong>位置和色调。</li>
 <li>内存：一个享元 + 1,000 个轻量行模型——不是 1,000 份 SVG 路径字符串的拷贝。</li>
 </ol>
-<p>本书没有项目逐字实现这个循环；SkyUI 调色板用静态实例近似了第 1 步；RainDB 和 Spark 用的是别的优化。</p>
+<p>本书没有项目逐字实现这个循环；SkyUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。</p>
 <hr>
 <h2 id="section-8">小结</h2>
 <table class="table">
@@ -664,7 +664,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <td>对象池</td>
 </tr>
 <tr>
-<td>Spark</td>
+<td>Afire</td>
 <td>资源 ID + GPU 合批</td>
 <td>缓存 / 共享，但没有享元 API</td>
 </tr>
@@ -730,11 +730,11 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-id-api">Spark — 资源 ID 与合批（缓存，不是享元 API）</a>
+                          <a href="#afire-id-api">Afire — 资源 ID 与合批（缓存，不是享元 API）</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark">假设：Spark 瓦片地图里的享元</a>
+                          <a href="#afire">假设：Afire 瓦片地图里的享元</a>
                         </li>
                         
                         <li class="toc-h2">

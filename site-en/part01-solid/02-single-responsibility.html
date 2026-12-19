@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -570,8 +570,8 @@ public interface IQueryExecutor
 </li>
 </ul>
 <p><strong>What would break without this?</strong> Changing SQL <code>GROUP BY</code> syntax would require editing join execution code. Benchmarking vectorized scans would require constructing SQL strings in tests instead of building plans directly. The compile/execute split lets tests feed hand-crafted <code>IPhysicalPlan</code> instances to the executor.</p>
-<h2 id="example-3-spark-editor-panels">Example 3: Spark — Editor Panels</h2>
-<p>Spark's editor divides the UI into <strong>panels</strong>, each implementing <code>IEditorPanel</code>. The editor shell (<code>EditorApplication</code>) handles docking, layout, and input routing; panels handle domain-specific UI.</p>
+<h2 id="example-3-afire-editor-panels">Example 3: Afire — Editor Panels</h2>
+<p>Afire's editor divides the UI into <strong>panels</strong>, each implementing <code>IEditorPanel</code>. The editor shell (<code>EditorApplication</code>) handles docking, layout, and input routing; panels handle domain-specific UI.</p>
 <h3 id="ieditorpanel-dock-region-contract"><code>IEditorPanel</code> — dock region contract</h3>
 <p><strong>What it does:</strong> Defines the lifecycle and identity of one editor region (Hierarchy, Inspector, Project Browser, …). Panels expose a root <code>IUiElement</code>, respond to attach/detach/tick events, and can release their widget subtree.</p>
 <p><strong>Why it exists:</strong> Without this interface, <code>EditorApplication</code> would embed hierarchy-tree logic, property-grid logic, and asset-browser logic in one class — the C++ equivalent of the god pipeline.</p>
@@ -721,7 +721,7 @@ RainDB.Abstractions/        ← interfaces both sides depend on
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-spark-editor-panels">Example 3: Spark — Editor Panels</a>
+                          <a href="#example-3-afire-editor-panels">Example 3: Afire — Editor Panels</a>
                         </li>
                         
                         <li class="toc-h3">

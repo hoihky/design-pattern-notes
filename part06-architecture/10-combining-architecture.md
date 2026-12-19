@@ -88,7 +88,7 @@ Current state:
 | View | `MainWindow.axaml` |
 | ViewModel | `MainWindowViewModel` with `HierarchyNodes`, `SelectedEntityId` |
 | Application | `HierarchyService`, `IMediator` injected |
-| Engine | `ISparkEngineSession` adapter to native Spark |
+| Engine | `ISparkEngineSession` adapter to native Afire |
 
 ViewModel selection change triggers engine calls — presentation driving infrastructure through ports.
 
@@ -208,7 +208,7 @@ Blurs query with presentation. Return DTOs; ViewModel maps to bindable propertie
 | Pattern | Core idea | Primary projects |
 |---------|-----------|----------------|
 | **MVVM** | Bindable ViewModel separates UI from logic | SkyUI, Spark Studio |
-| **Clean Architecture** | Dependencies point inward | MDWeb, ImgKit, RainDB, Spark |
+| **Clean Architecture** | Dependencies point inward | MDWeb, ImgKit, RainDB, Afire |
 | **CQRS** | Separate read and write concerns | LightMediator, ImgKit, RainDB (storage) |
 
 Together they answer:

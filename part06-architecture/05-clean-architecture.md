@@ -122,7 +122,7 @@ MDWeb follows this exactly — `MDWeb.Infrastructure.csproj` references only `MD
 | **MDWeb** | Textbook four-project split |
 | **ImgKit** | Abstractions inside `Application`; thin `Infrastructure` |
 | **RainDB** | `Abstractions` ring + feature assemblies (`Query`, `Sql`, `Linq`) |
-| **Spark (C++)** | `include/spark/` public API vs `src/spark/` implementations |
+| **Afire (C++)** | `include/afire/` public API vs `src/afire/` implementations |
 | **SkyUI** | Package layering (UI framework), not domain CA |
 
 Not every repo needs four .csproj files. The **dependency rule** matters more than folder names.

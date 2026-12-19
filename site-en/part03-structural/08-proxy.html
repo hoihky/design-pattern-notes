@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -605,7 +605,7 @@
 </ol>
 <p>Concurrency control achieved; Proxy pattern not used.</p>
 <hr>
-<h2 id="spark-tryget-pattern-optional-access-not-proxy">Spark — TryGet Pattern (Optional Access, Not Proxy)</h2>
+<h2 id="afire-tryget-pattern-optional-access-not-proxy">Afire — TryGet Pattern (Optional Access, Not Proxy)</h2>
 <p><code>IEngineContext</code> exposes optional subsystems:</p>
 <pre><code class="language-cpp">virtual SoundEngine* TryGetSoundEngine() noexcept = 0;
 virtual Scene* TryGetScene() noexcept = 0;
@@ -616,7 +616,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <li><strong>Null object / optional capability</strong> — nullptr when subsystem absent (game without scene binding, host without audio).</li>
 <li><strong>Not lazy proxy</strong> — does not implement <code>SoundEngine</code>'s interface and forward calls after lazy init.</li>
 </ul>
-<p>A <strong>virtual proxy</strong> for audio would expose <code>PlaySound</code> methods on a lightweight stub that loads <code>SoundEngine</code> on first play. Spark instead constructs subsystems during engine boot and exposes raw pointers when available.</p>
+<p>A <strong>virtual proxy</strong> for audio would expose <code>PlaySound</code> methods on a lightweight stub that loads <code>SoundEngine</code> on first play. Afire instead constructs subsystems during engine boot and exposes raw pointers when available.</p>
 <p><strong>Teaching point:</strong> <code>TryGet*</code> simplifies <strong>capability queries</strong> on a facade — different problem from surrogate forwarding.</p>
 <hr>
 <h2 id="modern-replacements-deeper-look">Modern Replacements — Deeper Look</h2>
@@ -675,8 +675,8 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 </tr>
 <tr>
 <td><strong>Bridge</strong></td>
-<td>Spark <code>IUiBackend</code></td>
-<td>Abstraction (<code>UiSystem</code>) → implementor (<code>SparkUiBackend</code>, <code>DearImguiUiBackend</code>)</td>
+<td>Afire <code>IUiBackend</code></td>
+<td>Abstraction (<code>UiSystem</code>) → implementor (<code>AfireUiBackend</code>, <code>DearImguiUiBackend</code>)</td>
 </tr>
 <tr>
 <td><strong>Composite</strong></td>
@@ -710,7 +710,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <ul>
 <li><strong>Composite + Visitor</strong> — SkyUI filter SQL export (Part 4).</li>
 <li><strong>Facade + Pipeline</strong> — MDWeb generation steps share <code>SiteContext</code>.</li>
-<li><strong>Bridge + Abstract Factory</strong> — Spark UI backends and control factories.</li>
+<li><strong>Bridge + Abstract Factory</strong> — Afire UI backends and control factories.</li>
 <li><strong>Adapter vs Facade</strong> — <code>MarkdigMarkdownRenderer</code> converts one API; <code>SiteGenerator</code> simplifies many.</li>
 </ul>
 <p>Structural patterns shape <strong>object graphs</strong>. Behavioral patterns (Part 4) shape <strong>communication</strong> over those graphs. The dividing line is not always crisp — middleware wraps delegates (behavioral) with decorator-like structure — but the vocabulary helps you name what you build and spot what you deliberately omitted.</p>
@@ -775,7 +775,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-tryget-pattern-optional-access-not-proxy">Spark — TryGet Pattern (Optional Access, Not Proxy)</a>
+                          <a href="#afire-tryget-pattern-optional-access-not-proxy">Afire — TryGet Pattern (Optional Access, Not Proxy)</a>
                         </li>
                         
                         <li class="toc-h3">

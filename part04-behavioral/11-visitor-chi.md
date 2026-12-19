@@ -259,11 +259,11 @@ SkyUI 的滤镜编辑器：**稳定**的节点种类（分组、条件），**�
 |------|--------------|--------------|
 | 责任链（Chain of Responsibility） | MDWeb 管道、LightMediator 中间件 | 把发送方和处理链解开 |
 | 命令 | LightMediator + ImgKit 命令 | 把请求封装成对象 |
-| 迭代器 | Spark 的 `LinkedList::Iterator` | 遍历时不暴露存储 |
+| 迭代器 | Afire 的 `LinkedList::Iterator` | 遍历时不暴露存储 |
 | 中介者（Mediator） | `LightMediator.Mediator` | 在同事之间做枢纽路由 |
-| 备忘录（Memento） | Spark 场景序列化 | 不透明快照，加上保管快照的一方 |
+| 备忘录（Memento） | Afire 场景序列化 | 不透明快照，加上保管快照的一方 |
 | 观察者 | 通知、ECS 信号、MVVM | 一对多的更新传播 |
-| 状态（State） | Spark 的 `FsmStateMachine` | 多态的生命周期模式 |
+| 状态（State） | Afire 的 `FsmStateMachine` | 多态的生命周期模式 |
 | 策略（Strategy） | ImgKit 滤镜、MDWeb 渲染器 | 可互换的算法 |
 | 模板方法（Template Method） | `ImageProcessingHandlerBase` | 固定骨架，用钩子容纳变化 |
 | 访问者 | SkyUI 的 `IFilterNodeVisitor` | 在稳定的组合结构上添加操作 |

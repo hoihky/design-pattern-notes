@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -568,9 +568,9 @@ item is ICheckedListBoxItem i ? i.IsChecked : false;
 </ol>
 <p>适配器<strong>藏起了</strong> slug 生成、语法高亮流水线的配置，以及 Markdig 的行内遍历。要换一种 Markdown 引擎，就加一个新的适配器类，不必给流水线动手术。</p>
 <hr>
-<h2 id="spark-managedgamebridge">例子 3：Spark — ManagedGameBridge</h2>
+<h2 id="afire-managedgamebridge">例子 3：Afire — ManagedGameBridge</h2>
 <h3 id="section-8">对不上的地方</h3>
-<p>Spark 的原生引擎通过 <code>Game</code> 基类驱动游戏：虚方法包括 <code>OnAttach</code>、<code>OnUpdate</code>、<code>OnRender</code> 等。C# 脚本不能直接继承 C++ 虚表。引擎需要一个<strong>原生 <code>Game</code> 实例</strong>，把生命周期事件转发给启动时登记的<strong>托管函数指针</strong>。</p>
+<p>Afire 的原生引擎通过 <code>Game</code> 基类驱动游戏：虚方法包括 <code>OnAttach</code>、<code>OnUpdate</code>、<code>OnRender</code> 等。C# 脚本不能直接继承 C++ 虚表。引擎需要一个<strong>原生 <code>Game</code> 实例</strong>，把生命周期事件转发给启动时登记的<strong>托管函数指针</strong>。</p>
 <h3 id="section-9">类的角色</h3>
 <table class="table">
 <thead>
@@ -591,28 +591,28 @@ item is ICheckedListBoxItem i ? i.IsChecked : false;
 <tr>
 <td><strong><code>ManagedGameBridge</code></strong></td>
 <td>适配器</td>
-<td><code>SparkManagedGameCallbacks callbacks</code> 结构体</td>
+<td><code>AfireManagedGameCallbacks callbacks</code> 结构体</td>
 <td>实现 <code>Game</code>；每个重写都转发到对应的 C 回调</td>
 </tr>
 <tr>
 <td><strong>C# 脚本 / 宿主</strong></td>
 <td>被适配者</td>
-<td>通过 <code>SparkHostApi</code> 登记回调</td>
+<td>通过 <code>AfireHostApi</code> 登记回调</td>
 <td>托管代码从不派生 C++ 的 <code>Game</code></td>
 </tr>
 </tbody>
 </table>
 <pre><code class="language-cpp">class ManagedGameBridge final : public Game {
 public:
-    void SetCallbacks(SparkManagedGameCallbacks callbacks);
+    void SetCallbacks(AfireManagedGameCallbacks callbacks);
     void OnAttach(IEngineContext&amp; context) override;
     void OnUpdate(const FrameTiming&amp; timing, IEngineContext&amp; context) override;
     void OnRender(IRenderFrame&amp; frame, IEngineContext&amp; context) override;
 private:
-    SparkManagedGameCallbacks callbacks{};
+    AfireManagedGameCallbacks callbacks{};
 };
 </code></pre>
-<p><strong>关于命名：</strong> Spark 的源文件有时在文件名里写 “bridge”（<code>ManagedGameBridge</code>）。这指的是<strong>跨语言边界</strong>，并不等于 GoF 的桥接（Bridge）模式。这里要修的是<strong>事后补上的兼容</strong>（托管 API → 原生 <code>Game</code>），这是典型的<strong>适配器</strong>。若要看有意把抽象和实现分开的做法（<code>IUiBackend</code>），请读桥接那一章。</p>
+<p><strong>关于命名：</strong> Afire 的源文件有时在文件名里写 “bridge”（<code>ManagedGameBridge</code>）。这指的是<strong>跨语言边界</strong>，并不等于 GoF 的桥接（Bridge）模式。这里要修的是<strong>事后补上的兼容</strong>（托管 API → 原生 <code>Game</code>），这是典型的<strong>适配器</strong>。若要看有意把抽象和实现分开的做法（<code>IUiBackend</code>），请读桥接那一章。</p>
 <hr>
 <h2 id="lightmapper-ilightmapper">例子 4：LightMapper — ILightMapper</h2>
 <p>生成的映射代码把 DTO 的属性布局适配到领域实体的形状：</p>
@@ -789,7 +789,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3spark-managedgamebridge">例子 3：Spark — ManagedGameBridge</a>
+                          <a href="#3afire-managedgamebridge">例子 3：Afire — ManagedGameBridge</a>
                         </li>
                         
                         <li class="toc-h3">

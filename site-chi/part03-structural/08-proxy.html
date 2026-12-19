@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -605,7 +605,7 @@
 </ol>
 <p>并发控制做到了；代理模式没有用上。</p>
 <hr>
-<h2 id="spark-tryget">Spark — TryGet 模式（可选访问，不是代理）</h2>
+<h2 id="afire-tryget">Afire — TryGet 模式（可选访问，不是代理）</h2>
 <p><code>IEngineContext</code> 暴露可选子系统：</p>
 <pre><code class="language-cpp">virtual SoundEngine* TryGetSoundEngine() noexcept = 0;
 virtual Scene* TryGetScene() noexcept = 0;
@@ -616,7 +616,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <li><strong>空对象 / 可选能力</strong>——子系统不存在时为空指针（没有绑定场景的游戏，没有音频的宿主）。</li>
 <li><strong>不是延迟代理</strong>——它并不实现 <code>SoundEngine</code> 的接口，也不在延迟初始化之后转发调用。</li>
 </ul>
-<p>音频的<strong>虚拟代理</strong>会在一个轻量存根上暴露 <code>PlaySound</code> 方法，第一次播放时才加载 <code>SoundEngine</code>。Spark 则是在引擎启动期间构造子系统，可用时再暴露原始指针。</p>
+<p>音频的<strong>虚拟代理</strong>会在一个轻量存根上暴露 <code>PlaySound</code> 方法，第一次播放时才加载 <code>SoundEngine</code>。Afire 则是在引擎启动期间构造子系统，可用时再暴露原始指针。</p>
 <p><strong>教学要点：</strong> <code>TryGet*</code> 简化的是外观（Facade）上的<strong>能力查询</strong>——这和替身转发是不同的问题。</p>
 <hr>
 <h2 id="section-8">现代替代——再看深一点</h2>
@@ -675,8 +675,8 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 </tr>
 <tr>
 <td><strong>桥接（Bridge）</strong></td>
-<td>Spark 的 <code>IUiBackend</code></td>
-<td>抽象（<code>UiSystem</code>）→ 实现者（<code>SparkUiBackend</code>、<code>DearImguiUiBackend</code>）</td>
+<td>Afire 的 <code>IUiBackend</code></td>
+<td>抽象（<code>UiSystem</code>）→ 实现者（<code>AfireUiBackend</code>、<code>DearImguiUiBackend</code>）</td>
 </tr>
 <tr>
 <td><strong>组合（Composite）</strong></td>
@@ -710,7 +710,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <ul>
 <li><strong>组合 + 访问者（Visitor）</strong>——SkyUI 筛选的 SQL 导出（第 4 部分）。</li>
 <li><strong>外观 + 流水线</strong>——MDWeb 的生成步骤共享 <code>SiteContext</code>。</li>
-<li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Spark 的 UI 后端和控件工厂。</li>
+<li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Afire 的 UI 后端和控件工厂。</li>
 <li><strong>适配器与外观</strong>——<code>MarkdigMarkdownRenderer</code> 转换一个 API；<code>SiteGenerator</code> 简化许多个。</li>
 </ul>
 <p>结构型模式塑造<strong>对象图</strong>。行为型模式（第 4 部分）塑造这些图上的<strong>通信</strong>。分界并不总是清楚——中间件用类似装饰器的结构包住委托（行为型）——但这套词汇帮助你给所构建的东西命名，也帮助你看清自己有意省略了什么。</p>
@@ -775,7 +775,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-tryget">Spark — TryGet 模式（可选访问，不是代理）</a>
+                          <a href="#afire-tryget">Afire — TryGet 模式（可选访问，不是代理）</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -120,33 +120,33 @@ The adapter **hides** slug generation, syntax-highlight pipeline configuration, 
 
 ---
 
-## Example 3: Spark — ManagedGameBridge
+## Example 3: Afire — ManagedGameBridge
 
 ### The mismatch
 
-Spark's native engine drives games through the `Game` base class: virtual methods `OnAttach`, `OnUpdate`, `OnRender`, etc. C# scripts cannot inherit from C++ vtables directly. The engine needs a **native `Game` instance** that forwards lifecycle events to **managed function pointers** registered at startup.
+Afire's native engine drives games through the `Game` base class: virtual methods `OnAttach`, `OnUpdate`, `OnRender`, etc. C# scripts cannot inherit from C++ vtables directly. The engine needs a **native `Game` instance** that forwards lifecycle events to **managed function pointers** registered at startup.
 
 ### Class roles
 
 | Class | Pattern role | What it wraps | Why |
 |-------|--------------|---------------|-----|
 | **`Game`** | Target (native interface) | Abstract lifecycle the engine invokes | Engine loop calls `OnUpdate` without knowing about C# |
-| **`ManagedGameBridge`** | Adapter | `SparkManagedGameCallbacks callbacks` struct | Implements `Game`; each override forwards to the matching C callback |
-| **C# script / host** | Adaptee | Registers callbacks via `SparkHostApi` | Managed code never subclasses C++ `Game` |
+| **`ManagedGameBridge`** | Adapter | `AfireManagedGameCallbacks callbacks` struct | Implements `Game`; each override forwards to the matching C callback |
+| **C# script / host** | Adaptee | Registers callbacks via `AfireHostApi` | Managed code never subclasses C++ `Game` |
 
 ```cpp
 class ManagedGameBridge final : public Game {
 public:
-    void SetCallbacks(SparkManagedGameCallbacks callbacks);
+    void SetCallbacks(AfireManagedGameCallbacks callbacks);
     void OnAttach(IEngineContext& context) override;
     void OnUpdate(const FrameTiming& timing, IEngineContext& context) override;
     void OnRender(IRenderFrame& frame, IEngineContext& context) override;
 private:
-    SparkManagedGameCallbacks callbacks{};
+    AfireManagedGameCallbacks callbacks{};
 };
 ```
 
-**Note on naming:** Spark source files sometimes say "bridge" in filenames (`ManagedGameBridge`). That reflects the **cross-language boundary**, not necessarily the GoF Bridge pattern. Here the fix is **retrofit compatibility** (managed API → native `Game`), which is classic **Adapter**. See the Bridge chapter for intentional abstraction/implementation separation (`IUiBackend`).
+**Note on naming:** Afire source files sometimes say "bridge" in filenames (`ManagedGameBridge`). That reflects the **cross-language boundary**, not necessarily the GoF Bridge pattern. Here the fix is **retrofit compatibility** (managed API → native `Game`), which is classic **Adapter**. See the Bridge chapter for intentional abstraction/implementation separation (`IUiBackend`).
 
 ---
 

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -384,7 +384,7 @@
 <p>Parts 2–4 taught patterns <strong>one at a time</strong>, each with a minimal example. That is pedagogically necessary — you must see <code>Strategy</code> before you can recognize three strategy families inside ImgKit. But real subsystems combine patterns because <strong>real forces arrive together</strong>:</p>
 <ul>
 <li>MDWeb must accept many optional CLI flags <strong>and</strong> run nine ordered stages <strong>and</strong> treat the filesystem as navigation <strong>and</strong> swap markdown engines per publish mode.</li>
-<li>Spark must swap entire UI backends <strong>and</strong> serialize heterogeneous ECS components <strong>and</strong> drive AI without <code>switch</code> explosion.</li>
+<li>Afire must swap entire UI backends <strong>and</strong> serialize heterogeneous ECS components <strong>and</strong> drive AI without <code>switch</code> explosion.</li>
 <li>SkyUI must edit a nested filter tree <strong>and</strong> export SQL <strong>and</strong> keep Avalonia bindings live — three different operation families over one stable structure.</li>
 </ul>
 <p>Part 5 walks those subsystems end-to-end. Each chapter traces a <strong>user-visible feature</strong> through every pattern layer and explains what breaks if you remove one layer.</p>
@@ -429,7 +429,7 @@
 <td>One CLI command → validated config → ordered generation → folder-shaped navigation → swappable renderers</td>
 </tr>
 <tr>
-<td>Spark engine</td>
+<td>Afire engine</td>
 <td>Game/editor runtime</td>
 <td>Facade, Bridge, Abstract Factory, State, Memento, Strategy</td>
 <td>Game code sees <code>IEngineContext</code>; editor swaps UI backends; scenes save/load without monolithic serializers</td>
@@ -524,7 +524,7 @@
 <p>Each axis where behavior changes independently is a Strategy or Abstract Factory candidate:</p>
 <ul>
 <li><strong>Publish mode</strong> (site vs WeChat) → <code>IMarkdownRenderer</code> + <code>IHtmlPostProcessor</code> strategies in MDWeb.</li>
-<li><strong>UI backend</strong> (Spark native vs Dear ImGui) → <code>IUiBackend</code> Bridge + <code>IUiControlsFactory</code> Abstract Factory in Spark.</li>
+<li><strong>UI backend</strong> (Afire native vs Dear ImGui) → <code>IUiBackend</code> Bridge + <code>IUiControlsFactory</code> Abstract Factory in Afire.</li>
 <li><strong>Filter name</strong> (Blur vs GaussianBlur) → <code>IImageFilterStrategy</code> + <code>ImageFilterStrategyFactory</code> in ImgKit.</li>
 </ul>
 <p>If two axes vary together (control type <strong>and</strong> rendering style), consider Abstract Factory over bare Strategy.</p>
@@ -533,7 +533,7 @@
 <ul>
 <li>MDWeb: folders contain pages and subfolders.</li>
 <li>SkyUI: AND/OR groups contain conditions and nested groups.</li>
-<li>Spark (future): scene graphs, UI trees.</li>
+<li>Afire (future): scene graphs, UI trees.</li>
 </ul>
 <p>Once the tree is stable, <strong>Visitor</strong> adds operations (SQL export, validation, JSON export) without modifying node classes — see SkyUI's <code>IFilterNodeVisitor&lt;T&gt;</code>.</p>
 <h3 id="identify-request-flows">4. Identify request flows</h3>

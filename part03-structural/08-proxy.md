@@ -147,7 +147,7 @@ Concurrency control achieved; Proxy pattern not used.
 
 ---
 
-## Spark — TryGet Pattern (Optional Access, Not Proxy)
+## Afire — TryGet Pattern (Optional Access, Not Proxy)
 
 `IEngineContext` exposes optional subsystems:
 
@@ -162,7 +162,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 - **Null object / optional capability** — nullptr when subsystem absent (game without scene binding, host without audio).
 - **Not lazy proxy** — does not implement `SoundEngine`'s interface and forward calls after lazy init.
 
-A **virtual proxy** for audio would expose `PlaySound` methods on a lightweight stub that loads `SoundEngine` on first play. Spark instead constructs subsystems during engine boot and exposes raw pointers when available.
+A **virtual proxy** for audio would expose `PlaySound` methods on a lightweight stub that loads `SoundEngine` on first play. Afire instead constructs subsystems during engine boot and exposes raw pointers when available.
 
 **Teaching point:** `TryGet*` simplifies **capability queries** on a facade — different problem from surrogate forwarding.
 
@@ -206,7 +206,7 @@ If you need **transparent** lazy load or access control on a **wide interface**,
 | Pattern | Best corpus example | UML → real mapping |
 |---------|---------------------|-------------------|
 | **Adapter** | SkyUI `ICheckedListItemAdapter` | Target → adapter → domain model / Markdig |
-| **Bridge** | Spark `IUiBackend` | Abstraction (`UiSystem`) → implementor (`SparkUiBackend`, `DearImguiUiBackend`) |
+| **Bridge** | Afire `IUiBackend` | Abstraction (`UiSystem`) → implementor (`AfireUiBackend`, `DearImguiUiBackend`) |
 | **Composite** | MDWeb `ContentNode` | Component → `ContentFolder` (composite) / `MarkdownPage` (leaf) |
 | **Decorator** | Not explicit — use middleware (Part 4) or Strategy | Wrapping intent without shared component stack |
 | **Facade** | MDWeb `SiteGenerator`, RainDB `RainDbEngine` | Client → facade → pipeline / compilers / executors |
@@ -219,7 +219,7 @@ If you need **transparent** lazy load or access control on a **wide interface**,
 
 - **Composite + Visitor** — SkyUI filter SQL export (Part 4).
 - **Facade + Pipeline** — MDWeb generation steps share `SiteContext`.
-- **Bridge + Abstract Factory** — Spark UI backends and control factories.
+- **Bridge + Abstract Factory** — Afire UI backends and control factories.
 - **Adapter vs Facade** — `MarkdigMarkdownRenderer` converts one API; `SiteGenerator` simplifies many.
 
 Structural patterns shape **object graphs**. Behavioral patterns (Part 4) shape **communication** over those graphs. The dividing line is not always crisp — middleware wraps delegates (behavioral) with decorator-like structure — but the vocabulary helps you name what you build and spot what you deliberately omitted.

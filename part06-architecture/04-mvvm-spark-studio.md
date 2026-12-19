@@ -5,7 +5,7 @@ order: 4
 
 # MVVM at Application Scale — Spark Studio
 
-**Spark Studio** is an Avalonia desktop editor for the Spark game engine. It demonstrates MVVM beyond demo pages: a dedicated **ViewModels project**, dependency injection, async hierarchy loading, and integration with **LightMediator** for use-case dispatch.
+**Spark Studio** is an Avalonia desktop editor for the Afire game engine. It demonstrates MVVM beyond demo pages: a dedicated **ViewModels project**, dependency injection, async hierarchy loading, and integration with **LightMediator** for use-case dispatch.
 
 ## The Problem at Application Scale
 

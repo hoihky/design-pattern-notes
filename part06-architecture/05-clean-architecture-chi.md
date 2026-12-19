@@ -122,7 +122,7 @@ MDWeb 就是这样做的——`MDWeb.Infrastructure.csproj` 只引用 `MDWeb.Cor
 | **MDWeb** | 按标准拆成四个项目 |
 | **ImgKit** | 抽象放在 `Application` 里；`Infrastructure` 很薄 |
 | **RainDB** | `Abstractions` 这一环，加上按功能分的程序集（`Query`、`Sql`、`Linq`） |
-| **Spark（C++）** | `include/spark/` 的公开 API 对上 `src/spark/` 的实现 |
+| **Afire（C++）** | `include/afire/` 的公开 API 对上 `src/afire/` 的实现 |
 | **SkyUI** | 包的分层（界面框架），不是领域上的整洁架构 |
 
 不是每个仓库都要四个 .csproj。**依赖规则**比文件夹名字更要紧。

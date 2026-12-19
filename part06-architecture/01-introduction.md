@@ -45,7 +45,7 @@ flowchart TB
     PORTS --> API
 ```
 
-**Spark Studio** (Avalonia editor for the Spark engine) illustrates this stack: `MainWindowViewModel` binds to XAML, calls `IMediator` for use cases, and depends on services registered at the composition root — MVVM on top of Clean Architecture with CQRS-style messaging via LightMediator.
+**Spark Studio** (Avalonia editor for the Afire engine) illustrates this stack: `MainWindowViewModel` binds to XAML, calls `IMediator` for use cases, and depends on services registered at the composition root — MVVM on top of Clean Architecture with CQRS-style messaging via LightMediator.
 
 ## How Part 6 Relates to Earlier Parts
 
@@ -72,7 +72,7 @@ The focus is **practical layering and messaging** you can open in your local rep
 2. [MVVM in SkyUI](03-mvvm-skyui.md) — Filter editor, forms, row models in a control library
 3. [MVVM at Application Scale](04-mvvm-spark-studio.md) — Spark Studio shell, DI, mediator integration
 4. [Clean Architecture Fundamentals](05-clean-architecture.md) — Rings, dependency rule, ports and adapters
-5. [Clean Architecture in Practice](06-clean-architecture-projects.md) — MDWeb, ImgKit, RainDB, Spark
+5. [Clean Architecture in Practice](06-clean-architecture-projects.md) — MDWeb, ImgKit, RainDB, Afire
 6. [CQRS Fundamentals](07-cqrs-fundamentals.md) — Commands, queries, notifications, read/write separation
 7. [CQRS with LightMediator and ImgKit](08-cqrs-practice.md) — End-to-end handler flows
 8. [Storage-Layer CQRS in RainDB](09-cqrs-raindb.md) — Append vs execute without a mediator

@@ -13,13 +13,13 @@ order: 7
 |---------|---|---|---|---|---|
 | MDWeb | 管线步骤 | `IHtmlPostProcessor` | 渲染器可替换 | 每一步的依赖都很窄 | Core ↔ Infrastructure |
 | RainDB | 编译 / 执行分开 | 物理计划算子 | 结果类型的层次 | 表与缓冲接口 | `IExecutionContext` |
-| Spark | 编辑器面板、子系统 | 快照处理器、烘焙策略 | 物理形状 | UI 控件接口 | `IEngineContext`、`IUiBackend` |
+| Afire | 编辑器面板、子系统 | 快照处理器、烘焙策略 | 物理形状 | UI 控件接口 | `IEngineContext`、`IUiBackend` |
 | LightMediator | 每个处理器一个类 | 中间件链 | 发布器可替换 | 小的处理器接口 | `IMediator` + DI |
 | LightMapper | 生成器与运行时分开 | 用代码生成增加映射配对 | 映射器契约 | `ILightMapper<T,T>` | 生成出来的 DI 登记 |
 | ImgKit | 每条命令一个处理器 | 滤镜 / 增强 / 操作策略 | 策略可替换 | 工厂彼此分开 | 处理器 → 抽象 |
 | SkyUI | 每条规则一个校验器 | `CompositeSkyValidator` | 校验器可替换 | `ISkyValidator` | MVVM + 服务 |
 
-这张表是地图，不是记分卡。没有哪个项目“把五条都实现得完美”——每个项目都按自己的领域做了取舍。MDWeb 把力气放在管线的单一职责和依赖倒置上；Spark 把力气放在 UI 的接口隔离和物理的里氏替换上；LightMapper 用代码生成把开闭推到构建期。
+这张表是地图，不是记分卡。没有哪个项目“把五条都实现得完美”——每个项目都按自己的领域做了取舍。MDWeb 把力气放在管线的单一职责和依赖倒置上；Afire 把力气放在 UI 的接口隔离和物理的里氏替换上；LightMapper 用代码生成把开闭推到构建期。
 
 ## 项目深读
 
@@ -67,7 +67,7 @@ order: 7
 
 ---
 
-### Spark——C++ 游戏引擎里的 SOLID
+### Afire——C++ 游戏引擎里的 SOLID
 
 **SRP：** 每个停靠区域一个 `IEditorPanel`；物理子系统和渲染子系统分开；场景序列化拆在多个处理器文件里。
 
@@ -89,7 +89,7 @@ order: 7
 
 **没有 SOLID 会坏掉什么？** 新的瓦片地图组件会去改一个整块的序列化器。物理演示会链接 Vulkan。无关的控件 API 一变，UI 演示就得重新编译。
 
-**关键文件：** `include/spark/scene/serialization/IComponentSnapshotHandler.hpp`、`include/spark/physics/shapes/IShape2D.hpp`、`include/spark/engine/IEngineContext.hpp`。
+**关键文件：** `include/afire/scene/serialization/IComponentSnapshotHandler.hpp`、`include/afire/physics/shapes/IShape2D.hpp`、`include/afire/engine/IEngineContext.hpp`。
 
 ---
 
@@ -213,7 +213,7 @@ services.AddSingleton<IMarkdownRenderer, MarkdigMarkdownRenderer>();
 | 经构造函数解析 | `Instance` 静态属性 |
 | 可测试（换掉登记即可） | 没有接缝就很难模拟 |
 
-讲单例时，用 Spark 的静态子系统，或 RainDB 的 `NoOpSpillWriter.Instance`——这些是写明了测试用途的、明确的单实例类型——不要从 `AddSingleton` 讲起。
+讲单例时，用 Afire 的静态子系统，或 RainDB 的 `NoOpSpillWriter.Instance`——这些是写明了测试用途的、明确的单实例类型——不要从 `AddSingleton` 讲起。
 
 **搞混了会坏掉什么？** 开发者把 `AddSingleton` 当成反模式而躲开，转去造静态全局变量，那比容器管着的单例更难测。
 
@@ -262,9 +262,9 @@ flowchart TB
 |-----------|----------------|-----------------|
 | SRP | 责任链（Chain of Responsibility） | MDWeb 的 `IGenerationStep` 管线 |
 | OCP | 策略（Strategy） | ImgKit 的滤镜策略、MDWeb 的后处理器 |
-| OCP | 抽象工厂（Abstract Factory） | Spark 的 `IUiControlsFactory` |
-| LSP | 策略（可以安全地换） | Spark 的 `IShape2D`、LightMediator 的发布器 |
-| ISP | 适配器（Adapter） | Spark 里隔开的 UI 控件 |
+| OCP | 抽象工厂（Abstract Factory） | Afire 的 `IUiControlsFactory` |
+| LSP | 策略（可以安全地换） | Afire 的 `IShape2D`、LightMediator 的发布器 |
+| ISP | 适配器（Adapter） | Afire 里隔开的 UI 控件 |
 | ISP | 组合（Composite） | SkyUI 的 `CompositeSkyValidator` |
 | DIP | 所有模式 | 每个项目的 Core / Abstractions 层 |
 
@@ -292,10 +292,10 @@ flowchart TB
 
 | 读完 SOLID 的哪一章 | 接着读哪一章模式 | 靠什么接上 |
 |--------------------|----------------------|-------------|
-| OCP | 策略、抽象工厂 | ImgKit 的策略、Spark 的 UI 工厂 |
-| SRP + DIP | 责任链、门面 | MDWeb 管线、Spark 的 `IEngineContext` |
-| ISP | 适配器、组合 | Spark 的 UI 控件、SkyUI 的校验器 |
-| LSP | 状态、策略 | Spark 的形状、LightMediator 的发布器 |
+| OCP | 策略、抽象工厂 | ImgKit 的策略、Afire 的 UI 工厂 |
+| SRP + DIP | 责任链、门面 | MDWeb 管线、Afire 的 `IEngineContext` |
+| ISP | 适配器、组合 | Afire 的 UI 控件、SkyUI 的校验器 |
+| LSP | 状态、策略 | Afire 的形状、LightMediator 的发布器 |
 | 全部 | 第 5 部分——模式如何组合 | 跨项目的拼装 |
 
 ## 第 1 部分小结

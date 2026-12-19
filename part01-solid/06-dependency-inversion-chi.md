@@ -108,7 +108,7 @@ MDWeb 的 Core 程序集定义了完整的端口表面。应用负责编排；�
 
 每一箭都跨过一道抽象边界。把 Markdig 换成另一个引擎，只动基础设施的登记。
 
-## 例子 2：Spark——IEngineContext
+## 例子 2：Afire——IEngineContext
 
 游戏和演示代码依赖一份稳定的门面，而不是那个庞大的 `Engine` 类。
 
@@ -238,7 +238,7 @@ DIP 要起作用，**总得有一个地方**把具体类型接上。那个地方
 | MDWeb | `MDWeb.Cli/Program.cs`、`DependencyInjection.cs` | 渲染器、读取器、步骤、导出器 |
 | ImgKit | `ImgKit.Web/Program.cs`、`ImgKit.Application/DependencyInjection.cs` | 策略、处理器、映射器登记 |
 | RainDB | `RainDbEngine.CreateDefault()` | 目录、编译器、执行器、缓冲池 |
-| Spark | 引擎启动 / 编辑器启动 | 上下文门面、UI 后端、快照处理器 |
+| Afire | 引擎启动 / 编辑器启动 | 上下文门面、UI 后端、快照处理器 |
 | LightMediator | `LightMediatorServiceCollectionExtensions` | 中介者、发布器、处理器发现 |
 | LightMapper | 生成的 `AddLightMapperMappers()` | 全部 `ILightMapper<,>` 单例 |
 
@@ -250,7 +250,7 @@ DIP 要起作用，**总得有一个地方**把具体类型接上。那个地方
 - **DI** 是一种手法（构造函数注入、服务定位器、工厂）
 - **IoC 容器** 是一个工具（`IServiceCollection`、手工接线）
 
-没有容器也可以遵守 DIP——通过构造函数传入接口，在 `Main` 里把对象图建起来。Spark 在 C++ 里就是这样做的：手工注册表，加上构造函数注入。
+没有容器也可以遵守 DIP——通过构造函数传入接口，在 `Main` 里把对象图建起来。Afire 在 C++ 里就是这样做的：手工注册表，加上构造函数注入。
 
 ## 评审检查清单
 

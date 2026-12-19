@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -378,7 +378,7 @@
             <h1>Clean Architecture in Practice</h1>
           </header>
           <div class="doc-body"><h1 id="clean-architecture-in-practice">Clean Architecture in Practice</h1>
-<p>This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first RainDB and header-based Spark.</p>
+<p>This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first RainDB and header-based Afire.</p>
 <hr>
 <h2 id="mdweb-textbook-four-layer-split">MDWeb — Textbook Four-Layer Split</h2>
 <p>MDWeb is the clearest Clean Architecture example in the corpus.</p>
@@ -566,11 +566,11 @@ RainDB.Driver/           ← RainDbEngine composition root + public API
 </code></pre>
 <p>Tests inject in-memory catalog and <code>NoOpSpillWriter.Instance</code> without touching operator code.</p>
 <hr>
-<h2 id="spark-clean-architecture-in-c">Spark — Clean Architecture in C++</h2>
-<p>Spark uses <strong>headers as public contracts</strong> instead of .NET assemblies.</p>
+<h2 id="afire-clean-architecture-in-c">Afire — Clean Architecture in C++</h2>
+<p>Afire uses <strong>headers as public contracts</strong> instead of .NET assemblies.</p>
 <h3 id="layout">Layout</h3>
-<pre><code>include/spark/     ← public API (IEngineContext, IGame, IShape2D, IUiBackend)
-src/spark/         ← Vulkan, GLFW, implementations (games must not include)
+<pre><code>include/afire/     ← public API (IEngineContext, IGame, IShape2D, IUiBackend)
+src/afire/         ← Vulkan, GLFW, implementations (games must not include)
 </code></pre>
 <h3 id="dependency-inversion-for-games">Dependency Inversion for Games</h3>
 <p>Games implement <code>IGame</code> and receive <code>IEngineContext</code>:</p>
@@ -582,7 +582,7 @@ src/spark/         ← Vulkan, GLFW, implementations (games must not include)
 </code></pre>
 <p>Demo code never <code>#include</code>s Vulkan headers. <code>Engine</code> owns subsystems; <code>EngineContext</code> implements the facade.</p>
 <h3 id="documented-philosophy">Documented Philosophy</h3>
-<p>Spark's programming guide states: <strong>games depend on <code>IGame</code> / <code>IEngineContext</code>, not <code>VulkanRenderer</code>.</strong></p>
+<p>Afire's programming guide states: <strong>games depend on <code>IGame</code> / <code>IEngineContext</code>, not <code>VulkanRenderer</code>.</strong></p>
 <p>Same dependency rule, native code idioms.</p>
 <hr>
 <h2 id="skyui-package-layering-not-domain-ca">SkyUI — Package Layering (Not Domain CA)</h2>
@@ -622,8 +622,8 @@ src/spark/         ← Vulkan, GLFW, implementations (games must not include)
 <td>Engine/library CA</td>
 </tr>
 <tr>
-<td>Spark</td>
-<td><code>include/spark/</code></td>
+<td>Afire</td>
+<td><code>include/afire/</code></td>
 <td><code>main.cpp</code> / <code>Engine</code> ctor</td>
 <td>C++ DIP</td>
 </tr>
@@ -721,7 +721,7 @@ src/spark/         ← Vulkan, GLFW, implementations (games must not include)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark-clean-architecture-in-c">Spark — Clean Architecture in C++</a>
+                          <a href="#afire-clean-architecture-in-c">Afire — Clean Architecture in C++</a>
                         </li>
                         
                         <li class="toc-h3">

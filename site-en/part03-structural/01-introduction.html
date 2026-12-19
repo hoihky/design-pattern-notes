@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -484,7 +484,7 @@
 </ol>
 <p>Where a pattern is absent or replaced by a modern idiom (Decorator, Flyweight, Proxy in this corpus), the chapter says so honestly and explains <strong>why</strong> the alternative was chosen.</p>
 <h2 id="coverage-in-this-books-projects">Coverage in This Book's Projects</h2>
-<p>The seven projects in this book (MDWeb, SkyUI, Spark, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:</p>
+<p>The seven projects in this book (MDWeb, SkyUI, Afire, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:</p>
 <table class="table">
 <thead>
 <tr>
@@ -497,12 +497,12 @@
 <tr>
 <td><strong>Adapter</strong></td>
 <td>Excellent</td>
-<td>SkyUI <code>ICheckedListItemAdapter</code>, MDWeb <code>MarkdigMarkdownRenderer</code>, Spark <code>ManagedGameBridge</code></td>
+<td>SkyUI <code>ICheckedListItemAdapter</code>, MDWeb <code>MarkdigMarkdownRenderer</code>, Afire <code>ManagedGameBridge</code></td>
 </tr>
 <tr>
 <td><strong>Bridge</strong></td>
 <td>Excellent</td>
-<td>Spark <code>IUiBackend</code> + <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+<td>Afire <code>IUiBackend</code> + <code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></td>
 </tr>
 <tr>
 <td><strong>Composite</strong></td>
@@ -517,7 +517,7 @@
 <tr>
 <td><strong>Facade</strong></td>
 <td>Excellent</td>
-<td>MDWeb <code>SiteGenerator</code>, Spark <code>IEngineContext</code>, RainDB <code>RainDbEngine</code></td>
+<td>MDWeb <code>SiteGenerator</code>, Afire <code>IEngineContext</code>, RainDB <code>RainDbEngine</code></td>
 </tr>
 <tr>
 <td><strong>Flyweight</strong></td>
@@ -527,7 +527,7 @@
 <tr>
 <td><strong>Proxy</strong></td>
 <td>Discussed — DI, gates, and <code>Lazy&lt;T&gt;</code> replace classic wrappers</td>
-<td>ImgKit <code>IPillowNetProcessingGate</code>, Spark <code>TryGet*</code> accessors</td>
+<td>ImgKit <code>IPillowNetProcessingGate</code>, Afire <code>TryGet*</code> accessors</td>
 </tr>
 </tbody>
 </table>
@@ -539,7 +539,7 @@
 <p>Some patterns blur category lines:</p>
 <ul>
 <li><strong>Composite + Visitor</strong> — SkyUI filter trees use Composite for structure and Visitor (<code>IFilterNodeVisitor&lt;T&gt;</code>) for operations like SQL export. Composite is Part 3; Visitor is Part 4.</li>
-<li><strong>Bridge + Abstract Factory</strong> — Spark backends expose <code>IUiControlsFactory</code>; each backend ships a matching control family. Bridge holds the relationship; Factory builds the products.</li>
+<li><strong>Bridge + Abstract Factory</strong> — Afire backends expose <code>IUiControlsFactory</code>; each backend ships a matching control family. Bridge holds the relationship; Factory builds the products.</li>
 <li><strong>Facade vs Mediator</strong> — <code>SiteGenerator</code> simplifies subsystem access for the CLI (Facade). <code>LightMediator.Mediator</code> routes messages between handlers (Mediator, Part 4).</li>
 </ul>
 <p>When in doubt, ask: <em>Is the pattern mainly about object shape and composition (structural), or about communication and algorithms (behavioral)?</em></p>

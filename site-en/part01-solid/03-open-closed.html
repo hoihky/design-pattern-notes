@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -465,8 +465,8 @@ foreach (var page in context.AllPages)
 </li>
 </ul>
 <p><strong>What would break without this?</strong> Every new publish target edits <code>PostProcessHtmlStep</code>. WeChat regression tests run on every print-mode change. The step accumulates AngleSharp, print CSS, and AMP logic in one file — an SRP violation stacked on an OCP violation.</p>
-<h2 id="example-2-spark-component-snapshot-handlers">Example 2: Spark — Component Snapshot Handlers</h2>
-<p>Spark serializes ECS components to scene documents. Each component type (Transform, Mesh, Rigidbody, SpriteAnimator, …) has different capture/restore logic. A single serializer method with a giant switch on component type would violate OCP the moment you add a new component.</p>
+<h2 id="example-2-afire-component-snapshot-handlers">Example 2: Afire — Component Snapshot Handlers</h2>
+<p>Afire serializes ECS components to scene documents. Each component type (Transform, Mesh, Rigidbody, SpriteAnimator, …) has different capture/restore logic. A single serializer method with a giant switch on component type would violate OCP the moment you add a new component.</p>
 <h3 id="icomponentsnapshothandler-per-component-strategy"><code>IComponentSnapshotHandler</code> — per-component strategy</h3>
 <p><strong>What it does:</strong> Captures one component kind from a live <code>GameObject</code> into a <code>ComponentRecord</code>, and restores it back into a <code>GameWorld</code>. Handlers are stateless strategy objects.</p>
 <p><strong>Why it exists:</strong> Component serialization rules vary wildly — a <code>TransformComponent</code> stores position/rotation; a <code>MeshComponent</code> resolves asset paths via <code>SceneCaptureContext</code> callbacks; animation components reference state machines.</p>
@@ -554,7 +554,7 @@ public:
 </tr>
 <tr>
 <td>Registry</td>
-<td>Spark snapshot handlers, collider bake</td>
+<td>Afire snapshot handlers, collider bake</td>
 <td><code>Register()</code> at static init or startup</td>
 </tr>
 <tr>
@@ -648,7 +648,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-component-snapshot-handlers">Example 2: Spark — Component Snapshot Handlers</a>
+                          <a href="#example-2-afire-component-snapshot-handlers">Example 2: Afire — Component Snapshot Handlers</a>
                         </li>
                         
                         <li class="toc-h3">

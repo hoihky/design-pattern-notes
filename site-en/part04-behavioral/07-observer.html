@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -385,7 +385,7 @@
 <p>Variations in this repo:</p>
 <ol>
 <li><strong>Mediator-mediated Observer</strong> — LightMediator <code>INotification</code> + handlers (central dispatch).</li>
-<li><strong>Entity-local Observer</strong> — Spark <code>GameObject::EmitSignal</code> / <code>OnSignal</code> among sibling components.</li>
+<li><strong>Entity-local Observer</strong> — Afire <code>GameObject::EmitSignal</code> / <code>OnSignal</code> among sibling components.</li>
 <li><strong>Property Observer</strong> — .NET <code>INotifyPropertyChanged</code> for MVVM data binding.</li>
 <li><strong>Polling "observer"</strong> — demos that read model state each frame (weaker form, still dependency on model).</li>
 </ol>
@@ -493,8 +493,8 @@ await handler.HandleAsync(notification, cancellationToken);
     Pub--&gt;&gt;Med: done
 </pre>
 <hr>
-<h2 id="example-2-spark-ecs-signals-entity-scoped-observer">Example 2: Spark — ECS Signals (Entity-Scoped Observer)</h2>
-<p>Spark components on the <strong>same GameObject</strong> communicate via signals without referencing each other by concrete type.</p>
+<h2 id="example-2-afire-ecs-signals-entity-scoped-observer">Example 2: Afire — ECS Signals (Entity-Scoped Observer)</h2>
+<p>Afire components on the <strong>same GameObject</strong> communicate via signals without referencing each other by concrete type.</p>
 <h3 id="gameobject-as-subject">GameObject as subject</h3>
 <p>From <code>GameObject.hpp</code>:</p>
 <blockquote class="blockquote">
@@ -531,7 +531,7 @@ if (current &lt;= 0.0F) {
 <table class="table">
 <thead>
 <tr>
-<th>Spark signals</th>
+<th>Afire signals</th>
 <th>LightMediator notifications</th>
 </tr>
 </thead>
@@ -555,7 +555,7 @@ if (current &lt;= 0.0F) {
 </tbody>
 </table>
 <hr>
-<h2 id="example-3-spark-healthhud-view-mirrors-model">Example 3: Spark — HealthHud (View Mirrors Model)</h2>
+<h2 id="example-3-afire-healthhud-view-mirrors-model">Example 3: Afire — HealthHud (View Mirrors Model)</h2>
 <p>Platformer demos include HUD that displays player health. Pattern documentation describes <strong>Observer</strong>: view reads or subscribes to model state and updates display when health changes.</p>
 <p>Frame-based polling (<code>each frame read health and set label</code>) is a weak observer — simple but wasteful. Signal-driven HUD would react only on <code>DamageApplied</code> — stronger alignment with Observer intent.</p>
 <hr>
@@ -710,7 +710,7 @@ if (current &lt;= 0.0F) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-ecs-signals-entity-scoped-observer">Example 2: Spark — ECS Signals (Entity-Scoped Observer)</a>
+                          <a href="#example-2-afire-ecs-signals-entity-scoped-observer">Example 2: Afire — ECS Signals (Entity-Scoped Observer)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -730,7 +730,7 @@ if (current &lt;= 0.0F) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-spark-healthhud-view-mirrors-model">Example 3: Spark — HealthHud (View Mirrors Model)</a>
+                          <a href="#example-3-afire-healthhud-view-mirrors-model">Example 3: Afire — HealthHud (View Mirrors Model)</a>
                         </li>
                         
                         <li class="toc-h2">

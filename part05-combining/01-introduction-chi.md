@@ -14,7 +14,7 @@ order: 1
 第二到第四部分一次只教一种模式，每种都配一个最小例子。教学上必须如此：你得先见过 `Strategy`，才认得出 ImgKit 里面的三族策略。真实子系统会把模式组合起来，因为**真实的作用力是结伴而来的**：
 
 - MDWeb 既要接受许多可选的 CLI 标志，又要按顺序跑完九个阶段，还要把文件系统当成导航，并按发布模式更换 Markdown 引擎。
-- Spark 既要整套更换 UI 后端，又要序列化异构的 ECS 组件，还要驱动 AI，同时避免 `switch` 爆炸。
+- Afire 既要整套更换 UI 后端，又要序列化异构的 ECS 组件，还要驱动 AI，同时避免 `switch` 爆炸。
 - SkyUI 既要编辑一棵嵌套的过滤树，又要导出 SQL，还要让 Avalonia 绑定保持有效。这是同一套稳定结构上的三族不同操作。
 
 第五部分把这些子系统从头走到尾。每一章都顺着一个**用户看得见的功能**，穿过每一层模式，并说明抽掉某一层之后会坏在哪里。
@@ -53,7 +53,7 @@ flowchart TB
 | 章节 | 系统 | 主要模式 | 它们合在一起解决什么 |
 |---------|--------|------------------|--------------------------|
 | MDWeb 流水线 | 静态站点生成 | 建造者、外观、职责链、组合、策略、适配器 | 一条 CLI 命令变成已校验的配置，再变成有序生成、文件夹形态的导航，以及可替换的渲染器 |
-| Spark 引擎 | 游戏与编辑器运行时 | 外观、桥接、抽象工厂、状态、备忘录、策略 | 游戏代码只看见 `IEngineContext`；编辑器可更换 UI 后端；场景保存与加载不必靠一块巨型序列化器 |
+| Afire 引擎 | 游戏与编辑器运行时 | 外观、桥接、抽象工厂、状态、备忘录、策略 | 游戏代码只看见 `IEngineContext`；编辑器可更换 UI 后端；场景保存与加载不必靠一块巨型序列化器 |
 | ImgKit 技术栈 | 图像处理 API | 命令、中介者、职责链、模板方法、策略 | 控制器保持薄；横切日志统一；输入输出外壳相同；像素算法可以替换 |
 | SkyUI 过滤编辑器 | 查询过滤界面 | 组合、访问者、命令、策略、观察者 | 同一棵树在界面里编辑、导出成 SQL、在表单里校验，不必把树遍历写好几遍 |
 | RainDB 引擎 | 列式查询执行 | 外观、单一职责拆分、类似策略的分发、原型、依赖倒置 | SQL 的编译与执行分开；通过 `IExecutionContext` 注入测试替身 |
@@ -106,7 +106,7 @@ public sealed class SiteContext
 行为可以独立变化的每一根轴，都是策略或抽象工厂的候选：
 
 - **发布模式**（普通站点与微信文章）对应 MDWeb 里的 `IMarkdownRenderer` 与 `IHtmlPostProcessor` 策略。
-- **UI 后端**（Spark 原生与 Dear ImGui）对应 Spark 里的 `IUiBackend` 桥接，以及 `IUiControlsFactory` 抽象工厂。
+- **UI 后端**（Afire 原生与 Dear ImGui）对应 Afire 里的 `IUiBackend` 桥接，以及 `IUiControlsFactory` 抽象工厂。
 - **滤镜名称**（Blur 与 GaussianBlur）对应 ImgKit 里的 `IImageFilterStrategy` 与 `ImageFilterStrategyFactory`。
 
 如果两根轴一起变（控件类型**以及**渲染风格），就考虑抽象工厂，而不是单独一个策略。
@@ -117,7 +117,7 @@ public sealed class SiteContext
 
 - MDWeb：文件夹里有页面，也有子文件夹。
 - SkyUI：AND/OR 分组里有条件，也有嵌套分组。
-- Spark（以后）：场景图、UI 树。
+- Afire（以后）：场景图、UI 树。
 
 树一旦稳定，**访问者**就能在不修改节点类的前提下增加操作，例如 SQL 导出、校验、JSON 导出。SkyUI 的 `IFilterNodeVisitor<T>` 就是这样做的。
 

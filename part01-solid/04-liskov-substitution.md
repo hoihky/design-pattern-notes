@@ -31,9 +31,9 @@ Classic teaching example: `Square` inherits `Rectangle` and overrides `setWidth`
 
 Real codebases rarely use geometry — but the same failure mode appears with "special" implementations that don't fully support the base interface. The .NET framework's `ReadOnlyCollection<T>` wrapping `IList<T>` and throwing on `Add` is the canonical C# example.
 
-## Example 1: Spark — Physics Shapes
+## Example 1: Afire — Physics Shapes
 
-Spark's 2D collision system accepts `IShape2D&` everywhere — narrow phase, broad phase, raycasts, contact generation. Every concrete shape must implement the full contract.
+Afire's 2D collision system accepts `IShape2D&` everywhere — narrow phase, broad phase, raycasts, contact generation. Every concrete shape must implement the full contract.
 
 ### `IShape2D` — collision geometry contract
 
@@ -82,7 +82,7 @@ public:
 
 **LSP test:** pass any `IShape2D` to `Overlaps`, `Raycast`, and `ComputeContact`; behavior is shape-appropriate but never violates the interface's implicit guarantees (e.g., raycast returns false with `outDistance` unchanged when no hit).
 
-**What would break without this?** A `MeshShape2D` that throws on `ComputeContact` would crash the physics step when broad phase pairs it with a circle. Callers would need `dynamic_cast` guards — polymorphism defeated. Tests in `spark/tests/physics/ShapeNarrowPhaseTest.cpp` assume all shapes are fully substitutable.
+**What would break without this?** A `MeshShape2D` that throws on `ComputeContact` would crash the physics step when broad phase pairs it with a circle. Callers would need `dynamic_cast` guards — polymorphism defeated. Tests in `afire/tests/physics/ShapeNarrowPhaseTest.cpp` assume all shapes are fully substitutable.
 
 ## Example 2: RainDB — Query Result Hierarchy
 

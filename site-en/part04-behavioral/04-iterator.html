@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -393,7 +393,7 @@
 <thead>
 <tr>
 <th>GoF role</th>
-<th>Spark <code>LinkedList</code></th>
+<th>Afire <code>LinkedList</code></th>
 <th>C# <code>foreach</code> / LINQ</th>
 <th>MDWeb navigation</th>
 </tr>
@@ -426,8 +426,8 @@
 </tbody>
 </table>
 <hr>
-<h2 id="example-1-spark-linkedlistiterator-classic-external-iterator">Example 1: Spark — LinkedList::Iterator (Classic External Iterator)</h2>
-<p>Spark's standard library includes a doubly linked list used where <code>std::list</code> might appear, with explicit iterators for C++ range-for compatibility.</p>
+<h2 id="example-1-afire-linkedlistiterator-classic-external-iterator">Example 1: Afire — LinkedList::Iterator (Classic External Iterator)</h2>
+<p>Afire's standard library includes a doubly linked list used where <code>std::list</code> might appear, with explicit iterators for C++ range-for compatibility.</p>
 <h3 id="aggregate-state">Aggregate state</h3>
 <p><code>LinkedList&lt;T&gt;</code> holds:</p>
 <ul>
@@ -517,7 +517,7 @@ public:
 </table>
 <p><strong>Alternatives:</strong> Index-based <code>for (i &lt; size)</code> if random access container; internal iterator (coroutines in C++20); callback <code>ForEach(fn)</code> (no multiple concurrent traversals).</p>
 <hr>
-<h2 id="example-2-spark-utf8stringconstiterator-traversal-logic-as-iterator">Example 2: Spark — Utf8String::ConstIterator (Traversal Logic as Iterator)</h2>
+<h2 id="example-2-afire-utf8stringconstiterator-traversal-logic-as-iterator">Example 2: Afire — Utf8String::ConstIterator (Traversal Logic as Iterator)</h2>
 <p>UTF-8 strings are <strong>not</strong> one codepoint per byte. Naive <code>for (i = 0; i &lt; length; i++)</code> breaks on multibyte sequences.</p>
 <p><code>Utf8String::ConstIterator</code> (referenced in engine docs) advances by <strong>decoded codepoint width</strong> via <code>NextCodepoint()</code>. The iterator encapsulates:</p>
 <ul>
@@ -568,7 +568,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <table class="table">
 <thead>
 <tr>
-<th>External (Spark C++)</th>
+<th>External (Afire C++)</th>
 <th>Internal (C# foreach)</th>
 </tr>
 </thead>
@@ -586,7 +586,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <td><code>MoveNext</code> returns false</td>
 </tr>
 <tr>
-<td>Spark <code>LinkedList::Iterator</code></td>
+<td>Afire <code>LinkedList::Iterator</code></td>
 <td>MDWeb <code>foreach (var page in ...)</code></td>
 </tr>
 </tbody>
@@ -612,7 +612,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <td>Many operations (<code>VisitGroup</code>, <code>VisitCondition</code>)</td>
 </tr>
 <tr>
-<td>Spark list walk</td>
+<td>Afire list walk</td>
 <td>SkyUI filter tree → SQL</td>
 </tr>
 <tr>
@@ -680,7 +680,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-linkedlistiterator-classic-external-iterator">Example 1: Spark — LinkedList::Iterator (Classic External Iterator)</a>
+                          <a href="#example-1-afire-linkedlistiterator-classic-external-iterator">Example 1: Afire — LinkedList::Iterator (Classic External Iterator)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -708,7 +708,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-spark-utf8stringconstiterator-traversal-logic-as-iterator">Example 2: Spark — Utf8String::ConstIterator (Traversal Logic as Iterator)</a>
+                          <a href="#example-2-afire-utf8stringconstiterator-traversal-logic-as-iterator">Example 2: Afire — Utf8String::ConstIterator (Traversal Logic as Iterator)</a>
                         </li>
                         
                         <li class="toc-h2">

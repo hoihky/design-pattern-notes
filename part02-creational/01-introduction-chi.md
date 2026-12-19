@@ -18,7 +18,7 @@ order: 1
 - 哪些可选依赖可以同时成立
 - 这个对象该共享、该克隆，还是该重建
 
-这种耦合让后续改动很贵。按钮和面板若在每个调用点各自构造，要把 Spark 的原生界面换成 Dear ImGui，就得改每一个面板。PDF 导出、页脚 HTML、修链接开关若都得在一开始塞进构造函数，搭一个文档站点就会撞上一个 12 个参数的构造函数。
+这种耦合让后续改动很贵。按钮和面板若在每个调用点各自构造，要把 Afire 的原生界面换成 Dear ImGui，就得改每一个面板。PDF 导出、页脚 HTML、修链接开关若都得在一开始塞进构造函数，搭一个文档站点就会撞上一个 12 个参数的构造函数。
 
 创建型模式要回答的是：**谁决定类型，谁组装部件，谁掌管这份实例活多久？**
 
@@ -40,7 +40,7 @@ order: 1
 
 ### 依赖倒置（DIP）
 
-工厂交出去的是接口（`IShape2D`、`IUiButton`、`ISpillWriter`），不是具体类。Spark 物理管线里的调用方依赖 `IShape2D`，它们的源文件里不会出现 `BoxShape2D.hpp`。RainDB 的哈希聚合算子依赖 `ISpillWriter`；测试把同一个接口换成什么都不做的实现再注进去。
+工厂交出去的是接口（`IShape2D`、`IUiButton`、`ISpillWriter`），不是具体类。Afire 物理管线里的调用方依赖 `IShape2D`，它们的源文件里不会出现 `BoxShape2D.hpp`。RainDB 的哈希聚合算子依赖 `ISpillWriter`；测试把同一个接口换成什么都不做的实现再注进去。
 
 ### 开闭原则（OCP）
 
@@ -52,7 +52,7 @@ order: 1
 
 ### 接口隔离与里氏替换
 
-这两条在创建型模式里不占中心，但工厂若交出过于肥大的接口，它们就会起作用。Spark 的 `IUiControlsFactory` 按控件类型各留一个方法，而不是每种控件再套一个巨型工厂——这一族保持内聚，又不必把互不相干的创建 API 捆在同一个类型上。
+这两条在创建型模式里不占中心，但工厂若交出过于肥大的接口，它们就会起作用。Afire 的 `IUiControlsFactory` 按控件类型各留一个方法，而不是每种控件再套一个巨型工厂——这一族保持内聚，又不必把互不相干的创建 API 捆在同一个类型上。
 
 ## 怎样读后面的模式章节
 
@@ -65,15 +65,15 @@ order: 1
 5. **参与者对应**——GoF 角色名对到这套示例里的真实类
 6. **在真实项目里会看到**——说明这个模式贴切的生产环境信号
 7. **常见错误**——反模式，以及名字贴错的陷阱
-8. **项目示例**——取自 MDWeb、Spark、RainDB、SkyUI、ImgKit、LightMapper、LightMediator
+8. **项目示例**——取自 MDWeb、Afire、RainDB、SkyUI、ImgKit、LightMapper、LightMediator
 
 ## 项目覆盖一览
 
 | 模式 | 这套示例里最贴切的例子 | 为什么算得上典型 |
 |---------|------------------------------|------------------------|
-| 单例 | Spark `UiSystem`，RainDB `NoOpSpillWriter` | 进程范围内的协调者，以及空对象服务 |
-| 工厂方法 | Spark `ShapeFactory2D`，`Mesh::CreateUnitCube` | 返回接口的创建者，构造过程并不平凡 |
-| 抽象工厂 | Spark `IUiControlsFactory` | 按 UI 后端划分的一整族控件 |
+| 单例 | Afire `UiSystem`，RainDB `NoOpSpillWriter` | 进程范围内的协调者，以及空对象服务 |
+| 工厂方法 | Afire `ShapeFactory2D`，`Mesh::CreateUnitCube` | 返回接口的创建者，构造过程并不平凡 |
+| 抽象工厂 | Afire `IUiControlsFactory` | 按 UI 后端划分的一整族控件 |
 | 生成器 | MDWeb `SiteBuilder` | 链式组装，并在 `Build()` 处设置校验关口 |
 | 原型 | RainDB `CompositeJoinKey.DeepClone`，SkyUI `CloneProto` | 为哈希键和剪贴板状态准备彼此独立的副本 |
 
@@ -96,7 +96,7 @@ flowchart TD
     COPY -->|否| FM[工厂方法]
 ```
 
-模式可以叠在一起用。Spark 的 `UiSystem`（单例）选定一个 `IUiBackend`，后者再暴露 `IUiControlsFactory`（抽象工厂）。RainDB 的 `RainDbEngine.CreateDefault()`（工厂方法）把 `NoOpSpillWriter.Instance`（单例）接进引擎的对象图。
+模式可以叠在一起用。Afire 的 `UiSystem`（单例）选定一个 `IUiBackend`，后者再暴露 `IUiControlsFactory`（抽象工厂）。RainDB 的 `RainDbEngine.CreateDefault()`（工厂方法）把 `NoOpSpillWriter.Instance`（单例）接进引擎的对象图。
 
 ## 反模式：伪装成工厂的服务定位器
 
@@ -106,7 +106,7 @@ var renderer = ServiceLocator.Get<IMarkdownRenderer>(); // hides dependencies
 
 服务定位器（Service Locator）看起来像工厂，依赖方向却反了：调用方伸手去一个全局登记处里取东西，而不是在自己的构造函数上声明需要什么。依赖因此从构造函数里消失，测试变得困难，调用图也无法再靠静态阅读追下去。
 
-**优先使用构造函数注入。** 工厂放在组合根（`RainDbEngine.CreateDefault`、MDWeb 的 DI 注册、Spark 的 `Engine.cpp` 启动过程），或者放在调用方明确依赖的接口后面（`DiagramSurface` 上的 `IDiagramNodePresenterFactory`）。
+**优先使用构造函数注入。** 工厂放在组合根（`RainDbEngine.CreateDefault`、MDWeb 的 DI 注册、Afire 的 `Engine.cpp` 启动过程），或者放在调用方明确依赖的接口后面（`DiagramSurface` 上的 `IDiagramNodePresenterFactory`）。
 
 MDWeb 对 `IMarkdownRenderer` 这类服务使用的是 DI 的单例*生命周期*——这**不是** GoF 的单例。容器在一个作用域里持有一份实例；拿到它靠的是构造函数参数，不是 `Class.Instance`。审查代码时要把这个区别讲明白。
 
@@ -135,7 +135,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 | 把每个静态方法都叫成“工厂” | 词汇被稀释，结构上的意图被看丢 | “工厂方法”留给那些返回接口、并把不平凡的构造包起来的创建者 |
 | 把每个链式 API 都叫成“生成器” | `NavigationBuilder` 可能是在遍历，不是在组装 | 要找的是复杂产品，外加 `Build()` 处的校验关口 |
 | 图方便就上单例 | 全局状态藏起来，测试还会撞上顺序依赖 | 用 DI 的单例生命周期，再显式注入 |
-| 把不同产品族混在一起 | Spark 的按钮配上 ImGui 的面板 | 在后端这一层划出抽象工厂的边界 |
+| 把不同产品族混在一起 | Afire 的按钮配上 ImGui 的面板 | 在后端这一层划出抽象工厂的边界 |
 | 该深拷贝时只做了浅拷贝 | 哈希表里共享着可变数组 | 像 RainDB 那样，对组合键提供明确的 `DeepClone()` |
 
 ## 值得了解的现代做法

@@ -1,13 +1,13 @@
 ---
-title: Spark Game Engine Layering
+title: Afire Game Engine Layering
 order: 3
 ---
 
-# Spark — Game Engine Layering
+# Afire — Game Engine Layering
 
-Spark is a C++ game engine with editor, physics, UI, audio, and scripting. Its architecture stacks patterns across subsystems because game engines face simultaneous forces: swap rendering/UI backends, serialize heterogeneous components, drive AI without `switch` explosion, and keep game code thin against a large runtime.
+Afire is a C++ game engine with editor, physics, UI, audio, and scripting. Its architecture stacks patterns across subsystems because game engines face simultaneous forces: swap rendering/UI backends, serialize heterogeneous components, drive AI without `switch` explosion, and keep game code thin against a large runtime.
 
-This chapter traces a developer's journey — boot a demo, swap UI backend, save a scene, watch AI patrol — through Spark's pattern layers.
+This chapter traces a developer's journey — boot a demo, swap UI backend, save a scene, watch AI patrol — through Afire's pattern layers.
 
 ## End-to-End User Journey
 
@@ -26,7 +26,7 @@ sequenceDiagram
     Dev->>Demo: launch game / open editor
     Demo->>Ctx: GetInput(), TryGetScene()
     Note over Ctx: Facade hides Engine monolith
-    Dev->>UI: SetActiveBackend(SparkNative | DearImGui)
+    Dev->>UI: SetActiveBackend(AfireNative | DearImGui)
     UI->>Backend: GetActiveBackendPtr()
     Backend->>Factory: GetControlsFactory()
     Dev->>Demo: editor panel CreateButton(…)
@@ -95,11 +95,11 @@ public:
 
 **Class-level detail:** Methods return **small interface types** (`IInput&`, `Scene*`) rather than concrete classes — Interface Segregation applied inside the Facade. `TryGetScene()` returns nullable pointer because not every host binds an ECS scene (shell demos vs full games). `TryGetSoundEngine()` similarly optional.
 
-`UiSystem`, `PhysicsSubsystem`, and `SoundEngine` are **nested facades** — each hides its subsystem's internal graph. `UiSystem::Get()` is the global entry for retained UI; games never touch `SparkUiBackend` or `DearImguiUiBackend` directly unless configuring backends.
+`UiSystem`, `PhysicsSubsystem`, and `SoundEngine` are **nested facades** — each hides its subsystem's internal graph. `UiSystem::Get()` is the global entry for retained UI; games never touch `AfireUiBackend` or `DearImguiUiBackend` directly unless configuring backends.
 
 ### Interaction with Bridge
 
-Game code calls `UiSystem` methods (`ProcessInput`, `Paint`, `GetContext`). `UiSystem` delegates to active `IUiBackend*`. The game never knows whether Spark native or ImGui renders the panel — Facade wraps Bridge.
+Game code calls `UiSystem` methods (`ProcessInput`, `Paint`, `GetContext`). `UiSystem` delegates to active `IUiBackend*`. The game never knows whether Afire native or ImGui renders the panel — Facade wraps Bridge.
 
 ### If we removed Facade
 
@@ -109,11 +109,11 @@ Every demo includes engine internals. Refactoring `Engine` breaks all games. Uni
 
 ### Force
 
-Spark ships two UI backends: **Spark native** (retained, game-styled controls) and **Dear ImGui** (immediate-mode, editor-friendly). Editor panels must create buttons, sliders, tree views, and dock workspaces. Control types are parallel across backends (every backend has *some* button) but implementations differ completely.
+Afire ships two UI backends: **Afire native** (retained, game-styled controls) and **Dear ImGui** (immediate-mode, editor-friendly). Editor panels must create buttons, sliders, tree views, and dock workspaces. Control types are parallel across backends (every backend has *some* button) but implementations differ completely.
 
 Two independent axes vary:
 
-1. **Rendering/input backend** (Spark vs ImGui)
+1. **Rendering/input backend** (Afire vs ImGui)
 2. **Control product family** (button, slider, tree view, …)
 
 ### Why Bridge
@@ -121,7 +121,7 @@ Two independent axes vary:
 `IUiBackend` separates the abstraction "UI toolkit" from implementations:
 
 ```cpp
-class SparkUiBackend final : public IUiBackend {
+class AfireUiBackend final : public IUiBackend {
     [[nodiscard]] UiBackendKind GetKind() const noexcept override;
     [[nodiscard]] IUiControlsFactory& GetControlsFactory() noexcept override;
     void ProcessInput(…);
@@ -129,7 +129,7 @@ class SparkUiBackend final : public IUiBackend {
 };
 ```
 
-`UiSystem::SetActiveBackend(UiBackendKind kind)` swaps the active backend pointer. `ProcessInput` and `Paint` forward to `activeBackend` — classic Bridge structure: abstraction (`UiSystem` / `IUiBackend`) on one axis, implementation (`SparkUiBackend`, `DearImguiUiBackend`) on the other.
+`UiSystem::SetActiveBackend(UiBackendKind kind)` swaps the active backend pointer. `ProcessInput` and `Paint` forward to `activeBackend` — classic Bridge structure: abstraction (`UiSystem` / `IUiBackend`) on one axis, implementation (`AfireUiBackend`, `DearImguiUiBackend`) on the other.
 
 ### Why Abstract Factory
 
@@ -144,9 +144,9 @@ class IUiControlsFactory {
 };
 ```
 
-`SparkUiControlsFactory` returns Spark-native controls; `DearImguiControlsFactory` returns ImGui-backed controls. Editor code calls `GetControlsFactory().CreateButton(desc)` — it never mixes a Spark button with ImGui layout code.
+`AfireUiControlsFactory` returns Afire-native controls; `DearImguiControlsFactory` returns ImGui-backed controls. Editor code calls `GetControlsFactory().CreateButton(desc)` — it never mixes a Afire button with ImGui layout code.
 
-**Class-level detail:** `ControlDesc` structs (e.g., `ButtonDesc`) carry layout and label data backend-agnostically. Each factory interprets descriptors into backend-specific widgets. `HierarchyPanel` and `InspectorPanel` depend on `IUiButton*`, not `SparkButton` or `ImGui::Button`.
+**Class-level detail:** `ControlDesc` structs (e.g., `ButtonDesc`) carry layout and label data backend-agnostically. Each factory interprets descriptors into backend-specific widgets. `HierarchyPanel` and `InspectorPanel` depend on `IUiButton*`, not `AfireButton` or `ImGui::Button`.
 
 ### Interaction between Bridge and Factory
 
@@ -162,11 +162,11 @@ Bridge selects **which factory family** is active. Abstract Factory ensures **al
 
 ### If we removed Bridge
 
-`#ifdef SPARK_UI_NATIVE` / `#elif IMGUI` scattered through editor panels. Adding a third backend (e.g., console UI) touches every panel file.
+`#ifdef AFIRE_UI_NATIVE` / `#elif IMGUI` scattered through editor panels. Adding a third backend (e.g., console UI) touches every panel file.
 
 ### If we removed Abstract Factory
 
-Panel code calls `SparkUiBackend::CreateButton` or `ImguiControls::Button` directly — backend leakage. Mixing backends in one panel becomes possible and buggy.
+Panel code calls `AfireUiBackend::CreateButton` or `ImguiControls::Button` directly — backend leakage. Mixing backends in one panel becomes possible and buggy.
 
 ## Memento + Strategy — Scene Save/Load
 
@@ -311,7 +311,7 @@ Tutorial demos wrap combat, HUD, and spawning behind small facades (`PlayerComba
 | **State (FSM)** | AI/animation `switch` explosion in single Update method |
 | **LSP on IShape2D** | Collision code type-checks shapes; new shapes break callers |
 
-Removing **Bridge + Abstract Factory together** collapses the entire UI extensibility story — the strongest pattern combination in Spark's corpus.
+Removing **Bridge + Abstract Factory together** collapses the entire UI extensibility story — the strongest pattern combination in Afire's corpus.
 
 ## Lessons for Engine Authors
 

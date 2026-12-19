@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -396,8 +396,8 @@
 <h2 id="section-2">坏味道：正方形 / 矩形问题</h2>
 <p>课本里的例子：<code>Square</code> 继承 <code>Rectangle</code>，并重写 <code>setWidth</code>，让它同时改高度。期待宽和高各自独立的代码，一旦拿到 <code>Square</code> 就坏了。</p>
 <p>真实代码库很少拿几何形状做这事——但同一种失败会出现在那些“特殊”实现上：它们并没有完整支持基接口。.NET 里用 <code>ReadOnlyCollection&lt;T&gt;</code> 去包 <code>IList&lt;T&gt;</code>，却在 <code>Add</code> 上抛异常，就是 C# 里最典型的例子。</p>
-<h2 id="spark">例子 1：Spark——物理形状</h2>
-<p>Spark 的二维碰撞系统到处接受 <code>IShape2D&amp;</code>——窄相位、宽相位、射线检测、接触生成。每一种具体形状都必须实现完整契约。</p>
+<h2 id="afire">例子 1：Afire——物理形状</h2>
+<p>Afire 的二维碰撞系统到处接受 <code>IShape2D&amp;</code>——窄相位、宽相位、射线检测、接触生成。每一种具体形状都必须实现完整契约。</p>
 <h3 id="ishape2d"><code>IShape2D</code>——碰撞几何的契约</h3>
 <p><strong>它做什么：</strong> 定义一个二维物理形状必须回答的全部几何查询：包围 AABB、与其他形状 / AABB / 圆的重叠测试、射线检测，以及接触流形的计算。</p>
 <p><strong>它为什么存在：</strong> 碰撞检测的代码（<code>NarrowPhase2D</code>、<code>Collider2D</code>、瓦片地图烘焙）不该知道自己测的是圆还是凸多边形。多态代替按类型分支。</p>
@@ -435,7 +435,7 @@ public:
 </li>
 </ul>
 <p><strong>LSP 测试：</strong> 把任意 <code>IShape2D</code> 传给 <code>Overlaps</code>、<code>Raycast</code> 和 <code>ComputeContact</code>；行为会因形状而异，但绝不破坏接口上那些没写出来、却被默认保证的事（例如没有命中时，射线检测返回 false，且 <code>outDistance</code> 不变）。</p>
-<p><strong>没有这一层会坏掉什么？</strong> 一个在 <code>ComputeContact</code> 上抛异常的 <code>MeshShape2D</code>，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 <code>dynamic_cast</code> 守卫——多态被废掉。<code>spark/tests/physics/ShapeNarrowPhaseTest.cpp</code> 里的测试假定所有形状都可以完整替换。</p>
+<p><strong>没有这一层会坏掉什么？</strong> 一个在 <code>ComputeContact</code> 上抛异常的 <code>MeshShape2D</code>，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 <code>dynamic_cast</code> 守卫——多态被废掉。<code>afire/tests/physics/ShapeNarrowPhaseTest.cpp</code> 里的测试假定所有形状都可以完整替换。</p>
 <h2 id="raindb">例子 2：RainDB——查询结果的层次</h2>
 <p>查询结果是一小组以 <code>IQueryResult</code> 为根的层次。只需要行数的调用方可以面对任何子类型；需要列式批次的调用方再选用更丰富的接口。</p>
 <h3 id="section-4">接口分层</h3>
@@ -567,7 +567,7 @@ public interface IColumnarQueryResult : IQueryResult
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark">例子 1：Spark——物理形状</a>
+                          <a href="#1afire">例子 1：Afire——物理形状</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -120,33 +120,33 @@ MDWeb 的流水线步骤（`RenderMarkdownStep`、导航构建、PDF 导出）�
 
 ---
 
-## 例子 3：Spark — ManagedGameBridge
+## 例子 3：Afire — ManagedGameBridge
 
 ### 对不上的地方
 
-Spark 的原生引擎通过 `Game` 基类驱动游戏：虚方法包括 `OnAttach`、`OnUpdate`、`OnRender` 等。C# 脚本不能直接继承 C++ 虚表。引擎需要一个**原生 `Game` 实例**，把生命周期事件转发给启动时登记的**托管函数指针**。
+Afire 的原生引擎通过 `Game` 基类驱动游戏：虚方法包括 `OnAttach`、`OnUpdate`、`OnRender` 等。C# 脚本不能直接继承 C++ 虚表。引擎需要一个**原生 `Game` 实例**，把生命周期事件转发给启动时登记的**托管函数指针**。
 
 ### 类的角色
 
 | 类 | 模式角色 | 它包装什么 | 为什么 |
 |-------|--------------|---------------|-----|
 | **`Game`** | 目标（原生接口） | 引擎会调用的抽象生命周期 | 引擎循环调用 `OnUpdate` 时不必知道 C# |
-| **`ManagedGameBridge`** | 适配器 | `SparkManagedGameCallbacks callbacks` 结构体 | 实现 `Game`；每个重写都转发到对应的 C 回调 |
-| **C# 脚本 / 宿主** | 被适配者 | 通过 `SparkHostApi` 登记回调 | 托管代码从不派生 C++ 的 `Game` |
+| **`ManagedGameBridge`** | 适配器 | `AfireManagedGameCallbacks callbacks` 结构体 | 实现 `Game`；每个重写都转发到对应的 C 回调 |
+| **C# 脚本 / 宿主** | 被适配者 | 通过 `AfireHostApi` 登记回调 | 托管代码从不派生 C++ 的 `Game` |
 
 ```cpp
 class ManagedGameBridge final : public Game {
 public:
-    void SetCallbacks(SparkManagedGameCallbacks callbacks);
+    void SetCallbacks(AfireManagedGameCallbacks callbacks);
     void OnAttach(IEngineContext& context) override;
     void OnUpdate(const FrameTiming& timing, IEngineContext& context) override;
     void OnRender(IRenderFrame& frame, IEngineContext& context) override;
 private:
-    SparkManagedGameCallbacks callbacks{};
+    AfireManagedGameCallbacks callbacks{};
 };
 ```
 
-**关于命名：** Spark 的源文件有时在文件名里写 “bridge”（`ManagedGameBridge`）。这指的是**跨语言边界**，并不等于 GoF 的桥接（Bridge）模式。这里要修的是**事后补上的兼容**（托管 API → 原生 `Game`），这是典型的**适配器**。若要看有意把抽象和实现分开的做法（`IUiBackend`），请读桥接那一章。
+**关于命名：** Afire 的源文件有时在文件名里写 “bridge”（`ManagedGameBridge`）。这指的是**跨语言边界**，并不等于 GoF 的桥接（Bridge）模式。这里要修的是**事后补上的兼容**（托管 API → 原生 `Game`），这是典型的**适配器**。若要看有意把抽象和实现分开的做法（`IUiBackend`），请读桥接那一章。
 
 ---
 

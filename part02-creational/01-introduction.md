@@ -18,7 +18,7 @@ Without deliberate creation boundaries, applications accumulate scattered `new` 
 - Which optional dependencies are valid together
 - Whether the object should be shared, cloned, or rebuilt
 
-That coupling makes change expensive. Swapping Spark's native UI for Dear ImGui would require editing every panel if buttons and panels were constructed independently at each call site. Building a documentation site would require a 12-parameter constructor if PDF export, footer HTML, and link-fix flags were all required up front.
+That coupling makes change expensive. Swapping Afire's native UI for Dear ImGui would require editing every panel if buttons and panels were constructed independently at each call site. Building a documentation site would require a 12-parameter constructor if PDF export, footer HTML, and link-fix flags were all required up front.
 
 Creational patterns answer: **who decides the type, who assembles the parts, and who owns the lifetime?**
 
@@ -40,7 +40,7 @@ Creational patterns are not separate from SOLID — they are how SOLID shows up 
 
 ### Dependency Inversion (DIP)
 
-Factories return interfaces (`IShape2D`, `IUiButton`, `ISpillWriter`), not concretions. Callers in Spark's physics pipeline depend on `IShape2D`; they never include `BoxShape2D.hpp`. RainDB's hash-aggregate operators depend on `ISpillWriter`; tests inject the same interface with a no-op implementation.
+Factories return interfaces (`IShape2D`, `IUiButton`, `ISpillWriter`), not concretions. Callers in Afire's physics pipeline depend on `IShape2D`; they never include `BoxShape2D.hpp`. RainDB's hash-aggregate operators depend on `ISpillWriter`; tests inject the same interface with a no-op implementation.
 
 ### Open/Closed (OCP)
 
@@ -52,7 +52,7 @@ Builders separate *construction* from *use*. `SiteBuilder` accumulates CLI flags
 
 ### Interface Segregation and Liskov
 
-Less central to creational patterns, but relevant when factories return fat interfaces. Spark's `IUiControlsFactory` exposes one method per control type rather than one mega-factory per control — the family stays cohesive without forcing unrelated creation APIs together.
+Less central to creational patterns, but relevant when factories return fat interfaces. Afire's `IUiControlsFactory` exposes one method per control type rather than one mega-factory per control — the family stays cohesive without forcing unrelated creation APIs together.
 
 ## How to Read the Pattern Chapters
 
@@ -65,15 +65,15 @@ Each pattern chapter in Part 2 follows a consistent structure:
 5. **Participant mapping** — GoF names mapped to real classes in this corpus
 6. **When you see this in the wild** — production signals that the pattern fits
 7. **Common mistakes** — anti-patterns and mislabeling traps
-8. **Project examples** from MDWeb, Spark, RainDB, SkyUI, ImgKit, LightMapper, LightMediator
+8. **Project examples** from MDWeb, Afire, RainDB, SkyUI, ImgKit, LightMapper, LightMediator
 
 ## Project Coverage Summary
 
 | Pattern | Best examples in this corpus | Why they are canonical |
 |---------|------------------------------|------------------------|
-| Singleton | Spark `UiSystem`, RainDB `NoOpSpillWriter` | Process-wide coordinators and null-object services |
-| Factory Method | Spark `ShapeFactory2D`, `Mesh::CreateUnitCube` | Interface-returning creators with non-trivial construction |
-| Abstract Factory | Spark `IUiControlsFactory` | Backend-scoped families of UI controls |
+| Singleton | Afire `UiSystem`, RainDB `NoOpSpillWriter` | Process-wide coordinators and null-object services |
+| Factory Method | Afire `ShapeFactory2D`, `Mesh::CreateUnitCube` | Interface-returning creators with non-trivial construction |
+| Abstract Factory | Afire `IUiControlsFactory` | Backend-scoped families of UI controls |
 | Builder | MDWeb `SiteBuilder` | Fluent assembly + validation gate at `Build()` |
 | Prototype | RainDB `CompositeJoinKey.DeepClone`, SkyUI `CloneProto` | Independent copies for hash keys and clipboard state |
 
@@ -96,7 +96,7 @@ flowchart TD
     COPY -->|No| FM[Factory Method]
 ```
 
-Patterns compose. Spark's `UiSystem` (Singleton) selects an `IUiBackend`, which exposes an `IUiControlsFactory` (Abstract Factory). RainDB's `RainDbEngine.CreateDefault()` (Factory Method) wires `NoOpSpillWriter.Instance` (Singleton) into the engine graph.
+Patterns compose. Afire's `UiSystem` (Singleton) selects an `IUiBackend`, which exposes an `IUiControlsFactory` (Abstract Factory). RainDB's `RainDbEngine.CreateDefault()` (Factory Method) wires `NoOpSpillWriter.Instance` (Singleton) into the engine graph.
 
 ## Anti-Pattern: Service Locator Disguised as Factory
 
@@ -106,7 +106,7 @@ var renderer = ServiceLocator.Get<IMarkdownRenderer>(); // hides dependencies
 
 A service locator looks like a factory but inverts the dependency direction: the client reaches into a global registry instead of declaring what it needs. That hides dependencies from constructors, breaks testability, and makes call graphs impossible to trace statically.
 
-**Prefer constructor injection.** Factories belong at the composition root (`RainDbEngine.CreateDefault`, MDWeb DI registration, Spark's `Engine.cpp` bootstrap) or behind interfaces the client explicitly depends on (`IDiagramNodePresenterFactory` on `DiagramSurface`).
+**Prefer constructor injection.** Factories belong at the composition root (`RainDbEngine.CreateDefault`, MDWeb DI registration, Afire's `Engine.cpp` bootstrap) or behind interfaces the client explicitly depends on (`IDiagramNodePresenterFactory` on `DiagramSurface`).
 
 MDWeb uses DI singleton *lifetime* for services like `IMarkdownRenderer` — that is **not** GoF Singleton. The container owns one instance per scope; access is through constructor parameters, not `Class.Instance`. Teach the distinction explicitly when reviewing code.
 
@@ -135,7 +135,7 @@ When construction requires domain knowledge (world-space AABB from a collider, M
 | Labeling every static method a "factory" | Dilutes vocabulary; misses structural intent | Reserve "Factory Method" for interface-returning creators that encapsulate non-trivial construction |
 | Calling every fluent API a "Builder" | `NavigationBuilder` may traverse, not assemble | Look for complex product + `Build()` validation gate |
 | Using Singleton for convenience | Hidden global state, untestable order dependencies | DI singleton lifetime + explicit injection |
-| Mixing product families | Spark button + ImGui panel | Abstract Factory boundary at backend |
+| Mixing product families | Afire button + ImGui panel | Abstract Factory boundary at backend |
 | Shallow clone where deep clone is required | Shared mutable arrays in hash tables | RainDB's explicit `DeepClone()` on composite keys |
 
 ## Modern Alternatives Worth Knowing

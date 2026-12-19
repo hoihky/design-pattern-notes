@@ -55,7 +55,7 @@ classDiagram
 | 技术 | 项目 | 它做什么 | 是享元吗？ |
 |-----------|---------|--------------|------------|
 | 不可变调色板单例 | SkyUI 的 `SkyDarkColorPalette.Instance` | 每种主题一份共享的颜色资源 URI | **像享元**——共享的是内在的主题数据 |
-| 资源去重 | Spark 渲染 | 同一个纹理 ID 被引用许多次 | **缓存 / 驻留**——没有外在/内在的 API 拆分 |
+| 资源去重 | Afire 渲染 | 同一个纹理 ID 被引用许多次 | **缓存 / 驻留**——没有外在/内在的 API 拆分 |
 | 缓冲池 | RainDB 的 `IBufferPool`、`HybridBufferPool` | 在查询之间复用字节缓冲 | **对象池**——可变复用，不是不可变共享 |
 | 生成的映射器单例 | LightMapper | 无状态的 `Map()` 服务 | **单例（Singleton）**——一个实例，不是许多逻辑对象共享状态 |
 
@@ -135,9 +135,9 @@ return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 
 ---
 
-## Spark — 资源 ID 与合批（缓存，不是享元 API）
+## Afire — 资源 ID 与合批（缓存，不是享元 API）
 
-Spark 很可能按**资源 ID** 引用纹理和精灵，并在资源管理里做去重。许多 `Sprite` 组件可以引用同一个纹理句柄——共享的是内在的 GPU 资源，每个实体有自己的外在变换。
+Afire 很可能按**资源 ID** 引用纹理和精灵，并在资源管理里做去重。许多 `Sprite` 组件可以引用同一个纹理句柄——共享的是内在的 GPU 资源，每个实体有自己的外在变换。
 
 引擎并不一定暴露 `TileFlyweightFactory`。现代引擎用下面这些手段达到同样的内存画像：
 
@@ -149,9 +149,9 @@ Spark 很可能按**资源 ID** 引用纹理和精灵，并在资源管理里做
 
 ---
 
-## 假设：Spark 瓦片地图里的享元
+## 假设：Afire 瓦片地图里的享元
 
-如果 Spark 需要一个显式的教学例子：
+如果 Afire 需要一个显式的教学例子：
 
 ```cpp
 struct TileFlyweight {
@@ -197,7 +197,7 @@ void DrawTile(const TileFlyweight& fw, int worldX, int worldY);  // extrinsic po
 3. 对每一行调用 `flyweight.Paint(canvas, x, y, color)`——每次调用传入**外在的**位置和色调。
 4. 内存：一个享元 + 1,000 个轻量行模型——不是 1,000 份 SVG 路径字符串的拷贝。
 
-本书没有项目逐字实现这个循环；SkyUI 调色板用静态实例近似了第 1 步；RainDB 和 Spark 用的是别的优化。
+本书没有项目逐字实现这个循环；SkyUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。
 
 ---
 
@@ -207,7 +207,7 @@ void DrawTile(const TileFlyweight& fw, int worldX, int worldY);  // extrinsic po
 |---------|-----------|----------------------|
 | SkyUI 主题 | `SkyDarkColorPalette.Instance` | 非正式享元（共享的内在主题） |
 | RainDB | `HybridBufferPool` | 对象池 |
-| Spark | 资源 ID + GPU 合批 | 缓存 / 共享，但没有享元 API |
+| Afire | 资源 ID + GPU 合批 | 缓存 / 共享，但没有享元 API |
 | LightMapper | 生成的映射器单例 | 单例服务 |
 
 从**概念上**认出享元，有助于发现重复的不可变数据。认出它的**缺席**，则有助于去选池、缓存和单例，而不必硬造一个你并不需要的工厂。

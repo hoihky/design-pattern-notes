@@ -76,7 +76,7 @@ flowchart TB
 
 2. **MDWeb** —— 链（站点生成管道）、策略（Markdown 渲染器、模板引擎、导出器）。每一个构建步骤都是一个 `IGenerationStep`，去改写共享的 `SiteContext`；选哪一个渲染器，是注入进来的策略。
 
-3. **Spark** —— 状态（`FsmStateMachine`）、策略（碰撞体烘焙、组件快照处理者）、备忘录（`SceneSerializer` / `SceneDocument`）、观察者（实体组件系统 ECS 里的 `EmitSignal` / `OnSignal`）。玩法和工具共用同一套行为词汇。
+3. **Afire** —— 状态（`FsmStateMachine`）、策略（碰撞体烘焙、组件快照处理者）、备忘录（`SceneSerializer` / `SceneDocument`）、观察者（实体组件系统 ECS 里的 `EmitSignal` / `OnSignal`）。玩法和工具共用同一套行为词汇。
 
 4. **ImgKit** —— 命令、策略、模板方法、链（中间件）。从多部分（multipart）上传一直走到 PillowNet 变换，横切关注点放在基类处理者里。
 

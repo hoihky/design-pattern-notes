@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -678,7 +678,7 @@ void MapTo(TSource source, TDestination destination);  // fills existing
 <li>序列化写进预先定好大小的缓冲</li>
 </ul>
 <hr>
-<h2 id="spark">Spark — 场景快照（相关，但不是纯粹的原型）</h2>
+<h2 id="afire">Afire — 场景快照（相关，但不是纯粹的原型）</h2>
 <h3 id="section-20">问题</h3>
 <p>保存 / 加载和撤销需要抓住场景状态。</p>
 <h3 id="section-21">为什么它是备忘录，不是原型</h3>
@@ -690,7 +690,7 @@ void MapTo(TSource source, TDestination destination);  // fills existing
 <pre><code class="language-csharp">prototypes["circle"] = new CirclePrototype();
 var shape = prototypes["circle"].Clone();
 </code></pre>
-<p>Spark 的 <code>ShapeFactory2D</code> 用的是<strong>工厂方法</strong>——按参数显式创建，不是从模板克隆。下列情况选原型：</p>
+<p>Afire 的 <code>ShapeFactory2D</code> 用的是<strong>工厂方法</strong>——按参数显式创建，不是从模板克隆。下列情况选原型：</p>
 <ul>
 <li>实例在运行时各不相同，而且已经配置好</li>
 <li>复制比重建更能保住不变量</li>
@@ -947,7 +947,7 @@ var shape = prototypes["circle"].Clone();
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#spark">Spark — 场景快照（相关，但不是纯粹的原型）</a>
+                          <a href="#afire">Afire — 场景快照（相关，但不是纯粹的原型）</a>
                         </li>
                         
                         <li class="toc-h3">

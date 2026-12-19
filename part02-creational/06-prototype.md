@@ -228,7 +228,7 @@ void MapTo(TSource source, TDestination destination);  // fills existing
 
 ---
 
-## Spark — Scene Snapshots (Related, Not Pure Prototype)
+## Afire — Scene Snapshots (Related, Not Pure Prototype)
 
 ### The Problem
 
@@ -251,7 +251,7 @@ prototypes["circle"] = new CirclePrototype();
 var shape = prototypes["circle"].Clone();
 ```
 
-Spark's `ShapeFactory2D` uses **Factory Method** instead — explicit creation from parameters, not clone-from-template. Choose Prototype when:
+Afire's `ShapeFactory2D` uses **Factory Method** instead — explicit creation from parameters, not clone-from-template. Choose Prototype when:
 
 - Instances vary at runtime and are already configured
 - Copying preserves invariants better than reconstructing

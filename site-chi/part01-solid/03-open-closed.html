@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -465,8 +465,8 @@ foreach (var page in context.AllPages)
 </li>
 </ul>
 <p><strong>没有这一层会坏掉什么？</strong> 每来一个新的发布目标，都要改 <code>PostProcessHtmlStep</code>。打印模式每改一次，微信的回归测试都得跑。这一步会把 AngleSharp、打印 CSS 和 AMP 逻辑堆进同一个文件——SRP 的违反叠在 OCP 的违反上面。</p>
-<h2 id="spark">例子 2：Spark——组件快照处理器</h2>
-<p>Spark 把 ECS 组件序列化进场景文档。每种组件（Transform、Mesh、Rigidbody、SpriteAnimator 等）的捕获和还原逻辑都不一样。序列化方法里按组件类型写一个巨大的 switch，你再加一种组件，OCP 立刻破掉。</p>
+<h2 id="afire">例子 2：Afire——组件快照处理器</h2>
+<p>Afire 把 ECS 组件序列化进场景文档。每种组件（Transform、Mesh、Rigidbody、SpriteAnimator 等）的捕获和还原逻辑都不一样。序列化方法里按组件类型写一个巨大的 switch，你再加一种组件，OCP 立刻破掉。</p>
 <h3 id="icomponentsnapshothandler"><code>IComponentSnapshotHandler</code>——按组件的策略</h3>
 <p><strong>它做什么：</strong> 从活的 <code>GameObject</code> 上捕获一种组件，写进 <code>ComponentRecord</code>，再还原回 <code>GameWorld</code>。处理器是无状态的策略对象。</p>
 <p><strong>它为什么存在：</strong> 组件的序列化规则差得很远——<code>TransformComponent</code> 存的是位置和旋转；<code>MeshComponent</code> 要通过 <code>SceneCaptureContext</code> 的回调去解析资源路径；动画组件则引用状态机。</p>
@@ -554,7 +554,7 @@ public:
 </tr>
 <tr>
 <td>注册表</td>
-<td>Spark 的快照处理器、碰撞体烘焙</td>
+<td>Afire 的快照处理器、碰撞体烘焙</td>
 <td>静态初始化或启动时 <code>Register()</code></td>
 </tr>
 <tr>
@@ -648,7 +648,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark">例子 2：Spark——组件快照处理器</a>
+                          <a href="#2afire">例子 2：Afire——组件快照处理器</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -25,9 +25,9 @@ Every new state edits the same class. Enter/exit side effects (play sound on ent
 
 ---
 
-## GoF Participants → Spark FsmStateMachine
+## GoF Participants → Afire FsmStateMachine
 
-| GoF role | Spark class | State held |
+| GoF role | Afire class | State held |
 |----------|-------------|------------|
 | **Context** | `FsmStateMachine` | `current` state id, `initial`, `booted`, arrays of states and transitions |
 | **State** | `IFsmState` | Usually none (behavior only); may read `AiBlackboard` |
@@ -47,7 +47,7 @@ Polymorphic state objects replace the enum switch; transition **table** replaces
 
 ---
 
-## Example 1: Spark — FiniteStateMachine
+## Example 1: Afire — FiniteStateMachine
 
 ### IFsmState (state interface)
 
@@ -147,7 +147,7 @@ sequenceDiagram
     FSM->>S1: OnTick(timing, board)
 ```
 
-### Uses in Spark
+### Uses in Afire
 
 - **AI agents** — patrol → chase → attack → flee
 - **SpriteAnimationFsmComponent** — animation states driven by gameplay events
@@ -174,7 +174,7 @@ Confusion arises because both use polymorphism. Ask: **Does the object move betw
 
 ## Enums Named "State" That Are Not GoF State
 
-Spark asset loading enums, UI pointer capture states — **flags or phases** without polymorphic state objects. A single method with two branches does not need State pattern. Apply State when:
+Afire asset loading enums, UI pointer capture states — **flags or phases** without polymorphic state objects. A single method with two branches does not need State pattern. Apply State when:
 
 - Multiple behaviors with enter/exit/tick lifecycle
 - Transition table or rules grow
@@ -211,7 +211,7 @@ Table-driven tests can load transitions from data files — same structure produ
 - **Behavior trees / GOAP** — richer AI, heavier tooling.
 - **Statecharts (hierarchical state)** — nested FSM when states share substates.
 
-Spark's FSM is deliberately minimal — table + polymorphic states — good teaching fit and sufficient for animation + moderate AI.
+Afire's FSM is deliberately minimal — table + polymorphic states — good teaching fit and sufficient for animation + moderate AI.
 
 ---
 

@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -378,7 +378,7 @@
             <h1>整洁架构实践</h1>
           </header>
           <div class="doc-body"><h1 id="section">整洁架构实践</h1>
-<p>整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 RainDB，再到用头文件划边界的 Spark。</p>
+<p>整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 RainDB，再到用头文件划边界的 Afire。</p>
 <hr>
 <h2 id="mdweb">MDWeb——教科书式的四层拆分</h2>
 <p>在这套笔记所对照的代码里，MDWeb 把整洁架构摊得最清楚。</p>
@@ -566,11 +566,11 @@ RainDB.Driver/           ← RainDbEngine 组合根 + 公开 API
 </code></pre>
 <p>测试可以注入内存目录和 <code>NoOpSpillWriter.Instance</code>，算子代码不用改。</p>
 <hr>
-<h2 id="sparkc">Spark——C++ 里的整洁架构</h2>
-<p>Spark 不用 .NET 程序集，用<strong>头文件充当公开契约</strong>。</p>
+<h2 id="afirec">Afire——C++ 里的整洁架构</h2>
+<p>Afire 不用 .NET 程序集，用<strong>头文件充当公开契约</strong>。</p>
 <h3 id="section-10">布局</h3>
-<pre><code>include/spark/     ← 公开 API（IEngineContext、IGame、IShape2D、IUiBackend）
-src/spark/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这里）
+<pre><code>include/afire/     ← 公开 API（IEngineContext、IGame、IShape2D、IUiBackend）
+src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这里）
 </code></pre>
 <h3 id="section-11">给游戏用的依赖倒置</h3>
 <p>游戏实现 <code>IGame</code>，并收到 <code>IEngineContext</code>：</p>
@@ -582,7 +582,7 @@ src/spark/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
 </code></pre>
 <p>演示代码从不 <code>#include</code> Vulkan 的头文件。<code>Engine</code> 拥有各个子系统；<code>EngineContext</code> 实现这层外观。</p>
 <h3 id="section-12">文档里写明的取舍</h3>
-<p>Spark 的编程指南写着：<strong>游戏依赖 <code>IGame</code> / <code>IEngineContext</code>，不依赖 <code>VulkanRenderer</code>。</strong></p>
+<p>Afire 的编程指南写着：<strong>游戏依赖 <code>IGame</code> / <code>IEngineContext</code>，不依赖 <code>VulkanRenderer</code>。</strong></p>
 <p>依赖规则相同，只是换成了本地代码的写法。</p>
 <hr>
 <h2 id="skyui">SkyUI——按包分层（不是领域上的整洁架构）</h2>
@@ -622,8 +622,8 @@ src/spark/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
 <td>引擎 / 库形态的整洁架构</td>
 </tr>
 <tr>
-<td>Spark</td>
-<td><code>include/spark/</code></td>
+<td>Afire</td>
+<td><code>include/afire/</code></td>
 <td><code>main.cpp</code> / <code>Engine</code> 构造函数</td>
 <td>C++ 中的依赖倒置</td>
 </tr>
@@ -722,7 +722,7 @@ src/spark/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#sparkc">Spark——C++ 里的整洁架构</a>
+                          <a href="#afirec">Afire——C++ 里的整洁架构</a>
                         </li>
                         
                         <li class="toc-h3">

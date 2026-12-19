@@ -21,9 +21,9 @@ The caretaker can stack mementos for undo; the originator remains the only class
 
 ---
 
-## GoF Participants → Spark Scene Serialization
+## GoF Participants → Afire Scene Serialization
 
-| GoF role | Spark class | State held | Who calls whom |
+| GoF role | Afire class | State held | Who calls whom |
 |----------|-------------|------------|----------------|
 | **Originator** | Live `GameObject` + attached `GameComponent`s in `GameWorld` | Runtime transforms, meshes, physics, health, … | Queried by serializer during capture; mutated during restore |
 | **Memento** | `SceneDocument`, `ComponentRecord`, entity headers | Serialized text/binary structure — no live pointers | Produced by `SceneSerializer`; consumed by `SceneDeserializer` |
@@ -45,7 +45,7 @@ flowchart LR
     subgraph Caretaker["Caretaker"]
         SER[SceneSerializer]
         DES[SceneDeserializer]
-        FILE[(.spark scene file)]
+        FILE[(.afirescene scene file)]
     end
 
     GW --> GO
@@ -58,9 +58,9 @@ flowchart LR
 
 ---
 
-## Example 1: Spark — Scene Serialization
+## Example 1: Afire — Scene Serialization
 
-Spark's editor and runtime load scenes from text **scene documents** while simulation uses ECS entities. Serialization is Memento at engine scale: the live world is originator; the document is memento; serializer/deserializer are caretakers.
+Afire's editor and runtime load scenes from text **scene documents** while simulation uses ECS entities. Serialization is Memento at engine scale: the live world is originator; the document is memento; serializer/deserializer are caretakers.
 
 ### SceneSerializer (caretaker — capture side)
 
@@ -156,7 +156,7 @@ sequenceDiagram
         Reg->>H: TryCapture(owner, ctx, record)
         H->>Doc: append ComponentRecord
     end
-    Ed->>Ser: WriteToFile(doc, "level.spark")
+    Ed->>Ser: WriteToFile(doc, "level.afirescene")
     Ser->>FS: text lines H/E/C records
 ```
 
@@ -189,7 +189,7 @@ sequenceDiagram
 |---------|-----------|
 | External snapshot for undo/save | Clone live object for **new** instance |
 | Caretaker stores opaque document | Client calls `Clone()` on originator |
-| Spark `.spark` scene files | RainDB `DeepClone` on keys |
+| Afire `.afirescene` scene files | RainDB `DeepClone` on keys |
 | Time dimension: restore **same** entity identity later | Space dimension: duplicate for branching |
 
 Scene save **restores into** a world (possibly empty); prototype **creates another** object with copied state.
@@ -198,7 +198,7 @@ Scene save **restores into** a world (possibly empty); prototype **creates anoth
 
 ## Legacy Collider Snapshots
 
-Spark physics colliders expose `FromLegacySnapshot` / `ToLegacySnapshot` — **migration mementos** between API versions. Same pattern: opaque blob + originator knows interpretation; tools convert old files without upgrading live gameplay code paths.
+Afire physics colliders expose `FromLegacySnapshot` / `ToLegacySnapshot` — **migration mementos** between API versions. Same pattern: opaque blob + originator knows interpretation; tools convert old files without upgrading live gameplay code paths.
 
 ---
 

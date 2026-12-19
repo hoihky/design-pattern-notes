@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -398,7 +398,7 @@
         ABSTR[IUiBackend 接口]
     end
     subgraph implementor [实现者层次]
-        IMPL1[SparkUiBackend]
+        IMPL1[AfireUiBackend]
         IMPL2[DearImguiUiBackend]
     end
     CLIENT --&gt; ABSTR
@@ -433,17 +433,17 @@
 <tr>
 <td><strong>本章例子</strong></td>
 <td><code>MarkdigMarkdownRenderer</code></td>
-<td><code>IUiBackend</code> + <code>SparkUiBackend</code> / <code>DearImguiUiBackend</code></td>
+<td><code>IUiBackend</code> + <code>AfireUiBackend</code> / <code>DearImguiUiBackend</code></td>
 </tr>
 </tbody>
 </table>
-<p>Spark 里的 <code>ManagedGameBridge</code> 是<strong>适配器</strong>（托管回调 → 原生 <code>Game</code>），尽管名字里有 “bridge” 这个词。</p>
-<h2 id="uml-spark-ui">UML 角色 → Spark 的 UI</h2>
+<p>Afire 里的 <code>ManagedGameBridge</code> 是<strong>适配器</strong>（托管回调 → 原生 <code>Game</code>），尽管名字里有 “bridge” 这个词。</p>
+<h2 id="uml-afire-ui">UML 角色 → Afire 的 UI</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF 角色</th>
-<th>Spark 类型</th>
+<th>Afire 类型</th>
 <th>职责</th>
 </tr>
 </thead>
@@ -460,8 +460,8 @@
 </tr>
 <tr>
 <td><strong>具体实现者 A</strong></td>
-<td><code>SparkUiBackend</code></td>
-<td>保留模式的原生控件树 + <code>SparkUiControlsFactory</code></td>
+<td><code>AfireUiBackend</code></td>
+<td>保留模式的原生控件树 + <code>AfireUiControlsFactory</code></td>
 </tr>
 <tr>
 <td><strong>具体实现者 B</strong></td>
@@ -476,11 +476,11 @@
 </tbody>
 </table>
 <hr>
-<h2 id="spark-iuibackend">例子 1：Spark — IUiBackend（很充分）</h2>
+<h2 id="afire-iuibackend">例子 1：Afire — IUiBackend（很充分）</h2>
 <h3 id="section-1">为什么桥接合适</h3>
-<p>Spark 带了两套 UI 栈：</p>
+<p>Afire 带了两套 UI 栈：</p>
 <ul>
-<li><strong>Spark 原生</strong>——保留模式的控件树，<code>SparkUiControlsFactory</code>，<code>UiInputRouter</code>。</li>
+<li><strong>Afire 原生</strong>——保留模式的控件树，<code>AfireUiControlsFactory</code>，<code>UiInputRouter</code>。</li>
 <li><strong>Dear ImGui</strong>——立即模式面板，<code>DearImguiControlsFactory</code>，绑在 <code>IImGuiLayer</code> 上。</li>
 </ul>
 <p>编辑器示例和工具应当对着<strong>同一套</strong>面板 API 编译，无论当前激活的是哪一栈。这是有意设计的双重层次——桥接，而不是一次性的包装。</p>
@@ -502,10 +502,10 @@
 <td>UI 策略和后端机制之间的稳定接缝。头文件注释写的是 “Strategy”——两种模式都靠委托；<strong>平行的层次</strong>让桥接成为更清楚的标签。</td>
 </tr>
 <tr>
-<td><strong><code>SparkUiBackend</code></strong></td>
+<td><strong><code>AfireUiBackend</code></strong></td>
 <td>具体实现者</td>
-<td><code>SparkUiControlsFactory controlsFactory</code>、<code>UiInputRouter inputRouter</code></td>
-<td>原生保留式 UI：输入经 <code>UiInputRouter</code> 路由，绘制走 Spark 的控件树。</td>
+<td><code>AfireUiControlsFactory controlsFactory</code>、<code>UiInputRouter inputRouter</code></td>
+<td>原生保留式 UI：输入经 <code>UiInputRouter</code> 路由，绘制走 Afire 的控件树。</td>
 </tr>
 <tr>
 <td><strong><code>DearImguiUiBackend</code></strong></td>
@@ -538,10 +538,10 @@ public:
     virtual bool WantsCaptureKeyboard() const noexcept = 0;
 };
 </code></pre>
-<p><code>SparkUiBackend</code> 返回 <code>UiBackendKind::SparkNative</code>；<code>DearImguiUiBackend</code> 返回 <code>UiBackendKind::DearImGui</code>。查询种类可以让诊断界面和设置界面显示当前是哪一栈，而不必 <code>dynamic_cast</code>。</p>
+<p><code>AfireUiBackend</code> 返回 <code>UiBackendKind::AfireNative</code>；<code>DearImguiUiBackend</code> 返回 <code>UiBackendKind::DearImGui</code>。查询种类可以让诊断界面和设置界面显示当前是哪一栈，而不必 <code>dynamic_cast</code>。</p>
 <h3 id="section-3">逐步：桥接下的一帧</h3>
 <ol>
-<li>引擎调用 <code>UiSystem::Get().GetActiveBackend()</code>——得到 <code>SparkUiBackend</code> 或 <code>DearImguiUiBackend</code>。</li>
+<li>引擎调用 <code>UiSystem::Get().GetActiveBackend()</code>——得到 <code>AfireUiBackend</code> 或 <code>DearImguiUiBackend</code>。</li>
 <li><strong>输入阶段：</strong> 引擎把 <code>GameWorld</code>、<code>IInput</code>、帧缓冲尺寸传给 <code>ProcessInput</code>。
 <ul>
 <li>原生后端：<code>UiInputRouter</code> 对保留控件做命中测试。</li>
@@ -559,7 +559,7 @@ public:
 </ol>
 <p>运行时切换后端（<code>SetActiveBackend(UiBackendKind::DearImGui)</code>）会换掉实现，<strong>不必重新编译</strong>面板源码，只要它们使用共享的工厂接口。</p>
 <hr>
-<h2 id="spark-imgui">例子 2：Spark — 渲染 / ImGui 集成</h2>
+<h2 id="afire-imgui">例子 2：Afire — 渲染 / ImGui 集成</h2>
 <p>GPU 边界上还有第二处桥接：<code>IImGuiVulkanBackend</code>（以及 <code>ImGuiVulkanLayer</code>）让 Vulkan 渲染器的核心头文件不出现 ImGui 类型，同时仍能在每一帧录制 ImGui 的绘制数据。</p>
 <table class="table">
 <thead>
@@ -586,7 +586,7 @@ public:
 <p><strong>桥接带来的好处：</strong> 渲染引擎和 ImGui 的版本与集成可以按不同节奏交付。升级 ImGui 不应要求重写场景图的渲染。</p>
 <hr>
 <h2 id="skyui-listvirtualgriddatasource">例子 3：SkyUI — ListVirtualGridDataSource（轻量桥接）</h2>
-<p><code>ListVirtualGridDataSource</code> 把 <code>IList</code> 适配到 <code>IVirtualGridDataSource</code>。它比 Spark 那套完整的双重层次更简单——一个适配器类，没有很深的实现者树——但<strong>拆开两边的意图</strong>与桥接一致：</p>
+<p><code>ListVirtualGridDataSource</code> 把 <code>IList</code> 适配到 <code>IVirtualGridDataSource</code>。它比 Afire 那套完整的双重层次更简单——一个适配器类，没有很深的实现者树——但<strong>拆开两边的意图</strong>与桥接一致：</p>
 <ul>
 <li><strong>抽象一侧：</strong> 虚拟网格期望行数、随机按行访问，以及结构变化事件。</li>
 <li><strong>实现者一侧：</strong> 任意的内存列表，包括 <code>ObservableCollection</code>。</li>
@@ -594,7 +594,7 @@ public:
 <p>网格控件依赖 <code>IVirtualGridDataSource</code>；视图模型继续使用 <code>IList</code>。只有这个桥接类同时认识两套协议。</p>
 <hr>
 <h2 id="section-4">桥接与策略——标签撞在一起时</h2>
-<p>Spark 的 <code>IUiBackend</code> 头文件写着 “Strategy”。两种模式都使用<strong>对象组合和委托</strong>：</p>
+<p>Afire 的 <code>IUiBackend</code> 头文件写着 “Strategy”。两种模式都使用<strong>对象组合和委托</strong>：</p>
 <table class="table">
 <thead>
 <tr>
@@ -660,11 +660,11 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#uml-spark-ui">UML 角色 → Spark 的 UI</a>
+                          <a href="#uml-afire-ui">UML 角色 → Afire 的 UI</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark-iuibackend">例子 1：Spark — IUiBackend（很充分）</a>
+                          <a href="#1afire-iuibackend">例子 1：Afire — IUiBackend（很充分）</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -684,7 +684,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark-imgui">例子 2：Spark — 渲染 / ImGui 集成</a>
+                          <a href="#2afire-imgui">例子 2：Afire — 渲染 / ImGui 集成</a>
                         </li>
                         
                         <li class="toc-h2">

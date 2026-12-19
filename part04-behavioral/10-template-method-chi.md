@@ -200,7 +200,7 @@ public abstract class ImageOperationRequestBuilderBase
 
 ---
 
-## 示例 3：Spark — IFsmState 生命周期（边界上的模板方法）
+## 示例 3：Afire — IFsmState 生命周期（边界上的模板方法）
 
 `FsmStateMachine::Tick` 和 `SendEvent` 规定了不变的调用顺序：
 

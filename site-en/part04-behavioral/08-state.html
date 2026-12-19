@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark Game Engine Layering</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire Game Engine Layering</a>
                             
                         </li>
                         
@@ -390,12 +390,12 @@
 <p>Every new state edits the same class. Enter/exit side effects (play sound on enter attack) scatter across cases. Transition rules duplicate. Testing requires mocking the entire god object.</p>
 <p><strong>State pattern</strong> gives each mode its own class implementing a common interface. The <strong>context</strong> (<code>FsmStateMachine</code>) holds a pointer/index to the current state and delegates ticks/events. Transitions swap the active state object and call <code>OnExit</code> / <code>OnEnter</code>. Behavior polymorphism replaces conditional logic.</p>
 <hr>
-<h2 id="gof-participants-spark-fsmstatemachine">GoF Participants → Spark FsmStateMachine</h2>
+<h2 id="gof-participants-afire-fsmstatemachine">GoF Participants → Afire FsmStateMachine</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF role</th>
-<th>Spark class</th>
+<th>Afire class</th>
 <th>State held</th>
 </tr>
 </thead>
@@ -431,7 +431,7 @@
 </pre>
 <p>Polymorphic state objects replace the enum switch; transition <strong>table</strong> replaces nested if chains for event routing.</p>
 <hr>
-<h2 id="example-1-spark-finitestatemachine">Example 1: Spark — FiniteStateMachine</h2>
+<h2 id="example-1-afire-finitestatemachine">Example 1: Afire — FiniteStateMachine</h2>
 <h3 id="ifsmstate-state-interface">IFsmState (state interface)</h3>
 <pre><code class="language-cpp">class IFsmState {
 public:
@@ -511,7 +511,7 @@ void FsmStateMachine::EnterState_(const std::uint32_t next, AiBlackboard&amp; bo
     AI-&gt;&gt;FSM: Tick(timing, board)
     FSM-&gt;&gt;S1: OnTick(timing, board)
 </pre>
-<h3 id="uses-in-spark">Uses in Spark</h3>
+<h3 id="uses-in-afire">Uses in Afire</h3>
 <ul>
 <li><strong>AI agents</strong> — patrol → chase → attack → flee</li>
 <li><strong>SpriteAnimationFsmComponent</strong> — animation states driven by gameplay events</li>
@@ -550,7 +550,7 @@ void FsmStateMachine::EnterState_(const std::uint32_t next, AiBlackboard&amp; bo
 <p><code>SpriteAnimationFsmComponent</code> is State; <code>ApplyFilterHandler</code> picking blur vs sharpen is Strategy.</p>
 <hr>
 <h2 id="enums-named-state-that-are-not-gof-state">Enums Named "State" That Are Not GoF State</h2>
-<p>Spark asset loading enums, UI pointer capture states — <strong>flags or phases</strong> without polymorphic state objects. A single method with two branches does not need State pattern. Apply State when:</p>
+<p>Afire asset loading enums, UI pointer capture states — <strong>flags or phases</strong> without polymorphic state objects. A single method with two branches does not need State pattern. Apply State when:</p>
 <ul>
 <li>Multiple behaviors with enter/exit/tick lifecycle</li>
 <li>Transition table or rules grow</li>
@@ -601,7 +601,7 @@ void FsmStateMachine::EnterState_(const std::uint32_t next, AiBlackboard&amp; bo
 <li><strong>Behavior trees / GOAP</strong> — richer AI, heavier tooling.</li>
 <li><strong>Statecharts (hierarchical state)</strong> — nested FSM when states share substates.</li>
 </ul>
-<p>Spark's FSM is deliberately minimal — table + polymorphic states — good teaching fit and sufficient for animation + moderate AI.</p>
+<p>Afire's FSM is deliberately minimal — table + polymorphic states — good teaching fit and sufficient for animation + moderate AI.</p>
 <hr>
 <h2 id="borderline-ifsmstate-and-template-method">Borderline: IFsmState and Template Method</h2>
 <p><code>OnEnter</code> / <code>OnTick</code> / <code>OnExit</code> skeleton is defined by machine call order; subclasses override hooks. State and Template Method often coappear in lifecycle-driven domains.</p>
@@ -628,11 +628,11 @@ void FsmStateMachine::EnterState_(const std::uint32_t next, AiBlackboard&amp; bo
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#gof-participants-spark-fsmstatemachine">GoF Participants → Spark FsmStateMachine</a>
+                          <a href="#gof-participants-afire-fsmstatemachine">GoF Participants → Afire FsmStateMachine</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-spark-finitestatemachine">Example 1: Spark — FiniteStateMachine</a>
+                          <a href="#example-1-afire-finitestatemachine">Example 1: Afire — FiniteStateMachine</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -652,7 +652,7 @@ void FsmStateMachine::EnterState_(const std::uint32_t next, AiBlackboard&amp; bo
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#uses-in-spark">Uses in Spark</a>
+                          <a href="#uses-in-afire">Uses in Afire</a>
                         </li>
                         
                         <li class="toc-h2">

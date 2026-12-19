@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -393,7 +393,7 @@
 <thead>
 <tr>
 <th>GoF 角色</th>
-<th>Spark 的 <code>LinkedList</code></th>
+<th>Afire 的 <code>LinkedList</code></th>
 <th>C# 的 <code>foreach</code> / LINQ</th>
 <th>MDWeb 导航</th>
 </tr>
@@ -426,8 +426,8 @@
 </tbody>
 </table>
 <hr>
-<h2 id="spark-linkedlistiterator">示例 1：Spark —— LinkedList::Iterator（经典外部迭代器）</h2>
-<p>Spark 的标准库包含一份双向链表，用在可能出现 <code>std::list</code> 的地方，并带有显式迭代器，以便兼容 C++ 的 range-for。</p>
+<h2 id="afire-linkedlistiterator">示例 1：Afire —— LinkedList::Iterator（经典外部迭代器）</h2>
+<p>Afire 的标准库包含一份双向链表，用在可能出现 <code>std::list</code> 的地方，并带有显式迭代器，以便兼容 C++ 的 range-for。</p>
 <h3 id="section-2">聚合的状态</h3>
 <p><code>LinkedList&lt;T&gt;</code> 持有：</p>
 <ul>
@@ -517,7 +517,7 @@ public:
 </table>
 <p><strong>替代做法：</strong> 容器若支持随机访问，用基于索引的 <code>for (i &lt; size)</code>；内部迭代器（C++20 协程）；回调 <code>ForEach(fn)</code>（不能同时进行多次遍历）。</p>
 <hr>
-<h2 id="spark-utf8stringconstiterator">示例 2：Spark —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）</h2>
+<h2 id="afire-utf8stringconstiterator">示例 2：Afire —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）</h2>
 <p>UTF-8 字符串<strong>不是</strong>一个字节对应一个码点。朴素的 <code>for (i = 0; i &lt; length; i++)</code> 会在多字节序列上出错。</p>
 <p><code>Utf8String::ConstIterator</code>（引擎文档里提到）通过 <code>NextCodepoint()</code>，按<strong>解码后的码点宽度</strong>前进。这个迭代器封装了：</p>
 <ul>
@@ -568,7 +568,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <table class="table">
 <thead>
 <tr>
-<th>外部（Spark 的 C++）</th>
+<th>外部（Afire 的 C++）</th>
 <th>内部（C# 的 foreach）</th>
 </tr>
 </thead>
@@ -586,7 +586,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <td><code>MoveNext</code> 返回 false</td>
 </tr>
 <tr>
-<td>Spark 的 <code>LinkedList::Iterator</code></td>
+<td>Afire 的 <code>LinkedList::Iterator</code></td>
 <td>MDWeb 的 <code>foreach (var page in ...)</code></td>
 </tr>
 </tbody>
@@ -612,7 +612,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <td>多种操作（<code>VisitGroup</code>、<code>VisitCondition</code>）</td>
 </tr>
 <tr>
-<td>Spark 的链表行走</td>
+<td>Afire 的链表行走</td>
 <td>SkyUI 的滤镜树导出 SQL</td>
 </tr>
 <tr>
@@ -680,7 +680,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1spark-linkedlistiterator">示例 1：Spark —— LinkedList::Iterator（经典外部迭代器）</a>
+                          <a href="#1afire-linkedlistiterator">示例 1：Afire —— LinkedList::Iterator（经典外部迭代器）</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -708,7 +708,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark-utf8stringconstiterator">示例 2：Spark —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）</a>
+                          <a href="#2afire-utf8stringconstiterator">示例 2：Afire —— Utf8String::ConstIterator（把遍历逻辑做成迭代器）</a>
                         </li>
                         
                         <li class="toc-h2">

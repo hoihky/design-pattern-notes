@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -385,7 +385,7 @@
 <p>本仓库里的几种变体：</p>
 <ol>
 <li><strong>由中介者（Mediator）居中转发的观察者</strong> — LightMediator 的 <code>INotification</code> 加上各个处理者（集中分发）。</li>
-<li><strong>实体内部的观察者</strong> — Spark 里同一 <code>GameObject</code> 上兄弟组件之间的 <code>EmitSignal</code> / <code>OnSignal</code>。</li>
+<li><strong>实体内部的观察者</strong> — Afire 里同一 <code>GameObject</code> 上兄弟组件之间的 <code>EmitSignal</code> / <code>OnSignal</code>。</li>
 <li><strong>属性观察者</strong> — .NET 的 <code>INotifyPropertyChanged</code>，供 MVVM 数据绑定使用。</li>
 <li><strong>轮询式「观察者」</strong> — 演示程序每帧去读模型状态（较弱的形式，仍然依赖模型）。</li>
 </ol>
@@ -493,8 +493,8 @@ await handler.HandleAsync(notification, cancellationToken);
     Pub--&gt;&gt;Med: 完成
 </pre>
 <hr>
-<h2 id="spark-ecs">示例 2：Spark — ECS 信号（实体范围内的观察者）</h2>
-<p>同一个 <strong>GameObject</strong> 上的 Spark 组件通过信号通信，不必按具体类型互相引用。</p>
+<h2 id="afire-ecs">示例 2：Afire — ECS 信号（实体范围内的观察者）</h2>
+<p>同一个 <strong>GameObject</strong> 上的 Afire 组件通过信号通信，不必按具体类型互相引用。</p>
 <h3 id="gameobject">GameObject 作为主题</h3>
 <p>摘自 <code>GameObject.hpp</code>：</p>
 <blockquote class="blockquote">
@@ -531,7 +531,7 @@ if (current &lt;= 0.0F) {
 <table class="table">
 <thead>
 <tr>
-<th>Spark 信号</th>
+<th>Afire 信号</th>
 <th>LightMediator 通知</th>
 </tr>
 </thead>
@@ -555,7 +555,7 @@ if (current &lt;= 0.0F) {
 </tbody>
 </table>
 <hr>
-<h2 id="spark-healthhud">示例 3：Spark — HealthHud（视图映出模型）</h2>
+<h2 id="afire-healthhud">示例 3：Afire — HealthHud（视图映出模型）</h2>
 <p>平台跳跃演示里有显示玩家生命值的 HUD。模式说明把它写成<strong>观察者</strong>：视图读取或订阅模型状态，生命值变化时更新显示。</p>
 <p>按帧轮询（每帧读取生命值再设置标签）是一种弱观察者——简单，但浪费。由信号驱动的 HUD 只在 <code>DamageApplied</code> 时反应——更贴近观察者的意图。</p>
 <hr>
@@ -710,7 +710,7 @@ if (current &lt;= 0.0F) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark-ecs">示例 2：Spark — ECS 信号（实体范围内的观察者）</a>
+                          <a href="#2afire-ecs">示例 2：Afire — ECS 信号（实体范围内的观察者）</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -730,7 +730,7 @@ if (current &lt;= 0.0F) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3spark-healthhud">示例 3：Spark — HealthHud（视图映出模型）</a>
+                          <a href="#3afire-healthhud">示例 3：Afire — HealthHud（视图映出模型）</a>
                         </li>
                         
                         <li class="toc-h2">

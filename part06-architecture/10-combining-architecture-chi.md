@@ -92,7 +92,7 @@ OrdersController → IMediator → Handlers → IOrderStore
 | 视图 | `MainWindow.axaml` |
 | 视图模型 | `MainWindowViewModel`，带有 `HierarchyNodes`、`SelectedEntityId` |
 | 应用层 | 注入 `HierarchyService`、`IMediator` |
-| 引擎 | `ISparkEngineSession`，适配到原生 Spark |
+| 引擎 | `ISparkEngineSession`，适配到原生 Afire |
 
 视图模型里的选中项一变，就去调引擎——表现层通过端口推动基础设施。
 
@@ -212,7 +212,7 @@ public sealed record GetDashboardQuery : IRequest<DashboardViewModel>;
 | 模式 | 核心想法 | 主要项目 |
 |---------|-----------|----------------|
 | **MVVM** | 可绑定的视图模型把界面和逻辑分开 | SkyUI、Spark Studio |
-| **整洁架构** | 依赖指向内侧 | MDWeb、ImgKit、RainDB、Spark |
+| **整洁架构** | 依赖指向内侧 | MDWeb、ImgKit、RainDB、Afire |
 | **CQRS** | 读和写分开 | LightMediator、ImgKit、RainDB（存储层） |
 
 合在一起，它们回答的是：

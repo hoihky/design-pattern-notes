@@ -71,9 +71,9 @@ ImgKit splits image operations into three strategy families, each with its own f
 
 **What would break without this?** Resize handler would transitively depend on filter and enhancement types. DI registration would require all strategies for every handler. Unit tests for crop would mock filter methods they never call.
 
-## Example 1: Spark — UI Control Interfaces
+## Example 1: Afire — UI Control Interfaces
 
-Spark avoids a monolithic `IUiControl` with every possible widget API. Instead, segregated interfaces inherit a minimal `IUiElement` base.
+Afire avoids a monolithic `IUiControl` with every possible widget API. Instead, segregated interfaces inherit a minimal `IUiElement` base.
 
 ### Interface hierarchy
 

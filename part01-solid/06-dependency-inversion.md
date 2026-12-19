@@ -108,7 +108,7 @@ MDWeb's Core assembly defines the full port surface. Application orchestrates; I
 
 Each arrow crosses an abstraction boundary. Swapping Markdig for another engine touches Infrastructure registration only.
 
-## Example 2: Spark — IEngineContext
+## Example 2: Afire — IEngineContext
 
 Game and demo code depend on a stable facade, not the monolithic `Engine` class.
 
@@ -238,7 +238,7 @@ DIP only works if **something** wires concretions. That place is the composition
 | MDWeb | `MDWeb.Cli/Program.cs`, `DependencyInjection.cs` | Renderers, readers, steps, exporters |
 | ImgKit | `ImgKit.Web/Program.cs`, `ImgKit.Application/DependencyInjection.cs` | Strategies, handlers, mapper registrations |
 | RainDB | `RainDbEngine.CreateDefault()` | Catalog, compiler, executor, buffer pools |
-| Spark | Engine bootstrap / editor startup | Context facade, UI backend, snapshot handlers |
+| Afire | Engine bootstrap / editor startup | Context facade, UI backend, snapshot handlers |
 | LightMediator | `LightMediatorServiceCollectionExtensions` | Mediator, publisher, handler discovery |
 | LightMapper | Generated `AddLightMapperMappers()` | All `ILightMapper<,>` singletons |
 
@@ -250,7 +250,7 @@ Business logic classes should not call `new` on infrastructure types. The compos
 - **DI** is a technique (constructor injection, service locator, factory)
 - **IoC container** is a tool (`IServiceCollection`, manual wiring)
 
-You can follow DIP without a container — pass interfaces via constructors and construct the graph in `Main`. Spark does this with manual registries and constructor injection in C++.
+You can follow DIP without a container — pass interfaces via constructors and construct the graph in `Main`. Afire does this with manual registries and constructor injection in C++.
 
 ## Review Checklist
 

@@ -46,18 +46,18 @@ classDiagram
 
 ---
 
-## 示例 1：Spark — UiSystem（Meyers 单例）
+## 示例 1：Afire — UiSystem（Meyers 单例）
 
 ### 问题
 
-Spark 有两套保留模式的 UI 后端：原生 Spark 控件，以及 Dear ImGui 的包装。游戏代码、编辑器面板和演示程序都要把输入送进去、把绘制排进帧循环、还要拿到当前生效的控件工厂——但它们不能各自再造一个 UI 根。两份 `UiSystem` 意味着两套同时活动的后端、两套输入路由，以及互不一致的帧生命周期钩子。
+Afire 有两套保留模式的 UI 后端：原生 Afire 控件，以及 Dear ImGui 的包装。游戏代码、编辑器面板和演示程序都要把输入送进去、把绘制排进帧循环、还要拿到当前生效的控件工厂——但它们不能各自再造一个 UI 根。两份 `UiSystem` 意味着两套同时活动的后端、两套输入路由，以及互不一致的帧生命周期钩子。
 
 ### 类与职责
 
 | 类 | 角色 | 职责 |
 |-------|------|----------------|
 | **`UiSystem`** | 单例 | 持有已注册的后端，记录当前后端，转发输入、绘制和引擎钩子 |
-| **`SparkUiBackend`** | 具体后端 | Spark 原生的输入、绘制，以及 `SparkUiControlsFactory` |
+| **`AfireUiBackend`** | 具体后端 | Afire 原生的输入、绘制，以及 `AfireUiControlsFactory` |
 | **`DearImguiUiBackend`** | 具体后端 | ImGui 的输入、绘制，以及 `DearImguiControlsFactory` |
 | **`IUiBackend`** | 策略接口 | 后端契约：工厂访问、帧生命周期 |
 | **`IImGuiLayer`** | 外部依赖 | Vulkan 的 ImGui 层，在引擎启动时绑定一次 |
@@ -68,8 +68,8 @@ Spark 有两套保留模式的 UI 后端：原生 Spark 控件，以及 Dear ImG
 
 1. 第一次调用 `UiSystem::Get()` 可以发生在任意线程上，只要 C++11 的静态初始化规则已经生效
 2. 函数局部的 `static UiSystem instance{}` 只做一次零初始化（Meyers 单例）
-3. 引擎启动（`Engine.cpp`）调用 `RegisterSparkNativeBackend()` 和 `RegisterDearImguiBackend()`
-4. `RegisterSparkNativeBackend()` 分配 `SparkUiBackend`，若当前还没有活动后端，就把它设为活动
+3. 引擎启动（`Engine.cpp`）调用 `RegisterAfireNativeBackend()` 和 `RegisterDearImguiBackend()`
+4. `RegisterAfireNativeBackend()` 分配 `AfireUiBackend`，若当前还没有活动后端，就把它设为活动
 5. `SetActiveBackend(UiBackendKind::DearImGui)` 把 `activeBackend` 换成 ImGui 后端
 6. 面板代码调用 `Get().GetActiveBackendPtr()->GetControlsFactory()`——始终是同一份 `UiSystem`，后端则可能不同
 
@@ -89,7 +89,7 @@ public:
     // ProcessInput, Paint, OnEnginePreRender, ...
 private:
     UiSystem() = default;
-    UniquePtr<SparkUiBackend> sparkNativeBackend;
+    UniquePtr<AfireUiBackend> afireNativeBackend;
     UniquePtr<DearImguiUiBackend> dearImguiBackend;
     IUiBackend* activeBackend = nullptr;
 };
@@ -97,10 +97,10 @@ private:
 
 ### 参与者对应
 
-| GoF | Spark 中的类 |
+| GoF | Afire 中的类 |
 |-----|-------------|
 | 单例 | `UiSystem` |
-| （相关）策略（Strategy） | `IUiBackend` / `SparkUiBackend` / `DearImguiUiBackend` |
+| （相关）策略（Strategy） | `IUiBackend` / `AfireUiBackend` / `DearImguiUiBackend` |
 
 ### 在真实项目里会看到
 
@@ -113,7 +113,7 @@ private:
 
 ---
 
-## 示例 2：Spark — RenderLayerRegistry
+## 示例 2：Afire — RenderLayerRegistry
 
 ### 问题
 
@@ -136,7 +136,7 @@ private:
 
 ### 参与者对应
 
-| GoF | Spark 中的类 |
+| GoF | Afire 中的类 |
 |-----|-------------|
 | 单例 | `RenderLayerRegistry` |
 | （相关）注册表 | 单例内部的图层名 → `RenderLayerId` 映射 |

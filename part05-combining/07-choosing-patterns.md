@@ -34,20 +34,20 @@ The flowchart ends with **review questions**, not automatic pattern selection. I
 | Symptom | Consider | Example in corpus | Key class |
 |---------|----------|-------------------|-----------|
 | Telescoping constructors / many optional params | Builder | MDWeb CLI config | `SiteBuilder.Build()` |
-| Families of related products | Abstract Factory | Spark UI controls | `IUiControlsFactory` |
-| One product, many creators | Factory Method | Spark 2D shapes | `ShapeFactory2D` |
+| Families of related products | Abstract Factory | Afire UI controls | `IUiControlsFactory` |
+| One product, many creators | Factory Method | Afire 2D shapes | `ShapeFactory2D` |
 | Copy expensive mutable state | Prototype | RainDB join keys | `CompositeJoinKey.DeepClone()` |
-| Global coordinator (use sparingly) | Singleton | Spark UI runtime | `UiSystem::Get()` |
+| Global coordinator (use sparingly) | Singleton | Afire UI runtime | `UiSystem::Get()` |
 | Third-party API mismatch | Adapter | MDWeb markdown | `MarkdigMarkdownRenderer` |
-| Two independent variation axes | Bridge | Spark UI backend | `IUiBackend` |
+| Two independent variation axes | Bridge | Afire UI backend | `IUiBackend` |
 | Tree structures in domain | Composite | MDWeb folders, SkyUI filters | `ContentFolder`, `FilterGroupNode` |
 | Simplify subsystem entry | Facade | MDWeb, RainDB, ImgKit studio | `SiteGenerator`, `RainDbEngine` |
 | Ordered processing stages | Chain of Responsibility | MDWeb pipeline, ImgKit middleware | `SiteGenerationPipeline`, `IRequestMiddleware` |
 | Encapsulate user/HTTP actions | Command | ImgKit operations | `ResizeImageCommand` |
 | Decouple request routing | Mediator | ImgKit + LightMediator | `IMediator.SendAsync` |
-| Save/restore snapshots | Memento | Spark scenes | `SceneDocument` |
-| Notify dependents of changes | Observer | SkyUI bindings, Spark signals | `INotifyPropertyChanged` |
-| Behavior modes with transitions | State | Spark AI FSM | `FsmStateMachine` |
+| Save/restore snapshots | Memento | Afire scenes | `SceneDocument` |
+| Notify dependents of changes | Observer | SkyUI bindings, Afire signals | `INotifyPropertyChanged` |
+| Behavior modes with transitions | State | Afire AI FSM | `FsmStateMachine` |
 | Swappable algorithms | Strategy | ImgKit filters, MDWeb renderers | `IImageFilterStrategy`, `IMarkdownRenderer` |
 | Fixed shell, variable step | Template Method | ImgKit processing | `ImageProcessingHandlerBase.ProcessAsync` |
 | Operations on stable tree | Visitor | SkyUI SQL export | `IFilterNodeVisitor<T>` |
@@ -93,7 +93,7 @@ ImageProcessingHandlerBase.ProcessAsync → transform lambda or IImageFilterStra
 
 ### Recipe 3: Bridge → Abstract Factory
 
-**Spark UI**:
+**Afire UI**:
 
 ```
 UiSystem.SetActiveBackend → IUiBackend → IUiControlsFactory → IUiButton*, ISlider*, …
@@ -119,7 +119,7 @@ FilterEditorViewModel wires PropertyChanged (Observer)
 
 ### Recipe 5: Memento → Strategy registry
 
-**Spark scene serialization**:
+**Afire scene serialization**:
 
 ```
 SceneSerializer.Capture → SceneDocument (Memento)
@@ -222,7 +222,7 @@ Each library owns one concern. Removing LightMediator returns fat controllers; r
 | Anti-pattern | Symptom | Fix | Corpus counter-example |
 |--------------|---------|-----|------------------------|
 | Pattern every class | Interfaces with one impl, no variation | YAGNI — wait for second force | RainDB executor dispatch without `IExecutionStrategy` |
-| Singleton for all shared services | Global hidden state, untestable | DI singleton lifetime in C# | Spark uses Singleton only for C++ coordinators |
+| Singleton for all shared services | Global hidden state, untestable | DI singleton lifetime in C# | Afire uses Singleton only for C++ coordinators |
 | God Mediator (all logic in one handler) | 500-line `HandleAsync` | SRP — split handlers per command | ImgKit: one handler per operation |
 | Visitor on unstable structure | New node type weekly | Wait until node types stabilize | SkyUI filter nodes are stable AND/OR/condition |
 | Abstract Factory for one product | Factory creates only buttons | Factory Method or `new` | Use Abstract Factory when **family** varies |
@@ -240,7 +240,7 @@ Use these when reviewing PRs in any of the seven projects:
 
 3. **Would a junior understand the pattern from the type names?** — `IGenerationStep`, `IFilterNodeVisitor`, `IImageFilterStrategy` are self-describing. `IHelper`, `IManager` are not.
 
-4. **Do tests cover extension points?** — New MDWeb step: register in DI, test in isolation. New ImgKit filter: register strategy, factory resolves by name. New Spark component: register snapshot handler.
+4. **Do tests cover extension points?** — New MDWeb step: register in DI, test in isolation. New ImgKit filter: register strategy, factory resolves by name. New Afire component: register snapshot handler.
 
 5. **Where does state hand off between patterns?** — `SiteContext`, `IExecutionContext`, `SceneDocument`, `FilterDocument` — if unclear, boundaries need documentation or refactoring.
 
@@ -250,7 +250,7 @@ Use these when reviewing PRs in any of the seven projects:
 
 | Rank | Project | Why | Best study file |
 |------|---------|-----|-----------------|
-| 1 | Spark | Widest variety: UI Bridge+Factory, Memento+registry, State, physics Strategy, ECS Observer | `include/spark/ui/runtime/UiSystem.hpp` |
+| 1 | Afire | Widest variety: UI Bridge+Factory, Memento+registry, State, physics Strategy, ECS Observer | `include/afire/ui/runtime/UiSystem.hpp` |
 | 2 | ImgKit + LightMediator | Full application stack: Command through Strategy | `ImageProcessingHandlerBase.cs`, `Mediator.cs` |
 | 3 | MDWeb | Clean pipeline + content tree; self-hosting book | `SiteGenerationPipeline.cs`, `NavigationBuilder.cs` |
 | 4 | SkyUI | Composite + Visitor showcase; MVVM Command + Observer | `FilterNodeBase.cs`, `BasicFilterSqlExporter.cs` |
@@ -280,7 +280,7 @@ MDWeb uses Facade (one entry `GenerateAsync`). ImgKit uses Mediator (many comman
 | **Who switches** | Client/config selects | Machine transitions on events |
 | **Example** | `IImageFilterStrategy` selected by name | `FsmStateMachine.SendEvent` |
 
-ImgKit filter is Strategy — handler picks algorithm once per request. Spark AI is State — entity stays in chase mode until event transitions to attack.
+ImgKit filter is Strategy — handler picks algorithm once per request. Afire AI is State — entity stays in chase mode until event transitions to attack.
 
 ### Chain of Responsibility vs Mediator middleware
 
@@ -298,7 +298,7 @@ Work through in order — each step builds recognition of composition recipes:
 
 2. **One ImgKit command end-to-end** — start at `ImagesController.Filter`, follow through middleware to `ApplyFilterHandler`, into `ImageFilterStrategyFactory.GetStrategy`. Time: one hour.
 
-3. **Spark UI Bridge + Factory** — open `IUiControlsFactory.hpp`, `SparkUiControlsFactory`, `DearImguiControlsFactory`. Find one editor panel calling `CreateTreeView`.
+3. **Afire UI Bridge + Factory** — open `IUiControlsFactory.hpp`, `AfireUiControlsFactory`, `DearImguiControlsFactory`. Find one editor panel calling `CreateTreeView`.
 
 4. **SkyUI filter tree** — build tree in demo, set breakpoint in `BasicFilterSqlExporter.Visitor.VisitGroup`, watch double dispatch.
 
@@ -327,7 +327,7 @@ From the seven projects together:
 3. **Structures** that need new operations → Visitor + Composite.
 4. **Requests** that need routing and cross-cutting → Command + Mediator + middleware.
 5. **Phases** that change independently → split compile/execute, read/transform/write (RainDB, MDWeb Chain).
-6. **Ceremony** must earn its cost → RainDB dispatch, LightMapper codegen, Spark Singleton coordinators — each justified by a listed force.
+6. **Ceremony** must earn its cost → RainDB dispatch, LightMapper codegen, Afire Singleton coordinators — each justified by a listed force.
 
 Use this book as a map back to real code. When you face a design problem:
 

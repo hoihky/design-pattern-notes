@@ -147,7 +147,7 @@ ImgKit 选了**看得见的闸门**，而不是**透明的代理**——调用�
 
 ---
 
-## Spark — TryGet 模式（可选访问，不是代理）
+## Afire — TryGet 模式（可选访问，不是代理）
 
 `IEngineContext` 暴露可选子系统：
 
@@ -162,7 +162,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 - **空对象 / 可选能力**——子系统不存在时为空指针（没有绑定场景的游戏，没有音频的宿主）。
 - **不是延迟代理**——它并不实现 `SoundEngine` 的接口，也不在延迟初始化之后转发调用。
 
-音频的**虚拟代理**会在一个轻量存根上暴露 `PlaySound` 方法，第一次播放时才加载 `SoundEngine`。Spark 则是在引擎启动期间构造子系统，可用时再暴露原始指针。
+音频的**虚拟代理**会在一个轻量存根上暴露 `PlaySound` 方法，第一次播放时才加载 `SoundEngine`。Afire 则是在引擎启动期间构造子系统，可用时再暴露原始指针。
 
 **教学要点：** `TryGet*` 简化的是外观（Facade）上的**能力查询**——这和替身转发是不同的问题。
 
@@ -206,7 +206,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 | 模式 | 语料中最好的例子 | UML → 真实映射 |
 |---------|---------------------|-------------------|
 | **适配器（Adapter）** | SkyUI 的 `ICheckedListItemAdapter` | 目标 → 适配器 → 领域模型 / Markdig |
-| **桥接（Bridge）** | Spark 的 `IUiBackend` | 抽象（`UiSystem`）→ 实现者（`SparkUiBackend`、`DearImguiUiBackend`） |
+| **桥接（Bridge）** | Afire 的 `IUiBackend` | 抽象（`UiSystem`）→ 实现者（`AfireUiBackend`、`DearImguiUiBackend`） |
 | **组合（Composite）** | MDWeb 的 `ContentNode` | 组件 → `ContentFolder`（组合节点）/ `MarkdownPage`（叶子） |
 | **装饰器（Decorator）** | 并不显式——用中间件（第 4 部分）或策略（Strategy） | 有包装意图，但没有共享的组件栈 |
 | **外观（Facade）** | MDWeb 的 `SiteGenerator`，RainDB 的 `RainDbEngine` | 客户端 → 外观 → 流水线 / 编译器 / 执行器 |
@@ -219,7 +219,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 
 - **组合 + 访问者（Visitor）**——SkyUI 筛选的 SQL 导出（第 4 部分）。
 - **外观 + 流水线**——MDWeb 的生成步骤共享 `SiteContext`。
-- **桥接 + 抽象工厂（Abstract Factory）**——Spark 的 UI 后端和控件工厂。
+- **桥接 + 抽象工厂（Abstract Factory）**——Afire 的 UI 后端和控件工厂。
 - **适配器与外观**——`MarkdigMarkdownRenderer` 转换一个 API；`SiteGenerator` 简化许多个。
 
 结构型模式塑造**对象图**。行为型模式（第 4 部分）塑造这些图上的**通信**。分界并不总是清楚——中间件用类似装饰器的结构包住委托（行为型）——但这套词汇帮助你给所构建的东西命名，也帮助你看清自己有意省略了什么。

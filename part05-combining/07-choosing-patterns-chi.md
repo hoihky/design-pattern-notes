@@ -34,20 +34,20 @@ flowchart TD
 | 症状 | 可以考虑 | 语料里的例子 | 关键类 |
 |---------|----------|-------------------|-----------|
 | 参数层层叠加的构造函数，或许多可选参数 | 建造者 | MDWeb 的 CLI 配置 | `SiteBuilder.Build()` |
-| 一族相关产品 | 抽象工厂 | Spark 的 UI 控件 | `IUiControlsFactory` |
-| 一种产品，多个创建者 | 工厂方法 | Spark 的二维形状 | `ShapeFactory2D` |
+| 一族相关产品 | 抽象工厂 | Afire 的 UI 控件 | `IUiControlsFactory` |
+| 一种产品，多个创建者 | 工厂方法 | Afire 的二维形状 | `ShapeFactory2D` |
 | 复制昂贵的可变状态 | 原型 | RainDB 的连接键 | `CompositeJoinKey.DeepClone()` |
-| 全局协调者（少用） | 单例 | Spark 的 UI 运行时 | `UiSystem::Get()` |
+| 全局协调者（少用） | 单例 | Afire 的 UI 运行时 | `UiSystem::Get()` |
 | 第三方 API 对不上 | 适配器 | MDWeb 的 Markdown | `MarkdigMarkdownRenderer` |
-| 两根独立的变化轴 | 桥接 | Spark 的 UI 后端 | `IUiBackend` |
+| 两根独立的变化轴 | 桥接 | Afire 的 UI 后端 | `IUiBackend` |
 | 领域里的树形结构 | 组合 | MDWeb 文件夹、SkyUI 过滤器 | `ContentFolder`、`FilterGroupNode` |
 | 简化子系统入口 | 外观 | MDWeb、RainDB、ImgKit 工作室 | `SiteGenerator`、`RainDbEngine` |
 | 有序的处理阶段 | 职责链 | MDWeb 流水线、ImgKit 中间件 | `SiteGenerationPipeline`、`IRequestMiddleware` |
 | 封装用户动作或 HTTP 动作 | 命令 | ImgKit 的操作 | `ResizeImageCommand` |
 | 解开请求路由 | 中介者 | ImgKit + LightMediator | `IMediator.SendAsync` |
-| 保存和还原快照 | 备忘录 | Spark 的场景 | `SceneDocument` |
-| 把变化通知依赖方 | 观察者 | SkyUI 绑定、Spark 信号 | `INotifyPropertyChanged` |
-| 带转移的行为模式 | 状态 | Spark 的 AI 状态机 | `FsmStateMachine` |
+| 保存和还原快照 | 备忘录 | Afire 的场景 | `SceneDocument` |
+| 把变化通知依赖方 | 观察者 | SkyUI 绑定、Afire 信号 | `INotifyPropertyChanged` |
+| 带转移的行为模式 | 状态 | Afire 的 AI 状态机 | `FsmStateMachine` |
 | 可替换的算法 | 策略 | ImgKit 滤镜、MDWeb 渲染器 | `IImageFilterStrategy`、`IMarkdownRenderer` |
 | 外壳固定，步骤可变 | 模板方法 | ImgKit 的处理 | `ImageProcessingHandlerBase.ProcessAsync` |
 | 对稳定的树做操作 | 访问者 | SkyUI 的 SQL 导出 | `IFilterNodeVisitor<T>` |
@@ -93,7 +93,7 @@ ImageProcessingHandlerBase.ProcessAsync → transform lambda 或 IImageFilterStr
 
 ### 配方 3：桥接，然后抽象工厂
 
-**Spark 的 UI**：
+**Afire 的 UI**：
 
 ```
 UiSystem.SetActiveBackend → IUiBackend → IUiControlsFactory → IUiButton*、ISlider*……
@@ -119,7 +119,7 @@ FilterEditorViewModel 接上 PropertyChanged（观察者）
 
 ### 配方 5：备忘录，然后策略注册表
 
-**Spark 的场景序列化**：
+**Afire 的场景序列化**：
 
 ```
 SceneSerializer.Capture → SceneDocument（备忘录）
@@ -222,7 +222,7 @@ ImgKit 的一条完整纵向切片：
 | 反模式 | 症状 | 修法 | 语料里的反例 |
 |--------------|---------|-----|------------------------|
 | 每个类都套模式 | 接口只有一个实现，没有变化 | YAGNI：等到第二种作用力 | RainDB 执行器分发，没有 `IExecutionStrategy` |
-| 所有共享服务都用单例 | 全局的隐藏状态，无法测试 | C# 里用依赖注入的单例生命周期 | Spark 只对 C++ 协调者使用单例 |
+| 所有共享服务都用单例 | 全局的隐藏状态，无法测试 | C# 里用依赖注入的单例生命周期 | Afire 只对 C++ 协调者使用单例 |
 | 上帝中介者（全部逻辑在一个处理器里） | 500 行的 `HandleAsync` | 单一职责：按命令拆处理器 | ImgKit：一个操作一个处理器 |
 | 在不稳定的结构上用访问者 | 每周都有新节点类型 | 等到节点类型稳定 | SkyUI 的过滤节点是稳定的 AND、OR 和条件 |
 | 一种产品也上抽象工厂 | 工厂只创建按钮 | 工厂方法，或直接 `new` | 只有**一族**在变时才用抽象工厂 |
@@ -240,7 +240,7 @@ ImgKit 的一条完整纵向切片：
 
 3. **初级开发者能从类型名看懂这个模式吗？** `IGenerationStep`、`IFilterNodeVisitor`、`IImageFilterStrategy` 是自描述的。`IHelper`、`IManager` 不是。
 
-4. **测试覆盖了扩展点吗？** 新的 MDWeb 步骤：在依赖注入里注册，单独测试。新的 ImgKit 滤镜：注册策略，工厂按名称解析。新的 Spark 组件：注册快照处理器。
+4. **测试覆盖了扩展点吗？** 新的 MDWeb 步骤：在依赖注入里注册，单独测试。新的 ImgKit 滤镜：注册策略，工厂按名称解析。新的 Afire 组件：注册快照处理器。
 
 5. **状态在模式之间从哪里交接？** `SiteContext`、`IExecutionContext`、`SceneDocument`、`FilterDocument`。如果这一点不清楚，边界就需要文档，或者需要重构。
 
@@ -250,7 +250,7 @@ ImgKit 的一条完整纵向切片：
 
 | 名次 | 项目 | 为什么 | 最好的研读文件 |
 |------|---------|-----|-----------------|
-| 1 | Spark | 种类最宽：UI 的桥接加工厂、备忘录加注册表、状态、物理策略、ECS 观察者 | `include/spark/ui/runtime/UiSystem.hpp` |
+| 1 | Afire | 种类最宽：UI 的桥接加工厂、备忘录加注册表、状态、物理策略、ECS 观察者 | `include/afire/ui/runtime/UiSystem.hpp` |
 | 2 | ImgKit + LightMediator | 完整的应用栈：从命令一直到策略 | `ImageProcessingHandlerBase.cs`、`Mediator.cs` |
 | 3 | MDWeb | 干净的流水线加内容树；这本书自己托管自己 | `SiteGenerationPipeline.cs`、`NavigationBuilder.cs` |
 | 4 | SkyUI | 组合加访问者的展示；MVVM 的命令加观察者 | `FilterNodeBase.cs`、`BasicFilterSqlExporter.cs` |
@@ -280,7 +280,7 @@ MDWeb 用外观（一个入口 `GenerateAsync`）。ImgKit 用中介者（许多
 | **谁来切换** | 客户或配置来选 | 机器在事件上转移 |
 | **例子** | `IImageFilterStrategy` 按名称选出 | `FsmStateMachine.SendEvent` |
 
-ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Spark 的 AI 是状态：实体停在追击模式里，直到事件把它转移到攻击。
+ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire 的 AI 是状态：实体停在追击模式里，直到事件把它转移到攻击。
 
 ### 职责链与中介者中间件
 
@@ -298,7 +298,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Spark �
 
 2. **一条 ImgKit 命令，从头到尾。** 从 `ImagesController.Filter` 开始，穿过中间件，到 `ApplyFilterHandler`，再进 `ImageFilterStrategyFactory.GetStrategy`。时间：一小时。
 
-3. **Spark 的 UI 桥接加工厂。** 打开 `IUiControlsFactory.hpp`、`SparkUiControlsFactory`、`DearImguiControlsFactory`。找一个调用 `CreateTreeView` 的编辑器面板。
+3. **Afire 的 UI 桥接加工厂。** 打开 `IUiControlsFactory.hpp`、`AfireUiControlsFactory`、`DearImguiControlsFactory`。找一个调用 `CreateTreeView` 的编辑器面板。
 
 4. **SkyUI 的过滤树。** 在演示里建一棵树，在 `BasicFilterSqlExporter.Visitor.VisitGroup` 里下断点，看双分派。
 
@@ -327,7 +327,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Spark �
 3. **结构**需要新的操作，就用访问者加组合。
 4. **请求**需要路由和横切，就用命令加中介者加中间件。
 5. **阶段**各自独立地变化，就把编译和执行拆开，把读取、变换、写出拆开（RainDB，以及 MDWeb 的职责链）。
-6. **仪式**必须挣回它的成本。RainDB 的分发、LightMapper 的代码生成、Spark 的单例协调者，每一项都有一条写得出来的作用力。
+6. **仪式**必须挣回它的成本。RainDB 的分发、LightMapper 的代码生成、Afire 的单例协调者，每一项都有一条写得出来的作用力。
 
 把这本书当作回到真实代码的地图。遇到设计问题时：
 

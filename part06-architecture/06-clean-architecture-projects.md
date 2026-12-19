@@ -5,7 +5,7 @@ order: 6
 
 # Clean Architecture in Practice
 
-This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first RainDB and header-based Spark.
+This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first RainDB and header-based Afire.
 
 ---
 
@@ -205,15 +205,15 @@ Tests inject in-memory catalog and `NoOpSpillWriter.Instance` without touching o
 
 ---
 
-## Spark — Clean Architecture in C++
+## Afire — Clean Architecture in C++
 
-Spark uses **headers as public contracts** instead of .NET assemblies.
+Afire uses **headers as public contracts** instead of .NET assemblies.
 
 ### Layout
 
 ```
-include/spark/     ← public API (IEngineContext, IGame, IShape2D, IUiBackend)
-src/spark/         ← Vulkan, GLFW, implementations (games must not include)
+include/afire/     ← public API (IEngineContext, IGame, IShape2D, IUiBackend)
+src/afire/         ← Vulkan, GLFW, implementations (games must not include)
 ```
 
 ### Dependency Inversion for Games
@@ -232,7 +232,7 @@ Demo code never `#include`s Vulkan headers. `Engine` owns subsystems; `EngineCon
 
 ### Documented Philosophy
 
-Spark's programming guide states: **games depend on `IGame` / `IEngineContext`, not `VulkanRenderer`.**
+Afire's programming guide states: **games depend on `IGame` / `IEngineContext`, not `VulkanRenderer`.**
 
 Same dependency rule, native code idioms.
 
@@ -259,7 +259,7 @@ Still teaches **modular presentation architecture**.
 | MDWeb | `MDWeb.Core` | `MDWeb.Cli/Program.cs` | Strict four-layer CA |
 | ImgKit | Application abstractions | `ImgKit.Api/Program.cs` | CQRS + hexagonal pragmatism |
 | RainDB | `RainDB.Abstractions` | `RainDbEngine.CreateDefault` | Engine/library CA |
-| Spark | `include/spark/` | `main.cpp` / `Engine` ctor | C++ DIP |
+| Afire | `include/afire/` | `main.cpp` / `Engine` ctor | C++ DIP |
 | SkyUI | `SkyUI.Core` | Demo `App.axaml` | UI package modularity |
 
 ## Next

@@ -331,7 +331,7 @@ internal sealed class FilterEditorRelayCommand : ICommand
 
 ### 撤销
 
-这些例子都没有实现撤销栈。命令**使撤销成为可能**：每次 Execute 时，把 `(command, inverseCommand)` 或备忘录（Memento）快照压上栈。Spark 的场景编辑器可以在滤镜编辑器的命令改树时，压入 `SceneDocument` 备忘录（第 6 章）。
+这些例子都没有实现撤销栈。命令**使撤销成为可能**：每次 Execute 时，把 `(command, inverseCommand)` 或备忘录（Memento）快照压上栈。Afire 的场景编辑器可以在滤镜编辑器的命令改树时，压入 `SceneDocument` 备忘录（第 6 章）。
 
 ---
 

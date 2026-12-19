@@ -13,13 +13,13 @@ This chapter consolidates how SOLID appears across all seven reference projects 
 |---------|---|---|---|---|---|
 | MDWeb | Pipeline steps | `IHtmlPostProcessor` | Renderer substitutability | Per-step narrow deps | Core ↔ Infrastructure |
 | RainDB | Compile/execute split | Physical plan operators | Result type hierarchy | Table/buffer interfaces | `IExecutionContext` |
-| Spark | Editor panels, subsystems | Snapshot handlers, bake strategies | Physics shapes | UI control interfaces | `IEngineContext`, `IUiBackend` |
+| Afire | Editor panels, subsystems | Snapshot handlers, bake strategies | Physics shapes | UI control interfaces | `IEngineContext`, `IUiBackend` |
 | LightMediator | Per-handler | Middleware chain | Publisher substitutability | Small handler interfaces | `IMediator` + DI |
 | LightMapper | Generator vs runtime | New map pairs via codegen | Mapper contract | `ILightMapper<T,T>` | Generated DI registration |
 | ImgKit | Handler per command | Filter/enhance/ops strategies | Strategy substitutability | Separate factories | Handlers → abstractions |
 | SkyUI | Validator per rule | `CompositeSkyValidator` | Validator substitutability | `ISkyValidator` | MVVM + services |
 
-The table is a map, not a scorecard. No project "implements all five perfectly" — each optimizes for its domain. MDWeb prioritizes pipeline SRP and DIP; Spark prioritizes ISP for UI and LSP for physics; LightMapper pushes OCP through codegen.
+The table is a map, not a scorecard. No project "implements all five perfectly" — each optimizes for its domain. MDWeb prioritizes pipeline SRP and DIP; Afire prioritizes ISP for UI and LSP for physics; LightMapper pushes OCP through codegen.
 
 ## Project Deep Dives
 
@@ -67,7 +67,7 @@ The table is a map, not a scorecard. No project "implements all five perfectly" 
 
 ---
 
-### Spark — SOLID in a C++ game engine
+### Afire — SOLID in a C++ game engine
 
 **SRP:** `IEditorPanel` per dock region; physics subsystems separate from rendering subsystems; scene serialization split across handler files.
 
@@ -89,7 +89,7 @@ The table is a map, not a scorecard. No project "implements all five perfectly" 
 
 **What would break without SOLID?** New tilemap components would edit a monolithic serializer. Physics demos would link Vulkan. UI demos would recompile when unrelated widget APIs change.
 
-**Key files:** `include/spark/scene/serialization/IComponentSnapshotHandler.hpp`, `include/spark/physics/shapes/IShape2D.hpp`, `include/spark/engine/IEngineContext.hpp`.
+**Key files:** `include/afire/scene/serialization/IComponentSnapshotHandler.hpp`, `include/afire/physics/shapes/IShape2D.hpp`, `include/afire/engine/IEngineContext.hpp`.
 
 ---
 
@@ -213,7 +213,7 @@ This is **one instance per container** for performance — not the GoF Singleton
 | Resolved via constructor | `Instance` static property |
 | Testable (replace registration) | Hard to mock without seams |
 
-Teach Singleton from Spark's static subsystems or RainDB's `NoOpSpillWriter.Instance` — explicit single-instance types with documented test purpose — not from `AddSingleton`.
+Teach Singleton from Afire's static subsystems or RainDB's `NoOpSpillWriter.Instance` — explicit single-instance types with documented test purpose — not from `AddSingleton`.
 
 **What would break if confused?** Developers avoid `AddSingleton` thinking it is an anti-pattern, then create static globals that are harder to test than container-managed singletons.
 
@@ -262,9 +262,9 @@ flowchart TB
 |-----------|----------------|-----------------|
 | SRP | Chain of Responsibility | MDWeb `IGenerationStep` pipeline |
 | OCP | Strategy | ImgKit filter strategies, MDWeb post-processors |
-| OCP | Abstract Factory | Spark `IUiControlsFactory` |
-| LSP | Strategy (safe swap) | Spark `IShape2D`, LightMediator publishers |
-| ISP | Adapter | Spark segregated UI controls |
+| OCP | Abstract Factory | Afire `IUiControlsFactory` |
+| LSP | Strategy (safe swap) | Afire `IShape2D`, LightMediator publishers |
+| ISP | Adapter | Afire segregated UI controls |
 | ISP | Composite | SkyUI `CompositeSkyValidator` |
 | DIP | All patterns | Every project's Core/Abstractions layer |
 
@@ -292,10 +292,10 @@ Expand with walkthrough when any answer is "yes":
 
 | After SOLID chapter | Read pattern chapter | Connect via |
 |--------------------|----------------------|-------------|
-| OCP | Strategy, Abstract Factory | ImgKit strategies, Spark UI factory |
-| SRP + DIP | Chain of Responsibility, Facade | MDWeb pipeline, Spark `IEngineContext` |
-| ISP | Adapter, Composite | Spark UI controls, SkyUI validators |
-| LSP | State, Strategy | Spark shapes, LightMediator publishers |
+| OCP | Strategy, Abstract Factory | ImgKit strategies, Afire UI factory |
+| SRP + DIP | Chain of Responsibility, Facade | MDWeb pipeline, Afire `IEngineContext` |
+| ISP | Adapter, Composite | Afire UI controls, SkyUI validators |
+| LSP | State, Strategy | Afire shapes, LightMediator publishers |
 | All | Part 5 — Combining Patterns | Cross-project composition |
 
 ## Part 1 Summary

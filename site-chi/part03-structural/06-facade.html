@@ -274,7 +274,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/03-spark-engine.html" class="nav-link">Spark 游戏引擎分层</a>
+                            <a href="../part05-combining/03-afire-engine.html" class="nav-link">Afire 游戏引擎分层</a>
                             
                         </li>
                         
@@ -422,7 +422,7 @@
 <tr>
 <td><strong>客户端（Client）</strong></td>
 <td>只用外观</td>
-<td>MDWeb 命令行、RainDB 示例、Spark 游戏的 <code>OnAttach</code></td>
+<td>MDWeb 命令行、RainDB 示例、Afire 游戏的 <code>OnAttach</code></td>
 </tr>
 </tbody>
 </table>
@@ -511,7 +511,7 @@
 <h3 id="section-4">外观与流水线</h3>
 <p><strong>流水线</strong>是子系统内部。<strong>外观</strong>是产品 API。测试可以模拟 <code>ISiteGenerator</code>；集成测试打到真实外观上，以便把整个子系统跑一遍。</p>
 <hr>
-<h2 id="spark-ienginecontext">例子 2：Spark — IEngineContext</h2>
+<h2 id="afire-ienginecontext">例子 2：Afire — IEngineContext</h2>
 <h3 id="section-5">问题</h3>
 <p>游戏和演示需要窗口尺寸、输入、场景访问、音频，以及可选的 ImGui——却不必包含半个 <code>Engine.hpp</code>，也不必链接每一个子系统头文件。</p>
 <h3 id="section-6">类的角色</h3>
@@ -571,7 +571,7 @@ public:
 <li>游戏从不直接分配 <code>SoundEngine</code>；需要音频时使用 <code>TryGetSoundEngine()</code>。</li>
 </ol>
 <p><code>TryGet*</code> 方法在不抛异常的前提下暴露可选子系统——外观简化的是<strong>能力探测</strong>，不只是把名字藏起来。</p>
-<h3 id="spark">Spark 的其他外观</h3>
+<h3 id="afire">Afire 的其他外观</h3>
 <table class="table">
 <thead>
 <tr>
@@ -796,7 +796,7 @@ public static void MapTo&lt;TSource, TDestination&gt;(TSource source, TDestinati
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2spark-ienginecontext">例子 2：Spark — IEngineContext</a>
+                          <a href="#2afire-ienginecontext">例子 2：Afire — IEngineContext</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -812,7 +812,7 @@ public static void MapTo&lt;TSource, TDestination&gt;(TSource source, TDestinati
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#spark">Spark 的其他外观</a>
+                          <a href="#afire">Afire 的其他外观</a>
                         </li>
                         
                         <li class="toc-h2">

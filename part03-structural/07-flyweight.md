@@ -55,7 +55,7 @@ Related **memory and sharing techniques** appear — and conflating them with Fl
 | Technique | Project | What it does | Flyweight? |
 |-----------|---------|--------------|------------|
 | Immutable palette singletons | SkyUI `SkyDarkColorPalette.Instance` | One shared color resource URI per theme | **Flyweight-like** — shared intrinsic theme data |
-| Asset deduplication | Spark rendering | Same texture ID referenced many times | **Cache / interning** — no extrinsic/intrinsic API split |
+| Asset deduplication | Afire rendering | Same texture ID referenced many times | **Cache / interning** — no extrinsic/intrinsic API split |
 | Buffer pools | RainDB `IBufferPool`, `HybridBufferPool` | Reuse byte buffers across queries | **Object pool** — mutable reuse, not immutable sharing |
 | Generated mapper singletons | LightMapper | Stateless `Map()` services | **Singleton** — one instance, not many logical objects sharing state |
 
@@ -135,9 +135,9 @@ return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 
 ---
 
-## Spark — Asset IDs and Batching (Cache, Not Flyweight API)
+## Afire — Asset IDs and Batching (Cache, Not Flyweight API)
 
-Spark likely references textures and sprites by **asset ID** with deduplication in asset management. Many `Sprite` components may reference the same texture handle — shared intrinsic GPU resource, extrinsic transform per entity.
+Afire likely references textures and sprites by **asset ID** with deduplication in asset management. Many `Sprite` components may reference the same texture handle — shared intrinsic GPU resource, extrinsic transform per entity.
 
 The engine does not necessarily expose a `TileFlyweightFactory`. Modern engines achieve the same memory profile through:
 
@@ -149,9 +149,9 @@ Valid engineering — Flyweight is the **conceptual label** for what's happening
 
 ---
 
-## Hypothetical: Flyweight in Spark Tilemaps
+## Hypothetical: Flyweight in Afire Tilemaps
 
-If Spark needed explicit teaching example:
+If Afire needed explicit teaching example:
 
 ```cpp
 struct TileFlyweight {
@@ -197,7 +197,7 @@ For contrast with the corpus, here is how a **full** Flyweight client behaves:
 3. For each row, calls `flyweight.Paint(canvas, x, y, color)` — **extrinsic** position and tint passed per call.
 4. Memory: one flyweight + 1,000 lightweight row models — not 1,000 copies of SVG path strings.
 
-No project in this book implements that loop verbatim; SkyUI palettes approximate step 1 with static instances; RainDB and Spark use other optimizations.
+No project in this book implements that loop verbatim; SkyUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.
 
 ---
 
@@ -207,7 +207,7 @@ No project in this book implements that loop verbatim; SkyUI palettes approximat
 |---------|-----------|----------------------|
 | SkyUI themes | `SkyDarkColorPalette.Instance` | Informal Flyweight (shared intrinsic theme) |
 | RainDB | `HybridBufferPool` | Object pool |
-| Spark | Asset ID + GPU batching | Cache / sharing without Flyweight API |
+| Afire | Asset ID + GPU batching | Cache / sharing without Flyweight API |
 | LightMapper | Generated mapper singletons | Singleton service |
 
 Recognizing Flyweight **conceptually** helps you spot duplicate immutable data. Recognizing its **absence** helps you pick pools, caches, and singletons without forcing a factory you do not need.

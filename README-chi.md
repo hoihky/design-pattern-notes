@@ -4,7 +4,7 @@
 
 # 设计模式笔记
 
-关于 SOLID 原则与设计模式的 Markdown 电子书，例子来自 MDWeb、Spark、SkyUI、RainDB、ImgKit、LightMediator 和 LightMapper。
+关于 SOLID 原则与设计模式的 Markdown 电子书，例子来自 MDWeb、Afire、SkyUI、RainDB、ImgKit、LightMediator 和 LightMapper。
 
 ## 许可
 

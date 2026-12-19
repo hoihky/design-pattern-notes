@@ -37,7 +37,7 @@ flowchart LR
 |----------|----------------|----------|
 | **外观** | 简单 API；委托给子系统 | `SiteGenerator`、`RainDbEngine`、`IEngineContext` |
 | **子系统类** | 做真正的工作 | 流水线步骤、编译器、执行器、引擎内部 |
-| **客户端（Client）** | 只用外观 | MDWeb 命令行、RainDB 示例、Spark 游戏的 `OnAttach` |
+| **客户端（Client）** | 只用外观 | MDWeb 命令行、RainDB 示例、Afire 游戏的 `OnAttach` |
 
 外观**必须委托**。如果它自己重新实现解析、编译或渲染逻辑，它就变成**上帝对象**，也违背单一职责原则（SRP）。
 
@@ -101,7 +101,7 @@ public sealed class SiteGenerator(
 
 ---
 
-## 例子 2：Spark — IEngineContext
+## 例子 2：Afire — IEngineContext
 
 ### 问题
 
@@ -139,7 +139,7 @@ public:
 
 `TryGet*` 方法在不抛异常的前提下暴露可选子系统——外观简化的是**能力探测**，不只是把名字藏起来。
 
-### Spark 的其他外观
+### Afire 的其他外观
 
 | 外观 | 藏起的子系统 |
 |--------|------------------|

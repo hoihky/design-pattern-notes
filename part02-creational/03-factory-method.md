@@ -40,16 +40,16 @@ Modern code often collapses Creator and ConcreteCreator into a single static cla
 1. **Virtual factory method** — override in subclass (classic GoF)
 2. **Static factory method** — `Mesh::CreateUnitCube()` on the product's companion type
 3. **Interface factory** — `IDiagramNodePresenterFactory.CreatePresenter()`
-4. **Template factory** — `GameObject::AddComponent<T>()` (Spark ECS)
+4. **Template factory** — `GameObject::AddComponent<T>()` (Afire ECS)
 5. **Composition-root factory** — `RainDbEngine.CreateDefault()` wires a full object graph
 
 ---
 
-## Example 1: Spark — ShapeFactory2D
+## Example 1: Afire — ShapeFactory2D
 
 ### The Problem
 
-Spark's 2D physics narrow phase operates on `IShape2D` — axis-aligned boxes, circles, convex polygons. Shapes are built from many sources: raw AABBs, baked tilemap colliders, ECS `BoxCollider2DComponent` on live `GameObject`s. Each source requires different math (world-space transform, polygon bake). If every callsite did `new BoxShape2D(...)`, collider conversion logic would duplicate across `DynamicCollider2D`, `ColliderBakeStrategies2D`, and tests.
+Afire's 2D physics narrow phase operates on `IShape2D` — axis-aligned boxes, circles, convex polygons. Shapes are built from many sources: raw AABBs, baked tilemap colliders, ECS `BoxCollider2DComponent` on live `GameObject`s. Each source requires different math (world-space transform, polygon bake). If every callsite did `new BoxShape2D(...)`, collider conversion logic would duplicate across `DynamicCollider2D`, `ColliderBakeStrategies2D`, and tests.
 
 ### Classes and Responsibilities
 
@@ -98,7 +98,7 @@ public:
 
 ### Participant Mapping
 
-| GoF | Spark |
+| GoF | Afire |
 |-----|-------|
 | Creator | `ShapeFactory2D` |
 | Product | `IShape2D` |
@@ -115,7 +115,7 @@ Platform-specific object creation, enum-to-type dispatch, "convert DTO/component
 
 ---
 
-## Example 2: Spark — Mesh Static Creators
+## Example 2: Afire — Mesh Static Creators
 
 ### The Problem
 
@@ -145,7 +145,7 @@ static Mesh CreateSkySphere(float radius);
 
 ### Participant Mapping
 
-| GoF | Spark |
+| GoF | Afire |
 |-----|-------|
 | Creator | `Mesh` (static methods) |
 | Product | `Mesh` |
@@ -163,7 +163,7 @@ This is the **Simple Factory** / static factory method variant: one product clas
 
 ---
 
-## Example 3: Spark — ImGuiLayerFactory
+## Example 3: Afire — ImGuiLayerFactory
 
 ### The Problem
 
