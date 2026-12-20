@@ -17,7 +17,7 @@ order: 7
 | LightMediator | 每个处理器一个类 | 中间件链 | 发布器可替换 | 小的处理器接口 | `IMediator` + DI |
 | LightMapper | 生成器与运行时分开 | 用代码生成增加映射配对 | 映射器契约 | `ILightMapper<T,T>` | 生成出来的 DI 登记 |
 | ImgKit | 每条命令一个处理器 | 滤镜 / 增强 / 操作策略 | 策略可替换 | 工厂彼此分开 | 处理器 → 抽象 |
-| SkyUI | 每条规则一个校验器 | `CompositeSkyValidator` | 校验器可替换 | `ISkyValidator` | MVVM + 服务 |
+| SastrugiUI | 每条规则一个校验器 | `CompositeSastrugiValidator` | 校验器可替换 | `ISastrugiValidator` | MVVM + 服务 |
 
 这张表是地图，不是记分卡。没有哪个项目“把五条都实现得完美”——每个项目都按自己的领域做了取舍。MDWeb 把力气放在管线的单一职责和依赖倒置上；Afire 把力气放在 UI 的接口隔离和物理的里氏替换上；LightMapper 用代码生成把开闭推到构建期。
 
@@ -163,27 +163,27 @@ order: 7
 
 ---
 
-### SkyUI——Avalonia 表单控件里的 SOLID
+### SastrugiUI——Avalonia 表单控件里的 SOLID
 
 **SRP：** 每条规则一个校验器类（经工厂得到的 `RequiredValidator`、`EmailValidator` 等）。
 
-**OCP：** `CompositeSkyValidator` 用组合来加规则——新的校验器类型，追加到组合体上，已有校验器不用改。
+**OCP：** `CompositeSastrugiValidator` 用组合来加规则——新的校验器类型，追加到组合体上，已有校验器不用改。
 
-**ISP：** `ISkyValidator` 只有一个方法——表单字段从不依赖一个带着无关规则方法的校验服务。
+**ISP：** `ISastrugiValidator` 只有一个方法——表单字段从不依赖一个带着无关规则方法的校验服务。
 
-**LSP：** 任何一个 `ISkyValidator` 都返回一致的 `SkyValidationResult`——组合体、委托支撑的，或具体的校验器，都可以干净地替换。
+**LSP：** 任何一个 `ISastrugiValidator` 都返回一致的 `SastrugiValidationResult`——组合体、委托支撑的，或具体的校验器，都可以干净地替换。
 
 **问题 → 方案 → 走读（表单字段校验）：**
 
-1. 视图模型用 `Required()` + `Email()` 定义 `CompositeSkyValidator`。
-2. `SkyFormField` 绑到输入控件和校验器上。
+1. 视图模型用 `Required()` + `Email()` 定义 `CompositeSastrugiValidator`。
+2. `SastrugiFormField` 绑到输入控件和校验器上。
 3. 值变化或失去焦点时，字段调用 `validator.Validate(value)`。
 4. 第一次失败把错误消息设到字段上；成功则清掉错误。
 5. 表单提交时检查所有字段——每个字段用自己组合好的校验器。
 
-**没有 SOLID 会坏掉什么？** 新的校验规则会去改 `SkyFormField` 的内部。字段只需要必填检查时，也会耦到邮箱正则上。
+**没有 SOLID 会坏掉什么？** 新的校验规则会去改 `SastrugiFormField` 的内部。字段只需要必填检查时，也会耦到邮箱正则上。
 
-**关键文件：** `SkyUI/Controls/Forms/Validation/ISkyValidator.cs`、`CompositeSkyValidator.cs`、`SkyValidators.cs`。
+**关键文件：** `SastrugiUI/Controls/Forms/Validation/ISastrugiValidator.cs`、`CompositeSastrugiValidator.cs`、`SastrugiValidators.cs`。
 
 ---
 
@@ -221,7 +221,7 @@ services.AddSingleton<IMarkdownRenderer, MarkdigMarkdownRenderer>();
 
 实现了完整的 `IList<T>`，却在修改方法上抛异常，可替换性就破了。在 API 边界上更合适的是 `IReadOnlyList<T>`。
 
-RainDB 的接口分层（`ITableSource` 与 `IColumnarTableSource`）避开了这一点：不把列式概念强加给只需要元数据的客户端。SkyUI 的 `ISkyValidator` 只有一个方法——不存在“用不到的方法上抛异常”这个问题。
+RainDB 的接口分层（`ITableSource` 与 `IColumnarTableSource`）避开了这一点：不把列式概念强加给只需要元数据的客户端。SastrugiUI 的 `ISastrugiValidator` 只有一个方法——不存在“用不到的方法上抛异常”这个问题。
 
 **会坏掉什么？** 调用方把只读列表传给会调用 `.Add()` 的代码，以为 `IList` 的契约仍然成立。生产环境里就会冒出运行时的 `NotSupportedException`。
 
@@ -265,7 +265,7 @@ flowchart TB
 | OCP | 抽象工厂（Abstract Factory） | Afire 的 `IUiControlsFactory` |
 | LSP | 策略（可以安全地换） | Afire 的 `IShape2D`、LightMediator 的发布器 |
 | ISP | 适配器（Adapter） | Afire 里隔开的 UI 控件 |
-| ISP | 组合（Composite） | SkyUI 的 `CompositeSkyValidator` |
+| ISP | 组合（Composite） | SastrugiUI 的 `CompositeSastrugiValidator` |
 | DIP | 所有模式 | 每个项目的 Core / Abstractions 层 |
 
 模式不是 SOLID 的替代品——它们是 SOLID 这些约束在反复出现的情境里的**落实方式**。
@@ -294,7 +294,7 @@ flowchart TB
 |--------------------|----------------------|-------------|
 | OCP | 策略、抽象工厂 | ImgKit 的策略、Afire 的 UI 工厂 |
 | SRP + DIP | 责任链、门面 | MDWeb 管线、Afire 的 `IEngineContext` |
-| ISP | 适配器、组合 | Afire 的 UI 控件、SkyUI 的校验器 |
+| ISP | 适配器、组合 | Afire 的 UI 控件、SastrugiUI 的校验器 |
 | LSP | 状态、策略 | Afire 的形状、LightMediator 的发布器 |
 | 全部 | 第 5 部分——模式如何组合 | 跨项目的拼装 |
 

@@ -294,9 +294,9 @@ Capture order array in `SceneSerializer.cpp` ensures deterministic mementos rega
 
 ---
 
-## Example 6: SkyUI — Validators and SQL Exporters
+## Example 6: SastrugiUI — Validators and SQL Exporters
 
-`ISkyValidator`, `IFilterSqlExporter` (`BasicFilterSqlExporter`) allow swapping validation rules and SQL dialect logic without changing `FilterEditorViewModel` core. Exporter uses Visitor internally (chapter 11) — Strategy at module boundary, Visitor for tree walk.
+`ISastrugiValidator`, `IFilterSqlExporter` (`BasicFilterSqlExporter`) allow swapping validation rules and SQL dialect logic without changing `FilterEditorViewModel` core. Exporter uses Visitor internally (chapter 11) — Strategy at module boundary, Visitor for tree walk.
 
 ---
 

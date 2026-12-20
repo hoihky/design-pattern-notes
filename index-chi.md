@@ -27,7 +27,7 @@ order: 0
 |---------|----------|-------------------|
 | **[MDWeb](https://github.com/hoihky/MDWeb)** | C# | 静态站点生成器——流水线、组合、建造者、策略 |
 | **[Afire](https://github.com/hoihky/AfireGame)** | C++ | 游戏引擎——抽象工厂、状态、外观、备忘录 |
-| **[SkyUI](https://github.com/hoihky/skyui)** | C# | Avalonia 界面工具包——访问者、组合、适配器 |
+| **[SastrugiUI](https://github.com/hoihky/SastrugiUI)** | C# | Avalonia 界面工具包——访问者、组合、适配器 |
 | **[RainDB](https://github.com/hoihky/RainDB)** | C# | 列式查询引擎——编译与执行分责（单一职责）、原型 |
 | **[ImgKit](https://github.com/hoihky/imgkit)** | C# | 图像处理 API——命令、策略、模板方法 |
 | **[LightMediator](https://github.com/hoihky/lightmediator)** | C# | 进程内中介者——中介者、命令、职责链 |
@@ -41,7 +41,7 @@ order: 0
 | **第 2 部分——创建型模式** | 6 | 单例、工厂方法、抽象工厂、生成器、原型 |
 | **第 3 部分——结构型模式** | 8 | 适配器、桥接、组合、装饰器、外观、享元、代理 |
 | **第 4 部分——行为型模式** | 11 | 责任链、命令、迭代器、中介者、备忘录、观察者、状态、策略、模板方法、访问者 |
-| **第 5 部分——组合模式** | 7 | MDWeb 流水线、Afire 分层、ImgKit 技术栈、SkyUI 过滤器编辑器、RainDB 引擎、跨库整合 |
+| **第 5 部分——组合模式** | 7 | MDWeb 流水线、Afire 分层、ImgKit 技术栈、SastrugiUI 过滤器编辑器、RainDB 引擎、跨库整合 |
 | **第 6 部分——应用架构** | 10 | 模型-视图-视图模型（MVVM）、整洁架构（Clean Architecture）、命令查询职责分离（CQRS），以及它们在真实项目里如何叠在一起 |
 
 ```mermaid
@@ -105,7 +105,7 @@ flowchart TB
 2. [MDWeb 流水线架构](part05-combining/02-mdweb-pipeline-chi.md)
 3. [Afire 游戏引擎分层](part05-combining/03-afire-engine-chi.md)
 4. [ImgKit 全栈命令查询职责分离（CQRS）](part05-combining/04-imgkit-stack-chi.md)
-5. [SkyUI 过滤编辑器（组合 + 访问者）](part05-combining/05-skyui-filter-editor-chi.md)
+5. [SastrugiUI 过滤编辑器（组合 + 访问者）](part05-combining/05-sastrugiui-filter-editor-chi.md)
 6. [RainDB 查询引擎的组合](part05-combining/06-raindb-engine-chi.md)
 7. [为真实问题选择模式](part05-combining/07-choosing-patterns-chi.md)
 
@@ -113,7 +113,7 @@ flowchart TB
 
 1. [应用架构导论](part06-architecture/01-introduction-chi.md)
 2. [模型-视图-视图模型（MVVM）基础](part06-architecture/02-mvvm-fundamentals-chi.md)
-3. [SkyUI 中的模型-视图-视图模型（MVVM）](part06-architecture/03-mvvm-skyui-chi.md)
+3. [SastrugiUI 中的模型-视图-视图模型（MVVM）](part06-architecture/03-mvvm-sastrugiui-chi.md)
 4. [应用规模的模型-视图-视图模型（MVVM）——Spark Studio](part06-architecture/04-mvvm-spark-studio-chi.md)
 5. [整洁架构（Clean Architecture）基础](part06-architecture/05-clean-architecture-chi.md)
 6. [整洁架构实践](part06-architecture/06-clean-architecture-projects-chi.md)

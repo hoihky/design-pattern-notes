@@ -190,7 +190,7 @@ C++ 里用自由函数工厂，避免在公开头文件中暴露实现类型。
 
 ---
 
-## 示例 4：SkyUI — DiagramNodePresenterFactory
+## 示例 4：SastrugiUI — DiagramNodePresenterFactory
 
 ### 问题
 
@@ -223,7 +223,7 @@ public interface IDiagramNodePresenterFactory
 
 ### 参与者对应
 
-| GoF | SkyUI |
+| GoF | SastrugiUI |
 |-----|-------|
 | 创建者 | `IDiagramNodePresenterFactory` |
 | 具体创建者 | `DefaultDiagramNodePresenterFactory` |
@@ -241,26 +241,26 @@ public interface IDiagramNodePresenterFactory
 
 ---
 
-## 示例 5：SkyUI — SkyValidators 的工厂方法
+## 示例 5：SastrugiUI — SastrugiValidators 的工厂方法
 
 ### 问题
 
-表单字段需要在声明时组合校验器（`Required`、`Email`、`Range`）。调用方应该依赖 `ISkyValidator`，而不是具体校验器类，这样规则才能替换，也能再组合。
+表单字段需要在声明时组合校验器（`Required`、`Email`、`Range`）。调用方应该依赖 `ISastrugiValidator`，而不是具体校验器类，这样规则才能替换，也能再组合。
 
 ### 类与职责
 
 | 类 | 角色 | 职责 |
 |-------|------|----------------|
-| **`SkyValidators`** | 创建者（静态） | 按规则类型提供的具名工厂方法 |
-| **`ISkyValidator`** | 产品 | `Validate(value)` 契约 |
+| **`SastrugiValidators`** | 创建者（静态） | 按规则类型提供的具名工厂方法 |
+| **`ISastrugiValidator`** | 产品 | `Validate(value)` 契约 |
 | **`RequiredValidator`、`EmailValidator` 等** | 具体产品 | 各条规则的实现 |
 
 ### 对象创建流程
 
-1. 视图模型这样声明：`SkyValidators.Required("Email is required.")`、`SkyValidators.Email()`
-2. 每个静态方法分配具体校验器，返回 `ISkyValidator`
-3. `SkyFormField` 在值变化时跑校验器——只依赖接口
-4. `CompositeSkyValidator` 把多个 `ISkyValidator` 合在一起（与此相关的是组合模式）
+1. 视图模型这样声明：`SastrugiValidators.Required("Email is required.")`、`SastrugiValidators.Email()`
+2. 每个静态方法分配具体校验器，返回 `ISastrugiValidator`
+3. `SastrugiFormField` 在值变化时跑校验器——只依赖接口
+4. `CompositeSastrugiValidator` 把多个 `ISastrugiValidator` 合在一起（与此相关的是组合模式）
 
 ### 在真实项目里会看到
 

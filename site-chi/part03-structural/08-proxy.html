@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -670,7 +670,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <tbody>
 <tr>
 <td><strong>适配器（Adapter）</strong></td>
-<td>SkyUI 的 <code>ICheckedListItemAdapter</code></td>
+<td>SastrugiUI 的 <code>ICheckedListItemAdapter</code></td>
 <td>目标 → 适配器 → 领域模型 / Markdig</td>
 </tr>
 <tr>
@@ -695,7 +695,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 </tr>
 <tr>
 <td><strong>享元（Flyweight）</strong></td>
-<td>SkyUI 调色板（非正式）</td>
+<td>SastrugiUI 调色板（非正式）</td>
 <td>共享的 <code>Instance</code> + 外在的控件上下文</td>
 </tr>
 <tr>
@@ -708,7 +708,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <hr>
 <h2 id="section-12">跨部分的联系</h2>
 <ul>
-<li><strong>组合 + 访问者（Visitor）</strong>——SkyUI 筛选的 SQL 导出（第 4 部分）。</li>
+<li><strong>组合 + 访问者（Visitor）</strong>——SastrugiUI 筛选的 SQL 导出（第 4 部分）。</li>
 <li><strong>外观 + 流水线</strong>——MDWeb 的生成步骤共享 <code>SiteContext</code>。</li>
 <li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Afire 的 UI 后端和控件工厂。</li>
 <li><strong>适配器与外观</strong>——<code>MarkdigMarkdownRenderer</code> 转换一个 API；<code>SiteGenerator</code> 简化许多个。</li>

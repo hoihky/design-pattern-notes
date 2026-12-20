@@ -54,7 +54,7 @@ Related **memory and sharing techniques** appear — and conflating them with Fl
 
 | Technique | Project | What it does | Flyweight? |
 |-----------|---------|--------------|------------|
-| Immutable palette singletons | SkyUI `SkyDarkColorPalette.Instance` | One shared color resource URI per theme | **Flyweight-like** — shared intrinsic theme data |
+| Immutable palette singletons | SastrugiUI `SastrugiDarkColorPalette.Instance` | One shared color resource URI per theme | **Flyweight-like** — shared intrinsic theme data |
 | Asset deduplication | Afire rendering | Same texture ID referenced many times | **Cache / interning** — no extrinsic/intrinsic API split |
 | Buffer pools | RainDB `IBufferPool`, `HybridBufferPool` | Reuse byte buffers across queries | **Object pool** — mutable reuse, not immutable sharing |
 | Generated mapper singletons | LightMapper | Stateless `Map()` services | **Singleton** — one instance, not many logical objects sharing state |
@@ -70,33 +70,33 @@ Teaching Flyweight honestly includes explaining **why** these projects chose poo
 | **Goal** | Many logical objects, few shared instances | Reduce allocation churn | Avoid recomputation / reload | One coordinator |
 | **Object mutability** | Flyweight is immutable | Pooled object reset between uses | Cached value may mutate | Varies |
 | **State split** | Intrinsic in flyweight; extrinsic per call | State lives in pooled object | Key → value | N/A |
-| **Example** | Font glyph shared by 10k characters | `ArrayPool<byte>.Shared` | Texture loaded once by path | `SkyDarkColorPalette.Instance` |
+| **Example** | Font glyph shared by 10k characters | `ArrayPool<byte>.Shared` | Texture loaded once by path | `SastrugiDarkColorPalette.Instance` |
 
 RainDB's `PooledFixedWidthColumnChunk` and `HybridBufferPool` recycle **mutable buffers** for vectorized query execution. After checkout, operators write row batches into the buffer; after use, memory returns to the pool. That is **pooling for allocation performance**, not sharing immutable tile definitions across coordinates.
 
 ---
 
-## SkyUI Palettes — Informal Flyweight Teaching Example
+## SastrugiUI Palettes — Informal Flyweight Teaching Example
 
 ### What exists
 
 Theme palettes expose a **single shared instance** per variant:
 
 ```csharp
-public sealed class SkyDarkColorPalette : ISkyColorPalette
+public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
-    public string ResourceUri => SkyPaletteUris.Dark;
+    public static SastrugiDarkColorPalette Instance { get; } = new();
+    public string ResourceUri => SastrugiPaletteUris.Dark;
 }
 ```
 
-Parallel types: `SkyLightColorPalette.Instance`, `SkyHighContrastColorPalette.Instance`.
+Parallel types: `SastrugiLightColorPalette.Instance`, `SastrugiHighContrastColorPalette.Instance`.
 
 ### Mapping to Flyweight vocabulary
 
-| Concept | SkyUI realization |
+| Concept | SastrugiUI realization |
 |---------|-------------------|
-| **Intrinsic state** | Avalonia resource URI pointing at shared XAML color dictionary (`SkyPalette.Dark.axaml`) |
+| **Intrinsic state** | Avalonia resource URI pointing at shared XAML color dictionary (`SastrugiPalette.Dark.axaml`) |
 | **Extrinsic state** | Which control references the palette; active `ThemeVariant`; which brush property is being resolved |
 | **Factory** | Not explicit — static `Instance` property acts as **fixed flyweight registry** (one entry per theme) |
 | **Clients** | Thousands of controls across windows — all resolve colors through the same palette instance |
@@ -110,7 +110,7 @@ GoF Flyweight usually involves:
 - **Many keys** in a factory (character 'A' in font X, tile ID 42).
 - **Dynamic lookup** at runtime.
 
-SkyUI has **three** palette flyweights (dark/light/high-contrast) — essentially enum-sized sharing. The pattern idea applies; the factory machinery would be over-engineering.
+SastrugiUI has **three** palette flyweights (dark/light/high-contrast) — essentially enum-sized sharing. The pattern idea applies; the factory machinery would be over-engineering.
 
 ---
 
@@ -197,7 +197,7 @@ For contrast with the corpus, here is how a **full** Flyweight client behaves:
 3. For each row, calls `flyweight.Paint(canvas, x, y, color)` — **extrinsic** position and tint passed per call.
 4. Memory: one flyweight + 1,000 lightweight row models — not 1,000 copies of SVG path strings.
 
-No project in this book implements that loop verbatim; SkyUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.
+No project in this book implements that loop verbatim; SastrugiUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.
 
 ---
 
@@ -205,7 +205,7 @@ No project in this book implements that loop verbatim; SkyUI palettes approximat
 
 | Project | Mechanism | Closest pattern label |
 |---------|-----------|----------------------|
-| SkyUI themes | `SkyDarkColorPalette.Instance` | Informal Flyweight (shared intrinsic theme) |
+| SastrugiUI themes | `SastrugiDarkColorPalette.Instance` | Informal Flyweight (shared intrinsic theme) |
 | RainDB | `HybridBufferPool` | Object pool |
 | Afire | Asset ID + GPU batching | Cache / sharing without Flyweight API |
 | LightMapper | Generated mapper singletons | Singleton service |

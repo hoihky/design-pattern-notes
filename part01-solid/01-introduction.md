@@ -77,7 +77,7 @@ This book uses seven projects that share a common architectural style:
 | LightMediator | SRP per-handler, LSP notification publishers | `IMediator`, `IRequestHandler<T,R>`, `INotificationPublisher` |
 | LightMapper | DIP generated mapper registrations | `ILightMapper<TSource,TDestination>` |
 | ImgKit | OCP strategy families, ISP separate factories | `IImageFilterStrategyFactory`, `IImageEnhancementStrategyFactory` |
-| SkyUI | ISP validators, OCP composable validation | `ISkyValidator`, `CompositeSkyValidator` |
+| SastrugiUI | ISP validators, OCP composable validation | `ISastrugiValidator`, `CompositeSastrugiValidator` |
 
 ### How the projects relate architecturally
 

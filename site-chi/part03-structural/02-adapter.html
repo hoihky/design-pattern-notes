@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -453,7 +453,7 @@
 </tbody>
 </table>
 <hr>
-<h2 id="skyui-icheckedlistitemadapter">例子 1：SkyUI — ICheckedListItemAdapter（很充分）</h2>
+<h2 id="sastrugiui-icheckedlistitemadapter">例子 1：SastrugiUI — ICheckedListItemAdapter（很充分）</h2>
 <h3 id="section-2">对不上的地方</h3>
 <p><code>CheckedListBox</code> 是一个层级勾选列表控件。它必须显示勾选状态、展开/折叠状态，以及父子关系，而绑定进来的模型对象经由 <code>ItemsSource</code>，类型可以是<strong>任意的</strong>。控件不能把每一种领域类型（文件节点、权限树、筛选预设）都写死。</p>
 <h3 id="section-3">类的角色</h3>
@@ -477,7 +477,7 @@
 <td><strong><code>DefaultCheckedListItemAdapter</code></strong></td>
 <td>适配器</td>
 <td><code>ICheckedListBoxItem</code> 实例</td>
-<td>给 SkyUI 自己的条目接口做的默认翻译。把 <code>item.IsChecked</code> 和适配器调用对上。</td>
+<td>给 SastrugiUI 自己的条目接口做的默认翻译。把 <code>item.IsChecked</code> 和适配器调用对上。</td>
 </tr>
 <tr>
 <td><strong><code>CheckedListBox</code></strong></td>
@@ -650,7 +650,7 @@ private:
 </table>
 <p>这是很薄的一层适配：所谓被适配者，其实是机械的属性拷贝；价值在于，异构的类型对之上有一个<strong>统一的 Map API</strong>。</p>
 <hr>
-<h2 id="skyui-listvirtualgriddatasource">例子 5：SkyUI — ListVirtualGridDataSource</h2>
+<h2 id="sastrugiui-listvirtualgriddatasource">例子 5：SastrugiUI — ListVirtualGridDataSource</h2>
 <p>虚拟网格说的是 <code>IVirtualGridDataSource</code>：<code>RowCount</code>、<code>GetRow(long index)</code>、<code>StructureChanged</code>。应用代码手里往往已经有一个 <code>IList</code>。</p>
 <table class="table">
 <thead>
@@ -757,7 +757,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1skyui-icheckedlistitemadapter">例子 1：SkyUI — ICheckedListItemAdapter（很充分）</a>
+                          <a href="#1sastrugiui-icheckedlistitemadapter">例子 1：SastrugiUI — ICheckedListItemAdapter（很充分）</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -805,7 +805,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#5skyui-listvirtualgriddatasource">例子 5：SkyUI — ListVirtualGridDataSource</a>
+                          <a href="#5sastrugiui-listvirtualgriddatasource">例子 5：SastrugiUI — ListVirtualGridDataSource</a>
                         </li>
                         
                         <li class="toc-h2">

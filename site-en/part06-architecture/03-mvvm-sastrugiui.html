@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MVVM in SkyUI · Design Patterns & SOLID in Practice</title>
+  <title>MVVM in SastrugiUI · Design Patterns & SOLID in Practice</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1 is-active">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -375,12 +375,12 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>MVVM in SkyUI</h1>
+            <h1>MVVM in SastrugiUI</h1>
           </header>
-          <div class="doc-body"><h1 id="mvvm-in-skyui">MVVM in SkyUI</h1>
-<p>SkyUI is an Avalonia UI toolkit. Its <strong>SkyUI.Demo</strong> gallery and <strong>SkyUI.Data</strong> controls demonstrate MVVM at two scales: full demo pages with <code>Models/</code> + <code>ViewModels/</code> + <code>Views/</code> folders, and embedded ViewModels inside reusable controls.</p>
+          <div class="doc-body"><h1 id="mvvm-in-sastrugiui">MVVM in SastrugiUI</h1>
+<p>SastrugiUI is an Avalonia UI toolkit. Its <strong>SastrugiUI.Demo</strong> gallery and <strong>SastrugiUI.Data</strong> controls demonstrate MVVM at two scales: full demo pages with <code>Models/</code> + <code>ViewModels/</code> + <code>Views/</code> folders, and embedded ViewModels inside reusable controls.</p>
 <h2 id="project-layout-the-canonical-mvvm-folder-structure">Project Layout — The Canonical MVVM Folder Structure</h2>
-<pre><code>skyui/src/SkyUI.Demo/
+<pre><code>sastrugiui/src/SastrugiUI.Demo/
 ├── Models/           # Demo data objects (DemoCheckedListNode, DemoTreeData)
 ├── ViewModels/       # One ViewModel per demo page
 └── Views/Demos/      # XAML + thin code-behind
@@ -388,7 +388,7 @@
 <p>This three-folder split is the teaching layout for MVVM: <strong>Model</strong> holds data shape, <strong>ViewModel</strong> holds presentation state and commands, <strong>View</strong> holds markup.</p>
 <hr>
 <h2 id="example-1-filter-editor-production-control-mvvm">Example 1: Filter Editor — Production Control MVVM</h2>
-<p>The filter editor is the richest MVVM example in SkyUI — a reusable control with its own ViewModel, commands, live SQL preview, and tree binding.</p>
+<p>The filter editor is the richest MVVM example in SastrugiUI — a reusable control with its own ViewModel, commands, live SQL preview, and tree binding.</p>
 <h3 id="the-problem">The Problem</h3>
 <p>Users build nested AND/OR filter trees (field conditions inside groups). The UI must:</p>
 <ul>
@@ -474,14 +474,14 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <ul>
 <li><code>Email</code>, <code>EmailError</code>, <code>SearchQuery</code>, <code>Password</code>, <code>Theme</code>, <code>Volume</code></li>
 <li><code>ValidateEmailCommand</code>, <code>ClearErrorsCommand</code></li>
-<li><code>EmailValidator</code> as <code>ISkyValidator</code> property for the custom <code>SkyFormField</code> control</li>
+<li><code>EmailValidator</code> as <code>ISastrugiValidator</code> property for the custom <code>SastrugiFormField</code> control</li>
 </ul>
 <p>XAML two-way binds:</p>
 <pre><code class="language-xml">&lt;TextBox Text="{Binding Email}" /&gt;
-&lt;sky:SkyFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}"&gt;
+&lt;sky:SastrugiFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}"&gt;
 </code></pre>
 <p><strong>ViewModel responsibility:</strong> run validation on command, set <code>EmailError</code> string. <strong>View responsibility:</strong> display error styling when <code>EmailError</code> is non-empty.</p>
-<p>This separates <em>validation policy</em> (ViewModel + <code>SkyValidators</code> factory) from <em>error display</em> (control template).</p>
+<p>This separates <em>validation policy</em> (ViewModel + <code>SastrugiValidators</code> factory) from <em>error display</em> (control template).</p>
 <hr>
 <h2 id="example-3-primitives-demo-canexecute-and-async-commands">Example 3: Primitives Demo — CanExecute and Async Commands</h2>
 <p><code>PrimitivesDemoViewModel</code> demonstrates command gating:</p>
@@ -505,17 +505,17 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <hr>
 <h2 id="example-5-pickers-demo-mvvm-without-commands">Example 5: Pickers Demo — MVVM Without Commands</h2>
 <p>Not every screen needs <code>ICommand</code>. <code>PickersDemoViewModel</code> exposes computed read-only properties:</p>
-<pre><code class="language-csharp">public string FormattedDate =&gt; SkyPickerFormat.FormatDate(SelectedDate, Culture);
+<pre><code class="language-csharp">public string FormattedDate =&gt; SastrugiPickerFormat.FormatDate(SelectedDate, Culture);
 </code></pre>
 <p>When <code>SelectedDate</code> or <code>Culture</code> changes, setter calls <code>Notify(nameof(FormattedDate), nameof(FormattedLongDate), ...)</code>.</p>
 <p><strong>Lesson:</strong> MVVM is primarily about <strong>bindable presentation state</strong>. Commands are for actions; computed properties are for formatted display.</p>
 <hr>
-<h2 id="skyui-mvvm-and-other-patterns">SkyUI MVVM and Other Patterns</h2>
+<h2 id="sastrugiui-mvvm-and-other-patterns">SastrugiUI MVVM and Other Patterns</h2>
 <table class="table">
 <thead>
 <tr>
 <th>Pattern</th>
-<th>Where in SkyUI MVVM</th>
+<th>Where in SastrugiUI MVVM</th>
 </tr>
 </thead>
 <tbody>
@@ -563,7 +563,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#mvvm-in-skyui">MVVM in SkyUI</a>
+                          <a href="#mvvm-in-sastrugiui">MVVM in SastrugiUI</a>
                         </li>
                         
                         <li class="toc-h2">
@@ -611,7 +611,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui-mvvm-and-other-patterns">SkyUI MVVM and Other Patterns</a>
+                          <a href="#sastrugiui-mvvm-and-other-patterns">SastrugiUI MVVM and Other Patterns</a>
                         </li>
                         
                         <li class="toc-h2">

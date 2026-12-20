@@ -165,7 +165,7 @@ foreach (var page in context.AllPages)
 - `IEnumerator<T>` —— `MoveNext()`、`Current`、`Dispose()`
 - `foreach` —— 语法糖
 
-SkyUI 的 `FilterGroupNode.Children` 是 `ObservableCollection<FilterNodeBase>`。UI 和访问者（Visitor）用 `foreach` 迭代子节点——每个子节点可能是 `FilterConditionNode`，也可能是嵌套的 `FilterGroupNode`（组合（Composite）加上遍历）。
+SastrugiUI 的 `FilterGroupNode.Children` 是 `ObservableCollection<FilterNodeBase>`。UI 和访问者（Visitor）用 `foreach` 迭代子节点——每个子节点可能是 `FilterConditionNode`，也可能是嵌套的 `FilterGroupNode`（组合（Composite）加上遍历）。
 
 RainDB 的执行引擎迭代 `IColumnarBatch` 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。
 
@@ -192,10 +192,10 @@ RainDB 的执行引擎迭代 `IColumnarBatch` 的行，而不暴露列缓冲区�
 |----------|---------|
 | **问题：**「下一个元素是什么？」 | **问题：**「对每一种元素类型施加什么操作？」 |
 | 一种遍历机制 | 多种操作（`VisitGroup`、`VisitCondition`） |
-| Afire 的链表行走 | SkyUI 的滤镜树导出 SQL |
+| Afire 的链表行走 | SastrugiUI 的滤镜树导出 SQL |
 | 客户提供循环体 | 访问者提供按类型划分的方法 |
 
-SkyUI 的滤镜编辑器用**访问者**做 SQL 导出，也可以用迭代器做「列出全部条件」——二者互补。
+SastrugiUI 的滤镜编辑器用**访问者**做 SQL 导出，也可以用迭代器做「列出全部条件」——二者互补。
 
 ---
 

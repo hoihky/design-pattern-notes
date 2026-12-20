@@ -9,7 +9,7 @@ order: 10
 
 **模型-视图-视图模型（MVVM，Model-View-ViewModel）** 管表现层：界面标记通过绑定读视图模型，点击和校验不必写进 code-behind。**整洁架构（Clean Architecture）** 管依赖方向：用例和端口在内侧，数据库、框架和界面在外侧，源代码依赖指向内侧。**命令查询职责分离（CQRS）** 管应用边界上的消息：改状态的命令和读状态的查询各走各的处理器。
 
-下面用 **ImgKit**、**Spark Studio** 和 **LightMediator** 示例看三者怎样叠；再用 **MDWeb**（流水线，不是 CQRS）和 **SkyUI**（有 MVVM，后端没有 CQRS）看缺了哪一层仍然成立。
+下面用 **ImgKit**、**Spark Studio** 和 **LightMediator** 示例看三者怎样叠；再用 **MDWeb**（流水线，不是 CQRS）和 **SastrugiUI**（有 MVVM，后端没有 CQRS）看缺了哪一层仍然成立。
 
 ## 整栈示意图
 
@@ -107,9 +107,9 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
 
 ---
 
-## 配方 4：SkyUI——有 MVVM，后端没有 CQRS
+## 配方 4：SastrugiUI——有 MVVM，后端没有 CQRS
 
-SkyUI 的演示**只有表现层**：
+SastrugiUI 的演示**只有表现层**：
 
 - `FilterEditorViewModel` 加上 `FilterDocument` 模型
 - 没有 `IMediator`，也没有单独的 API 层
@@ -130,7 +130,7 @@ public async Task ApplyFilterAsync()
 }
 ```
 
-SkyUI 控件保持原样——宿主在应用边界把 MVVM 接到 CQRS 上。
+SastrugiUI 控件保持原样——宿主在应用边界把 MVVM 接到 CQRS 上。
 
 ---
 
@@ -211,7 +211,7 @@ public sealed record GetDashboardQuery : IRequest<DashboardViewModel>;
 
 | 模式 | 核心想法 | 主要项目 |
 |---------|-----------|----------------|
-| **MVVM** | 可绑定的视图模型把界面和逻辑分开 | SkyUI、Spark Studio |
+| **MVVM** | 可绑定的视图模型把界面和逻辑分开 | SastrugiUI、Spark Studio |
 | **整洁架构** | 依赖指向内侧 | MDWeb、ImgKit、RainDB、Afire |
 | **CQRS** | 读和写分开 | LightMediator、ImgKit、RainDB（存储层） |
 
@@ -221,7 +221,7 @@ public sealed record GetDashboardQuery : IRequest<DashboardViewModel>;
 - **整洁架构：** 数据库和框架怎样替换？
 - **CQRS：** 读和写怎样避免缠在一起？
 
-在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SkyUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ RainDB（存储层 CQRS）。
+在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SastrugiUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ RainDB（存储层 CQRS）。
 
 ---
 

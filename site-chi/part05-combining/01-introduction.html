@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -385,7 +385,7 @@
 <ul>
 <li>MDWeb 既要接受许多可选的 CLI 标志，又要按顺序跑完九个阶段，还要把文件系统当成导航，并按发布模式更换 Markdown 引擎。</li>
 <li>Afire 既要整套更换 UI 后端，又要序列化异构的 ECS 组件，还要驱动 AI，同时避免 <code>switch</code> 爆炸。</li>
-<li>SkyUI 既要编辑一棵嵌套的过滤树，又要导出 SQL，还要让 Avalonia 绑定保持有效。这是同一套稳定结构上的三族不同操作。</li>
+<li>SastrugiUI 既要编辑一棵嵌套的过滤树，又要导出 SQL，还要让 Avalonia 绑定保持有效。这是同一套稳定结构上的三族不同操作。</li>
 </ul>
 <p>第五部分把这些子系统从头走到尾。每一章都顺着一个<strong>用户看得见的功能</strong>，穿过每一层模式，并说明抽掉某一层之后会坏在哪里。</p>
 <h2 id="section-2">组合的维度：模式如何串联</h2>
@@ -441,7 +441,7 @@
 <td>控制器保持薄；横切日志统一；输入输出外壳相同；像素算法可以替换</td>
 </tr>
 <tr>
-<td>SkyUI 过滤编辑器</td>
+<td>SastrugiUI 过滤编辑器</td>
 <td>查询过滤界面</td>
 <td>组合、访问者、命令、策略、观察者</td>
 <td>同一棵树在界面里编辑、导出成 SQL、在表单里校验，不必把树遍历写好几遍</td>
@@ -532,10 +532,10 @@
 <p>领域<strong>本身</strong>就是一棵树时，组合往往是第一个该上场的结构型模式：</p>
 <ul>
 <li>MDWeb：文件夹里有页面，也有子文件夹。</li>
-<li>SkyUI：AND/OR 分组里有条件，也有嵌套分组。</li>
+<li>SastrugiUI：AND/OR 分组里有条件，也有嵌套分组。</li>
 <li>Afire（以后）：场景图、UI 树。</li>
 </ul>
-<p>树一旦稳定，<strong>访问者</strong>就能在不修改节点类的前提下增加操作，例如 SQL 导出、校验、JSON 导出。SkyUI 的 <code>IFilterNodeVisitor&lt;T&gt;</code> 就是这样做的。</p>
+<p>树一旦稳定，<strong>访问者</strong>就能在不修改节点类的前提下增加操作，例如 SQL 导出、校验、JSON 导出。SastrugiUI 的 <code>IFilterNodeVisitor&lt;T&gt;</code> 就是这样做的。</p>
 <h3 id="section-9">4. 认出请求流</h3>
 <p>HTTP 端点、CLI 命令和界面按钮点击共享同一种形状：把请求封装起来，把它路由出去，需要时再用中间件包一层。ImgKit 里的 <code>ResizeImageCommand</code> → <code>IMediator.SendAsync</code> → <code>ElapsedRequestLoggingMiddleware</code> → <code>ResizeImageHandler</code> 就是这套典型堆叠。LightMediator 提供中介者、命令和职责链（中间件）这层基础设施；ImgKit 提供领域处理器。</p>
 <h3 id="section-10">5. 不要挂名：模式应当从作用力里长出来</h3>

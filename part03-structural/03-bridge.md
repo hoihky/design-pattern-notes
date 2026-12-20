@@ -127,7 +127,7 @@ A second Bridge appears at the GPU boundary: `IImGuiVulkanBackend` (and `ImGuiVu
 
 ---
 
-## Example 3: SkyUI — ListVirtualGridDataSource (Lightweight Bridge)
+## Example 3: SastrugiUI — ListVirtualGridDataSource (Lightweight Bridge)
 
 `ListVirtualGridDataSource` adapts `IList` to `IVirtualGridDataSource`. It is simpler than Afire's full dual hierarchy — one adapter class, no deep implementor tree — but the **decoupling intent** matches Bridge:
 

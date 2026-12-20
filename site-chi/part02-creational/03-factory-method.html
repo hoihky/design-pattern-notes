@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -656,7 +656,7 @@ static Mesh CreateSkySphere(float radius);
 <h3 id="section-17">在真实项目里会看到</h3>
 <p>C++ 里用自由函数工厂，避免在公开头文件中暴露实现类型。</p>
 <hr>
-<h2 id="skyui-diagramnodepresenterfactory">示例 4：SkyUI — DiagramNodePresenterFactory</h2>
+<h2 id="sastrugiui-diagramnodepresenterfactory">示例 4：SastrugiUI — DiagramNodePresenterFactory</h2>
 <h3 id="section-18">问题</h3>
 <p><code>DiagramSurface</code> 负责画出图节点。默认节点用标准外观；宿主应用可能需要为领域节点（ER 图、状态机）提供自定义呈现器。表面不能对每个新加的节点都写死 <code>new DiagramNodePresenter(...)</code>。</p>
 <h3 id="section-19">类与职责</h3>
@@ -714,7 +714,7 @@ static Mesh CreateSkySphere(float radius);
 <thead>
 <tr>
 <th>GoF</th>
-<th>SkyUI</th>
+<th>SastrugiUI</th>
 </tr>
 </thead>
 <tbody>
@@ -744,9 +744,9 @@ static Mesh CreateSkySphere(float radius);
 <li>在模型层里创建呈现器——创建留在视图边界上</li>
 </ul>
 <hr>
-<h2 id="skyui-skyvalidators">示例 5：SkyUI — SkyValidators 的工厂方法</h2>
+<h2 id="sastrugiui-sastrugivalidators">示例 5：SastrugiUI — SastrugiValidators 的工厂方法</h2>
 <h3 id="section-24">问题</h3>
-<p>表单字段需要在声明时组合校验器（<code>Required</code>、<code>Email</code>、<code>Range</code>）。调用方应该依赖 <code>ISkyValidator</code>，而不是具体校验器类，这样规则才能替换，也能再组合。</p>
+<p>表单字段需要在声明时组合校验器（<code>Required</code>、<code>Email</code>、<code>Range</code>）。调用方应该依赖 <code>ISastrugiValidator</code>，而不是具体校验器类，这样规则才能替换，也能再组合。</p>
 <h3 id="section-25">类与职责</h3>
 <table class="table">
 <thead>
@@ -758,12 +758,12 @@ static Mesh CreateSkySphere(float radius);
 </thead>
 <tbody>
 <tr>
-<td><strong><code>SkyValidators</code></strong></td>
+<td><strong><code>SastrugiValidators</code></strong></td>
 <td>创建者（静态）</td>
 <td>按规则类型提供的具名工厂方法</td>
 </tr>
 <tr>
-<td><strong><code>ISkyValidator</code></strong></td>
+<td><strong><code>ISastrugiValidator</code></strong></td>
 <td>产品</td>
 <td><code>Validate(value)</code> 契约</td>
 </tr>
@@ -776,10 +776,10 @@ static Mesh CreateSkySphere(float radius);
 </table>
 <h3 id="section-26">对象创建流程</h3>
 <ol>
-<li>视图模型这样声明：<code>SkyValidators.Required("Email is required.")</code>、<code>SkyValidators.Email()</code></li>
-<li>每个静态方法分配具体校验器，返回 <code>ISkyValidator</code></li>
-<li><code>SkyFormField</code> 在值变化时跑校验器——只依赖接口</li>
-<li><code>CompositeSkyValidator</code> 把多个 <code>ISkyValidator</code> 合在一起（与此相关的是组合模式）</li>
+<li>视图模型这样声明：<code>SastrugiValidators.Required("Email is required.")</code>、<code>SastrugiValidators.Email()</code></li>
+<li>每个静态方法分配具体校验器，返回 <code>ISastrugiValidator</code></li>
+<li><code>SastrugiFormField</code> 在值变化时跑校验器——只依赖接口</li>
+<li><code>CompositeSastrugiValidator</code> 把多个 <code>ISastrugiValidator</code> 合在一起（与此相关的是组合模式）</li>
 </ol>
 <h3 id="section-27">在真实项目里会看到</h3>
 <p><code>Enum.Parse&lt;T&gt;</code>、日志的 <code>Log.ForContext&lt;T&gt;()</code>、FluentValidation 里返回已配置校验器的 <code>RuleFor</code> 构建过程。</p>
@@ -1107,7 +1107,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#4skyui-diagramnodepresenterfactory">示例 4：SkyUI — DiagramNodePresenterFactory</a>
+                          <a href="#4sastrugiui-diagramnodepresenterfactory">示例 4：SastrugiUI — DiagramNodePresenterFactory</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -1135,7 +1135,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#5skyui-skyvalidators">示例 5：SkyUI — SkyValidators 的工厂方法</a>
+                          <a href="#5sastrugiui-sastrugivalidators">示例 5：SastrugiUI — SastrugiValidators 的工厂方法</a>
                         </li>
                         
                         <li class="toc-h3">

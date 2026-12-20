@@ -177,7 +177,7 @@ sequenceDiagram
 
 ---
 
-## 示例 4：SkyUI — INotifyPropertyChanged
+## 示例 4：SastrugiUI — INotifyPropertyChanged
 
 滤镜编辑器的节点继承可观察基类：
 

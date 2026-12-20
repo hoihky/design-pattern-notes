@@ -45,7 +45,7 @@ This book's examples are **object adapters** — a class implements the target i
 
 ---
 
-## Example 1: SkyUI — ICheckedListItemAdapter (Excellent)
+## Example 1: SastrugiUI — ICheckedListItemAdapter (Excellent)
 
 ### The mismatch
 
@@ -56,7 +56,7 @@ This book's examples are **object adapters** — a class implements the target i
 | Class | Pattern role | What it wraps / contains | Why this design |
 |-------|--------------|--------------------------|-----------------|
 | **`ICheckedListItemAdapter`** | Target | — | Stable contract: `GetIsChecked`, `SetIsChecked`, `GetIsExpanded`, `GetChildren`, `HasChildren`. `CheckedListBox` depends on this, not on your view-models. |
-| **`DefaultCheckedListItemAdapter`** | Adapter | `ICheckedListBoxItem` instances | Default translation for SkyUI's own item interface. Maps `item.IsChecked` ↔ adapter calls. |
+| **`DefaultCheckedListItemAdapter`** | Adapter | `ICheckedListBoxItem` instances | Default translation for SastrugiUI's own item interface. Maps `item.IsChecked` ↔ adapter calls. |
 | **`CheckedListBox`** | Client | Holds `ItemAdapter` property (defaults to `DefaultCheckedListItemAdapter`) | Renders rows, handles tri-state cascade via `CheckedListCheckCoordinator`; never inspects concrete item types. |
 | **Your domain model** | Adaptee (via custom adapter) | e.g. `FileTreeNode`, `FilterPreset` | Stays free of checklist APIs; you supply a custom `ICheckedListItemAdapter` that reads/writes your properties. |
 
@@ -173,7 +173,7 @@ Thin adapter layer: the "adaptee" is mechanical property copying; the value is a
 
 ---
 
-## Example 5: SkyUI — ListVirtualGridDataSource
+## Example 5: SastrugiUI — ListVirtualGridDataSource
 
 Virtual grids speak `IVirtualGridDataSource`: `RowCount`, `GetRow(long index)`, `StructureChanged`. Application code often already holds an `IList`.
 

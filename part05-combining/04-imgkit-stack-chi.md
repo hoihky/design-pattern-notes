@@ -352,4 +352,4 @@ ImgKit 是这两个库的**消费者**。不把这一点说清楚，模式故事
 
 ## 下一章
 
-[SkyUI 过滤编辑器 →](05-skyui-filter-editor-chi.md)
+[SastrugiUI 过滤编辑器 →](05-sastrugiui-filter-editor-chi.md)

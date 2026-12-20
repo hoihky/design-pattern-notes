@@ -238,15 +238,15 @@ Afire 的编程指南写着：**游戏依赖 `IGame` / `IEngineContext`，不依
 
 ---
 
-## SkyUI——按包分层（不是领域上的整洁架构）
+## SastrugiUI——按包分层（不是领域上的整洁架构）
 
-SkyUI 是一套 **UI 框架**，不是业务应用。分层是横向的：
+SastrugiUI 是一套 **UI 框架**，不是业务应用。分层是横向的：
 
 ```
-SkyUI.Core → SkyUI → SkyUI.Data / SkyUI.Diagram
+SastrugiUI.Core → SastrugiUI → SastrugiUI.Data / SastrugiUI.Diagram
 ```
 
-`ISkyColorPalette`、`IVirtualGridDataSource`、`IEdgePathComputer` 是**框架的扩展端口**——给主题和路由留出开闭原则（OCP）的扩展点，不是企业领域模型。
+`ISastrugiColorPalette`、`IVirtualGridDataSource`、`IEdgePathComputer` 是**框架的扩展端口**——给主题和路由留出开闭原则（OCP）的扩展点，不是企业领域模型。
 
 它教的仍然是**模块化的表现层架构**。
 
@@ -260,7 +260,7 @@ SkyUI.Core → SkyUI → SkyUI.Data / SkyUI.Diagram
 | ImgKit | Application 中的抽象 | `ImgKit.Api/Program.cs` | 命令查询职责分离（CQRS）与务实的六边形 |
 | RainDB | `RainDB.Abstractions` | `RainDbEngine.CreateDefault` | 引擎 / 库形态的整洁架构 |
 | Afire | `include/afire/` | `main.cpp` / `Engine` 构造函数 | C++ 中的依赖倒置 |
-| SkyUI | `SkyUI.Core` | 演示项目的 `App.axaml` | UI 包怎样模块化 |
+| SastrugiUI | `SastrugiUI.Core` | 演示项目的 `App.axaml` | UI 包怎样模块化 |
 
 命令查询职责分离（CQRS）把「改变状态」和「读取状态」拆成不同的操作。ImgKit 用处理器把这两类操作分开，同时仍保持端口在内、技术细节在外。
 

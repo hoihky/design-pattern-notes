@@ -16,7 +16,7 @@ Command inverts this: the request **is an object**. The object carries parameter
 This repository uses Command in three distinct flavors:
 
 1. **LightMediator / ImgKit** — `IRequest<TResponse>` + `IRequestHandler` (application commands with typed responses).
-2. **SkyUI** — `System.Windows.Input.ICommand` (UI actions bound to buttons).
+2. **SastrugiUI** — `System.Windows.Input.ICommand` (UI actions bound to buttons).
 3. **GoF textbook** — invoker holds command reference; command holds receiver reference (ImgKit handlers combine receiver + execution via inheritance from `ImageProcessingHandlerBase`).
 
 ## GoF Structure (Reference)
@@ -293,7 +293,7 @@ ImgKit stacks **Command + Mediator + Chain + Template Method + Strategy**. The C
 
 ---
 
-## Example 3: SkyUI — MVVM ICommand
+## Example 3: SastrugiUI — MVVM ICommand
 
 Desktop UI uses a different Command interface — **`System.Windows.Input.ICommand`** — but the behavioral idea matches: **encapsulate a user action** so views bind declaratively without code-behind calling ViewModel methods by name.
 

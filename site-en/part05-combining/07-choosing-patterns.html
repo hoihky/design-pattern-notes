@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -452,7 +452,7 @@
 <tr>
 <td>Tree structures in domain</td>
 <td>Composite</td>
-<td>MDWeb folders, SkyUI filters</td>
+<td>MDWeb folders, SastrugiUI filters</td>
 <td><code>ContentFolder</code>, <code>FilterGroupNode</code></td>
 </tr>
 <tr>
@@ -488,7 +488,7 @@
 <tr>
 <td>Notify dependents of changes</td>
 <td>Observer</td>
-<td>SkyUI bindings, Afire signals</td>
+<td>SastrugiUI bindings, Afire signals</td>
 <td><code>INotifyPropertyChanged</code></td>
 </tr>
 <tr>
@@ -512,7 +512,7 @@
 <tr>
 <td>Operations on stable tree</td>
 <td>Visitor</td>
-<td>SkyUI SQL export</td>
+<td>SastrugiUI SQL export</td>
 <td><code>IFilterNodeVisitor&lt;T&gt;</code></td>
 </tr>
 <tr>
@@ -551,7 +551,7 @@ ImageProcessingHandlerBase.ProcessAsync → transform lambda or IImageFilterStra
 <p><strong>Forces:</strong> two variation axes — backend technology and control product family.</p>
 <p><strong>Rule:</strong> If only one axis varies, use Strategy alone. If <strong>both</strong> backend and product family vary together, Bridge + Abstract Factory prevents mixed concrete types.</p>
 <h3 id="recipe-4-composite-visitor-observer-for-ui">Recipe 4: Composite → Visitor (+ Observer for UI)</h3>
-<p><strong>SkyUI filter editor</strong>:</p>
+<p><strong>SastrugiUI filter editor</strong>:</p>
 <pre><code>FilterGroupNode tree (Composite)
 BasicFilterSqlExporter visits via Accept (Visitor)
 FilterEditorViewModel wires PropertyChanged (Observer)
@@ -682,7 +682,7 @@ IExecutionContext → catalog, pools, spill
 <td>Visitor on unstable structure</td>
 <td>New node type weekly</td>
 <td>Wait until node types stabilize</td>
-<td>SkyUI filter nodes are stable AND/OR/condition</td>
+<td>SastrugiUI filter nodes are stable AND/OR/condition</td>
 </tr>
 <tr>
 <td>Abstract Factory for one product</td>
@@ -757,7 +757,7 @@ IExecutionContext → catalog, pools, spill
 </tr>
 <tr>
 <td>4</td>
-<td>SkyUI</td>
+<td>SastrugiUI</td>
 <td>Composite + Visitor showcase; MVVM Command + Observer</td>
 <td><code>FilterNodeBase.cs</code>, <code>BasicFilterSqlExporter.cs</code></td>
 </tr>
@@ -842,7 +842,7 @@ IExecutionContext → catalog, pools, spill
 <h3 id="chain-of-responsibility-vs-mediator-middleware">Chain of Responsibility vs Mediator middleware</h3>
 <p>Both chain handlers. <strong>Chain (MDWeb pipeline):</strong> each step always runs in order; shared accumulator. <strong>Middleware (ImgKit):</strong> wraps one handler; optional short-circuit; onion delegation. Choose pipeline Chain for <strong>batch stages</strong>; choose middleware Chain for <strong>request wrap</strong>.</p>
 <h3 id="composite-vs-nested-dto-lists">Composite vs nested DTO lists</h3>
-<p>If UI renders hierarchy and operations recurse, use Composite with <code>Accept</code>. If JSON flattens to list with <code>parentId</code>, you will reinvent Composite poorly — consider proper tree model upfront (SkyUI lesson).</p>
+<p>If UI renders hierarchy and operations recurse, use Composite with <code>Accept</code>. If JSON flattens to list with <code>parentId</code>, you will reinvent Composite poorly — consider proper tree model upfront (SastrugiUI lesson).</p>
 <h2 id="suggested-study-path">Suggested Study Path</h2>
 <p>Work through in order — each step builds recognition of composition recipes:</p>
 <ol>
@@ -852,7 +852,7 @@ IExecutionContext → catalog, pools, spill
 </li>
 <li><p><strong>Afire UI Bridge + Factory</strong> — open <code>IUiControlsFactory.hpp</code>, <code>AfireUiControlsFactory</code>, <code>DearImguiControlsFactory</code>. Find one editor panel calling <code>CreateTreeView</code>.</p>
 </li>
-<li><p><strong>SkyUI filter tree</strong> — build tree in demo, set breakpoint in <code>BasicFilterSqlExporter.Visitor.VisitGroup</code>, watch double dispatch.</p>
+<li><p><strong>SastrugiUI filter tree</strong> — build tree in demo, set breakpoint in <code>BasicFilterSqlExporter.Visitor.VisitGroup</code>, watch double dispatch.</p>
 </li>
 <li><p><strong>RainDB execute path</strong> — run analytics demo SQL, breakpoint in <code>DefaultQueryExecutor.ExecuteAsync</code>, follow one plan type into engine.</p>
 </li>
@@ -899,7 +899,7 @@ IExecutionContext → catalog, pools, spill
 <li>Open the matching chapter and read the corresponding source file in your local project copy.</li>
 <li>Run the impact analysis — if removing the pattern hurts, it belongs.</li>
 </ol>
-<p>Part 6 continues with <strong>application architecture</strong>: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SkyUI, Spark Studio, MDWeb, ImgKit, LightMediator, and RainDB.</p>
+<p>Part 6 continues with <strong>application architecture</strong>: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SastrugiUI, Spark Studio, MDWeb, ImgKit, LightMediator, and RainDB.</p>
 <h2 id="next">Next</h2>
 <p><a href="../part06-architecture/01-introduction.html">Part 6: Introduction to Application Architecture →</a></p>
 </div>

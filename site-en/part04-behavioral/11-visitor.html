@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -419,12 +419,12 @@ public string VisitGroup(FilterGroupNode node) { ... }
     V--&gt;&gt;Client: SQL string
 </pre>
 <hr>
-<h2 id="gof-participants-skyui-filter-editor">GoF Participants → SkyUI Filter Editor</h2>
+<h2 id="gof-participants-sastrugiui-filter-editor">GoF Participants → SastrugiUI Filter Editor</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF role</th>
-<th>SkyUI class</th>
+<th>SastrugiUI class</th>
 <th>State</th>
 </tr>
 </thead>
@@ -462,7 +462,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </tbody>
 </table>
 <hr>
-<h2 id="example-1-skyui-filter-tree-sql-primary">Example 1: SkyUI — Filter Tree → SQL (Primary)</h2>
+<h2 id="example-1-sastrugiui-filter-tree-sql-primary">Example 1: SastrugiUI — Filter Tree → SQL (Primary)</h2>
 <p>Filter editor builds a <strong>Composite</strong> tree (Part 3): groups contain conditions and nested groups. Export to SQL is one <strong>operation</strong> over that tree — ideal Visitor.</p>
 <h3 id="element-hierarchy">Element hierarchy</h3>
 <p><strong>FilterNodeBase</strong> — abstract element:</p>
@@ -568,7 +568,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </ol>
 <p>Visitor trades <strong>operation extensibility</strong> for <strong>structure stability</strong>.</p>
 <hr>
-<h2 id="visitor-composite-observer-in-skyui">Visitor + Composite + Observer in SkyUI</h2>
+<h2 id="visitor-composite-observer-in-sastrugiui">Visitor + Composite + Observer in SastrugiUI</h2>
 <table class="table">
 <thead>
 <tr>
@@ -595,7 +595,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </tr>
 </tbody>
 </table>
-<p>Part 5 (<code>05-skyui-filter-editor.md</code>) combines these — Visitor chapter completes the behavioral layer.</p>
+<p>Part 5 (<code>05-sastrugiui-filter-editor.md</code>) combines these — Visitor chapter completes the behavioral layer.</p>
 <hr>
 <h2 id="visitor-vs-switch-on-type">Visitor vs switch on Type</h2>
 <p>Anti-pattern:</p>
@@ -636,7 +636,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 <li>Only one simple operation — <code>Accept</code> ceremony adds indirection.</li>
 <li>Cross-cutting node behavior (validation on set) belongs in node, not visitor.</li>
 </ul>
-<p>SkyUI filter editor: <strong>stable</strong> node kinds (group, condition), <strong>multiple</strong> export/analysis targets — Visitor fits.</p>
+<p>SastrugiUI filter editor: <strong>stable</strong> node kinds (group, condition), <strong>multiple</strong> export/analysis targets — Visitor fits.</p>
 <hr>
 <h2 id="iterator-vs-visitor-revisited">Iterator vs Visitor (Revisited)</h2>
 <table class="table">
@@ -720,7 +720,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </tr>
 <tr>
 <td>Visitor</td>
-<td>SkyUI <code>IFilterNodeVisitor</code></td>
+<td>SastrugiUI <code>IFilterNodeVisitor</code></td>
 <td>Operations over stable composite</td>
 </tr>
 </tbody>
@@ -753,11 +753,11 @@ public string VisitGroup(FilterGroupNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#gof-participants-skyui-filter-editor">GoF Participants → SkyUI Filter Editor</a>
+                          <a href="#gof-participants-sastrugiui-filter-editor">GoF Participants → SastrugiUI Filter Editor</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-skyui-filter-tree-sql-primary">Example 1: SkyUI — Filter Tree → SQL (Primary)</a>
+                          <a href="#example-1-sastrugiui-filter-tree-sql-primary">Example 1: SastrugiUI — Filter Tree → SQL (Primary)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -785,7 +785,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#visitor-composite-observer-in-skyui">Visitor + Composite + Observer in SkyUI</a>
+                          <a href="#visitor-composite-observer-in-sastrugiui">Visitor + Composite + Observer in SastrugiUI</a>
                         </li>
                         
                         <li class="toc-h2">

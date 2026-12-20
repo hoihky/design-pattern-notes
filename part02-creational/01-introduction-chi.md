@@ -65,7 +65,7 @@ order: 1
 5. **参与者对应**——GoF 角色名对到这套示例里的真实类
 6. **在真实项目里会看到**——说明这个模式贴切的生产环境信号
 7. **常见错误**——反模式，以及名字贴错的陷阱
-8. **项目示例**——取自 MDWeb、Afire、RainDB、SkyUI、ImgKit、LightMapper、LightMediator
+8. **项目示例**——取自 MDWeb、Afire、RainDB、SastrugiUI、ImgKit、LightMapper、LightMediator
 
 ## 项目覆盖一览
 
@@ -75,7 +75,7 @@ order: 1
 | 工厂方法 | Afire `ShapeFactory2D`，`Mesh::CreateUnitCube` | 返回接口的创建者，构造过程并不平凡 |
 | 抽象工厂 | Afire `IUiControlsFactory` | 按 UI 后端划分的一整族控件 |
 | 生成器 | MDWeb `SiteBuilder` | 链式组装，并在 `Build()` 处设置校验关口 |
-| 原型 | RainDB `CompositeJoinKey.DeepClone`，SkyUI `CloneProto` | 为哈希键和剪贴板状态准备彼此独立的副本 |
+| 原型 | RainDB `CompositeJoinKey.DeepClone`，SastrugiUI `CloneProto` | 为哈希键和剪贴板状态准备彼此独立的副本 |
 
 挑这些例子，是因为源码里写明了意图（`/// Builder pattern`、`/** Factory Method */`、`/** Abstract Factory */`），或者因为结构在代码评审里已经一眼能认出来。
 
@@ -126,7 +126,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 - **插件或后端切换**——选择 UI 工具包、选择 Markdown 渲染器、注入溢写器
 - **测试替身**——`NoOpSpillWriter.Instance`、假的 `IDiagramNodePresenterFactory`、无界面运行的 `DearImguiControlsFactory`
 - **生成出来的代码**——LightMapper 会发出单例映射器；那个源生成器本身就在充当工厂
-- **静态便利 API**——`Mesh::CreateUnitCube()`、`SkyValidators.Email()`：构造方式稳定、返回的又是抽象时，这样可以接受
+- **静态便利 API**——`Mesh::CreateUnitCube()`、`SastrugiValidators.Email()`：构造方式稳定、返回的又是抽象时，这样可以接受
 
 ## 常见错误
 

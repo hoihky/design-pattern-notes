@@ -1,16 +1,16 @@
 ---
-title: SkyUI 中的模型-视图-视图模型（MVVM）
+title: SastrugiUI 中的模型-视图-视图模型（MVVM）
 order: 3
 ---
 
-# SkyUI 中的模型-视图-视图模型（MVVM）
+# SastrugiUI 中的模型-视图-视图模型（MVVM）
 
-SkyUI 是一套 Avalonia 界面工具包。**模型-视图-视图模型（MVVM）** 在这里把标记、可绑定状态和命令分开，于是界面可以不靠事件函数堆逻辑。它的 **SkyUI.Demo** 展廊和 **SkyUI.Data** 控件，把这种拆法放在两个尺度上：演示页用 `Models/`、`ViewModels/`、`Views/` 三个文件夹摆开；可复用控件则把视图模型嵌在控件里面。
+SastrugiUI 是一套 Avalonia 界面工具包。**模型-视图-视图模型（MVVM）** 在这里把标记、可绑定状态和命令分开，于是界面可以不靠事件函数堆逻辑。它的 **SastrugiUI.Demo** 展廊和 **SastrugiUI.Data** 控件，把这种拆法放在两个尺度上：演示页用 `Models/`、`ViewModels/`、`Views/` 三个文件夹摆开；可复用控件则把视图模型嵌在控件里面。
 
 ## 项目布局 — MVVM 的典型文件夹
 
 ```
-skyui/src/SkyUI.Demo/
+sastrugiui/src/SastrugiUI.Demo/
 ├── Models/           # 演示用的数据对象（DemoCheckedListNode、DemoTreeData）
 ├── ViewModels/       # 每个演示页一个视图模型
 └── Views/Demos/      # XAML + 极薄的代码隐藏
@@ -22,7 +22,7 @@ skyui/src/SkyUI.Demo/
 
 ## 例 1：筛选编辑器 — 产品级控件里的 MVVM
 
-筛选编辑器是 SkyUI 里最完整的 MVVM 例子——一个可复用控件，自带视图模型、命令、实时 SQL 预览，以及树绑定。
+筛选编辑器是 SastrugiUI 里最完整的 MVVM 例子——一个可复用控件，自带视图模型、命令、实时 SQL 预览，以及树绑定。
 
 ### 要解决的问题
 
@@ -101,18 +101,18 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 
 - `Email`、`EmailError`、`SearchQuery`、`Password`、`Theme`、`Volume`
 - `ValidateEmailCommand`、`ClearErrorsCommand`
-- `EmailValidator`，类型是 `ISkyValidator`，给自定义的 `SkyFormField` 控件用
+- `EmailValidator`，类型是 `ISastrugiValidator`，给自定义的 `SastrugiFormField` 控件用
 
 XAML 做双向绑定：
 
 ```xml
 <TextBox Text="{Binding Email}" />
-<sky:SkyFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}">
+<sky:SastrugiFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}">
 ```
 
 **视图模型负责：** 在命令里跑校验，把 `EmailError` 字符串设上。**视图负责：** `EmailError` 非空时画出错误样式。
 
-这样，*校验策略*（视图模型 + `SkyValidators` 工厂）和*错误怎么显示*（控件模板）就分开了。
+这样，*校验策略*（视图模型 + `SastrugiValidators` 工厂）和*错误怎么显示*（控件模板）就分开了。
 
 ---
 
@@ -152,7 +152,7 @@ SaveCommand = new RelayCommand(ExecuteSave, () => !IsSaving);
 不是每个屏幕都需要 `ICommand`。`PickersDemoViewModel` 暴露的是计算出来的只读属性：
 
 ```csharp
-public string FormattedDate => SkyPickerFormat.FormatDate(SelectedDate, Culture);
+public string FormattedDate => SastrugiPickerFormat.FormatDate(SelectedDate, Culture);
 ```
 
 `SelectedDate` 或 `Culture` 一变，setter 就调用 `Notify(nameof(FormattedDate), nameof(FormattedLongDate), ...)`。
@@ -161,9 +161,9 @@ public string FormattedDate => SkyPickerFormat.FormatDate(SelectedDate, Culture)
 
 ---
 
-## SkyUI 的 MVVM 和其他模式
+## SastrugiUI 的 MVVM 和其他模式
 
-| 模式 | 在 SkyUI 的 MVVM 里出现在哪 |
+| 模式 | 在 SastrugiUI 的 MVVM 里出现在哪 |
 |---------|---------------------|
 | **命令**（GoF） | `FilterEditorRelayCommand`、演示里的 `RelayCommand` |
 | **观察者** | `INotifyPropertyChanged`、`CollectionChanged` |

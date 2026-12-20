@@ -121,7 +121,7 @@ public sealed class MarkdownPage : ContentNode
 
 ---
 
-## 例子 2：SkyUI — CompositeSkyValidator
+## 例子 2：SastrugiUI — CompositeSastrugiValidator
 
 ### 问题
 
@@ -131,43 +131,43 @@ public sealed class MarkdownPage : ContentNode
 
 | 类 | 模式角色 | 它包装什么 | 为什么 |
 |-------|--------------|---------------|-----|
-| **`ISkyValidator`** | 组件 | `Validate(object?) → SkyValidationResult` | 叶子和组合节点共享这个接口。 |
+| **`ISastrugiValidator`** | 组件 | `Validate(object?) → SastrugiValidationResult` | 叶子和组合节点共享这个接口。 |
 | **`RequiredValidator`、`EmailValidator` 等** | 叶子 | 单条规则的逻辑 | 各自独立校验。 |
-| **`CompositeSkyValidator`** | 组合节点 | `IReadOnlyList<ISkyValidator> _validators` | 按顺序跑子节点；返回**第一处失败**，或判定有效。 |
-| **`SkyFormField`** | 客户端 | 持有一个 `ISkyValidator`（常常是组合节点） | 在失焦或提交时调用一次 `Validate`。 |
+| **`CompositeSastrugiValidator`** | 组合节点 | `IReadOnlyList<ISastrugiValidator> _validators` | 按顺序跑子节点；返回**第一处失败**，或判定有效。 |
+| **`SastrugiFormField`** | 客户端 | 持有一个 `ISastrugiValidator`（常常是组合节点） | 在失焦或提交时调用一次 `Validate`。 |
 
 ```csharp
-public sealed class CompositeSkyValidator : ISkyValidator
+public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    private readonly IReadOnlyList<ISkyValidator> _validators;
+    private readonly IReadOnlyList<ISastrugiValidator> _validators;
 
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 ```
 
 ### 逐步：校验一个邮箱字段
 
-1. 视图模型构造 `new CompositeSkyValidator(new RequiredValidator(), new EmailValidator())`。
-2. 赋给 `SkyFormField.Validator`。
+1. 视图模型构造 `new CompositeSastrugiValidator(new RequiredValidator(), new EmailValidator())`。
+2. 赋给 `SastrugiFormField.Validator`。
 3. 用户把字段留空 → `RequiredValidator` 失败 → 组合节点立刻返回（短路）。
 4. 用户输入 `"not-an-email"` → 必填通过，邮箱失败。
-5. 用户输入合法邮箱 → 所有叶子都通过 → `SkyValidationResult.Valid`。
+5. 用户输入合法邮箱 → 所有叶子都通过 → `SastrugiValidationResult.Valid`。
 
 字段自己从不循环校验器——组合节点把子节点的顺序和聚合策略封装起来。
 
-**说明：** 这个组合是一条**线性列表**，不是很深的树。GoF 的组合模式两种都允许；教学要点是统一的 `ISkyValidator` 接口。
+**说明：** 这个组合是一条**线性列表**，不是很深的树。GoF 的组合模式两种都允许；教学要点是统一的 `ISastrugiValidator` 接口。
 
 ---
 
-## 例子 3：SkyUI — 筛选表达式树
+## 例子 3：SastrugiUI — 筛选表达式树
 
 ### 问题
 
@@ -211,10 +211,10 @@ public sealed class FilterGroupNode : FilterNodeBase
 
 ## 组合操作小结
 
-| 操作 | MDWeb | SkyUI 筛选 | SkyUI 校验 |
+| 操作 | MDWeb | SastrugiUI 筛选 | SastrugiUI 校验 |
 |-----------|-------|--------------|------------------|
-| **遍历** | `NavigationBuilder.BuildNode` | `Accept(visitor)` | `CompositeSkyValidator.Validate` |
-| **添加子节点** | `folder.Children.Add(page)` | `group.AddCondition(...)` | `new CompositeSkyValidator(a, b, c)` |
+| **遍历** | `NavigationBuilder.BuildNode` | `Accept(visitor)` | `CompositeSastrugiValidator.Validate` |
+| **添加子节点** | `folder.Children.Add(page)` | `group.AddCondition(...)` | `new CompositeSastrugiValidator(a, b, c)` |
 | **一致对待** | 导航里的文件夹或页面 | 导出里的分组或条件 | 单个校验器或组合校验器 |
 
 ---

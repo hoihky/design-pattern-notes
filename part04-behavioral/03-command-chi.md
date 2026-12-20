@@ -16,7 +16,7 @@ order: 3
 本仓库里的命令有三种不同味道：
 
 1. **LightMediator / ImgKit** —— `IRequest<TResponse>` + `IRequestHandler`（带类型化响应的应用命令）。
-2. **SkyUI** —— `System.Windows.Input.ICommand`（绑到按钮上的 UI 动作）。
+2. **SastrugiUI** —— `System.Windows.Input.ICommand`（绑到按钮上的 UI 动作）。
 3. **四人组（GoF）教科书** —— 调用者持有命令引用；命令持有接收者引用（ImgKit 的处理者继承 `ImageProcessingHandlerBase`，把接收者和执行合在一起）。
 
 ## 四人组结构（参照）
@@ -293,7 +293,7 @@ ImgKit 叠了**命令 + 中介者 + 责任链 + 模板方法 + 策略**。命令
 
 ---
 
-## 示例 3：SkyUI —— 模型-视图-视图模型（MVVM）的 ICommand
+## 示例 3：SastrugiUI —— 模型-视图-视图模型（MVVM）的 ICommand
 
 桌面 UI 用的是另一种命令接口——**`System.Windows.Input.ICommand`**——但行为上的想法一致：**把用户动作封装起来**，让视图声明式绑定，而不必由代码隐藏（code-behind）按名字去调视图模型的方法。
 

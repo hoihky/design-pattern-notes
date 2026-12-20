@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -532,21 +532,21 @@ public interface IColumnarTableSource : ITableSource
 </li>
 </ul>
 <p><strong>没有这一层会坏掉什么？</strong> 列举目录会拖进列式依赖。模式校验的测试会无谓地分配对齐缓冲区。接口隔离让每个客户端在编译期的依赖保持最小。</p>
-<h2 id="skyui">例子 3：SkyUI——校验器</h2>
-<p>SkyUI 的表单校验用一份极小的契约。复杂校验靠组合搭出来，不靠把接口吹大。</p>
-<h3 id="iskyvalidator"><code>ISkyValidator</code>——单条规则的契约</h3>
-<p><strong>它做什么：</strong> 接受一个表单值（<code>object?</code>），返回 <code>SkyValidationResult</code>（有效或无效，并带上消息）。<strong>它为什么存在：</strong> 每条校验规则——必填、邮箱、范围、最小长度——都共享这一个操作。<strong>在 ISP 里的角色：</strong> 表单字段只依赖一个方法，而不是一个带几十个规则方法的校验服务。</p>
-<pre><code class="language-csharp">public interface ISkyValidator
+<h2 id="sastrugiui">例子 3：SastrugiUI——校验器</h2>
+<p>SastrugiUI 的表单校验用一份极小的契约。复杂校验靠组合搭出来，不靠把接口吹大。</p>
+<h3 id="isastrugivalidator"><code>ISastrugiValidator</code>——单条规则的契约</h3>
+<p><strong>它做什么：</strong> 接受一个表单值（<code>object?</code>），返回 <code>SastrugiValidationResult</code>（有效或无效，并带上消息）。<strong>它为什么存在：</strong> 每条校验规则——必填、邮箱、范围、最小长度——都共享这一个操作。<strong>在 ISP 里的角色：</strong> 表单字段只依赖一个方法，而不是一个带几十个规则方法的校验服务。</p>
+<pre><code class="language-csharp">public interface ISastrugiValidator
 {
-    SkyValidationResult Validate(object? value);
+    SastrugiValidationResult Validate(object? value);
 }
 </code></pre>
 <h3 id="section-6">内置校验器与组合</h3>
-<p><strong><code>SkyValidators</code></strong>——静态工厂方法（<code>Required</code>、<code>Email</code>、<code>Range</code>、<code>MinLength</code> 等）返回 <code>ISkyValidator</code>。每个工厂造出一个由委托支撑的小校验器。</p>
-<p><strong><code>CompositeSkyValidator</code></strong>——<strong>它做什么：</strong> 按顺序运行各个校验器，返回第一个失败。<strong>它为什么存在：</strong> 表单需要多规则校验，但不需要一个臃肿的 <code>IValidationService</code>。<strong>在开闭原则里的角色：</strong> 加规则就是往组合体里加校验器，不必去改一个中心 switch。</p>
-<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+<p><strong><code>SastrugiValidators</code></strong>——静态工厂方法（<code>Required</code>、<code>Email</code>、<code>Range</code>、<code>MinLength</code> 等）返回 <code>ISastrugiValidator</code>。每个工厂造出一个由委托支撑的小校验器。</p>
+<p><strong><code>CompositeSastrugiValidator</code></strong>——<strong>它做什么：</strong> 按顺序运行各个校验器，返回第一个失败。<strong>它为什么存在：</strong> 表单需要多规则校验，但不需要一个臃肿的 <code>IValidationService</code>。<strong>在开闭原则里的角色：</strong> 加规则就是往组合体里加校验器，不必去改一个中心 switch。</p>
+<pre><code class="language-csharp">public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
@@ -554,21 +554,21 @@ public interface IColumnarTableSource : ITableSource
             if (!result.IsValid)
                 return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 </code></pre>
-<p><strong><code>SkyFormField</code></strong>——把一个输入绑到零个或多个 <code>ISkyValidator</code> 实例上。字段代码对自己组合好的校验器调用 <code>Validate</code>——从不调用单独的规则方法。</p>
+<p><strong><code>SastrugiFormField</code></strong>——把一个输入绑到零个或多个 <code>ISastrugiValidator</code> 实例上。字段代码对自己组合好的校验器调用 <code>Validate</code>——从不调用单独的规则方法。</p>
 <p><strong>问题 → 方案 → 走读：</strong></p>
 <ul>
 <li><strong>问题：</strong> <code>IFormValidationService.ValidateEmailAndRequiredAndRange(...)</code> 会随着每条新规则变长。</li>
-<li><strong>方案：</strong> 只有一个方法的 <code>ISkyValidator</code>；用 <code>CompositeSkyValidator</code> 来组合。</li>
+<li><strong>方案：</strong> 只有一个方法的 <code>ISastrugiValidator</code>；用 <code>CompositeSastrugiValidator</code> 来组合。</li>
 <li><strong>走读：</strong>
 <ol>
-<li>视图模型创建 <code>new CompositeSkyValidator(SkyValidators.Required(), SkyValidators.Email())</code>。</li>
-<li>用户编辑字段；<code>SkyFormField</code> 读出输入值。</li>
+<li>视图模型创建 <code>new CompositeSastrugiValidator(SastrugiValidators.Required(), SastrugiValidators.Email())</code>。</li>
+<li>用户编辑字段；<code>SastrugiFormField</code> 读出输入值。</li>
 <li>调用 <code>validator.Validate(value)</code>。</li>
-<li>第一条失败的规则返回 <code>SkyValidationResult.Invalid(message)</code>。</li>
+<li>第一条失败的规则返回 <code>SastrugiValidationResult.Invalid(message)</code>。</li>
 <li>界面显示错误；合法输入则清掉错误状态。</li>
 </ol>
 </li>
@@ -674,7 +674,7 @@ public interface IColumnarTableSource : ITableSource
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3skyui">例子 3：SkyUI——校验器</a>
+                          <a href="#3sastrugiui">例子 3：SastrugiUI——校验器</a>
                         </li>
                         
                         <li class="toc-h3">

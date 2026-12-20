@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -585,11 +585,11 @@ src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
 <p>Afire 的编程指南写着：<strong>游戏依赖 <code>IGame</code> / <code>IEngineContext</code>，不依赖 <code>VulkanRenderer</code>。</strong></p>
 <p>依赖规则相同，只是换成了本地代码的写法。</p>
 <hr>
-<h2 id="skyui">SkyUI——按包分层（不是领域上的整洁架构）</h2>
-<p>SkyUI 是一套 <strong>UI 框架</strong>，不是业务应用。分层是横向的：</p>
-<pre><code>SkyUI.Core → SkyUI → SkyUI.Data / SkyUI.Diagram
+<h2 id="sastrugiui">SastrugiUI——按包分层（不是领域上的整洁架构）</h2>
+<p>SastrugiUI 是一套 <strong>UI 框架</strong>，不是业务应用。分层是横向的：</p>
+<pre><code>SastrugiUI.Core → SastrugiUI → SastrugiUI.Data / SastrugiUI.Diagram
 </code></pre>
-<p><code>ISkyColorPalette</code>、<code>IVirtualGridDataSource</code>、<code>IEdgePathComputer</code> 是<strong>框架的扩展端口</strong>——给主题和路由留出开闭原则（OCP）的扩展点，不是企业领域模型。</p>
+<p><code>ISastrugiColorPalette</code>、<code>IVirtualGridDataSource</code>、<code>IEdgePathComputer</code> 是<strong>框架的扩展端口</strong>——给主题和路由留出开闭原则（OCP）的扩展点，不是企业领域模型。</p>
 <p>它教的仍然是<strong>模块化的表现层架构</strong>。</p>
 <hr>
 <h2 id="section-13">对照</h2>
@@ -628,8 +628,8 @@ src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
 <td>C++ 中的依赖倒置</td>
 </tr>
 <tr>
-<td>SkyUI</td>
-<td><code>SkyUI.Core</code></td>
+<td>SastrugiUI</td>
+<td><code>SastrugiUI.Core</code></td>
 <td>演示项目的 <code>App.axaml</code></td>
 <td>UI 包怎样模块化</td>
 </tr>
@@ -738,7 +738,7 @@ src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui">SkyUI——按包分层（不是领域上的整洁架构）</a>
+                          <a href="#sastrugiui">SastrugiUI——按包分层（不是领域上的整洁架构）</a>
                         </li>
                         
                         <li class="toc-h2">

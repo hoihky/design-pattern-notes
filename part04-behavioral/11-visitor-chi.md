@@ -64,9 +64,9 @@ sequenceDiagram
 
 ---
 
-## 四人组参与者 → SkyUI 滤镜编辑器
+## 四人组参与者 → SastrugiUI 滤镜编辑器
 
-| GoF 角色 | SkyUI 类 | 状态 |
+| GoF 角色 | SastrugiUI 类 | 状态 |
 |----------|----------|------|
 | **访问者** | `IFilterNodeVisitor<T>` | 操作逻辑在具体访问者里 |
 | **具体访问者（ConcreteVisitor）** | `BasicFilterSqlExporter.Visitor` | 遍历期间的 `StringBuilder` |
@@ -77,7 +77,7 @@ sequenceDiagram
 
 ---
 
-## 示例 1：SkyUI —— 滤镜树 → SQL（主要例子）
+## 示例 1：SastrugiUI —— 滤镜树 → SQL（主要例子）
 
 滤镜编辑器建的是一棵**组合（Composite）**树（第 3 部分）：分组里放条件，也可以嵌套分组。导出 SQL 是树上的一种**操作**——很适合访问者。
 
@@ -194,7 +194,7 @@ public sealed class BasicFilterSqlExporter : IFilterSqlExporter
 
 ---
 
-## SkyUI 里的访问者、组合与观察者
+## SastrugiUI 里的访问者、组合与观察者
 
 | 模式 | 在滤镜编辑器里的角色 |
 |------|------------------------|
@@ -203,7 +203,7 @@ public sealed class BasicFilterSqlExporter : IFilterSqlExporter
 | **观察者** | `INotifyPropertyChanged` 在编辑时刷新 UI |
 | **命令** | `FilterEditorRelayCommand`，用于添加、移除、导出按钮 |
 
-第 5 部分（`05-skyui-filter-editor-chi.md`）把这些合在一起讲——访问者这一章把行为层补齐。
+第 5 部分（`05-sastrugiui-filter-editor-chi.md`）把这些合在一起讲——访问者这一章把行为层补齐。
 
 ---
 
@@ -237,7 +237,7 @@ string Export(FilterNodeBase node) => node switch
 - 只有一种简单操作——`Accept` 这套仪式只是多了一层间接。
 - 横切在节点上的行为（赋值时校验）属于节点，不属于访问者。
 
-SkyUI 的滤镜编辑器：**稳定**的节点种类（分组、条件），**多个**导出和分析目标——访问者合适。
+SastrugiUI 的滤镜编辑器：**稳定**的节点种类（分组、条件），**多个**导出和分析目标——访问者合适。
 
 ---
 
@@ -266,7 +266,7 @@ SkyUI 的滤镜编辑器：**稳定**的节点种类（分组、条件），**�
 | 状态（State） | Afire 的 `FsmStateMachine` | 多态的生命周期模式 |
 | 策略（Strategy） | ImgKit 滤镜、MDWeb 渲染器 | 可互换的算法 |
 | 模板方法（Template Method） | `ImageProcessingHandlerBase` | 固定骨架，用钩子容纳变化 |
-| 访问者 | SkyUI 的 `IFilterNodeVisitor` | 在稳定的组合结构上添加操作 |
+| 访问者 | SastrugiUI 的 `IFilterNodeVisitor` | 在稳定的组合结构上添加操作 |
 
 行为模式放在一起回答的是：**谁和谁说话、谁拥有哪段算法、变化怎样保持可扩展**，同时避免上帝类。
 

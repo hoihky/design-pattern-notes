@@ -169,31 +169,31 @@ public interface IColumnarTableSource : ITableSource
 
 **没有这一层会坏掉什么？** 列举目录会拖进列式依赖。模式校验的测试会无谓地分配对齐缓冲区。接口隔离让每个客户端在编译期的依赖保持最小。
 
-## 例子 3：SkyUI——校验器
+## 例子 3：SastrugiUI——校验器
 
-SkyUI 的表单校验用一份极小的契约。复杂校验靠组合搭出来，不靠把接口吹大。
+SastrugiUI 的表单校验用一份极小的契约。复杂校验靠组合搭出来，不靠把接口吹大。
 
-### `ISkyValidator`——单条规则的契约
+### `ISastrugiValidator`——单条规则的契约
 
-**它做什么：** 接受一个表单值（`object?`），返回 `SkyValidationResult`（有效或无效，并带上消息）。**它为什么存在：** 每条校验规则——必填、邮箱、范围、最小长度——都共享这一个操作。**在 ISP 里的角色：** 表单字段只依赖一个方法，而不是一个带几十个规则方法的校验服务。
+**它做什么：** 接受一个表单值（`object?`），返回 `SastrugiValidationResult`（有效或无效，并带上消息）。**它为什么存在：** 每条校验规则——必填、邮箱、范围、最小长度——都共享这一个操作。**在 ISP 里的角色：** 表单字段只依赖一个方法，而不是一个带几十个规则方法的校验服务。
 
 ```csharp
-public interface ISkyValidator
+public interface ISastrugiValidator
 {
-    SkyValidationResult Validate(object? value);
+    SastrugiValidationResult Validate(object? value);
 }
 ```
 
 ### 内置校验器与组合
 
-**`SkyValidators`**——静态工厂方法（`Required`、`Email`、`Range`、`MinLength` 等）返回 `ISkyValidator`。每个工厂造出一个由委托支撑的小校验器。
+**`SastrugiValidators`**——静态工厂方法（`Required`、`Email`、`Range`、`MinLength` 等）返回 `ISastrugiValidator`。每个工厂造出一个由委托支撑的小校验器。
 
-**`CompositeSkyValidator`**——**它做什么：** 按顺序运行各个校验器，返回第一个失败。**它为什么存在：** 表单需要多规则校验，但不需要一个臃肿的 `IValidationService`。**在开闭原则里的角色：** 加规则就是往组合体里加校验器，不必去改一个中心 switch。
+**`CompositeSastrugiValidator`**——**它做什么：** 按顺序运行各个校验器，返回第一个失败。**它为什么存在：** 表单需要多规则校验，但不需要一个臃肿的 `IValidationService`。**在开闭原则里的角色：** 加规则就是往组合体里加校验器，不必去改一个中心 switch。
 
 ```csharp
-public sealed class CompositeSkyValidator : ISkyValidator
+public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
@@ -201,22 +201,22 @@ public sealed class CompositeSkyValidator : ISkyValidator
             if (!result.IsValid)
                 return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 ```
 
-**`SkyFormField`**——把一个输入绑到零个或多个 `ISkyValidator` 实例上。字段代码对自己组合好的校验器调用 `Validate`——从不调用单独的规则方法。
+**`SastrugiFormField`**——把一个输入绑到零个或多个 `ISastrugiValidator` 实例上。字段代码对自己组合好的校验器调用 `Validate`——从不调用单独的规则方法。
 
 **问题 → 方案 → 走读：**
 
 - **问题：** `IFormValidationService.ValidateEmailAndRequiredAndRange(...)` 会随着每条新规则变长。
-- **方案：** 只有一个方法的 `ISkyValidator`；用 `CompositeSkyValidator` 来组合。
+- **方案：** 只有一个方法的 `ISastrugiValidator`；用 `CompositeSastrugiValidator` 来组合。
 - **走读：**
-  1. 视图模型创建 `new CompositeSkyValidator(SkyValidators.Required(), SkyValidators.Email())`。
-  2. 用户编辑字段；`SkyFormField` 读出输入值。
+  1. 视图模型创建 `new CompositeSastrugiValidator(SastrugiValidators.Required(), SastrugiValidators.Email())`。
+  2. 用户编辑字段；`SastrugiFormField` 读出输入值。
   3. 调用 `validator.Validate(value)`。
-  4. 第一条失败的规则返回 `SkyValidationResult.Invalid(message)`。
+  4. 第一条失败的规则返回 `SastrugiValidationResult.Invalid(message)`。
   5. 界面显示错误；合法输入则清掉错误状态。
 
 **没有这一层会坏掉什么？** 每来一条新的校验规则，都要改一个中心服务。表单字段会耦到自己不用的规则上。测邮箱校验时，还得去模拟范围、正则和密码强度那些方法。

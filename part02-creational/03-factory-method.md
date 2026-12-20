@@ -190,7 +190,7 @@ Free-function factories in C++ to avoid exposing implementation types in public 
 
 ---
 
-## Example 4: SkyUI — DiagramNodePresenterFactory
+## Example 4: SastrugiUI — DiagramNodePresenterFactory
 
 ### The Problem
 
@@ -223,7 +223,7 @@ public interface IDiagramNodePresenterFactory
 
 ### Participant Mapping
 
-| GoF | SkyUI |
+| GoF | SastrugiUI |
 |-----|-------|
 | Creator | `IDiagramNodePresenterFactory` |
 | ConcreteCreator | `DefaultDiagramNodePresenterFactory` |
@@ -241,26 +241,26 @@ Pluggable UI cell/item templates, ASP.NET `IControllerActivator`, view-model fac
 
 ---
 
-## Example 5: SkyUI — SkyValidators Factory Methods
+## Example 5: SastrugiUI — SastrugiValidators Factory Methods
 
 ### The Problem
 
-Form fields need validators (`Required`, `Email`, `Range`) composed at declaration time. Callers should depend on `ISkyValidator`, not concrete validator classes, so validation rules stay swappable and composable.
+Form fields need validators (`Required`, `Email`, `Range`) composed at declaration time. Callers should depend on `ISastrugiValidator`, not concrete validator classes, so validation rules stay swappable and composable.
 
 ### Classes and Responsibilities
 
 | Class | Role | Responsibility |
 |-------|------|----------------|
-| **`SkyValidators`** | Creator (static) | Named factory methods per rule type |
-| **`ISkyValidator`** | Product | `Validate(value)` contract |
+| **`SastrugiValidators`** | Creator (static) | Named factory methods per rule type |
+| **`ISastrugiValidator`** | Product | `Validate(value)` contract |
 | **`RequiredValidator`, `EmailValidator`, ...** | ConcreteProduct | Rule implementations |
 
 ### Object Creation Flow
 
-1. ViewModel declares: `SkyValidators.Required("Email is required.")`, `SkyValidators.Email()`
-2. Each static method allocates concrete validator, returns `ISkyValidator`
-3. `SkyFormField` runs validators on value change — depends only on interface
-4. `CompositeSkyValidator` combines multiple `ISkyValidator` instances (related composite pattern)
+1. ViewModel declares: `SastrugiValidators.Required("Email is required.")`, `SastrugiValidators.Email()`
+2. Each static method allocates concrete validator, returns `ISastrugiValidator`
+3. `SastrugiFormField` runs validators on value change — depends only on interface
+4. `CompositeSastrugiValidator` combines multiple `ISastrugiValidator` instances (related composite pattern)
 
 ### When You See This in the Wild
 

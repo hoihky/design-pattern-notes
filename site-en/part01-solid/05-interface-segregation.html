@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -532,21 +532,21 @@ public interface IColumnarTableSource : ITableSource
 </li>
 </ul>
 <p><strong>What would break without this?</strong> Catalog listing would pull in columnar dependencies. Tests for schema validation would allocate aligned buffers unnecessarily. Interface segregation keeps compile-time dependencies minimal per client.</p>
-<h2 id="example-3-skyui-validators">Example 3: SkyUI — Validators</h2>
-<p>SkyUI form validation uses a minimal contract. Complex validation builds by composition, not by inflating the interface.</p>
-<h3 id="iskyvalidator-single-rule-contract"><code>ISkyValidator</code> — single-rule contract</h3>
-<p><strong>What it does:</strong> Accepts a form value (<code>object?</code>), returns <code>SkyValidationResult</code> (valid/invalid with message). <strong>Why it exists:</strong> Every validation rule — required, email, range, min length — shares this one operation. <strong>ISP role:</strong> Form fields depend on one method, not a validation service with dozens of rule methods.</p>
-<pre><code class="language-csharp">public interface ISkyValidator
+<h2 id="example-3-sastrugiui-validators">Example 3: SastrugiUI — Validators</h2>
+<p>SastrugiUI form validation uses a minimal contract. Complex validation builds by composition, not by inflating the interface.</p>
+<h3 id="isastrugivalidator-single-rule-contract"><code>ISastrugiValidator</code> — single-rule contract</h3>
+<p><strong>What it does:</strong> Accepts a form value (<code>object?</code>), returns <code>SastrugiValidationResult</code> (valid/invalid with message). <strong>Why it exists:</strong> Every validation rule — required, email, range, min length — shares this one operation. <strong>ISP role:</strong> Form fields depend on one method, not a validation service with dozens of rule methods.</p>
+<pre><code class="language-csharp">public interface ISastrugiValidator
 {
-    SkyValidationResult Validate(object? value);
+    SastrugiValidationResult Validate(object? value);
 }
 </code></pre>
 <h3 id="built-in-validators-and-composition">Built-in validators and composition</h3>
-<p><strong><code>SkyValidators</code></strong> — static factory methods (<code>Required</code>, <code>Email</code>, <code>Range</code>, <code>MinLength</code>, …) returning <code>ISkyValidator</code>. Each factory creates a small delegate-backed validator.</p>
-<p><strong><code>CompositeSkyValidator</code></strong> — <strong>What it does:</strong> Runs validators in order, returns first failure. <strong>Why it exists:</strong> Forms need multi-rule validation without a fat <code>IValidationService</code>. <strong>OCP role:</strong> Add rules by adding validators to the composite, not by editing a central switch.</p>
-<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+<p><strong><code>SastrugiValidators</code></strong> — static factory methods (<code>Required</code>, <code>Email</code>, <code>Range</code>, <code>MinLength</code>, …) returning <code>ISastrugiValidator</code>. Each factory creates a small delegate-backed validator.</p>
+<p><strong><code>CompositeSastrugiValidator</code></strong> — <strong>What it does:</strong> Runs validators in order, returns first failure. <strong>Why it exists:</strong> Forms need multi-rule validation without a fat <code>IValidationService</code>. <strong>OCP role:</strong> Add rules by adding validators to the composite, not by editing a central switch.</p>
+<pre><code class="language-csharp">public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
@@ -554,21 +554,21 @@ public interface IColumnarTableSource : ITableSource
             if (!result.IsValid)
                 return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 </code></pre>
-<p><strong><code>SkyFormField</code></strong> — binds an input to zero or more <code>ISkyValidator</code> instances. Field code calls <code>Validate</code> on its composed validator — never individual rule methods.</p>
+<p><strong><code>SastrugiFormField</code></strong> — binds an input to zero or more <code>ISastrugiValidator</code> instances. Field code calls <code>Validate</code> on its composed validator — never individual rule methods.</p>
 <p><strong>Problem → Solution → Walkthrough:</strong></p>
 <ul>
 <li><strong>Problem:</strong> <code>IFormValidationService.ValidateEmailAndRequiredAndRange(...)</code> grows with every new rule.</li>
-<li><strong>Solution:</strong> One-method <code>ISkyValidator</code>; compose with <code>CompositeSkyValidator</code>.</li>
+<li><strong>Solution:</strong> One-method <code>ISastrugiValidator</code>; compose with <code>CompositeSastrugiValidator</code>.</li>
 <li><strong>Walkthrough:</strong>
 <ol>
-<li>ViewModel creates <code>new CompositeSkyValidator(SkyValidators.Required(), SkyValidators.Email())</code>.</li>
-<li>User edits field; <code>SkyFormField</code> reads input value.</li>
+<li>ViewModel creates <code>new CompositeSastrugiValidator(SastrugiValidators.Required(), SastrugiValidators.Email())</code>.</li>
+<li>User edits field; <code>SastrugiFormField</code> reads input value.</li>
 <li>Calls <code>validator.Validate(value)</code>.</li>
-<li>First failing rule returns <code>SkyValidationResult.Invalid(message)</code>.</li>
+<li>First failing rule returns <code>SastrugiValidationResult.Invalid(message)</code>.</li>
 <li>UI displays error; valid input clears error state.</li>
 </ol>
 </li>
@@ -674,7 +674,7 @@ public interface IColumnarTableSource : ITableSource
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-skyui-validators">Example 3: SkyUI — Validators</a>
+                          <a href="#example-3-sastrugiui-validators">Example 3: SastrugiUI — Validators</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -440,7 +440,7 @@ desktop.MainWindow = new MainWindow
 </table>
 <p>CQRS 在这里的意思是：用户的一次操作收成一条应用消息，经 <code>IMediator</code> 送出去，而不是在窗口代码里直接改引擎。</p>
 <h3 id="inotifypropertychanged-setfield">INotifyPropertyChanged — SetField 写法</h3>
-<p>和 SkyUI 演示里同一套习惯：</p>
+<p>和 SastrugiUI 演示里同一套习惯：</p>
 <pre><code class="language-csharp">private bool SetField&lt;T&gt;(ref T field, T value, [CallerMemberName] string? propertyName = null)
 {
     if (EqualityComparer&lt;T&gt;.Default.Equals(field, value)) return false;
@@ -516,12 +516,12 @@ vm.SelectedEntityId = "entity-1";
 </tbody>
 </table>
 <p><strong>要记住的是：</strong> 生产应用是一点点迁过去的。MVVM 是一个方向，不是纯度考试。</p>
-<h2 id="skyui-spark-studio">对照：SkyUI 演示与 Spark Studio</h2>
+<h2 id="sastrugiui-spark-studio">对照：SastrugiUI 演示与 Spark Studio</h2>
 <table class="table">
 <thead>
 <tr>
 <th>方面</th>
-<th>SkyUI.Demo</th>
+<th>SastrugiUI.Demo</th>
 <th>Spark Studio</th>
 </tr>
 </thead>
@@ -610,7 +610,7 @@ vm.SelectedEntityId = "entity-1";
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui-spark-studio">对照：SkyUI 演示与 Spark Studio</a>
+                          <a href="#sastrugiui-spark-studio">对照：SastrugiUI 演示与 Spark Studio</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyUI Filter Editor · Design Patterns & SOLID in Practice</title>
+  <title>SastrugiUI Filter Editor · Design Patterns & SOLID in Practice</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1 is-active">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -375,10 +375,10 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>SkyUI Filter Editor</h1>
+            <h1>SastrugiUI Filter Editor</h1>
           </header>
-          <div class="doc-body"><h1 id="skyui-filter-editor-composite-visitor">SkyUI — Filter Editor (Composite + Visitor)</h1>
-<p>SkyUI's data-grid filter editor demonstrates how <strong>Composite</strong> and <strong>Visitor</strong> solve the same problem from two angles: <strong>structure</strong> vs <strong>operations</strong>. Users build nested AND/OR filter expressions; the UI edits them interactively, exports SQL, validates fields, and keeps Avalonia bindings synchronized — without one god class that knows everything.</p>
+          <div class="doc-body"><h1 id="sastrugiui-filter-editor-composite-visitor">SastrugiUI — Filter Editor (Composite + Visitor)</h1>
+<p>SastrugiUI's data-grid filter editor demonstrates how <strong>Composite</strong> and <strong>Visitor</strong> solve the same problem from two angles: <strong>structure</strong> vs <strong>operations</strong>. Users build nested AND/OR filter expressions; the UI edits them interactively, exports SQL, validates fields, and keeps Avalonia bindings synchronized — without one god class that knows everything.</p>
 <p>This chapter traces a user building a filter, watching SQL update live, and explains why Composite and Visitor are inseparable here.</p>
 <h2 id="end-to-end-user-journey">End-to-End User Journey</h2>
 <pre class="mermaid">sequenceDiagram
@@ -387,7 +387,7 @@
     participant VM as FilterEditorViewModel
     participant Tree as FilterGroupNode / FilterConditionNode
     participant Exp as BasicFilterSqlExporter
-    participant Val as CompositeSkyValidator
+    participant Val as CompositeSastrugiValidator
 
     User-&gt;&gt;View: click "Add AND group"
     View-&gt;&gt;VM: AddAndGroupCommand.Execute()
@@ -411,7 +411,7 @@
 <li>Click <strong>Add condition</strong> — a row appears with field picker, operator dropdown, value textbox.</li>
 <li>Click <strong>Add AND group</strong> — a nested group container appears; conditions inside combine with AND.</li>
 <li><strong>SQL preview</strong> pane updates on every edit — no "Export" button needed.</li>
-<li>Form fields elsewhere use validators (<code>Required</code>, <code>Range</code>) composed via <code>CompositeSkyValidator</code>.</li>
+<li>Form fields elsewhere use validators (<code>Required</code>, <code>Range</code>) composed via <code>CompositeSastrugiValidator</code>.</li>
 </ol>
 <p>Under the hood, the tree is a Composite; SQL generation is a Visitor; commands mutate the tree; Observer keeps UI in sync.</p>
 <h2 id="problem-forces">Problem Forces</h2>
@@ -524,7 +524,7 @@ private sealed class Visitor : IFilterNodeVisitor&lt;string&gt;
 <p>Composite <strong>requires</strong> uniform <code>Accept</code> on all nodes. Visitor <strong>requires</strong> stable node types. Together:</p>
 <ul>
 <li>New export format = new <code>IFilterNodeVisitor&lt;string&gt;</code> implementation (or new exporter class calling Accept).</li>
-<li>New node type (e.g., <code>FilterNotNode</code>) = add class + update <strong>all</strong> visitors — acceptable only when node types are stable (SkyUI's are).</li>
+<li>New node type (e.g., <code>FilterNotNode</code>) = add class + update <strong>all</strong> visitors — acceptable only when node types are stable (SastrugiUI's are).</li>
 </ul>
 <p><code>FilterEditorViewModel.SetSqlExporter(IFilterSqlExporter exporter)</code> swaps dialect at runtime — <strong>Strategy on the exporter</strong>, Visitor inside it.</p>
 <h3 id="if-we-removed-visitor">If we removed Visitor</h3>
@@ -573,7 +573,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <h3 id="interaction">Interaction</h3>
 <p>Command → ViewModel → Composite tree → CollectionChanged/PropertyChanged → Observer → View refresh + Visitor SQL refresh. Command does not call Visitor directly.</p>
 <h3 id="if-we-removed-command">If we removed Command</h3>
-<p>Code-behind in <code>FilterEditor.axaml.cs</code> — untestable, breaks MVVM binding conventions in SkyUI demos.</p>
+<p>Code-behind in <code>FilterEditor.axaml.cs</code> — untestable, breaks MVVM binding conventions in SastrugiUI demos.</p>
 <h2 id="observer-property-notifications">Observer — Property Notifications</h2>
 <h3 id="force-3">Force</h3>
 <p>Avalonia bindings to <code>LogicalKind</code>, <code>FieldPath</code>, <code>ValueText</code>, <code>SqlPreview</code>, <code>SelectedNode</code> require change notification.</p>
@@ -597,20 +597,20 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <p>This is <strong>Strategy</strong> at the exporter level wrapping <strong>Visitor</strong> at the walk level — two patterns, two forces (dialect vs operation structure).</p>
 <h2 id="composite-validator-form-fields">Composite Validator — Form Fields</h2>
 <p>Separate from filter tree but same Composite pattern:</p>
-<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+<pre><code class="language-csharp">public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 </code></pre>
-<p><code>SkyValidators.Required()</code>, <code>SkyValidators.Range(min, max)</code> — Factory Method returning validator leaves composed in <code>new CompositeSkyValidator(required, range)</code>.</p>
+<p><code>SastrugiValidators.Required()</code>, <code>SastrugiValidators.Range(min, max)</code> — Factory Method returning validator leaves composed in <code>new CompositeSastrugiValidator(required, range)</code>.</p>
 <p>Filter editor <strong>field pickers</strong> and grid <strong>form fields</strong> share validation infrastructure. Filter <strong>tree</strong> uses Visitor; filter <strong>form values</strong> use Composite validator — same pattern name, different domain object.</p>
 <h2 id="architecture-diagram">Architecture Diagram</h2>
 <pre class="mermaid">flowchart TB
@@ -620,7 +620,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
     TREE --&gt; OBS[INotifyPropertyChanged]
     VM --&gt; EXP[IFilterSqlExporter — Strategy]
     EXP --&gt; VIS[BasicFilterSqlExporter.Visitor]
-    FORM[Form fields] --&gt; COMPV[CompositeSkyValidator]
+    FORM[Form fields] --&gt; COMPV[CompositeSastrugiValidator]
 </pre>
 <h2 id="why-not-one-big-class">Why Not One Big Class?</h2>
 <p>Anti-pattern:</p>
@@ -641,7 +641,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 </ul>
 <p><strong>Visitor</strong> centralizes per-type <strong>operations</strong>. <strong>Composite</strong> centralizes <strong>structure</strong>. <strong>Command</strong> centralizes <strong>gestures</strong>. <strong>Observer</strong> centralizes <strong>sync</strong>.</p>
 <h2 id="tests">Tests</h2>
-<p><code>CompositeSkyValidatorTests</code> verify validator composition order (first failure wins). Filter SQL tests build <code>FilterDocument</code> programmatically, call <code>BasicFilterSqlExporter.ToSql</code>, assert string — <strong>no UI required</strong>. Structure/operation separation enables unit tests:</p>
+<p><code>CompositeSastrugiValidatorTests</code> verify validator composition order (first failure wins). Filter SQL tests build <code>FilterDocument</code> programmatically, call <code>BasicFilterSqlExporter.ToSql</code>, assert string — <strong>no UI required</strong>. Structure/operation separation enables unit tests:</p>
 <pre><code class="language-csharp">var doc = new FilterDocument(…);
 doc.Root.AddCondition("Price", FilterCompareOperator.GreaterThan, "100");
 var sql = new BasicFilterSqlExporter().ToSql(doc);
@@ -721,7 +721,7 @@ Assert.Contains("\"Price\" &gt; '100'", sql);
 <tr>
 <td>Composable field rules</td>
 <td>Composite</td>
-<td><code>CompositeSkyValidator</code></td>
+<td><code>CompositeSastrugiValidator</code></td>
 </tr>
 </tbody>
 </table>
@@ -739,7 +739,7 @@ Assert.Contains("\"Price\" &gt; '100'", sql);
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#skyui-filter-editor-composite-visitor">SkyUI — Filter Editor (Composite + Visitor)</a>
+                          <a href="#sastrugiui-filter-editor-composite-visitor">SastrugiUI — Filter Editor (Composite + Visitor)</a>
                         </li>
                         
                         <li class="toc-h2">

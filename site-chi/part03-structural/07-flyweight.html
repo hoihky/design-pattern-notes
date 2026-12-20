@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -446,7 +446,7 @@
 <tbody>
 <tr>
 <td>不可变调色板单例</td>
-<td>SkyUI 的 <code>SkyDarkColorPalette.Instance</code></td>
+<td>SastrugiUI 的 <code>SastrugiDarkColorPalette.Instance</code></td>
 <td>每种主题一份共享的颜色资源 URI</td>
 <td><strong>像享元</strong>——共享的是内在的主题数据</td>
 </tr>
@@ -510,34 +510,34 @@
 <td>字体字形被一万个字符共享</td>
 <td><code>ArrayPool&lt;byte&gt;.Shared</code></td>
 <td>纹理按路径只加载一次</td>
-<td><code>SkyDarkColorPalette.Instance</code></td>
+<td><code>SastrugiDarkColorPalette.Instance</code></td>
 </tr>
 </tbody>
 </table>
 <p>RainDB 的 <code>PooledFixedWidthColumnChunk</code> 和 <code>HybridBufferPool</code> 回收的是<strong>可变缓冲</strong>，供向量化查询执行使用。取出之后，算子把行批写进缓冲；用完后，内存回到池里。这是<strong>为了分配性能而做的池化</strong>，不是在坐标之间共享不可变的瓦片定义。</p>
 <hr>
-<h2 id="skyui">SkyUI 调色板——非正式的享元教学例子</h2>
+<h2 id="sastrugiui">SastrugiUI 调色板——非正式的享元教学例子</h2>
 <h3 id="section-3">现有的东西</h3>
 <p>主题调色板为每种变体暴露<strong>一个共享实例</strong>：</p>
-<pre><code class="language-csharp">public sealed class SkyDarkColorPalette : ISkyColorPalette
+<pre><code class="language-csharp">public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
-    public string ResourceUri =&gt; SkyPaletteUris.Dark;
+    public static SastrugiDarkColorPalette Instance { get; } = new();
+    public string ResourceUri =&gt; SastrugiPaletteUris.Dark;
 }
 </code></pre>
-<p>并列的类型：<code>SkyLightColorPalette.Instance</code>、<code>SkyHighContrastColorPalette.Instance</code>。</p>
+<p>并列的类型：<code>SastrugiLightColorPalette.Instance</code>、<code>SastrugiHighContrastColorPalette.Instance</code>。</p>
 <h3 id="section-4">映射到享元的词汇</h3>
 <table class="table">
 <thead>
 <tr>
 <th>概念</th>
-<th>SkyUI 中的落实</th>
+<th>SastrugiUI 中的落实</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>内在状态</strong></td>
-<td>Avalonia 资源 URI，指向共享的 XAML 颜色字典（<code>SkyPalette.Dark.axaml</code>）</td>
+<td>Avalonia 资源 URI，指向共享的 XAML 颜色字典（<code>SastrugiPalette.Dark.axaml</code>）</td>
 </tr>
 <tr>
 <td><strong>外在状态</strong></td>
@@ -560,7 +560,7 @@
 <li>工厂里有<strong>许多键</strong>（字体 X 里的字符 “A”，瓦片 ID 42）。</li>
 <li>运行时的<strong>动态查找</strong>。</li>
 </ul>
-<p>SkyUI 只有<strong>三个</strong>调色板享元（深色/浅色/高对比）——本质上是枚举规模的共享。模式的想法用得上；工厂那套机器则会过度设计。</p>
+<p>SastrugiUI 只有<strong>三个</strong>调色板享元（深色/浅色/高对比）——本质上是枚举规模的共享。模式的想法用得上；工厂那套机器则会过度设计。</p>
 <hr>
 <h2 id="raindb">RainDB — 缓冲池（不是享元）</h2>
 <p><code>RainDbEngine</code> 把 <code>HybridBufferPool</code> 同时接成 <code>IBufferPool</code> 和 <code>IAlignedBufferPool</code>：</p>
@@ -641,7 +641,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <li>对每一行调用 <code>flyweight.Paint(canvas, x, y, color)</code>——每次调用传入<strong>外在的</strong>位置和色调。</li>
 <li>内存：一个享元 + 1,000 个轻量行模型——不是 1,000 份 SVG 路径字符串的拷贝。</li>
 </ol>
-<p>本书没有项目逐字实现这个循环；SkyUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。</p>
+<p>本书没有项目逐字实现这个循环；SastrugiUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。</p>
 <hr>
 <h2 id="section-8">小结</h2>
 <table class="table">
@@ -654,8 +654,8 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 </thead>
 <tbody>
 <tr>
-<td>SkyUI 主题</td>
-<td><code>SkyDarkColorPalette.Instance</code></td>
+<td>SastrugiUI 主题</td>
+<td><code>SastrugiDarkColorPalette.Instance</code></td>
 <td>非正式享元（共享的内在主题）</td>
 </tr>
 <tr>
@@ -710,7 +710,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui">SkyUI 调色板——非正式的享元教学例子</a>
+                          <a href="#sastrugiui">SastrugiUI 调色板——非正式的享元教学例子</a>
                         </li>
                         
                         <li class="toc-h3">

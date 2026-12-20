@@ -1,16 +1,16 @@
 ---
-title: MVVM in SkyUI
+title: MVVM in SastrugiUI
 order: 3
 ---
 
-# MVVM in SkyUI
+# MVVM in SastrugiUI
 
-SkyUI is an Avalonia UI toolkit. Its **SkyUI.Demo** gallery and **SkyUI.Data** controls demonstrate MVVM at two scales: full demo pages with `Models/` + `ViewModels/` + `Views/` folders, and embedded ViewModels inside reusable controls.
+SastrugiUI is an Avalonia UI toolkit. Its **SastrugiUI.Demo** gallery and **SastrugiUI.Data** controls demonstrate MVVM at two scales: full demo pages with `Models/` + `ViewModels/` + `Views/` folders, and embedded ViewModels inside reusable controls.
 
 ## Project Layout — The Canonical MVVM Folder Structure
 
 ```
-skyui/src/SkyUI.Demo/
+sastrugiui/src/SastrugiUI.Demo/
 ├── Models/           # Demo data objects (DemoCheckedListNode, DemoTreeData)
 ├── ViewModels/       # One ViewModel per demo page
 └── Views/Demos/      # XAML + thin code-behind
@@ -22,7 +22,7 @@ This three-folder split is the teaching layout for MVVM: **Model** holds data sh
 
 ## Example 1: Filter Editor — Production Control MVVM
 
-The filter editor is the richest MVVM example in SkyUI — a reusable control with its own ViewModel, commands, live SQL preview, and tree binding.
+The filter editor is the richest MVVM example in SastrugiUI — a reusable control with its own ViewModel, commands, live SQL preview, and tree binding.
 
 ### The Problem
 
@@ -101,18 +101,18 @@ The tree binds to `Document.Root.Children`. Condition editors bind to node prope
 
 - `Email`, `EmailError`, `SearchQuery`, `Password`, `Theme`, `Volume`
 - `ValidateEmailCommand`, `ClearErrorsCommand`
-- `EmailValidator` as `ISkyValidator` property for the custom `SkyFormField` control
+- `EmailValidator` as `ISastrugiValidator` property for the custom `SastrugiFormField` control
 
 XAML two-way binds:
 
 ```xml
 <TextBox Text="{Binding Email}" />
-<sky:SkyFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}">
+<sky:SastrugiFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}">
 ```
 
 **ViewModel responsibility:** run validation on command, set `EmailError` string. **View responsibility:** display error styling when `EmailError` is non-empty.
 
-This separates *validation policy* (ViewModel + `SkyValidators` factory) from *error display* (control template).
+This separates *validation policy* (ViewModel + `SastrugiValidators` factory) from *error display* (control template).
 
 ---
 
@@ -152,7 +152,7 @@ The control binds CheckBox `IsChecked` to row model — not to domain objects di
 Not every screen needs `ICommand`. `PickersDemoViewModel` exposes computed read-only properties:
 
 ```csharp
-public string FormattedDate => SkyPickerFormat.FormatDate(SelectedDate, Culture);
+public string FormattedDate => SastrugiPickerFormat.FormatDate(SelectedDate, Culture);
 ```
 
 When `SelectedDate` or `Culture` changes, setter calls `Notify(nameof(FormattedDate), nameof(FormattedLongDate), ...)`.
@@ -161,9 +161,9 @@ When `SelectedDate` or `Culture` changes, setter calls `Notify(nameof(FormattedD
 
 ---
 
-## SkyUI MVVM and Other Patterns
+## SastrugiUI MVVM and Other Patterns
 
-| Pattern | Where in SkyUI MVVM |
+| Pattern | Where in SastrugiUI MVVM |
 |---------|---------------------|
 | **Command** (GoF) | `FilterEditorRelayCommand`, demo `RelayCommand` |
 | **Observer** | `INotifyPropertyChanged`, `CollectionChanged` |

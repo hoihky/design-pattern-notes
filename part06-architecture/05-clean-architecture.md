@@ -123,7 +123,7 @@ MDWeb follows this exactly — `MDWeb.Infrastructure.csproj` references only `MD
 | **ImgKit** | Abstractions inside `Application`; thin `Infrastructure` |
 | **RainDB** | `Abstractions` ring + feature assemblies (`Query`, `Sql`, `Linq`) |
 | **Afire (C++)** | `include/afire/` public API vs `src/afire/` implementations |
-| **SkyUI** | Package layering (UI framework), not domain CA |
+| **SastrugiUI** | Package layering (UI framework), not domain CA |
 
 Not every repo needs four .csproj files. The **dependency rule** matters more than folder names.
 

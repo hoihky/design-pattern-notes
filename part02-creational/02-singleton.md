@@ -253,7 +253,7 @@ Source-generated singletons for stateless adapters: serializers, comparers, expr
 
 ---
 
-## Example 5: SkyUI — Immutable Palette Singletons
+## Example 5: SastrugiUI — Immutable Palette Singletons
 
 ### The Problem
 
@@ -263,14 +263,14 @@ Avalonia themes need shared brush and color tokens referenced from hundreds of X
 
 | Class | Role | Responsibility |
 |-------|------|----------------|
-| **`SkyDarkColorPalette`** | Singleton flyweight | Immutable color tokens; `Instance` property |
-| **`ISkyColorPalette`** | Interface | Palette contract for theme switching |
+| **`SastrugiDarkColorPalette`** | Singleton flyweight | Immutable color tokens; `Instance` property |
+| **`ISastrugiColorPalette`** | Interface | Palette contract for theme switching |
 | **Theme XAML** | Client | References palette resources |
 
 ```csharp
-public sealed class SkyDarkColorPalette : ISkyColorPalette
+public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
+    public static SastrugiDarkColorPalette Instance { get; } = new();
     // read-only color properties...
 }
 ```
@@ -284,9 +284,9 @@ public sealed class SkyDarkColorPalette : ISkyColorPalette
 
 ### Participant Mapping
 
-| GoF | SkyUI class |
+| GoF | SastrugiUI class |
 |-----|-------------|
-| Singleton | `SkyDarkColorPalette.Instance` |
+| Singleton | `SastrugiDarkColorPalette.Instance` |
 | Flyweight (Part 3) | Shared immutable theme tokens |
 
 ---

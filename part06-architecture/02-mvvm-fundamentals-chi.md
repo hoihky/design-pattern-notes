@@ -69,7 +69,7 @@ PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Email)));
 
 ### SetField 辅助写法
 
-SkyUI 和 Spark Studio 都是把一小段辅助代码重复写在各处，而不是抽一个共用基类：
+SastrugiUI 和 Spark Studio 都是把一小段辅助代码重复写在各处，而不是抽一个共用基类：
 
 ```csharp
 private string _email = "";
@@ -123,7 +123,7 @@ XAML 这样绑：
 
 ### RelayCommand — 轻量实现
 
-SkyUI 的 `FilterEditorRelayCommand` 包住一个 `Action`：
+SastrugiUI 的 `FilterEditorRelayCommand` 包住一个 `Action`：
 
 ```csharp
 public sealed class FilterEditorRelayCommand : ICommand
@@ -161,7 +161,7 @@ Avalonia 可以用 `x:DataType` 做编译期绑定——属性名写错，生成
 
 ## 视图怎么接上
 
-**演示页**（SkyUI.Demo）在代码隐藏里设置 DataContext：
+**演示页**（SastrugiUI.Demo）在代码隐藏里设置 DataContext：
 
 ```csharp
 public FormsDemo()
@@ -221,4 +221,4 @@ MVVM 最合声明式的 XAML 这一路。
 
 ## 下一章
 
-[SkyUI 中的 MVVM →](03-mvvm-skyui-chi.md)
+[SastrugiUI 中的 MVVM →](03-mvvm-sastrugiui-chi.md)

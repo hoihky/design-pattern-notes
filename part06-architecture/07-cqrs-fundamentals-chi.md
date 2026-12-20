@@ -157,7 +157,7 @@ HTTP 请求 DTO
 | **流水线**（`IGenerationStep`） | 流水线按顺序改同一份上下文；CQRS 是一次请求对一次响应 |
 | **CRUD 仓储** | CQRS 拆开的是读操作和写操作，不只是「怎么访问一张表」 |
 
-模型-视图-视图模型（MVVM）把界面标记、可绑定的表现状态和领域数据分开。SkyUI 的 `FilterEditorRelayCommand` 绑的是界面，不是 CQRS。MDWeb 的流水线改的是共享的 `SiteContext`，也不是 CQRS。
+模型-视图-视图模型（MVVM）把界面标记、可绑定的表现状态和领域数据分开。SastrugiUI 的 `FilterEditorRelayCommand` 绑的是界面，不是 CQRS。MDWeb 的流水线改的是共享的 `SiteContext`，也不是 CQRS。
 
 ## 什么时候采用 CQRS
 

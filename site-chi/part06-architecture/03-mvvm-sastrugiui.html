@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyUI 中的模型-视图-视图模型（MVVM） · 设计模式与 SOLID 实践</title>
+  <title>SastrugiUI 中的模型-视图-视图模型（MVVM） · 设计模式与 SOLID 实践</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1 is-active">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -375,12 +375,12 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>SkyUI 中的模型-视图-视图模型（MVVM）</h1>
+            <h1>SastrugiUI 中的模型-视图-视图模型（MVVM）</h1>
           </header>
-          <div class="doc-body"><h1 id="skyui-mvvm">SkyUI 中的模型-视图-视图模型（MVVM）</h1>
-<p>SkyUI 是一套 Avalonia 界面工具包。<strong>模型-视图-视图模型（MVVM）</strong> 在这里把标记、可绑定状态和命令分开，于是界面可以不靠事件函数堆逻辑。它的 <strong>SkyUI.Demo</strong> 展廊和 <strong>SkyUI.Data</strong> 控件，把这种拆法放在两个尺度上：演示页用 <code>Models/</code>、<code>ViewModels/</code>、<code>Views/</code> 三个文件夹摆开；可复用控件则把视图模型嵌在控件里面。</p>
+          <div class="doc-body"><h1 id="sastrugiui-mvvm">SastrugiUI 中的模型-视图-视图模型（MVVM）</h1>
+<p>SastrugiUI 是一套 Avalonia 界面工具包。<strong>模型-视图-视图模型（MVVM）</strong> 在这里把标记、可绑定状态和命令分开，于是界面可以不靠事件函数堆逻辑。它的 <strong>SastrugiUI.Demo</strong> 展廊和 <strong>SastrugiUI.Data</strong> 控件，把这种拆法放在两个尺度上：演示页用 <code>Models/</code>、<code>ViewModels/</code>、<code>Views/</code> 三个文件夹摆开；可复用控件则把视图模型嵌在控件里面。</p>
 <h2 id="mvvm">项目布局 — MVVM 的典型文件夹</h2>
-<pre><code>skyui/src/SkyUI.Demo/
+<pre><code>sastrugiui/src/SastrugiUI.Demo/
 ├── Models/           # 演示用的数据对象（DemoCheckedListNode、DemoTreeData）
 ├── ViewModels/       # 每个演示页一个视图模型
 └── Views/Demos/      # XAML + 极薄的代码隐藏
@@ -388,7 +388,7 @@
 <p>这三个文件夹就是 MVVM 的教学布局：<strong>模型</strong>放数据的形状，<strong>视图模型</strong>放表现状态和命令，<strong>视图</strong>放标记。</p>
 <hr>
 <h2 id="mvvm-1">例 1：筛选编辑器 — 产品级控件里的 MVVM</h2>
-<p>筛选编辑器是 SkyUI 里最完整的 MVVM 例子——一个可复用控件，自带视图模型、命令、实时 SQL 预览，以及树绑定。</p>
+<p>筛选编辑器是 SastrugiUI 里最完整的 MVVM 例子——一个可复用控件，自带视图模型、命令、实时 SQL 预览，以及树绑定。</p>
 <h3 id="section">要解决的问题</h3>
 <p>用户要搭出嵌套的 AND/OR 筛选树（条件放在分组里面）。界面必须：</p>
 <ul>
@@ -474,14 +474,14 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <ul>
 <li><code>Email</code>、<code>EmailError</code>、<code>SearchQuery</code>、<code>Password</code>、<code>Theme</code>、<code>Volume</code></li>
 <li><code>ValidateEmailCommand</code>、<code>ClearErrorsCommand</code></li>
-<li><code>EmailValidator</code>，类型是 <code>ISkyValidator</code>，给自定义的 <code>SkyFormField</code> 控件用</li>
+<li><code>EmailValidator</code>，类型是 <code>ISastrugiValidator</code>，给自定义的 <code>SastrugiFormField</code> 控件用</li>
 </ul>
 <p>XAML 做双向绑定：</p>
 <pre><code class="language-xml">&lt;TextBox Text="{Binding Email}" /&gt;
-&lt;sky:SkyFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}"&gt;
+&lt;sky:SastrugiFormField ErrorMessage="{Binding EmailError}" Validator="{Binding EmailValidator}"&gt;
 </code></pre>
 <p><strong>视图模型负责：</strong> 在命令里跑校验，把 <code>EmailError</code> 字符串设上。<strong>视图负责：</strong> <code>EmailError</code> 非空时画出错误样式。</p>
-<p>这样，<em>校验策略</em>（视图模型 + <code>SkyValidators</code> 工厂）和<em>错误怎么显示</em>（控件模板）就分开了。</p>
+<p>这样，<em>校验策略</em>（视图模型 + <code>SastrugiValidators</code> 工厂）和<em>错误怎么显示</em>（控件模板）就分开了。</p>
 <hr>
 <h2 id="canexecute">例 3：基础控件演示 — CanExecute 与异步命令</h2>
 <p><code>PrimitivesDemoViewModel</code> 演示怎样把命令闸住：</p>
@@ -505,17 +505,17 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <hr>
 <h2 id="mvvm-2">例 5：选择器演示 — 没有命令的 MVVM</h2>
 <p>不是每个屏幕都需要 <code>ICommand</code>。<code>PickersDemoViewModel</code> 暴露的是计算出来的只读属性：</p>
-<pre><code class="language-csharp">public string FormattedDate =&gt; SkyPickerFormat.FormatDate(SelectedDate, Culture);
+<pre><code class="language-csharp">public string FormattedDate =&gt; SastrugiPickerFormat.FormatDate(SelectedDate, Culture);
 </code></pre>
 <p><code>SelectedDate</code> 或 <code>Culture</code> 一变，setter 就调用 <code>Notify(nameof(FormattedDate), nameof(FormattedLongDate), ...)</code>。</p>
 <p><strong>这里要学的是：</strong> MVVM 首先是<strong>可绑定的表现状态</strong>。命令负责动作；计算属性负责格式化之后的显示。</p>
 <hr>
-<h2 id="skyui-mvvm-1">SkyUI 的 MVVM 和其他模式</h2>
+<h2 id="sastrugiui-mvvm-1">SastrugiUI 的 MVVM 和其他模式</h2>
 <table class="table">
 <thead>
 <tr>
 <th>模式</th>
-<th>在 SkyUI 的 MVVM 里出现在哪</th>
+<th>在 SastrugiUI 的 MVVM 里出现在哪</th>
 </tr>
 </thead>
 <tbody>
@@ -563,7 +563,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#skyui---mvvm">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                          <a href="#sastrugiui---mvvm">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                         </li>
                         
                         <li class="toc-h2">
@@ -611,7 +611,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui-mvvm">SkyUI 的 MVVM 和其他模式</a>
+                          <a href="#sastrugiui-mvvm">SastrugiUI 的 MVVM 和其他模式</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -656,8 +656,8 @@ private:
 </ul>
 <p><strong>上下文：</strong> <code>Mediator.PublishAsync</code>。<strong>选择：</strong> DI 的单例或作用域注册。更换扇出<strong>算法</strong>时，不必修改通知处理者。</p>
 <hr>
-<h2 id="skyui-sql">示例 6：SkyUI — 校验器与 SQL 导出器</h2>
-<p><code>ISkyValidator</code>、<code>IFilterSqlExporter</code>（<code>BasicFilterSqlExporter</code>）让校验规则和 SQL 方言可以换，<code>FilterEditorViewModel</code> 的核心保持不动。导出器内部使用访问者（Visitor）（第 11 章）——模块边界上是策略，树的遍历用访问者。</p>
+<h2 id="sastrugiui-sql">示例 6：SastrugiUI — 校验器与 SQL 导出器</h2>
+<p><code>ISastrugiValidator</code>、<code>IFilterSqlExporter</code>（<code>BasicFilterSqlExporter</code>）让校验规则和 SQL 方言可以换，<code>FilterEditorViewModel</code> 的核心保持不动。导出器内部使用访问者（Visitor）（第 11 章）——模块边界上是策略，树的遍历用访问者。</p>
 <hr>
 <h2 id="raindb">示例 7：RainDB — 隐式的策略分发</h2>
 <p><code>DefaultQueryExecutor</code> 按 <code>IPhysicalPlan</code> 的运行时类型做 switch，再委托给 <code>VectorizedScanEngine</code>、<code>HashAggregateEngine</code>、<code>JoinExecutionEngine</code>。这是<strong>类似策略</strong>的做法，但没有共享的 <code>IExecutionStrategy</code> 接口——计划类型封闭、且归引擎所有时，这样很务实。一旦出现第三方计划节点，改成显式策略接口会更合适。</p>
@@ -832,7 +832,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#6skyui-sql">示例 6：SkyUI — 校验器与 SQL 导出器</a>
+                          <a href="#6sastrugiui-sql">示例 6：SastrugiUI — 校验器与 SQL 导出器</a>
                         </li>
                         
                         <li class="toc-h2">

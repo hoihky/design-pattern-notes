@@ -127,7 +127,7 @@ GPU 边界上还有第二处桥接：`IImGuiVulkanBackend`（以及 `ImGuiVulkan
 
 ---
 
-## 例子 3：SkyUI — ListVirtualGridDataSource（轻量桥接）
+## 例子 3：SastrugiUI — ListVirtualGridDataSource（轻量桥接）
 
 `ListVirtualGridDataSource` 把 `IList` 适配到 `IVirtualGridDataSource`。它比 Afire 那套完整的双重层次更简单——一个适配器类，没有很深的实现者树——但**拆开两边的意图**与桥接一致：
 

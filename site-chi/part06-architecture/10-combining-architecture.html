@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -380,7 +380,7 @@
           <div class="doc-body"><h1 id="mvvm-cqrs">组合 MVVM、整洁架构与 CQRS</h1>
 <p>单个模式分开学更容易。生产系统会把它们<strong>叠</strong>在一起。本章看三件事怎样配合，又在哪些项目里故意不一起上。</p>
 <p><strong>模型-视图-视图模型（MVVM，Model-View-ViewModel）</strong> 管表现层：界面标记通过绑定读视图模型，点击和校验不必写进 code-behind。<strong>整洁架构（Clean Architecture）</strong> 管依赖方向：用例和端口在内侧，数据库、框架和界面在外侧，源代码依赖指向内侧。<strong>命令查询职责分离（CQRS）</strong> 管应用边界上的消息：改状态的命令和读状态的查询各走各的处理器。</p>
-<p>下面用 <strong>ImgKit</strong>、<strong>Spark Studio</strong> 和 <strong>LightMediator</strong> 示例看三者怎样叠；再用 <strong>MDWeb</strong>（流水线，不是 CQRS）和 <strong>SkyUI</strong>（有 MVVM，后端没有 CQRS）看缺了哪一层仍然成立。</p>
+<p>下面用 <strong>ImgKit</strong>、<strong>Spark Studio</strong> 和 <strong>LightMediator</strong> 示例看三者怎样叠；再用 <strong>MDWeb</strong>（流水线，不是 CQRS）和 <strong>SastrugiUI</strong>（有 MVVM，后端没有 CQRS）看缺了哪一层仍然成立。</p>
 <h2 id="section">整栈示意图</h2>
 <pre class="mermaid">flowchart TB
     subgraph ui [表现层 - MVVM]
@@ -495,8 +495,8 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
 </code></pre>
 <p>逻辑从视图模型挪进可测试的应用层。视图模型只保留可绑定的状态。</p>
 <hr>
-<h2 id="skyui-mvvm-cqrs">配方 4：SkyUI——有 MVVM，后端没有 CQRS</h2>
-<p>SkyUI 的演示<strong>只有表现层</strong>：</p>
+<h2 id="sastrugiui-mvvm-cqrs">配方 4：SastrugiUI——有 MVVM，后端没有 CQRS</h2>
+<p>SastrugiUI 的演示<strong>只有表现层</strong>：</p>
 <ul>
 <li><code>FilterEditorViewModel</code> 加上 <code>FilterDocument</code> 模型</li>
 <li>没有 <code>IMediator</code>，也没有单独的 API 层</li>
@@ -512,7 +512,7 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
     ReportRows = new ObservableCollection&lt;RowDto&gt;(rows);
 }
 </code></pre>
-<p>SkyUI 控件保持原样——宿主在应用边界把 MVVM 接到 CQRS 上。</p>
+<p>SastrugiUI 控件保持原样——宿主在应用边界把 MVVM 接到 CQRS 上。</p>
 <hr>
 <h2 id="mdweb-cqrs-mvvm">配方 5：MDWeb——有整洁架构，没有 CQRS，也没有 MVVM</h2>
 <p>MDWeb 用的是<strong>流水线</strong>（责任链），不是 CQRS：</p>
@@ -618,7 +618,7 @@ public async Task SaveAsync()
 <tr>
 <td><strong>MVVM</strong></td>
 <td>可绑定的视图模型把界面和逻辑分开</td>
-<td>SkyUI、Spark Studio</td>
+<td>SastrugiUI、Spark Studio</td>
 </tr>
 <tr>
 <td><strong>整洁架构</strong></td>
@@ -638,7 +638,7 @@ public async Task SaveAsync()
 <li><strong>整洁架构：</strong> 数据库和框架怎样替换？</li>
 <li><strong>CQRS：</strong> 读和写怎样避免缠在一起？</li>
 </ul>
-<p>在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SkyUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ RainDB（存储层 CQRS）。</p>
+<p>在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SastrugiUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ RainDB（存储层 CQRS）。</p>
 <hr>
 <p><em>第 6 部分完——应用架构。</em></p>
 <p><a href="../index.html">← 返回目录</a></p>
@@ -678,7 +678,7 @@ public async Task SaveAsync()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#4skyui-mvvm-cqrs">配方 4：SkyUI——有 MVVM，后端没有 CQRS</a>
+                          <a href="#4sastrugiui-mvvm-cqrs">配方 4：SastrugiUI——有 MVVM，后端没有 CQRS</a>
                         </li>
                         
                         <li class="toc-h3">

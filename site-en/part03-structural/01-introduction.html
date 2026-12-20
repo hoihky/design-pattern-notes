@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -484,7 +484,7 @@
 </ol>
 <p>Where a pattern is absent or replaced by a modern idiom (Decorator, Flyweight, Proxy in this corpus), the chapter says so honestly and explains <strong>why</strong> the alternative was chosen.</p>
 <h2 id="coverage-in-this-books-projects">Coverage in This Book's Projects</h2>
-<p>The seven projects in this book (MDWeb, SkyUI, Afire, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:</p>
+<p>The seven projects in this book (MDWeb, SastrugiUI, Afire, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:</p>
 <table class="table">
 <thead>
 <tr>
@@ -497,7 +497,7 @@
 <tr>
 <td><strong>Adapter</strong></td>
 <td>Excellent</td>
-<td>SkyUI <code>ICheckedListItemAdapter</code>, MDWeb <code>MarkdigMarkdownRenderer</code>, Afire <code>ManagedGameBridge</code></td>
+<td>SastrugiUI <code>ICheckedListItemAdapter</code>, MDWeb <code>MarkdigMarkdownRenderer</code>, Afire <code>ManagedGameBridge</code></td>
 </tr>
 <tr>
 <td><strong>Bridge</strong></td>
@@ -507,7 +507,7 @@
 <tr>
 <td><strong>Composite</strong></td>
 <td>Excellent</td>
-<td>MDWeb <code>ContentNode</code> tree, SkyUI <code>FilterGroupNode</code>, <code>CompositeSkyValidator</code></td>
+<td>MDWeb <code>ContentNode</code> tree, SastrugiUI <code>FilterGroupNode</code>, <code>CompositeSastrugiValidator</code></td>
 </tr>
 <tr>
 <td><strong>Decorator</strong></td>
@@ -522,7 +522,7 @@
 <tr>
 <td><strong>Flyweight</strong></td>
 <td>Discussed — pooling and singleton palettes vs true Flyweight</td>
-<td>SkyUI <code>SkyDarkColorPalette.Instance</code>, RainDB <code>IBufferPool</code></td>
+<td>SastrugiUI <code>SastrugiDarkColorPalette.Instance</code>, RainDB <code>IBufferPool</code></td>
 </tr>
 <tr>
 <td><strong>Proxy</strong></td>
@@ -533,12 +533,12 @@
 </table>
 <h3 id="cross-cutting-themes">Cross-cutting themes</h3>
 <p><strong>Composition over inheritance.</strong> Object adapters (<code>MarkdigMarkdownRenderer</code> wrapping Markdig), bridge implementors (<code>DearImguiUiBackend</code> holding an <code>IImGuiLayer*</code>), and composite children lists (<code>ContentFolder.Children</code>) all delegate rather than multiply inherit.</p>
-<p><strong>Interfaces as structural glue.</strong> <code>IMarkdownRenderer</code>, <code>ISkyValidator</code>, <code>IUiBackend</code>, and <code>IVirtualGridDataSource</code> let clients depend on stable shapes while implementations vary.</p>
+<p><strong>Interfaces as structural glue.</strong> <code>IMarkdownRenderer</code>, <code>ISastrugiValidator</code>, <code>IUiBackend</code>, and <code>IVirtualGridDataSource</code> let clients depend on stable shapes while implementations vary.</p>
 <p><strong>Honest gaps teach too.</strong> Not finding a textbook Decorator chain in production code is informative: when publish modes are mutually exclusive, <strong>Strategy</strong> is clearer than stacking decorators; when concurrency limits matter, a <strong>gate</strong> beats a proxy implementing the full service interface.</p>
 <h2 id="structural-vs-behavioral-boundaries">Structural vs Behavioral Boundaries</h2>
 <p>Some patterns blur category lines:</p>
 <ul>
-<li><strong>Composite + Visitor</strong> — SkyUI filter trees use Composite for structure and Visitor (<code>IFilterNodeVisitor&lt;T&gt;</code>) for operations like SQL export. Composite is Part 3; Visitor is Part 4.</li>
+<li><strong>Composite + Visitor</strong> — SastrugiUI filter trees use Composite for structure and Visitor (<code>IFilterNodeVisitor&lt;T&gt;</code>) for operations like SQL export. Composite is Part 3; Visitor is Part 4.</li>
 <li><strong>Bridge + Abstract Factory</strong> — Afire backends expose <code>IUiControlsFactory</code>; each backend ships a matching control family. Bridge holds the relationship; Factory builds the products.</li>
 <li><strong>Facade vs Mediator</strong> — <code>SiteGenerator</code> simplifies subsystem access for the CLI (Facade). <code>LightMediator.Mediator</code> routes messages between handlers (Mediator, Part 4).</li>
 </ul>

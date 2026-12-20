@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -585,11 +585,11 @@ src/afire/         ← Vulkan, GLFW, implementations (games must not include)
 <p>Afire's programming guide states: <strong>games depend on <code>IGame</code> / <code>IEngineContext</code>, not <code>VulkanRenderer</code>.</strong></p>
 <p>Same dependency rule, native code idioms.</p>
 <hr>
-<h2 id="skyui-package-layering-not-domain-ca">SkyUI — Package Layering (Not Domain CA)</h2>
-<p>SkyUI is a <strong>UI framework</strong>, not a business application. Layering is horizontal:</p>
-<pre><code>SkyUI.Core → SkyUI → SkyUI.Data / SkyUI.Diagram
+<h2 id="sastrugiui-package-layering-not-domain-ca">SastrugiUI — Package Layering (Not Domain CA)</h2>
+<p>SastrugiUI is a <strong>UI framework</strong>, not a business application. Layering is horizontal:</p>
+<pre><code>SastrugiUI.Core → SastrugiUI → SastrugiUI.Data / SastrugiUI.Diagram
 </code></pre>
-<p><code>ISkyColorPalette</code>, <code>IVirtualGridDataSource</code>, <code>IEdgePathComputer</code> are <strong>framework extension ports</strong> — OCP for themes and routing, not enterprise domain.</p>
+<p><code>ISastrugiColorPalette</code>, <code>IVirtualGridDataSource</code>, <code>IEdgePathComputer</code> are <strong>framework extension ports</strong> — OCP for themes and routing, not enterprise domain.</p>
 <p>Still teaches <strong>modular presentation architecture</strong>.</p>
 <hr>
 <h2 id="comparison-table">Comparison Table</h2>
@@ -628,8 +628,8 @@ src/afire/         ← Vulkan, GLFW, implementations (games must not include)
 <td>C++ DIP</td>
 </tr>
 <tr>
-<td>SkyUI</td>
-<td><code>SkyUI.Core</code></td>
+<td>SastrugiUI</td>
+<td><code>SastrugiUI.Core</code></td>
 <td>Demo <code>App.axaml</code></td>
 <td>UI package modularity</td>
 </tr>
@@ -737,7 +737,7 @@ src/afire/         ← Vulkan, GLFW, implementations (games must not include)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui-package-layering-not-domain-ca">SkyUI — Package Layering (Not Domain CA)</a>
+                          <a href="#sastrugiui-package-layering-not-domain-ca">SastrugiUI — Package Layering (Not Domain CA)</a>
                         </li>
                         
                         <li class="toc-h2">

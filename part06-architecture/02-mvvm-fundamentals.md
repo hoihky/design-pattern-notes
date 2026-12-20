@@ -69,7 +69,7 @@ Bound `TextBox.Text="{Binding Email}"` updates without manual `textBox.Text = ..
 
 ### SetField Helper Pattern
 
-SkyUI and Spark Studio repeat a small helper instead of a shared base class:
+SastrugiUI and Spark Studio repeat a small helper instead of a shared base class:
 
 ```csharp
 private string _email = "";
@@ -123,7 +123,7 @@ The View does not know *what* save does — only that the ViewModel provides a c
 
 ### RelayCommand — Lightweight Implementation
 
-SkyUI's `FilterEditorRelayCommand` wraps an `Action`:
+SastrugiUI's `FilterEditorRelayCommand` wraps an `Action`:
 
 ```csharp
 public sealed class FilterEditorRelayCommand : ICommand
@@ -161,7 +161,7 @@ Avalonia supports `x:DataType` for compiled bindings — catch property name typ
 
 ## View Wiring Conventions
 
-**Demo pages** (SkyUI.Demo) set DataContext in code-behind:
+**Demo pages** (SastrugiUI.Demo) set DataContext in code-behind:
 
 ```csharp
 public FormsDemo()
@@ -219,4 +219,4 @@ The **page** ViewModel and **control** ViewModel can coexist — control exposes
 
 ## Next
 
-[MVVM in SkyUI →](03-mvvm-skyui.md)
+[MVVM in SastrugiUI →](03-mvvm-sastrugiui.md)

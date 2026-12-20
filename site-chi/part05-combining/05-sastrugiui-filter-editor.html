@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyUI 过滤编辑器 · 设计模式与 SOLID 实践</title>
+  <title>SastrugiUI 过滤编辑器 · 设计模式与 SOLID 实践</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1 is-active">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -375,10 +375,10 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>SkyUI 过滤编辑器</h1>
+            <h1>SastrugiUI 过滤编辑器</h1>
           </header>
-          <div class="doc-body"><h1 id="skyui">SkyUI：过滤编辑器（组合 + 访问者）</h1>
-<p>SkyUI 的数据网格过滤编辑器，展示<strong>组合</strong>和<strong>访问者</strong>怎样从两个角度解决同一个问题：<strong>结构</strong>与<strong>操作</strong>。用户搭建嵌套的 AND/OR 过滤表达式；界面交互式地编辑它们，导出 SQL，校验字段，并让 Avalonia 绑定保持同步。不需要一个什么都知道的上帝类。</p>
+          <div class="doc-body"><h1 id="sastrugiui">SastrugiUI：过滤编辑器（组合 + 访问者）</h1>
+<p>SastrugiUI 的数据网格过滤编辑器，展示<strong>组合</strong>和<strong>访问者</strong>怎样从两个角度解决同一个问题：<strong>结构</strong>与<strong>操作</strong>。用户搭建嵌套的 AND/OR 过滤表达式；界面交互式地编辑它们，导出 SQL，校验字段，并让 Avalonia 绑定保持同步。不需要一个什么都知道的上帝类。</p>
 <p>这一章跟着用户搭一个过滤器，看着 SQL 实时更新，并说明为什么在这里组合和访问者拆不开。</p>
 <h2 id="section">端到端的用户旅程</h2>
 <pre class="mermaid">sequenceDiagram
@@ -387,7 +387,7 @@
     participant VM as FilterEditorViewModel
     participant Tree as FilterGroupNode / FilterConditionNode
     participant Exp as BasicFilterSqlExporter
-    participant Val as CompositeSkyValidator
+    participant Val as CompositeSastrugiValidator
 
     User-&gt;&gt;View: 点击「添加 AND 分组」
     View-&gt;&gt;VM: AddAndGroupCommand.Execute()
@@ -411,7 +411,7 @@
 <li>点击<strong>添加条件</strong>。出现一行，带字段选择器、运算符下拉框和值文本框。</li>
 <li>点击<strong>添加 AND 分组</strong>。出现一个嵌套的分组容器；里面的条件用 AND 组合。</li>
 <li><strong>SQL 预览</strong>窗格在每次编辑时更新，不需要“导出”按钮。</li>
-<li>别处的表单字段使用校验器（<code>Required</code>、<code>Range</code>），经 <code>CompositeSkyValidator</code> 组合起来。</li>
+<li>别处的表单字段使用校验器（<code>Required</code>、<code>Range</code>），经 <code>CompositeSastrugiValidator</code> 组合起来。</li>
 </ol>
 <p>引擎盖下面，树是组合；SQL 生成是访问者；命令改写树；观察者让界面保持同步。</p>
 <h2 id="section-1">问题的作用力</h2>
@@ -524,7 +524,7 @@ private sealed class Visitor : IFilterNodeVisitor&lt;string&gt;
 <p>组合<strong>要求</strong>所有节点上都有统一的 <code>Accept</code>。访问者<strong>要求</strong>节点类型稳定。两者合在一起：</p>
 <ul>
 <li>新的导出格式等于一个新的 <code>IFilterNodeVisitor&lt;string&gt;</code> 实现（或一个调用 Accept 的新导出器类）。</li>
-<li>新的节点类型（例如 <code>FilterNotNode</code>）等于加一个类，并更新<strong>全部</strong>访问者。只有节点类型稳定时，这才划算。SkyUI 的节点类型是稳定的。</li>
+<li>新的节点类型（例如 <code>FilterNotNode</code>）等于加一个类，并更新<strong>全部</strong>访问者。只有节点类型稳定时，这才划算。SastrugiUI 的节点类型是稳定的。</li>
 </ul>
 <p><code>FilterEditorViewModel.SetSqlExporter(IFilterSqlExporter exporter)</code> 在运行时更换方言。这是<strong>导出器上的策略</strong>，访问者住在它里面。</p>
 <h3 id="section-10">如果去掉访问者</h3>
@@ -573,7 +573,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <h3 id="section-15">交互</h3>
 <p>命令，然后视图模型，然后组合树，然后 CollectionChanged 或 PropertyChanged，然后观察者，然后视图刷新，再加上访问者刷新 SQL。命令不直接调用访问者。</p>
 <h3 id="section-16">如果去掉命令</h3>
-<p>逻辑会落到 <code>FilterEditor.axaml.cs</code> 的代码后置里。没法测试，也破坏 SkyUI 演示里的 MVVM 绑定约定。</p>
+<p>逻辑会落到 <code>FilterEditor.axaml.cs</code> 的代码后置里。没法测试，也破坏 SastrugiUI 演示里的 MVVM 绑定约定。</p>
 <h2 id="section-17">观察者：属性通知</h2>
 <h3 id="section-18">作用力</h3>
 <p>Avalonia 对 <code>LogicalKind</code>、<code>FieldPath</code>、<code>ValueText</code>、<code>SqlPreview</code>、<code>SelectedNode</code> 的绑定需要变更通知。</p>
@@ -597,20 +597,20 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 <p>这是导出器这一层的<strong>策略</strong>，包住遍历这一层的<strong>访问者</strong>。两个模式，两种作用力：方言，以及操作的结构。</p>
 <h2 id="section-21">组合校验器：表单字段</h2>
 <p>这和过滤树是分开的，但用的是同一种组合模式：</p>
-<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+<pre><code class="language-csharp">public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 </code></pre>
-<p><code>SkyValidators.Required()</code>、<code>SkyValidators.Range(min, max)</code> 是工厂方法，返回校验器叶子，再放进 <code>new CompositeSkyValidator(required, range)</code> 里组合。</p>
+<p><code>SastrugiValidators.Required()</code>、<code>SastrugiValidators.Range(min, max)</code> 是工厂方法，返回校验器叶子，再放进 <code>new CompositeSastrugiValidator(required, range)</code> 里组合。</p>
 <p>过滤编辑器的<strong>字段选择器</strong>和网格的<strong>表单字段</strong>共享校验基础设施。过滤<strong>树</strong>用访问者；过滤<strong>表单值</strong>用组合校验器。模式名字相同，领域对象不同。</p>
 <h2 id="section-22">架构图</h2>
 <pre class="mermaid">flowchart TB
@@ -620,7 +620,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
     TREE --&gt; OBS[INotifyPropertyChanged]
     VM --&gt; EXP[IFilterSqlExporter：策略]
     EXP --&gt; VIS[BasicFilterSqlExporter.Visitor]
-    FORM[表单字段] --&gt; COMPV[CompositeSkyValidator]
+    FORM[表单字段] --&gt; COMPV[CompositeSastrugiValidator]
 </pre>
 <h2 id="section-23">为什么不是一个大类？</h2>
 <p>反模式长这样：</p>
@@ -641,7 +641,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 </ul>
 <p><strong>访问者</strong>把按类型的<strong>操作</strong>集中起来。<strong>组合</strong>把<strong>结构</strong>集中起来。<strong>命令</strong>把<strong>手势</strong>集中起来。<strong>观察者</strong>把<strong>同步</strong>集中起来。</p>
 <h2 id="section-24">测试</h2>
-<p><code>CompositeSkyValidatorTests</code> 验证校验器的组合顺序（第一个失败的获胜）。过滤 SQL 的测试用程序构造 <code>FilterDocument</code>，调用 <code>BasicFilterSqlExporter.ToSql</code>，再断言字符串。<strong>不需要界面。</strong> 结构与操作分开，单元测试才做得成：</p>
+<p><code>CompositeSastrugiValidatorTests</code> 验证校验器的组合顺序（第一个失败的获胜）。过滤 SQL 的测试用程序构造 <code>FilterDocument</code>，调用 <code>BasicFilterSqlExporter.ToSql</code>，再断言字符串。<strong>不需要界面。</strong> 结构与操作分开，单元测试才做得成：</p>
 <pre><code class="language-csharp">var doc = new FilterDocument(…);
 doc.Root.AddCondition("Price", FilterCompareOperator.GreaterThan, "100");
 var sql = new BasicFilterSqlExporter().ToSql(doc);
@@ -721,7 +721,7 @@ Assert.Contains("\"Price\" &gt; '100'", sql);
 <tr>
 <td>可组合的字段规则</td>
 <td>组合</td>
-<td><code>CompositeSkyValidator</code></td>
+<td><code>CompositeSastrugiValidator</code></td>
 </tr>
 </tbody>
 </table>
@@ -739,7 +739,7 @@ Assert.Contains("\"Price\" &gt; '100'", sql);
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#skyui">SkyUI：过滤编辑器（组合 + 访问者）</a>
+                          <a href="#sastrugiui">SastrugiUI：过滤编辑器（组合 + 访问者）</a>
                         </li>
                         
                         <li class="toc-h2">

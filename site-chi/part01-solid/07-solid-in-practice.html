@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -441,11 +441,11 @@
 <td>处理器 → 抽象</td>
 </tr>
 <tr>
-<td>SkyUI</td>
+<td>SastrugiUI</td>
 <td>每条规则一个校验器</td>
-<td><code>CompositeSkyValidator</code></td>
+<td><code>CompositeSastrugiValidator</code></td>
 <td>校验器可替换</td>
-<td><code>ISkyValidator</code></td>
+<td><code>ISastrugiValidator</code></td>
 <td>MVVM + 服务</td>
 </tr>
 </tbody>
@@ -550,21 +550,21 @@
 <p><strong>没有 SOLID 会坏掉什么？</strong> 控制器会直接调用 PillowNet——测不了，也没有门闩去限制并发。新滤镜会去改控制器里的 switch。</p>
 <p><strong>关键文件：</strong> <code>ImgKit.Application/Processing/ImageProcessingStrategies.cs</code>、<code>ImgKit.Application/Handlers/ImageHandlers.cs</code>。</p>
 <hr>
-<h3 id="skyuiavalonia-solid">SkyUI——Avalonia 表单控件里的 SOLID</h3>
+<h3 id="sastrugiuiavalonia-solid">SastrugiUI——Avalonia 表单控件里的 SOLID</h3>
 <p><strong>SRP：</strong> 每条规则一个校验器类（经工厂得到的 <code>RequiredValidator</code>、<code>EmailValidator</code> 等）。</p>
-<p><strong>OCP：</strong> <code>CompositeSkyValidator</code> 用组合来加规则——新的校验器类型，追加到组合体上，已有校验器不用改。</p>
-<p><strong>ISP：</strong> <code>ISkyValidator</code> 只有一个方法——表单字段从不依赖一个带着无关规则方法的校验服务。</p>
-<p><strong>LSP：</strong> 任何一个 <code>ISkyValidator</code> 都返回一致的 <code>SkyValidationResult</code>——组合体、委托支撑的，或具体的校验器，都可以干净地替换。</p>
+<p><strong>OCP：</strong> <code>CompositeSastrugiValidator</code> 用组合来加规则——新的校验器类型，追加到组合体上，已有校验器不用改。</p>
+<p><strong>ISP：</strong> <code>ISastrugiValidator</code> 只有一个方法——表单字段从不依赖一个带着无关规则方法的校验服务。</p>
+<p><strong>LSP：</strong> 任何一个 <code>ISastrugiValidator</code> 都返回一致的 <code>SastrugiValidationResult</code>——组合体、委托支撑的，或具体的校验器，都可以干净地替换。</p>
 <p><strong>问题 → 方案 → 走读（表单字段校验）：</strong></p>
 <ol>
-<li>视图模型用 <code>Required()</code> + <code>Email()</code> 定义 <code>CompositeSkyValidator</code>。</li>
-<li><code>SkyFormField</code> 绑到输入控件和校验器上。</li>
+<li>视图模型用 <code>Required()</code> + <code>Email()</code> 定义 <code>CompositeSastrugiValidator</code>。</li>
+<li><code>SastrugiFormField</code> 绑到输入控件和校验器上。</li>
 <li>值变化或失去焦点时，字段调用 <code>validator.Validate(value)</code>。</li>
 <li>第一次失败把错误消息设到字段上；成功则清掉错误。</li>
 <li>表单提交时检查所有字段——每个字段用自己组合好的校验器。</li>
 </ol>
-<p><strong>没有 SOLID 会坏掉什么？</strong> 新的校验规则会去改 <code>SkyFormField</code> 的内部。字段只需要必填检查时，也会耦到邮箱正则上。</p>
-<p><strong>关键文件：</strong> <code>SkyUI/Controls/Forms/Validation/ISkyValidator.cs</code>、<code>CompositeSkyValidator.cs</code>、<code>SkyValidators.cs</code>。</p>
+<p><strong>没有 SOLID 会坏掉什么？</strong> 新的校验规则会去改 <code>SastrugiFormField</code> 的内部。字段只需要必填检查时，也会耦到邮箱正则上。</p>
+<p><strong>关键文件：</strong> <code>SastrugiUI/Controls/Forms/Validation/ISastrugiValidator.cs</code>、<code>CompositeSastrugiValidator.cs</code>、<code>SastrugiValidators.cs</code>。</p>
 <hr>
 <h2 id="solid-2">陷阱 1：把 SOLID 当成教条</h2>
 <p>对每个类都套上每一条原则，会得到：</p>
@@ -605,7 +605,7 @@
 <p><strong>搞混了会坏掉什么？</strong> 开发者把 <code>AddSingleton</code> 当成反模式而躲开，转去造静态全局变量，那比容器管着的单例更难测。</p>
 <h2 id="lsp">陷阱 3：在“只读”实现里无视 LSP</h2>
 <p>实现了完整的 <code>IList&lt;T&gt;</code>，却在修改方法上抛异常，可替换性就破了。在 API 边界上更合适的是 <code>IReadOnlyList&lt;T&gt;</code>。</p>
-<p>RainDB 的接口分层（<code>ITableSource</code> 与 <code>IColumnarTableSource</code>）避开了这一点：不把列式概念强加给只需要元数据的客户端。SkyUI 的 <code>ISkyValidator</code> 只有一个方法——不存在“用不到的方法上抛异常”这个问题。</p>
+<p>RainDB 的接口分层（<code>ITableSource</code> 与 <code>IColumnarTableSource</code>）避开了这一点：不把列式概念强加给只需要元数据的客户端。SastrugiUI 的 <code>ISastrugiValidator</code> 只有一个方法——不存在“用不到的方法上抛异常”这个问题。</p>
 <p><strong>会坏掉什么？</strong> 调用方把只读列表传给会调用 <code>.Add()</code> 的代码，以为 <code>IList</code> 的契约仍然成立。生产环境里就会冒出运行时的 <code>NotSupportedException</code>。</p>
 <h2 id="isp">陷阱 4：ISP 拆得太碎</h2>
 <p>把 <code>IUserService</code> 拆成 <code>IUserReader</code>、<code>IUserWriter</code>、<code>IUserDeleter</code>、<code>IUserSearcher</code>，而每个处理器又都需要这四个，注入就会让人疲劳。</p>
@@ -663,7 +663,7 @@
 <tr>
 <td>ISP</td>
 <td>组合（Composite）</td>
-<td>SkyUI 的 <code>CompositeSkyValidator</code></td>
+<td>SastrugiUI 的 <code>CompositeSastrugiValidator</code></td>
 </tr>
 <tr>
 <td>DIP</td>
@@ -713,7 +713,7 @@
 <tr>
 <td>ISP</td>
 <td>适配器、组合</td>
-<td>Afire 的 UI 控件、SkyUI 的校验器</td>
+<td>Afire 的 UI 控件、SastrugiUI 的校验器</td>
 </tr>
 <tr>
 <td>LSP</td>
@@ -787,7 +787,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#skyuiavalonia-solid">SkyUI——Avalonia 表单控件里的 SOLID</a>
+                          <a href="#sastrugiuiavalonia-solid">SastrugiUI——Avalonia 表单控件里的 SOLID</a>
                         </li>
                         
                         <li class="toc-h2">

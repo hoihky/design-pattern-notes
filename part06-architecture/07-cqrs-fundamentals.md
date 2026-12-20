@@ -157,7 +157,7 @@ Each layer has a distinct shape — queries skip mutation specifications.
 | **Pipeline** (`IGenerationStep`) | Sequential shared context vs isolated request/response |
 | **CRUD repository** | CQRS splits read/write *operations*, not just table access |
 
-SkyUI's `FilterEditorRelayCommand` binds UI — not CQRS. MDWeb's pipeline mutates shared `SiteContext` — not CQRS.
+SastrugiUI's `FilterEditorRelayCommand` binds UI — not CQRS. MDWeb's pipeline mutates shared `SiteContext` — not CQRS.
 
 ## When to Adopt CQRS
 

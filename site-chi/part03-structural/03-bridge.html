@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -585,7 +585,7 @@ public:
 </table>
 <p><strong>桥接带来的好处：</strong> 渲染引擎和 ImGui 的版本与集成可以按不同节奏交付。升级 ImGui 不应要求重写场景图的渲染。</p>
 <hr>
-<h2 id="skyui-listvirtualgriddatasource">例子 3：SkyUI — ListVirtualGridDataSource（轻量桥接）</h2>
+<h2 id="sastrugiui-listvirtualgriddatasource">例子 3：SastrugiUI — ListVirtualGridDataSource（轻量桥接）</h2>
 <p><code>ListVirtualGridDataSource</code> 把 <code>IList</code> 适配到 <code>IVirtualGridDataSource</code>。它比 Afire 那套完整的双重层次更简单——一个适配器类，没有很深的实现者树——但<strong>拆开两边的意图</strong>与桥接一致：</p>
 <ul>
 <li><strong>抽象一侧：</strong> 虚拟网格期望行数、随机按行访问，以及结构变化事件。</li>
@@ -688,7 +688,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3skyui-listvirtualgriddatasource">例子 3：SkyUI — ListVirtualGridDataSource（轻量桥接）</a>
+                          <a href="#3sastrugiui-listvirtualgriddatasource">例子 3：SastrugiUI — ListVirtualGridDataSource（轻量桥接）</a>
                         </li>
                         
                         <li class="toc-h2">

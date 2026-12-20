@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -419,12 +419,12 @@ public string VisitGroup(FilterGroupNode node) { ... }
     V--&gt;&gt;Client: SQL 字符串
 </pre>
 <hr>
-<h2 id="skyui">四人组参与者 → SkyUI 滤镜编辑器</h2>
+<h2 id="sastrugiui">四人组参与者 → SastrugiUI 滤镜编辑器</h2>
 <table class="table">
 <thead>
 <tr>
 <th>GoF 角色</th>
-<th>SkyUI 类</th>
+<th>SastrugiUI 类</th>
 <th>状态</th>
 </tr>
 </thead>
@@ -462,7 +462,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </tbody>
 </table>
 <hr>
-<h2 id="skyui-sql">示例 1：SkyUI —— 滤镜树 → SQL（主要例子）</h2>
+<h2 id="sastrugiui-sql">示例 1：SastrugiUI —— 滤镜树 → SQL（主要例子）</h2>
 <p>滤镜编辑器建的是一棵<strong>组合（Composite）<strong>树（第 3 部分）：分组里放条件，也可以嵌套分组。导出 SQL 是树上的一种</strong>操作</strong>——很适合访问者。</p>
 <h3 id="section-3">元素层次</h3>
 <p><strong>FilterNodeBase</strong> — 抽象元素：</p>
@@ -568,7 +568,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </ol>
 <p>访问者拿<strong>操作可扩展</strong>换<strong>结构稳定</strong>。</p>
 <hr>
-<h2 id="skyui-1">SkyUI 里的访问者、组合与观察者</h2>
+<h2 id="sastrugiui-1">SastrugiUI 里的访问者、组合与观察者</h2>
 <table class="table">
 <thead>
 <tr>
@@ -595,7 +595,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </tr>
 </tbody>
 </table>
-<p>第 5 部分（<code>05-skyui-filter-editor.md</code>）把这些合在一起讲——访问者这一章把行为层补齐。</p>
+<p>第 5 部分（<code>05-sastrugiui-filter-editor.md</code>）把这些合在一起讲——访问者这一章把行为层补齐。</p>
 <hr>
 <h2 id="switch">访问者与按类型 switch</h2>
 <p>反模式：</p>
@@ -636,7 +636,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 <li>只有一种简单操作——<code>Accept</code> 这套仪式只是多了一层间接。</li>
 <li>横切在节点上的行为（赋值时校验）属于节点，不属于访问者。</li>
 </ul>
-<p>SkyUI 的滤镜编辑器：<strong>稳定</strong>的节点种类（分组、条件），<strong>多个</strong>导出和分析目标——访问者合适。</p>
+<p>SastrugiUI 的滤镜编辑器：<strong>稳定</strong>的节点种类（分组、条件），<strong>多个</strong>导出和分析目标——访问者合适。</p>
 <hr>
 <h2 id="iterator">迭代器（Iterator）与访问者（再访）</h2>
 <table class="table">
@@ -720,7 +720,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
 </tr>
 <tr>
 <td>访问者</td>
-<td>SkyUI 的 <code>IFilterNodeVisitor</code></td>
+<td>SastrugiUI 的 <code>IFilterNodeVisitor</code></td>
 <td>在稳定的组合结构上添加操作</td>
 </tr>
 </tbody>
@@ -753,11 +753,11 @@ public string VisitGroup(FilterGroupNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui">四人组参与者 → SkyUI 滤镜编辑器</a>
+                          <a href="#sastrugiui">四人组参与者 → SastrugiUI 滤镜编辑器</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1skyui-sql">示例 1：SkyUI —— 滤镜树 → SQL（主要例子）</a>
+                          <a href="#1sastrugiui-sql">示例 1：SastrugiUI —— 滤镜树 → SQL（主要例子）</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -785,7 +785,7 @@ public string VisitGroup(FilterGroupNode node) { ... }
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui">SkyUI 里的访问者、组合与观察者</a>
+                          <a href="#sastrugiui">SastrugiUI 里的访问者、组合与观察者</a>
                         </li>
                         
                         <li class="toc-h2">

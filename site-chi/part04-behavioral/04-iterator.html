@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -561,7 +561,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <li><code>IEnumerator&lt;T&gt;</code> —— <code>MoveNext()</code>、<code>Current</code>、<code>Dispose()</code></li>
 <li><code>foreach</code> —— 语法糖</li>
 </ul>
-<p>SkyUI 的 <code>FilterGroupNode.Children</code> 是 <code>ObservableCollection&lt;FilterNodeBase&gt;</code>。UI 和访问者（Visitor）用 <code>foreach</code> 迭代子节点——每个子节点可能是 <code>FilterConditionNode</code>，也可能是嵌套的 <code>FilterGroupNode</code>（组合（Composite）加上遍历）。</p>
+<p>SastrugiUI 的 <code>FilterGroupNode.Children</code> 是 <code>ObservableCollection&lt;FilterNodeBase&gt;</code>。UI 和访问者（Visitor）用 <code>foreach</code> 迭代子节点——每个子节点可能是 <code>FilterConditionNode</code>，也可能是嵌套的 <code>FilterGroupNode</code>（组合（Composite）加上遍历）。</p>
 <p>RainDB 的执行引擎迭代 <code>IColumnarBatch</code> 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。</p>
 <hr>
 <h2 id="section-8">外部迭代器与内部迭代器</h2>
@@ -613,7 +613,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 </tr>
 <tr>
 <td>Afire 的链表行走</td>
-<td>SkyUI 的滤镜树导出 SQL</td>
+<td>SastrugiUI 的滤镜树导出 SQL</td>
 </tr>
 <tr>
 <td>客户提供循环体</td>
@@ -621,7 +621,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 </tr>
 </tbody>
 </table>
-<p>SkyUI 的滤镜编辑器用<strong>访问者</strong>做 SQL 导出，也可以用迭代器做「列出全部条件」——二者互补。</p>
+<p>SastrugiUI 的滤镜编辑器用<strong>访问者</strong>做 SQL 导出，也可以用迭代器做「列出全部条件」——二者互补。</p>
 <hr>
 <h2 id="section-10">易错点</h2>
 <ul>

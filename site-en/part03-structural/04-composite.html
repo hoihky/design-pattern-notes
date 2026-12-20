@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -530,7 +530,7 @@ public sealed class MarkdownPage : ContentNode
 <h3 id="composite-vs-inheritance-trap">Composite vs inheritance trap</h3>
 <p>Do <strong>not</strong> model <code>ContentFolder : MarkdownPage</code> or "a folder is a special page." MDWeb models <strong>"folder HAS children"</strong> — containment, not subtype polymorphism of behavior. Folders never render as HTML pages themselves.</p>
 <hr>
-<h2 id="example-2-skyui-compositeskyvalidator">Example 2: SkyUI — CompositeSkyValidator</h2>
+<h2 id="example-2-sastrugiui-compositesastrugivalidator">Example 2: SastrugiUI — CompositeSastrugiValidator</h2>
 <h3 id="the-problem-1">The problem</h3>
 <p>Form fields need multiple validation rules (required, email format, min length). The field control should call <strong>one</strong> validator and receive <strong>one</strong> result — without knowing how many rules exist.</p>
 <h3 id="class-roles-1">Class roles</h3>
@@ -545,9 +545,9 @@ public sealed class MarkdownPage : ContentNode
 </thead>
 <tbody>
 <tr>
-<td><strong><code>ISkyValidator</code></strong></td>
+<td><strong><code>ISastrugiValidator</code></strong></td>
 <td>Component</td>
-<td><code>Validate(object?) → SkyValidationResult</code></td>
+<td><code>Validate(object?) → SastrugiValidationResult</code></td>
 <td>Leaf and composite share this interface.</td>
 </tr>
 <tr>
@@ -557,46 +557,46 @@ public sealed class MarkdownPage : ContentNode
 <td>Each validates independently.</td>
 </tr>
 <tr>
-<td><strong><code>CompositeSkyValidator</code></strong></td>
+<td><strong><code>CompositeSastrugiValidator</code></strong></td>
 <td>Composite</td>
-<td><code>IReadOnlyList&lt;ISkyValidator&gt; _validators</code></td>
+<td><code>IReadOnlyList&lt;ISastrugiValidator&gt; _validators</code></td>
 <td>Runs children in order; returns <strong>first failure</strong> or valid.</td>
 </tr>
 <tr>
-<td><strong><code>SkyFormField</code></strong></td>
+<td><strong><code>SastrugiFormField</code></strong></td>
 <td>Client</td>
-<td>Holds an <code>ISkyValidator</code> (often a composite)</td>
+<td>Holds an <code>ISastrugiValidator</code> (often a composite)</td>
 <td>Calls <code>Validate</code> once on blur/submit.</td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+<pre><code class="language-csharp">public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    private readonly IReadOnlyList&lt;ISkyValidator&gt; _validators;
+    private readonly IReadOnlyList&lt;ISastrugiValidator&gt; _validators;
 
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 </code></pre>
 <h3 id="step-by-step-validating-an-email-field">Step-by-step: validating an email field</h3>
 <ol>
-<li>View-model constructs <code>new CompositeSkyValidator(new RequiredValidator(), new EmailValidator())</code>.</li>
-<li>Assigns to <code>SkyFormField.Validator</code>.</li>
+<li>View-model constructs <code>new CompositeSastrugiValidator(new RequiredValidator(), new EmailValidator())</code>.</li>
+<li>Assigns to <code>SastrugiFormField.Validator</code>.</li>
 <li>User leaves the field empty → <code>RequiredValidator</code> fails → composite returns immediately (short-circuit).</li>
 <li>User enters <code>"not-an-email"</code> → required passes, email fails.</li>
-<li>User enters valid email → all leaves pass → <code>SkyValidationResult.Valid</code>.</li>
+<li>User enters valid email → all leaves pass → <code>SastrugiValidationResult.Valid</code>.</li>
 </ol>
 <p>The field never loops validators itself — the composite encapsulates child ordering and aggregation policy.</p>
-<p><strong>Note:</strong> This composite is a <strong>linear list</strong>, not a deep tree. GoF Composite allows both; the uniform <code>ISkyValidator</code> interface is the key teaching point.</p>
+<p><strong>Note:</strong> This composite is a <strong>linear list</strong>, not a deep tree. GoF Composite allows both; the uniform <code>ISastrugiValidator</code> interface is the key teaching point.</p>
 <hr>
-<h2 id="example-3-skyui-filter-expression-tree">Example 3: SkyUI — Filter Expression Tree</h2>
+<h2 id="example-3-sastrugiui-filter-expression-tree">Example 3: SastrugiUI — Filter Expression Tree</h2>
 <h3 id="the-problem-2">The problem</h3>
 <p>The filter editor builds visual query trees: groups with AND/OR logic containing field conditions and nested groups. Operations needed:</p>
 <ul>
@@ -666,8 +666,8 @@ public sealed class MarkdownPage : ContentNode
 <tr>
 <th>Operation</th>
 <th>MDWeb</th>
-<th>SkyUI Filter</th>
-<th>SkyUI Validation</th>
+<th>SastrugiUI Filter</th>
+<th>SastrugiUI Validation</th>
 </tr>
 </thead>
 <tbody>
@@ -675,13 +675,13 @@ public sealed class MarkdownPage : ContentNode
 <td><strong>Traverse</strong></td>
 <td><code>NavigationBuilder.BuildNode</code></td>
 <td><code>Accept(visitor)</code></td>
-<td><code>CompositeSkyValidator.Validate</code></td>
+<td><code>CompositeSastrugiValidator.Validate</code></td>
 </tr>
 <tr>
 <td><strong>Add child</strong></td>
 <td><code>folder.Children.Add(page)</code></td>
 <td><code>group.AddCondition(...)</code></td>
-<td><code>new CompositeSkyValidator(a, b, c)</code></td>
+<td><code>new CompositeSastrugiValidator(a, b, c)</code></td>
 </tr>
 <tr>
 <td><strong>Uniform treat</strong></td>
@@ -749,7 +749,7 @@ public sealed class MarkdownPage : ContentNode
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-skyui-compositeskyvalidator">Example 2: SkyUI — CompositeSkyValidator</a>
+                          <a href="#example-2-sastrugiui-compositesastrugivalidator">Example 2: SastrugiUI — CompositeSastrugiValidator</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -765,7 +765,7 @@ public sealed class MarkdownPage : ContentNode
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-skyui-filter-expression-tree">Example 3: SkyUI — Filter Expression Tree</a>
+                          <a href="#example-3-sastrugiui-filter-expression-tree">Example 3: SastrugiUI — Filter Expression Tree</a>
                         </li>
                         
                         <li class="toc-h3">

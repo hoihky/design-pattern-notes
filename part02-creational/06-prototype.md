@@ -127,7 +127,7 @@ Note: `CompositeJoinKeyBuilder` is a **Simple Factory**, not part of Prototype. 
 
 ---
 
-## Example 2: SkyUI — VideoTimeline.CloneProto
+## Example 2: SastrugiUI — VideoTimeline.CloneProto
 
 ### The Problem
 
@@ -166,7 +166,7 @@ Note: `CompositeJoinKeyBuilder` is a **Simple Factory**, not part of Prototype. 
 
 ### Participant Mapping
 
-| GoF | SkyUI |
+| GoF | SastrugiUI |
 |-----|-------|
 | ConcretePrototype | `TimelineClipItem` |
 | Client | `VideoTimeline` |

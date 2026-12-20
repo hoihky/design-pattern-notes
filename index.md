@@ -27,7 +27,7 @@ Every chapter draws examples from these repositories
 |---------|----------|-------------------|
 | **[MDWeb](https://github.com/hoihky/MDWeb)** | C# | Static site generator — pipeline, Composite, Builder, Strategy |
 | **[Afire](https://github.com/hoihky/AfireGame)** | C++ | Game engine — Abstract Factory, State, Facade, Memento |
-| **[SkyUI](https://github.com/hoihky/skyui)** | C# | Avalonia UI toolkit — Visitor, Composite, Adapter |
+| **[SastrugiUI](https://github.com/hoihky/SastrugiUI)** | C# | Avalonia UI toolkit — Visitor, Composite, Adapter |
 | **[RainDB](https://github.com/hoihky/RainDB)** | C# | Columnar query engine — SRP compile/execute, Prototype |
 | **[ImgKit](https://github.com/hoihky/imgkit)** | C# | Image processing API — Command, Strategy, Template Method |
 | **[LightMediator](https://github.com/hoihky/lightmediator)** | C# | In-process mediator — Mediator, Command, Chain of Responsibility |
@@ -41,7 +41,7 @@ Every chapter draws examples from these repositories
 | **Part 2 — Creational Patterns** | 6 | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
 | **Part 3 — Structural Patterns** | 8 | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
 | **Part 4 — Behavioral Patterns** | 11 | Chain, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor |
-| **Part 5 — Combining Patterns** | 7 | MDWeb pipeline, Afire layering, ImgKit stack, SkyUI filter editor, RainDB engine, cross-library integration |
+| **Part 5 — Combining Patterns** | 7 | MDWeb pipeline, Afire layering, ImgKit stack, SastrugiUI filter editor, RainDB engine, cross-library integration |
 | **Part 6 — Application Architecture** | 10 | MVVM, Clean Architecture, CQRS, and how they combine in real projects |
 
 ```mermaid
@@ -105,7 +105,7 @@ flowchart TB
 2. [MDWeb — Pipeline Architecture](part05-combining/02-mdweb-pipeline.md)
 3. [Afire — Game Engine Layering](part05-combining/03-afire-engine.md)
 4. [ImgKit — Full-Stack CQRS](part05-combining/04-imgkit-stack.md)
-5. [SkyUI — Filter Editor (Composite + Visitor)](part05-combining/05-skyui-filter-editor.md)
+5. [SastrugiUI — Filter Editor (Composite + Visitor)](part05-combining/05-sastrugiui-filter-editor.md)
 6. [RainDB — Query Engine Composition](part05-combining/06-raindb-engine.md)
 7. [Choosing Patterns for Real Problems](part05-combining/07-choosing-patterns.md)
 
@@ -113,7 +113,7 @@ flowchart TB
 
 1. [Introduction to Application Architecture](part06-architecture/01-introduction.md)
 2. [MVVM Fundamentals](part06-architecture/02-mvvm-fundamentals.md)
-3. [MVVM in SkyUI](part06-architecture/03-mvvm-skyui.md)
+3. [MVVM in SastrugiUI](part06-architecture/03-mvvm-sastrugiui.md)
 4. [MVVM at Application Scale — Spark Studio](part06-architecture/04-mvvm-spark-studio.md)
 5. [Clean Architecture Fundamentals](part06-architecture/05-clean-architecture.md)
 6. [Clean Architecture in Practice](part06-architecture/06-clean-architecture-projects.md)

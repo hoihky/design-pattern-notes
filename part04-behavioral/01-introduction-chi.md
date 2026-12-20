@@ -80,7 +80,7 @@ flowchart TB
 
 4. **ImgKit** —— 命令、策略、模板方法、链（中间件）。从多部分（multipart）上传一直走到 PillowNet 变换，横切关注点放在基类处理者里。
 
-5. **SkyUI** —— 访问者（`IFilterNodeVisitor`）、命令（模型-视图-视图模型 MVVM 里的 `ICommand`）、观察者（滤镜节点上的 `INotifyPropertyChanged`）。滤镜树是组合 + 访问者 + 数据绑定。
+5. **SastrugiUI** —— 访问者（`IFilterNodeVisitor`）、命令（模型-视图-视图模型 MVVM 里的 `ICommand`）、观察者（滤镜节点上的 `INotifyPropertyChanged`）。滤镜树是组合 + 访问者 + 数据绑定。
 
 ## 四人组词汇与现代框架
 

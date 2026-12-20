@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -378,7 +378,7 @@
             <h1>Combining MVVM, Clean Architecture, and CQRS</h1>
           </header>
           <div class="doc-body"><h1 id="combining-mvvm-clean-architecture-and-cqrs">Combining MVVM, Clean Architecture, and CQRS</h1>
-<p>Individual patterns are easier to learn in isolation. Production systems <strong>stack</strong> them. This chapter shows how MVVM (presentation), Clean Architecture (dependency rule), and CQRS (messaging) cooperate in <strong>ImgKit</strong>, <strong>Spark Studio</strong>, and <strong>LightMediator samples</strong> — and how they differ from <strong>MDWeb</strong> (pipeline, not CQRS) and <strong>SkyUI</strong> (MVVM without backend CQRS).</p>
+<p>Individual patterns are easier to learn in isolation. Production systems <strong>stack</strong> them. This chapter shows how MVVM (presentation), Clean Architecture (dependency rule), and CQRS (messaging) cooperate in <strong>ImgKit</strong>, <strong>Spark Studio</strong>, and <strong>LightMediator samples</strong> — and how they differ from <strong>MDWeb</strong> (pipeline, not CQRS) and <strong>SastrugiUI</strong> (MVVM without backend CQRS).</p>
 <h2 id="the-full-stack-diagram">The Full Stack Diagram</h2>
 <pre class="mermaid">flowchart TB
     subgraph ui [Presentation - MVVM]
@@ -493,8 +493,8 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
 </code></pre>
 <p>Handlers move logic out of ViewModel into testable application layer. ViewModel keeps bindable state only.</p>
 <hr>
-<h2 id="recipe-4-skyui-mvvm-without-backend-cqrs">Recipe 4: SkyUI — MVVM Without Backend CQRS</h2>
-<p>SkyUI demos are <strong>presentation-only</strong>:</p>
+<h2 id="recipe-4-sastrugiui-mvvm-without-backend-cqrs">Recipe 4: SastrugiUI — MVVM Without Backend CQRS</h2>
+<p>SastrugiUI demos are <strong>presentation-only</strong>:</p>
 <ul>
 <li><code>FilterEditorViewModel</code> + <code>FilterDocument</code> model</li>
 <li>No <code>IMediator</code>, no separate API layer</li>
@@ -510,7 +510,7 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
     ReportRows = new ObservableCollection&lt;RowDto&gt;(rows);
 }
 </code></pre>
-<p>SkyUI control stays unchanged — host wires MVVM to CQRS at app boundary.</p>
+<p>SastrugiUI control stays unchanged — host wires MVVM to CQRS at app boundary.</p>
 <hr>
 <h2 id="recipe-5-mdweb-clean-architecture-without-cqrs-or-mvvm">Recipe 5: MDWeb — Clean Architecture Without CQRS or MVVM</h2>
 <p>MDWeb uses <strong>pipeline</strong> (Chain of Responsibility), not CQRS:</p>
@@ -616,7 +616,7 @@ public async Task SaveAsync()
 <tr>
 <td><strong>MVVM</strong></td>
 <td>Bindable ViewModel separates UI from logic</td>
-<td>SkyUI, Spark Studio</td>
+<td>SastrugiUI, Spark Studio</td>
 </tr>
 <tr>
 <td><strong>Clean Architecture</strong></td>
@@ -636,7 +636,7 @@ public async Task SaveAsync()
 <li><strong>Clean Architecture:</strong> How do we swap databases and frameworks?</li>
 <li><strong>CQRS:</strong> How do we keep reads and writes from entangling?</li>
 </ul>
-<p>Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SkyUI FilterEditor (MVVM) → Spark Studio (combined direction) → RainDB (storage CQRS).</p>
+<p>Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SastrugiUI FilterEditor (MVVM) → Spark Studio (combined direction) → RainDB (storage CQRS).</p>
 <hr>
 <p><em>End of Part 6 — Application Architecture.</em></p>
 <p><a href="../index.html">← Back to Table of Contents</a></p>
@@ -676,7 +676,7 @@ public async Task SaveAsync()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#recipe-4-skyui-mvvm-without-backend-cqrs">Recipe 4: SkyUI — MVVM Without Backend CQRS</a>
+                          <a href="#recipe-4-sastrugiui-mvvm-without-backend-cqrs">Recipe 4: SastrugiUI — MVVM Without Backend CQRS</a>
                         </li>
                         
                         <li class="toc-h3">

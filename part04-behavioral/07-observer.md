@@ -177,7 +177,7 @@ Frame-based polling (`each frame read health and set label`) is a weak observer 
 
 ---
 
-## Example 4: SkyUI — INotifyPropertyChanged
+## Example 4: SastrugiUI — INotifyPropertyChanged
 
 Filter editor nodes inherit observable base:
 

@@ -77,7 +77,7 @@ flowchart LR
 | LightMediator | 每个处理器一条 SRP、通知发布器上的 LSP | `IMediator`、`IRequestHandler<T,R>`、`INotificationPublisher` |
 | LightMapper | 生成出来的映射器注册所体现的 DIP | `ILightMapper<TSource,TDestination>` |
 | ImgKit | 策略族上的 OCP、工厂彼此分开的 ISP | `IImageFilterStrategyFactory`、`IImageEnhancementStrategyFactory` |
-| SkyUI | 校验器上的 ISP、校验可组合的 OCP | `ISkyValidator`、`CompositeSkyValidator` |
+| SastrugiUI | 校验器上的 ISP、校验可组合的 OCP | `ISastrugiValidator`、`CompositeSastrugiValidator` |
 
 ### 这些项目在分层上怎么对应
 

@@ -11,7 +11,7 @@ Three patterns dominate modern .NET and cross-platform application design:
 
 | Pattern | Primary question | Best examples in this book |
 |---------|------------------|----------------------------|
-| **MVVM** | How does UI stay testable and decoupled from business logic? | SkyUI, Spark Studio |
+| **MVVM** | How does UI stay testable and decoupled from business logic? | SastrugiUI, Spark Studio |
 | **Clean Architecture** | How do dependencies point inward toward stable domain code? | MDWeb, ImgKit, RainDB |
 | **CQRS** | How do we separate reads from writes at the application boundary? | LightMediator, ImgKit, RainDB |
 
@@ -69,7 +69,7 @@ The focus is **practical layering and messaging** you can open in your local rep
 ## Chapters in Part 6
 
 1. [MVVM Fundamentals](02-mvvm-fundamentals.md) — Model, View, ViewModel roles and data binding
-2. [MVVM in SkyUI](03-mvvm-skyui.md) — Filter editor, forms, row models in a control library
+2. [MVVM in SastrugiUI](03-mvvm-sastrugiui.md) — Filter editor, forms, row models in a control library
 3. [MVVM at Application Scale](04-mvvm-spark-studio.md) — Spark Studio shell, DI, mediator integration
 4. [Clean Architecture Fundamentals](05-clean-architecture.md) — Rings, dependency rule, ports and adapters
 5. [Clean Architecture in Practice](06-clean-architecture-projects.md) — MDWeb, ImgKit, RainDB, Afire

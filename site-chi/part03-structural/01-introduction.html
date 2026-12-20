@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -485,7 +485,7 @@
 </ol>
 <p>如果某个模式在这套代码里没有出现，或者被一种更现代的写法取代（本语料里的装饰器、享元、代理就是这样），那一章会如实说明，并解释<strong>为什么</strong>选了替代方案。</p>
 <h2 id="section-2">本书项目中的覆盖情况</h2>
-<p>本书的七个项目（MDWeb、SkyUI、Afire、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：</p>
+<p>本书的七个项目（MDWeb、SastrugiUI、Afire、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：</p>
 <table class="table">
 <thead>
 <tr>
@@ -498,7 +498,7 @@
 <tr>
 <td><strong>适配器</strong></td>
 <td>很充分</td>
-<td>SkyUI 的 <code>ICheckedListItemAdapter</code>，MDWeb 的 <code>MarkdigMarkdownRenderer</code>，Afire 的 <code>ManagedGameBridge</code></td>
+<td>SastrugiUI 的 <code>ICheckedListItemAdapter</code>，MDWeb 的 <code>MarkdigMarkdownRenderer</code>，Afire 的 <code>ManagedGameBridge</code></td>
 </tr>
 <tr>
 <td><strong>桥接</strong></td>
@@ -508,7 +508,7 @@
 <tr>
 <td><strong>组合</strong></td>
 <td>很充分</td>
-<td>MDWeb 的 <code>ContentNode</code> 树，SkyUI 的 <code>FilterGroupNode</code>、<code>CompositeSkyValidator</code></td>
+<td>MDWeb 的 <code>ContentNode</code> 树，SastrugiUI 的 <code>FilterGroupNode</code>、<code>CompositeSastrugiValidator</code></td>
 </tr>
 <tr>
 <td><strong>装饰器</strong></td>
@@ -523,7 +523,7 @@
 <tr>
 <td><strong>享元</strong></td>
 <td>有讨论——用的是池化和单例调色板，不是严格的享元</td>
-<td>SkyUI 的 <code>SkyDarkColorPalette.Instance</code>，RainDB 的 <code>IBufferPool</code></td>
+<td>SastrugiUI 的 <code>SastrugiDarkColorPalette.Instance</code>，RainDB 的 <code>IBufferPool</code></td>
 </tr>
 <tr>
 <td><strong>代理</strong></td>
@@ -534,12 +534,12 @@
 </table>
 <h3 id="section-3">贯穿各章的主题</h3>
 <p><strong>优先用对象组合，而不是继承。</strong> 对象适配器（<code>MarkdigMarkdownRenderer</code> 包住 Markdig）、桥接的实现者（<code>DearImguiUiBackend</code> 持有 <code>IImGuiLayer*</code>）、组合节点的子列表（<code>ContentFolder.Children</code>），都是把工作委托出去，而不是把继承层次乘开。</p>
-<p><strong>接口是结构上的胶水。</strong> <code>IMarkdownRenderer</code>、<code>ISkyValidator</code>、<code>IUiBackend</code>、<code>IVirtualGridDataSource</code> 让客户端依赖稳定的形状，实现则可以换。</p>
+<p><strong>接口是结构上的胶水。</strong> <code>IMarkdownRenderer</code>、<code>ISastrugiValidator</code>、<code>IUiBackend</code>、<code>IVirtualGridDataSource</code> 让客户端依赖稳定的形状，实现则可以换。</p>
 <p><strong>缺口本身也有教学价值。</strong> 在生产代码里找不到教科书式的装饰器链，这件事本身说明问题：发布模式互斥时，<strong>策略（Strategy）</strong> 比叠装饰器更清楚；并发上限才是关键时，一道<strong>闸门</strong>比一个实现整套服务接口的代理更合适。</p>
 <h2 id="section-4">结构型与行为型的边界</h2>
 <p>有些模式会跨过分类的线：</p>
 <ul>
-<li><strong>组合 + 访问者（Visitor）</strong>——SkyUI 的筛选树用组合表达结构，用访问者（<code>IFilterNodeVisitor&lt;T&gt;</code>）做 SQL 导出这类操作。组合在第 3 部分；访问者在第 4 部分。</li>
+<li><strong>组合 + 访问者（Visitor）</strong>——SastrugiUI 的筛选树用组合表达结构，用访问者（<code>IFilterNodeVisitor&lt;T&gt;</code>）做 SQL 导出这类操作。组合在第 3 部分；访问者在第 4 部分。</li>
 <li><strong>桥接 + 抽象工厂（Abstract Factory）</strong>——Afire 的后端暴露 <code>IUiControlsFactory</code>；每个后端配上一套匹配的控件族。桥接握住这层关系；工厂负责造出产品。</li>
 <li><strong>外观与中介者（Mediator）</strong>——<code>SiteGenerator</code> 为命令行简化对子系统的访问（外观）。<code>LightMediator.Mediator</code> 在处理器之间转发消息（中介者，第 4 部分）。</li>
 </ul>

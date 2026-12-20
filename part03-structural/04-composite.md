@@ -121,7 +121,7 @@ Do **not** model `ContentFolder : MarkdownPage` or "a folder is a special page."
 
 ---
 
-## Example 2: SkyUI — CompositeSkyValidator
+## Example 2: SastrugiUI — CompositeSastrugiValidator
 
 ### The problem
 
@@ -131,43 +131,43 @@ Form fields need multiple validation rules (required, email format, min length).
 
 | Class | Pattern role | What it wraps | Why |
 |-------|--------------|---------------|-----|
-| **`ISkyValidator`** | Component | `Validate(object?) → SkyValidationResult` | Leaf and composite share this interface. |
+| **`ISastrugiValidator`** | Component | `Validate(object?) → SastrugiValidationResult` | Leaf and composite share this interface. |
 | **`RequiredValidator`, `EmailValidator`, …** | Leaf | Single rule logic | Each validates independently. |
-| **`CompositeSkyValidator`** | Composite | `IReadOnlyList<ISkyValidator> _validators` | Runs children in order; returns **first failure** or valid. |
-| **`SkyFormField`** | Client | Holds an `ISkyValidator` (often a composite) | Calls `Validate` once on blur/submit. |
+| **`CompositeSastrugiValidator`** | Composite | `IReadOnlyList<ISastrugiValidator> _validators` | Runs children in order; returns **first failure** or valid. |
+| **`SastrugiFormField`** | Client | Holds an `ISastrugiValidator` (often a composite) | Calls `Validate` once on blur/submit. |
 
 ```csharp
-public sealed class CompositeSkyValidator : ISkyValidator
+public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    private readonly IReadOnlyList<ISkyValidator> _validators;
+    private readonly IReadOnlyList<ISastrugiValidator> _validators;
 
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 ```
 
 ### Step-by-step: validating an email field
 
-1. View-model constructs `new CompositeSkyValidator(new RequiredValidator(), new EmailValidator())`.
-2. Assigns to `SkyFormField.Validator`.
+1. View-model constructs `new CompositeSastrugiValidator(new RequiredValidator(), new EmailValidator())`.
+2. Assigns to `SastrugiFormField.Validator`.
 3. User leaves the field empty → `RequiredValidator` fails → composite returns immediately (short-circuit).
 4. User enters `"not-an-email"` → required passes, email fails.
-5. User enters valid email → all leaves pass → `SkyValidationResult.Valid`.
+5. User enters valid email → all leaves pass → `SastrugiValidationResult.Valid`.
 
 The field never loops validators itself — the composite encapsulates child ordering and aggregation policy.
 
-**Note:** This composite is a **linear list**, not a deep tree. GoF Composite allows both; the uniform `ISkyValidator` interface is the key teaching point.
+**Note:** This composite is a **linear list**, not a deep tree. GoF Composite allows both; the uniform `ISastrugiValidator` interface is the key teaching point.
 
 ---
 
-## Example 3: SkyUI — Filter Expression Tree
+## Example 3: SastrugiUI — Filter Expression Tree
 
 ### The problem
 
@@ -211,10 +211,10 @@ Composite gives **structure**; Visitor (Part 4) gives **operations** without mod
 
 ## Composite Operations Summary
 
-| Operation | MDWeb | SkyUI Filter | SkyUI Validation |
+| Operation | MDWeb | SastrugiUI Filter | SastrugiUI Validation |
 |-----------|-------|--------------|------------------|
-| **Traverse** | `NavigationBuilder.BuildNode` | `Accept(visitor)` | `CompositeSkyValidator.Validate` |
-| **Add child** | `folder.Children.Add(page)` | `group.AddCondition(...)` | `new CompositeSkyValidator(a, b, c)` |
+| **Traverse** | `NavigationBuilder.BuildNode` | `Accept(visitor)` | `CompositeSastrugiValidator.Validate` |
+| **Add child** | `folder.Children.Add(page)` | `group.AddCondition(...)` | `new CompositeSastrugiValidator(a, b, c)` |
 | **Uniform treat** | Folder or page in nav | Group or condition in export | Single or composite validator |
 
 ---

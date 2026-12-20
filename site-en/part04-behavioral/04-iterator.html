@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -561,7 +561,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <li><code>IEnumerator&lt;T&gt;</code> — <code>MoveNext()</code>, <code>Current</code>, <code>Dispose()</code></li>
 <li><code>foreach</code> — syntactic sugar</li>
 </ul>
-<p>SkyUI's <code>FilterGroupNode.Children</code> is <code>ObservableCollection&lt;FilterNodeBase&gt;</code>. UI and visitors iterate children with <code>foreach</code> — each child may be <code>FilterConditionNode</code> or nested <code>FilterGroupNode</code> (Composite + traversal).</p>
+<p>SastrugiUI's <code>FilterGroupNode.Children</code> is <code>ObservableCollection&lt;FilterNodeBase&gt;</code>. UI and visitors iterate children with <code>foreach</code> — each child may be <code>FilterConditionNode</code> or nested <code>FilterGroupNode</code> (Composite + traversal).</p>
 <p>RainDB execution engines iterate <code>IColumnarBatch</code> rows without exposing column buffers — same decoupling at data-plane scale.</p>
 <hr>
 <h2 id="external-vs-internal-iterator">External vs Internal Iterator</h2>
@@ -613,7 +613,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 </tr>
 <tr>
 <td>Afire list walk</td>
-<td>SkyUI filter tree → SQL</td>
+<td>SastrugiUI filter tree → SQL</td>
 </tr>
 <tr>
 <td>Client supplies loop body</td>
@@ -621,7 +621,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 </tr>
 </tbody>
 </table>
-<p>SkyUI filter editor uses <strong>Visitor</strong> for SQL export and could use Iterator for "list all conditions" — complementary.</p>
+<p>SastrugiUI filter editor uses <strong>Visitor</strong> for SQL export and could use Iterator for "list all conditions" — complementary.</p>
 <hr>
 <h2 id="pitfalls">Pitfalls</h2>
 <ul>

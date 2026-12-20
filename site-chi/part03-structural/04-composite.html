@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -530,7 +530,7 @@ public sealed class MarkdownPage : ContentNode
 <h3 id="section-5">组合与继承陷阱</h3>
 <p>不要把模型建成 <code>ContentFolder : MarkdownPage</code>，也不要说“文件夹是一种特殊页面”。MDWeb 建的是**“文件夹拥有子节点”**——这是包含关系，不是行为上的子类型多态。文件夹自己从不渲染成 HTML 页面。</p>
 <hr>
-<h2 id="skyui-compositeskyvalidator">例子 2：SkyUI — CompositeSkyValidator</h2>
+<h2 id="sastrugiui-compositesastrugivalidator">例子 2：SastrugiUI — CompositeSastrugiValidator</h2>
 <h3 id="section-6">问题</h3>
 <p>表单字段需要多条校验规则（必填、邮箱格式、最小长度）。字段控件应当调用<strong>一个</strong>校验器，收到<strong>一个</strong>结果——不必知道一共有多少条规则。</p>
 <h3 id="section-7">类的角色</h3>
@@ -545,9 +545,9 @@ public sealed class MarkdownPage : ContentNode
 </thead>
 <tbody>
 <tr>
-<td><strong><code>ISkyValidator</code></strong></td>
+<td><strong><code>ISastrugiValidator</code></strong></td>
 <td>组件</td>
-<td><code>Validate(object?) → SkyValidationResult</code></td>
+<td><code>Validate(object?) → SastrugiValidationResult</code></td>
 <td>叶子和组合节点共享这个接口。</td>
 </tr>
 <tr>
@@ -557,46 +557,46 @@ public sealed class MarkdownPage : ContentNode
 <td>各自独立校验。</td>
 </tr>
 <tr>
-<td><strong><code>CompositeSkyValidator</code></strong></td>
+<td><strong><code>CompositeSastrugiValidator</code></strong></td>
 <td>组合节点</td>
-<td><code>IReadOnlyList&lt;ISkyValidator&gt; _validators</code></td>
+<td><code>IReadOnlyList&lt;ISastrugiValidator&gt; _validators</code></td>
 <td>按顺序跑子节点；返回<strong>第一处失败</strong>，或判定有效。</td>
 </tr>
 <tr>
-<td><strong><code>SkyFormField</code></strong></td>
+<td><strong><code>SastrugiFormField</code></strong></td>
 <td>客户端</td>
-<td>持有一个 <code>ISkyValidator</code>（常常是组合节点）</td>
+<td>持有一个 <code>ISastrugiValidator</code>（常常是组合节点）</td>
 <td>在失焦或提交时调用一次 <code>Validate</code>。</td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-csharp">public sealed class CompositeSkyValidator : ISkyValidator
+<pre><code class="language-csharp">public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    private readonly IReadOnlyList&lt;ISkyValidator&gt; _validators;
+    private readonly IReadOnlyList&lt;ISastrugiValidator&gt; _validators;
 
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 </code></pre>
 <h3 id="section-8">逐步：校验一个邮箱字段</h3>
 <ol>
-<li>视图模型构造 <code>new CompositeSkyValidator(new RequiredValidator(), new EmailValidator())</code>。</li>
-<li>赋给 <code>SkyFormField.Validator</code>。</li>
+<li>视图模型构造 <code>new CompositeSastrugiValidator(new RequiredValidator(), new EmailValidator())</code>。</li>
+<li>赋给 <code>SastrugiFormField.Validator</code>。</li>
 <li>用户把字段留空 → <code>RequiredValidator</code> 失败 → 组合节点立刻返回（短路）。</li>
 <li>用户输入 <code>"not-an-email"</code> → 必填通过，邮箱失败。</li>
-<li>用户输入合法邮箱 → 所有叶子都通过 → <code>SkyValidationResult.Valid</code>。</li>
+<li>用户输入合法邮箱 → 所有叶子都通过 → <code>SastrugiValidationResult.Valid</code>。</li>
 </ol>
 <p>字段自己从不循环校验器——组合节点把子节点的顺序和聚合策略封装起来。</p>
-<p><strong>说明：</strong> 这个组合是一条<strong>线性列表</strong>，不是很深的树。GoF 的组合模式两种都允许；教学要点是统一的 <code>ISkyValidator</code> 接口。</p>
+<p><strong>说明：</strong> 这个组合是一条<strong>线性列表</strong>，不是很深的树。GoF 的组合模式两种都允许；教学要点是统一的 <code>ISastrugiValidator</code> 接口。</p>
 <hr>
-<h2 id="skyui">例子 3：SkyUI — 筛选表达式树</h2>
+<h2 id="sastrugiui">例子 3：SastrugiUI — 筛选表达式树</h2>
 <h3 id="section-9">问题</h3>
 <p>筛选编辑器构建可视化的查询树：分组带 AND/OR 逻辑，里面有字段条件和嵌套分组。需要的操作包括：</p>
 <ul>
@@ -666,8 +666,8 @@ public sealed class MarkdownPage : ContentNode
 <tr>
 <th>操作</th>
 <th>MDWeb</th>
-<th>SkyUI 筛选</th>
-<th>SkyUI 校验</th>
+<th>SastrugiUI 筛选</th>
+<th>SastrugiUI 校验</th>
 </tr>
 </thead>
 <tbody>
@@ -675,13 +675,13 @@ public sealed class MarkdownPage : ContentNode
 <td><strong>遍历</strong></td>
 <td><code>NavigationBuilder.BuildNode</code></td>
 <td><code>Accept(visitor)</code></td>
-<td><code>CompositeSkyValidator.Validate</code></td>
+<td><code>CompositeSastrugiValidator.Validate</code></td>
 </tr>
 <tr>
 <td><strong>添加子节点</strong></td>
 <td><code>folder.Children.Add(page)</code></td>
 <td><code>group.AddCondition(...)</code></td>
-<td><code>new CompositeSkyValidator(a, b, c)</code></td>
+<td><code>new CompositeSastrugiValidator(a, b, c)</code></td>
 </tr>
 <tr>
 <td><strong>一致对待</strong></td>
@@ -749,7 +749,7 @@ public sealed class MarkdownPage : ContentNode
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2skyui-compositeskyvalidator">例子 2：SkyUI — CompositeSkyValidator</a>
+                          <a href="#2sastrugiui-compositesastrugivalidator">例子 2：SastrugiUI — CompositeSastrugiValidator</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -765,7 +765,7 @@ public sealed class MarkdownPage : ContentNode
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3skyui">例子 3：SkyUI — 筛选表达式树</a>
+                          <a href="#3sastrugiui">例子 3：SastrugiUI — 筛选表达式树</a>
                         </li>
                         
                         <li class="toc-h3">

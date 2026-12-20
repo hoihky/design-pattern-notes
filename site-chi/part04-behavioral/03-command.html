@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -385,7 +385,7 @@
 <p>本仓库里的命令有三种不同味道：</p>
 <ol>
 <li><strong>LightMediator / ImgKit</strong> —— <code>IRequest&lt;TResponse&gt;</code> + <code>IRequestHandler</code>（带类型化响应的应用命令）。</li>
-<li><strong>SkyUI</strong> —— <code>System.Windows.Input.ICommand</code>（绑到按钮上的 UI 动作）。</li>
+<li><strong>SastrugiUI</strong> —— <code>System.Windows.Input.ICommand</code>（绑到按钮上的 UI 动作）。</li>
 <li><strong>四人组（GoF）教科书</strong> —— 调用者持有命令引用；命令持有接收者引用（ImgKit 的处理者继承 <code>ImageProcessingHandlerBase</code>，把接收者和执行合在一起）。</li>
 </ol>
 <h2 id="section-2">四人组结构（参照）</h2>
@@ -687,7 +687,7 @@ public sealed partial class ApplyFilterCommand : IRequest&lt;ProcessedImageResul
 <h3 id="section-12">取舍</h3>
 <p>ImgKit 叠了<strong>命令 + 中介者 + 责任链 + 模板方法 + 策略</strong>。命令层换来的是稳定的、从 HTTP 到领域的边界；没有它，控制器会直接调用 PillowNet，并把临时文件和超时逻辑复制一遍。</p>
 <hr>
-<h2 id="skyui-mvvm-icommand">示例 3：SkyUI —— 模型-视图-视图模型（MVVM）的 ICommand</h2>
+<h2 id="sastrugiui-mvvm-icommand">示例 3：SastrugiUI —— 模型-视图-视图模型（MVVM）的 ICommand</h2>
 <p>桌面 UI 用的是另一种命令接口——<strong><code>System.Windows.Input.ICommand</code></strong>——但行为上的想法一致：<strong>把用户动作封装起来</strong>，让视图声明式绑定，而不必由代码隐藏（code-behind）按名字去调视图模型的方法。</p>
 <h3 id="filtereditorrelaycommand">FilterEditorRelayCommand</h3>
 <pre><code class="language-csharp">internal sealed class FilterEditorRelayCommand : ICommand
@@ -877,7 +877,7 @@ public sealed partial class ApplyFilterCommand : IRequest&lt;ProcessedImageResul
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3skyui---mvvm-icommand">示例 3：SkyUI —— 模型-视图-视图模型（MVVM）的 ICommand</a>
+                          <a href="#3sastrugiui---mvvm-icommand">示例 3：SastrugiUI —— 模型-视图-视图模型（MVVM）的 ICommand</a>
                         </li>
                         
                         <li class="toc-h3">

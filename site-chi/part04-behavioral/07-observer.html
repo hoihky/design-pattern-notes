@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -559,7 +559,7 @@ if (current &lt;= 0.0F) {
 <p>平台跳跃演示里有显示玩家生命值的 HUD。模式说明把它写成<strong>观察者</strong>：视图读取或订阅模型状态，生命值变化时更新显示。</p>
 <p>按帧轮询（每帧读取生命值再设置标签）是一种弱观察者——简单，但浪费。由信号驱动的 HUD 只在 <code>DamageApplied</code> 时反应——更贴近观察者的意图。</p>
 <hr>
-<h2 id="skyui-inotifypropertychanged">示例 4：SkyUI — INotifyPropertyChanged</h2>
+<h2 id="sastrugiui-inotifypropertychanged">示例 4：SastrugiUI — INotifyPropertyChanged</h2>
 <p>滤镜编辑器的节点继承可观察基类：</p>
 <pre><code class="language-csharp">public abstract class FilterNodeBase : INotifyPropertyChanged
 {
@@ -734,7 +734,7 @@ if (current &lt;= 0.0F) {
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#4skyui-inotifypropertychanged">示例 4：SkyUI — INotifyPropertyChanged</a>
+                          <a href="#4sastrugiui-inotifypropertychanged">示例 4：SastrugiUI — INotifyPropertyChanged</a>
                         </li>
                         
                         <li class="toc-h3">

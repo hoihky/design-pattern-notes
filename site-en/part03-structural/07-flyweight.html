@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -446,7 +446,7 @@
 <tbody>
 <tr>
 <td>Immutable palette singletons</td>
-<td>SkyUI <code>SkyDarkColorPalette.Instance</code></td>
+<td>SastrugiUI <code>SastrugiDarkColorPalette.Instance</code></td>
 <td>One shared color resource URI per theme</td>
 <td><strong>Flyweight-like</strong> — shared intrinsic theme data</td>
 </tr>
@@ -510,34 +510,34 @@
 <td>Font glyph shared by 10k characters</td>
 <td><code>ArrayPool&lt;byte&gt;.Shared</code></td>
 <td>Texture loaded once by path</td>
-<td><code>SkyDarkColorPalette.Instance</code></td>
+<td><code>SastrugiDarkColorPalette.Instance</code></td>
 </tr>
 </tbody>
 </table>
 <p>RainDB's <code>PooledFixedWidthColumnChunk</code> and <code>HybridBufferPool</code> recycle <strong>mutable buffers</strong> for vectorized query execution. After checkout, operators write row batches into the buffer; after use, memory returns to the pool. That is <strong>pooling for allocation performance</strong>, not sharing immutable tile definitions across coordinates.</p>
 <hr>
-<h2 id="skyui-palettes-informal-flyweight-teaching-example">SkyUI Palettes — Informal Flyweight Teaching Example</h2>
+<h2 id="sastrugiui-palettes-informal-flyweight-teaching-example">SastrugiUI Palettes — Informal Flyweight Teaching Example</h2>
 <h3 id="what-exists">What exists</h3>
 <p>Theme palettes expose a <strong>single shared instance</strong> per variant:</p>
-<pre><code class="language-csharp">public sealed class SkyDarkColorPalette : ISkyColorPalette
+<pre><code class="language-csharp">public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
-    public string ResourceUri =&gt; SkyPaletteUris.Dark;
+    public static SastrugiDarkColorPalette Instance { get; } = new();
+    public string ResourceUri =&gt; SastrugiPaletteUris.Dark;
 }
 </code></pre>
-<p>Parallel types: <code>SkyLightColorPalette.Instance</code>, <code>SkyHighContrastColorPalette.Instance</code>.</p>
+<p>Parallel types: <code>SastrugiLightColorPalette.Instance</code>, <code>SastrugiHighContrastColorPalette.Instance</code>.</p>
 <h3 id="mapping-to-flyweight-vocabulary">Mapping to Flyweight vocabulary</h3>
 <table class="table">
 <thead>
 <tr>
 <th>Concept</th>
-<th>SkyUI realization</th>
+<th>SastrugiUI realization</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Intrinsic state</strong></td>
-<td>Avalonia resource URI pointing at shared XAML color dictionary (<code>SkyPalette.Dark.axaml</code>)</td>
+<td>Avalonia resource URI pointing at shared XAML color dictionary (<code>SastrugiPalette.Dark.axaml</code>)</td>
 </tr>
 <tr>
 <td><strong>Extrinsic state</strong></td>
@@ -560,7 +560,7 @@
 <li><strong>Many keys</strong> in a factory (character 'A' in font X, tile ID 42).</li>
 <li><strong>Dynamic lookup</strong> at runtime.</li>
 </ul>
-<p>SkyUI has <strong>three</strong> palette flyweights (dark/light/high-contrast) — essentially enum-sized sharing. The pattern idea applies; the factory machinery would be over-engineering.</p>
+<p>SastrugiUI has <strong>three</strong> palette flyweights (dark/light/high-contrast) — essentially enum-sized sharing. The pattern idea applies; the factory machinery would be over-engineering.</p>
 <hr>
 <h2 id="raindb-buffer-pools-not-flyweight">RainDB — Buffer Pools (Not Flyweight)</h2>
 <p><code>RainDbEngine</code> wires <code>HybridBufferPool</code> as both <code>IBufferPool</code> and <code>IAlignedBufferPool</code>:</p>
@@ -641,7 +641,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <li>For each row, calls <code>flyweight.Paint(canvas, x, y, color)</code> — <strong>extrinsic</strong> position and tint passed per call.</li>
 <li>Memory: one flyweight + 1,000 lightweight row models — not 1,000 copies of SVG path strings.</li>
 </ol>
-<p>No project in this book implements that loop verbatim; SkyUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.</p>
+<p>No project in this book implements that loop verbatim; SastrugiUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.</p>
 <hr>
 <h2 id="summary">Summary</h2>
 <table class="table">
@@ -654,8 +654,8 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 </thead>
 <tbody>
 <tr>
-<td>SkyUI themes</td>
-<td><code>SkyDarkColorPalette.Instance</code></td>
+<td>SastrugiUI themes</td>
+<td><code>SastrugiDarkColorPalette.Instance</code></td>
 <td>Informal Flyweight (shared intrinsic theme)</td>
 </tr>
 <tr>
@@ -710,7 +710,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyui-palettes-informal-flyweight-teaching-example">SkyUI Palettes — Informal Flyweight Teaching Example</a>
+                          <a href="#sastrugiui-palettes-informal-flyweight-teaching-example">SastrugiUI Palettes — Informal Flyweight Teaching Example</a>
                         </li>
                         
                         <li class="toc-h3">

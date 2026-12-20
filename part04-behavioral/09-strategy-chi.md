@@ -294,9 +294,9 @@ sequenceDiagram
 
 ---
 
-## 示例 6：SkyUI — 校验器与 SQL 导出器
+## 示例 6：SastrugiUI — 校验器与 SQL 导出器
 
-`ISkyValidator`、`IFilterSqlExporter`（`BasicFilterSqlExporter`）让校验规则和 SQL 方言可以换，`FilterEditorViewModel` 的核心保持不动。导出器内部使用访问者（Visitor）（第 11 章）——模块边界上是策略，树的遍历用访问者。
+`ISastrugiValidator`、`IFilterSqlExporter`（`BasicFilterSqlExporter`）让校验规则和 SQL 方言可以换，`FilterEditorViewModel` 的核心保持不动。导出器内部使用访问者（Visitor）（第 11 章）——模块边界上是策略，树的遍历用访问者。
 
 ---
 

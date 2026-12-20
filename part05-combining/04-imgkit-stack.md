@@ -352,4 +352,4 @@ Removing **Template Method** causes the most bugs in production — native resou
 
 ## Next
 
-[SkyUI Filter Editor →](05-skyui-filter-editor.md)
+[SastrugiUI Filter Editor →](05-sastrugiui-filter-editor.md)

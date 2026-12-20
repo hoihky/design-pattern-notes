@@ -40,17 +40,17 @@ flowchart TD
 | 全局协调者（少用） | 单例 | Afire 的 UI 运行时 | `UiSystem::Get()` |
 | 第三方 API 对不上 | 适配器 | MDWeb 的 Markdown | `MarkdigMarkdownRenderer` |
 | 两根独立的变化轴 | 桥接 | Afire 的 UI 后端 | `IUiBackend` |
-| 领域里的树形结构 | 组合 | MDWeb 文件夹、SkyUI 过滤器 | `ContentFolder`、`FilterGroupNode` |
+| 领域里的树形结构 | 组合 | MDWeb 文件夹、SastrugiUI 过滤器 | `ContentFolder`、`FilterGroupNode` |
 | 简化子系统入口 | 外观 | MDWeb、RainDB、ImgKit 工作室 | `SiteGenerator`、`RainDbEngine` |
 | 有序的处理阶段 | 职责链 | MDWeb 流水线、ImgKit 中间件 | `SiteGenerationPipeline`、`IRequestMiddleware` |
 | 封装用户动作或 HTTP 动作 | 命令 | ImgKit 的操作 | `ResizeImageCommand` |
 | 解开请求路由 | 中介者 | ImgKit + LightMediator | `IMediator.SendAsync` |
 | 保存和还原快照 | 备忘录 | Afire 的场景 | `SceneDocument` |
-| 把变化通知依赖方 | 观察者 | SkyUI 绑定、Afire 信号 | `INotifyPropertyChanged` |
+| 把变化通知依赖方 | 观察者 | SastrugiUI 绑定、Afire 信号 | `INotifyPropertyChanged` |
 | 带转移的行为模式 | 状态 | Afire 的 AI 状态机 | `FsmStateMachine` |
 | 可替换的算法 | 策略 | ImgKit 滤镜、MDWeb 渲染器 | `IImageFilterStrategy`、`IMarkdownRenderer` |
 | 外壳固定，步骤可变 | 模板方法 | ImgKit 的处理 | `ImageProcessingHandlerBase.ProcessAsync` |
-| 对稳定的树做操作 | 访问者 | SkyUI 的 SQL 导出 | `IFilterNodeVisitor<T>` |
+| 对稳定的树做操作 | 访问者 | SastrugiUI 的 SQL 导出 | `IFilterNodeVisitor<T>` |
 | 数据传输对象的映射样板 | 生成的适配器 | LightMapper | `ILightMapper<TSource,TDest>` |
 
 把这张表当作**假设发生器**，不要当作清单。RainDB 执行器的分发类似策略，却有意不是 `IExecutionStrategy`。“可替换的算法”这个症状，只有在算法真的可插拔时才适用。
@@ -105,7 +105,7 @@ UiSystem.SetActiveBackend → IUiBackend → IUiControlsFactory → IUiButton*�
 
 ### 配方 4：组合，然后访问者（界面再加观察者）
 
-**SkyUI 过滤编辑器**：
+**SastrugiUI 过滤编辑器**：
 
 ```
 FilterGroupNode 树（组合）
@@ -224,7 +224,7 @@ ImgKit 的一条完整纵向切片：
 | 每个类都套模式 | 接口只有一个实现，没有变化 | YAGNI：等到第二种作用力 | RainDB 执行器分发，没有 `IExecutionStrategy` |
 | 所有共享服务都用单例 | 全局的隐藏状态，无法测试 | C# 里用依赖注入的单例生命周期 | Afire 只对 C++ 协调者使用单例 |
 | 上帝中介者（全部逻辑在一个处理器里） | 500 行的 `HandleAsync` | 单一职责：按命令拆处理器 | ImgKit：一个操作一个处理器 |
-| 在不稳定的结构上用访问者 | 每周都有新节点类型 | 等到节点类型稳定 | SkyUI 的过滤节点是稳定的 AND、OR 和条件 |
+| 在不稳定的结构上用访问者 | 每周都有新节点类型 | 等到节点类型稳定 | SastrugiUI 的过滤节点是稳定的 AND、OR 和条件 |
 | 一种产品也上抽象工厂 | 工厂只创建按钮 | 工厂方法，或直接 `new` | 只有**一族**在变时才用抽象工厂 |
 | 没有共享接口的装饰器链 | 互不相干的包装 | 带共同委托的中间件或管线 | LightMediator 的 `RequestHandlerDelegate` |
 | 两个字段也用建造者 | `new Config(a, b)` 就够了 | 普通构造函数 | MDWeb 的建造者，理由是十个以上的可选字段 |
@@ -253,7 +253,7 @@ ImgKit 的一条完整纵向切片：
 | 1 | Afire | 种类最宽：UI 的桥接加工厂、备忘录加注册表、状态、物理策略、ECS 观察者 | `include/afire/ui/runtime/UiSystem.hpp` |
 | 2 | ImgKit + LightMediator | 完整的应用栈：从命令一直到策略 | `ImageProcessingHandlerBase.cs`、`Mediator.cs` |
 | 3 | MDWeb | 干净的流水线加内容树；这本书自己托管自己 | `SiteGenerationPipeline.cs`、`NavigationBuilder.cs` |
-| 4 | SkyUI | 组合加访问者的展示；MVVM 的命令加观察者 | `FilterNodeBase.cs`、`BasicFilterSqlExporter.cs` |
+| 4 | SastrugiUI | 组合加访问者的展示；MVVM 的命令加观察者 | `FilterNodeBase.cs`、`BasicFilterSqlExporter.cs` |
 | 5 | RainDB | SOLID 架构；务实胜过仪式 | `RainDbEngine.cs`、`DefaultQueryExecutor.cs` |
 | 6 | LightMapper | 聚焦的代码生成：生成的适配器，依赖注入注册 | `ILightMapper.cs`，以及消费项目里生成的映射器 |
 | 7 | LightMediator | 中介者、中间件和通知的基础设施 | `Mediator.cs`、`IRequestMiddleware.cs` |
@@ -288,7 +288,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire �
 
 ### 组合与嵌套的数据传输对象列表
 
-如果界面要渲染层次，而且操作要递归，就用带 `Accept` 的组合。如果 JSON 被摊平成带 `parentId` 的列表，你会把组合重新发明得很糟。应当一开始就用正经的树模型。这是 SkyUI 的教训。
+如果界面要渲染层次，而且操作要递归，就用带 `Accept` 的组合。如果 JSON 被摊平成带 `parentId` 的列表，你会把组合重新发明得很糟。应当一开始就用正经的树模型。这是 SastrugiUI 的教训。
 
 ## 建议的研读路径
 
@@ -300,7 +300,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire �
 
 3. **Afire 的 UI 桥接加工厂。** 打开 `IUiControlsFactory.hpp`、`AfireUiControlsFactory`、`DearImguiControlsFactory`。找一个调用 `CreateTreeView` 的编辑器面板。
 
-4. **SkyUI 的过滤树。** 在演示里建一棵树，在 `BasicFilterSqlExporter.Visitor.VisitGroup` 里下断点，看双分派。
+4. **SastrugiUI 的过滤树。** 在演示里建一棵树，在 `BasicFilterSqlExporter.Visitor.VisitGroup` 里下断点，看双分派。
 
 5. **RainDB 的执行路径。** 跑分析演示的 SQL，在 `DefaultQueryExecutor.ExecuteAsync` 里下断点，跟着一种计划类型走进引擎。
 
@@ -336,7 +336,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire �
 3. 打开对应的章节，并在你本地的项目副本里读对应的源文件。
 4. 做影响分析。如果去掉这个模式会痛，它就该留在那里。
 
-第六部分接着讲**应用架构**：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SkyUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 RainDB 里是怎么工作的。
+第六部分接着讲**应用架构**：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SastrugiUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 RainDB 里是怎么工作的。
 
 ## 下一章
 

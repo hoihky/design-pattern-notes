@@ -5,7 +5,7 @@ order: 10
 
 # Combining MVVM, Clean Architecture, and CQRS
 
-Individual patterns are easier to learn in isolation. Production systems **stack** them. This chapter shows how MVVM (presentation), Clean Architecture (dependency rule), and CQRS (messaging) cooperate in **ImgKit**, **Spark Studio**, and **LightMediator samples** — and how they differ from **MDWeb** (pipeline, not CQRS) and **SkyUI** (MVVM without backend CQRS).
+Individual patterns are easier to learn in isolation. Production systems **stack** them. This chapter shows how MVVM (presentation), Clean Architecture (dependency rule), and CQRS (messaging) cooperate in **ImgKit**, **Spark Studio**, and **LightMediator samples** — and how they differ from **MDWeb** (pipeline, not CQRS) and **SastrugiUI** (MVVM without backend CQRS).
 
 ## The Full Stack Diagram
 
@@ -103,9 +103,9 @@ Handlers move logic out of ViewModel into testable application layer. ViewModel 
 
 ---
 
-## Recipe 4: SkyUI — MVVM Without Backend CQRS
+## Recipe 4: SastrugiUI — MVVM Without Backend CQRS
 
-SkyUI demos are **presentation-only**:
+SastrugiUI demos are **presentation-only**:
 
 - `FilterEditorViewModel` + `FilterDocument` model
 - No `IMediator`, no separate API layer
@@ -126,7 +126,7 @@ public async Task ApplyFilterAsync()
 }
 ```
 
-SkyUI control stays unchanged — host wires MVVM to CQRS at app boundary.
+SastrugiUI control stays unchanged — host wires MVVM to CQRS at app boundary.
 
 ---
 
@@ -207,7 +207,7 @@ Blurs query with presentation. Return DTOs; ViewModel maps to bindable propertie
 
 | Pattern | Core idea | Primary projects |
 |---------|-----------|----------------|
-| **MVVM** | Bindable ViewModel separates UI from logic | SkyUI, Spark Studio |
+| **MVVM** | Bindable ViewModel separates UI from logic | SastrugiUI, Spark Studio |
 | **Clean Architecture** | Dependencies point inward | MDWeb, ImgKit, RainDB, Afire |
 | **CQRS** | Separate read and write concerns | LightMediator, ImgKit, RainDB (storage) |
 
@@ -217,7 +217,7 @@ Together they answer:
 - **Clean Architecture:** How do we swap databases and frameworks?
 - **CQRS:** How do we keep reads and writes from entangling?
 
-Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SkyUI FilterEditor (MVVM) → Spark Studio (combined direction) → RainDB (storage CQRS).
+Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SastrugiUI FilterEditor (MVVM) → Spark Studio (combined direction) → RainDB (storage CQRS).
 
 ---
 

@@ -11,7 +11,7 @@ order: 1
 
 | 模式 | 它主要回答的问题 | 本书里最贴切的例子 |
 |---------|------------------|----------------------------|
-| **MVVM** | 界面怎样保持可测试，又不和业务逻辑缠在一起？ | SkyUI、Spark Studio |
+| **MVVM** | 界面怎样保持可测试，又不和业务逻辑缠在一起？ | SastrugiUI、Spark Studio |
 | **整洁架构** | 依赖怎样朝内，指向稳定的领域代码？ | MDWeb、ImgKit、RainDB |
 | **CQRS** | 在应用边界上，怎样把读和写拆开？ | LightMediator、ImgKit、RainDB |
 
@@ -69,7 +69,7 @@ flowchart TB
 ## 第 6 部分的章节
 
 1. [MVVM 基础](02-mvvm-fundamentals-chi.md) — 模型、视图、视图模型各自的角色，以及数据绑定
-2. [SkyUI 中的 MVVM](03-mvvm-skyui-chi.md) — 控件库里的筛选编辑器、表单、行模型
+2. [SastrugiUI 中的 MVVM](03-mvvm-sastrugiui-chi.md) — 控件库里的筛选编辑器、表单、行模型
 3. [应用规模的 MVVM](04-mvvm-spark-studio-chi.md) — Spark Studio 的外壳、依赖注入、中介者集成
 4. [整洁架构基础](05-clean-architecture-chi.md) — 同心环、依赖规则、端口与适配器
 5. [整洁架构实践](06-clean-architecture-projects-chi.md) — MDWeb、ImgKit、RainDB、Afire

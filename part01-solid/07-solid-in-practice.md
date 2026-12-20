@@ -17,7 +17,7 @@ This chapter consolidates how SOLID appears across all seven reference projects 
 | LightMediator | Per-handler | Middleware chain | Publisher substitutability | Small handler interfaces | `IMediator` + DI |
 | LightMapper | Generator vs runtime | New map pairs via codegen | Mapper contract | `ILightMapper<T,T>` | Generated DI registration |
 | ImgKit | Handler per command | Filter/enhance/ops strategies | Strategy substitutability | Separate factories | Handlers → abstractions |
-| SkyUI | Validator per rule | `CompositeSkyValidator` | Validator substitutability | `ISkyValidator` | MVVM + services |
+| SastrugiUI | Validator per rule | `CompositeSastrugiValidator` | Validator substitutability | `ISastrugiValidator` | MVVM + services |
 
 The table is a map, not a scorecard. No project "implements all five perfectly" — each optimizes for its domain. MDWeb prioritizes pipeline SRP and DIP; Afire prioritizes ISP for UI and LSP for physics; LightMapper pushes OCP through codegen.
 
@@ -163,27 +163,27 @@ The table is a map, not a scorecard. No project "implements all five perfectly" 
 
 ---
 
-### SkyUI — SOLID in Avalonia form controls
+### SastrugiUI — SOLID in Avalonia form controls
 
 **SRP:** One validator class per rule (`RequiredValidator` via factory, `EmailValidator`, …).
 
-**OCP:** `CompositeSkyValidator` adds rules by composition — new validator type, append to composite, no edit to existing validators.
+**OCP:** `CompositeSastrugiValidator` adds rules by composition — new validator type, append to composite, no edit to existing validators.
 
-**ISP:** `ISkyValidator` single method — form fields never depend on a validation service with unrelated rule methods.
+**ISP:** `ISastrugiValidator` single method — form fields never depend on a validation service with unrelated rule methods.
 
-**LSP:** Any `ISkyValidator` returns consistent `SkyValidationResult` — composite, delegate-backed, or concrete validators substitute cleanly.
+**LSP:** Any `ISastrugiValidator` returns consistent `SastrugiValidationResult` — composite, delegate-backed, or concrete validators substitute cleanly.
 
 **Problem → Solution → Walkthrough (form field validation):**
 
-1. ViewModel defines `CompositeSkyValidator` with `Required()` + `Email()`.
-2. `SkyFormField` binds to input control and validator.
+1. ViewModel defines `CompositeSastrugiValidator` with `Required()` + `Email()`.
+2. `SastrugiFormField` binds to input control and validator.
 3. On value change or focus loss, field calls `validator.Validate(value)`.
 4. First failure sets error message on field; success clears error.
 5. Form submit checks all fields — each uses its own composed validator.
 
-**What would break without SOLID?** New validation rules would edit `SkyFormField` internals. Fields would couple to email regex logic when they only need required check.
+**What would break without SOLID?** New validation rules would edit `SastrugiFormField` internals. Fields would couple to email regex logic when they only need required check.
 
-**Key files:** `SkyUI/Controls/Forms/Validation/ISkyValidator.cs`, `CompositeSkyValidator.cs`, `SkyValidators.cs`.
+**Key files:** `SastrugiUI/Controls/Forms/Validation/ISastrugiValidator.cs`, `CompositeSastrugiValidator.cs`, `SastrugiValidators.cs`.
 
 ---
 
@@ -221,7 +221,7 @@ Teach Singleton from Afire's static subsystems or RainDB's `NoOpSpillWriter.Inst
 
 Implementing full `IList<T>` but throwing on mutators breaks substitutability. Prefer `IReadOnlyList<T>` at API boundaries.
 
-RainDB's interface layering (`ITableSource` vs `IColumnarTableSource`) avoids this by not forcing columnar concepts on metadata-only clients. SkyUI's `ISkyValidator` has one method — no throw-on-unused-method problem.
+RainDB's interface layering (`ITableSource` vs `IColumnarTableSource`) avoids this by not forcing columnar concepts on metadata-only clients. SastrugiUI's `ISastrugiValidator` has one method — no throw-on-unused-method problem.
 
 **What would break?** Callers pass read-only list to code that calls `.Add()`, expecting `IList` contract to hold. Runtime `NotSupportedException` in production.
 
@@ -265,7 +265,7 @@ flowchart TB
 | OCP | Abstract Factory | Afire `IUiControlsFactory` |
 | LSP | Strategy (safe swap) | Afire `IShape2D`, LightMediator publishers |
 | ISP | Adapter | Afire segregated UI controls |
-| ISP | Composite | SkyUI `CompositeSkyValidator` |
+| ISP | Composite | SastrugiUI `CompositeSastrugiValidator` |
 | DIP | All patterns | Every project's Core/Abstractions layer |
 
 Patterns are not alternatives to SOLID — they are **implementations** of SOLID constraints in recurring situations.
@@ -294,7 +294,7 @@ Expand with walkthrough when any answer is "yes":
 |--------------------|----------------------|-------------|
 | OCP | Strategy, Abstract Factory | ImgKit strategies, Afire UI factory |
 | SRP + DIP | Chain of Responsibility, Facade | MDWeb pipeline, Afire `IEngineContext` |
-| ISP | Adapter, Composite | Afire UI controls, SkyUI validators |
+| ISP | Adapter, Composite | Afire UI controls, SastrugiUI validators |
 | LSP | State, Strategy | Afire shapes, LightMediator publishers |
 | All | Part 5 — Combining Patterns | Cross-project composition |
 

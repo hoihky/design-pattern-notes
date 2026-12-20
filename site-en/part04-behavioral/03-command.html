@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -385,7 +385,7 @@
 <p>This repository uses Command in three distinct flavors:</p>
 <ol>
 <li><strong>LightMediator / ImgKit</strong> — <code>IRequest&lt;TResponse&gt;</code> + <code>IRequestHandler</code> (application commands with typed responses).</li>
-<li><strong>SkyUI</strong> — <code>System.Windows.Input.ICommand</code> (UI actions bound to buttons).</li>
+<li><strong>SastrugiUI</strong> — <code>System.Windows.Input.ICommand</code> (UI actions bound to buttons).</li>
 <li><strong>GoF textbook</strong> — invoker holds command reference; command holds receiver reference (ImgKit handlers combine receiver + execution via inheritance from <code>ImageProcessingHandlerBase</code>).</li>
 </ol>
 <h2 id="gof-structure-reference">GoF Structure (Reference)</h2>
@@ -687,7 +687,7 @@ public sealed partial class ApplyFilterCommand : IRequest&lt;ProcessedImageResul
 <h3 id="trade-offs-1">Trade-offs</h3>
 <p>ImgKit stacks <strong>Command + Mediator + Chain + Template Method + Strategy</strong>. The Command layer buys stable HTTP-to-domain boundaries; without it, controllers would call PillowNet directly and duplicate temp-file and timeout logic.</p>
 <hr>
-<h2 id="example-3-skyui-mvvm-icommand">Example 3: SkyUI — MVVM ICommand</h2>
+<h2 id="example-3-sastrugiui-mvvm-icommand">Example 3: SastrugiUI — MVVM ICommand</h2>
 <p>Desktop UI uses a different Command interface — <strong><code>System.Windows.Input.ICommand</code></strong> — but the behavioral idea matches: <strong>encapsulate a user action</strong> so views bind declaratively without code-behind calling ViewModel methods by name.</p>
 <h3 id="filtereditorrelaycommand">FilterEditorRelayCommand</h3>
 <pre><code class="language-csharp">internal sealed class FilterEditorRelayCommand : ICommand
@@ -877,7 +877,7 @@ public sealed partial class ApplyFilterCommand : IRequest&lt;ProcessedImageResul
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-skyui-mvvm-icommand">Example 3: SkyUI — MVVM ICommand</a>
+                          <a href="#example-3-sastrugiui-mvvm-icommand">Example 3: SastrugiUI — MVVM ICommand</a>
                         </li>
                         
                         <li class="toc-h3">

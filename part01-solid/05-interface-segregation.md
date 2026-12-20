@@ -169,31 +169,31 @@ Vectorized operators depend on `IAlignedBufferPool`; spill writers use `IBufferP
 
 **What would break without this?** Catalog listing would pull in columnar dependencies. Tests for schema validation would allocate aligned buffers unnecessarily. Interface segregation keeps compile-time dependencies minimal per client.
 
-## Example 3: SkyUI — Validators
+## Example 3: SastrugiUI — Validators
 
-SkyUI form validation uses a minimal contract. Complex validation builds by composition, not by inflating the interface.
+SastrugiUI form validation uses a minimal contract. Complex validation builds by composition, not by inflating the interface.
 
-### `ISkyValidator` — single-rule contract
+### `ISastrugiValidator` — single-rule contract
 
-**What it does:** Accepts a form value (`object?`), returns `SkyValidationResult` (valid/invalid with message). **Why it exists:** Every validation rule — required, email, range, min length — shares this one operation. **ISP role:** Form fields depend on one method, not a validation service with dozens of rule methods.
+**What it does:** Accepts a form value (`object?`), returns `SastrugiValidationResult` (valid/invalid with message). **Why it exists:** Every validation rule — required, email, range, min length — shares this one operation. **ISP role:** Form fields depend on one method, not a validation service with dozens of rule methods.
 
 ```csharp
-public interface ISkyValidator
+public interface ISastrugiValidator
 {
-    SkyValidationResult Validate(object? value);
+    SastrugiValidationResult Validate(object? value);
 }
 ```
 
 ### Built-in validators and composition
 
-**`SkyValidators`** — static factory methods (`Required`, `Email`, `Range`, `MinLength`, …) returning `ISkyValidator`. Each factory creates a small delegate-backed validator.
+**`SastrugiValidators`** — static factory methods (`Required`, `Email`, `Range`, `MinLength`, …) returning `ISastrugiValidator`. Each factory creates a small delegate-backed validator.
 
-**`CompositeSkyValidator`** — **What it does:** Runs validators in order, returns first failure. **Why it exists:** Forms need multi-rule validation without a fat `IValidationService`. **OCP role:** Add rules by adding validators to the composite, not by editing a central switch.
+**`CompositeSastrugiValidator`** — **What it does:** Runs validators in order, returns first failure. **Why it exists:** Forms need multi-rule validation without a fat `IValidationService`. **OCP role:** Add rules by adding validators to the composite, not by editing a central switch.
 
 ```csharp
-public sealed class CompositeSkyValidator : ISkyValidator
+public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
@@ -201,22 +201,22 @@ public sealed class CompositeSkyValidator : ISkyValidator
             if (!result.IsValid)
                 return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 ```
 
-**`SkyFormField`** — binds an input to zero or more `ISkyValidator` instances. Field code calls `Validate` on its composed validator — never individual rule methods.
+**`SastrugiFormField`** — binds an input to zero or more `ISastrugiValidator` instances. Field code calls `Validate` on its composed validator — never individual rule methods.
 
 **Problem → Solution → Walkthrough:**
 
 - **Problem:** `IFormValidationService.ValidateEmailAndRequiredAndRange(...)` grows with every new rule.
-- **Solution:** One-method `ISkyValidator`; compose with `CompositeSkyValidator`.
+- **Solution:** One-method `ISastrugiValidator`; compose with `CompositeSastrugiValidator`.
 - **Walkthrough:**
-  1. ViewModel creates `new CompositeSkyValidator(SkyValidators.Required(), SkyValidators.Email())`.
-  2. User edits field; `SkyFormField` reads input value.
+  1. ViewModel creates `new CompositeSastrugiValidator(SastrugiValidators.Required(), SastrugiValidators.Email())`.
+  2. User edits field; `SastrugiFormField` reads input value.
   3. Calls `validator.Validate(value)`.
-  4. First failing rule returns `SkyValidationResult.Invalid(message)`.
+  4. First failing rule returns `SastrugiValidationResult.Invalid(message)`.
   5. UI displays error; valid input clears error state.
 
 **What would break without this?** Every new validation rule edits a central service. Form fields couple to rules they do not use. Testing email validation requires mocking range, regex, and password-strength methods.

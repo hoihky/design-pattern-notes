@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -439,7 +439,7 @@ desktop.MainWindow = new MainWindow
 </tbody>
 </table>
 <h3 id="inotifypropertychanged-setfield-pattern">INotifyPropertyChanged — SetField Pattern</h3>
-<p>Same idiom as SkyUI demos:</p>
+<p>Same idiom as SastrugiUI demos:</p>
 <pre><code class="language-csharp">private bool SetField&lt;T&gt;(ref T field, T value, [CallerMemberName] string? propertyName = null)
 {
     if (EqualityComparer&lt;T&gt;.Default.Equals(field, value)) return false;
@@ -515,12 +515,12 @@ vm.SelectedEntityId = "entity-1";
 </tbody>
 </table>
 <p><strong>Lesson:</strong> production apps migrate incrementally. MVVM is a direction, not a purity test.</p>
-<h2 id="comparison-skyui-demo-vs-spark-studio">Comparison: SkyUI Demo vs Spark Studio</h2>
+<h2 id="comparison-sastrugiui-demo-vs-spark-studio">Comparison: SastrugiUI Demo vs Spark Studio</h2>
 <table class="table">
 <thead>
 <tr>
 <th>Aspect</th>
-<th>SkyUI.Demo</th>
+<th>SastrugiUI.Demo</th>
 <th>Spark Studio</th>
 </tr>
 </thead>
@@ -609,7 +609,7 @@ vm.SelectedEntityId = "entity-1";
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#comparison-skyui-demo-vs-spark-studio">Comparison: SkyUI Demo vs Spark Studio</a>
+                          <a href="#comparison-sastrugiui-demo-vs-spark-studio">Comparison: SastrugiUI Demo vs Spark Studio</a>
                         </li>
                         
                         <li class="toc-h2">

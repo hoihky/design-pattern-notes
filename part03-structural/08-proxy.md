@@ -205,19 +205,19 @@ If you need **transparent** lazy load or access control on a **wide interface**,
 
 | Pattern | Best corpus example | UML → real mapping |
 |---------|---------------------|-------------------|
-| **Adapter** | SkyUI `ICheckedListItemAdapter` | Target → adapter → domain model / Markdig |
+| **Adapter** | SastrugiUI `ICheckedListItemAdapter` | Target → adapter → domain model / Markdig |
 | **Bridge** | Afire `IUiBackend` | Abstraction (`UiSystem`) → implementor (`AfireUiBackend`, `DearImguiUiBackend`) |
 | **Composite** | MDWeb `ContentNode` | Component → `ContentFolder` (composite) / `MarkdownPage` (leaf) |
 | **Decorator** | Not explicit — use middleware (Part 4) or Strategy | Wrapping intent without shared component stack |
 | **Facade** | MDWeb `SiteGenerator`, RainDB `RainDbEngine` | Client → facade → pipeline / compilers / executors |
-| **Flyweight** | SkyUI palettes (informal) | Shared `Instance` + extrinsic control context |
+| **Flyweight** | SastrugiUI palettes (informal) | Shared `Instance` + extrinsic control context |
 | **Proxy** | Modern DI, gates, `TryGet*` replace classic surrogates | Gate ≠ Proxy; know the difference |
 
 ---
 
 ## Cross-Part Connections
 
-- **Composite + Visitor** — SkyUI filter SQL export (Part 4).
+- **Composite + Visitor** — SastrugiUI filter SQL export (Part 4).
 - **Facade + Pipeline** — MDWeb generation steps share `SiteContext`.
 - **Bridge + Abstract Factory** — Afire UI backends and control factories.
 - **Adapter vs Facade** — `MarkdigMarkdownRenderer` converts one API; `SiteGenerator` simplifies many.

@@ -165,7 +165,7 @@ The iterator is C# compiler-generated over `List<T>` — still Iterator pattern 
 - `IEnumerator<T>` — `MoveNext()`, `Current`, `Dispose()`
 - `foreach` — syntactic sugar
 
-SkyUI's `FilterGroupNode.Children` is `ObservableCollection<FilterNodeBase>`. UI and visitors iterate children with `foreach` — each child may be `FilterConditionNode` or nested `FilterGroupNode` (Composite + traversal).
+SastrugiUI's `FilterGroupNode.Children` is `ObservableCollection<FilterNodeBase>`. UI and visitors iterate children with `foreach` — each child may be `FilterConditionNode` or nested `FilterGroupNode` (Composite + traversal).
 
 RainDB execution engines iterate `IColumnarBatch` rows without exposing column buffers — same decoupling at data-plane scale.
 
@@ -192,10 +192,10 @@ Both walk structures; responsibilities differ:
 |----------|---------|
 | **Question:** "What is the next element?" | **Question:** "What operation applies to each element type?" |
 | One traversal mechanism | Many operations (`VisitGroup`, `VisitCondition`) |
-| Afire list walk | SkyUI filter tree → SQL |
+| Afire list walk | SastrugiUI filter tree → SQL |
 | Client supplies loop body | Visitor supplies per-type methods |
 
-SkyUI filter editor uses **Visitor** for SQL export and could use Iterator for "list all conditions" — complementary.
+SastrugiUI filter editor uses **Visitor** for SQL export and could use Iterator for "list all conditions" — complementary.
 
 ---
 

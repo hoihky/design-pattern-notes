@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -385,7 +385,7 @@
 <ul>
 <li>MDWeb must accept many optional CLI flags <strong>and</strong> run nine ordered stages <strong>and</strong> treat the filesystem as navigation <strong>and</strong> swap markdown engines per publish mode.</li>
 <li>Afire must swap entire UI backends <strong>and</strong> serialize heterogeneous ECS components <strong>and</strong> drive AI without <code>switch</code> explosion.</li>
-<li>SkyUI must edit a nested filter tree <strong>and</strong> export SQL <strong>and</strong> keep Avalonia bindings live — three different operation families over one stable structure.</li>
+<li>SastrugiUI must edit a nested filter tree <strong>and</strong> export SQL <strong>and</strong> keep Avalonia bindings live — three different operation families over one stable structure.</li>
 </ul>
 <p>Part 5 walks those subsystems end-to-end. Each chapter traces a <strong>user-visible feature</strong> through every pattern layer and explains what breaks if you remove one layer.</p>
 <h2 id="composition-dimensions-how-patterns-chain">Composition Dimensions — How Patterns Chain</h2>
@@ -441,7 +441,7 @@
 <td>Thin controllers; cross-cutting logging; identical I/O shell; swappable pixel algorithms</td>
 </tr>
 <tr>
-<td>SkyUI filter editor</td>
+<td>SastrugiUI filter editor</td>
 <td>Query filter UI</td>
 <td>Composite, Visitor, Command, Strategy, Observer</td>
 <td>One tree edited in UI, exported to SQL, validated in forms — without duplicating tree walks</td>
@@ -532,10 +532,10 @@
 <p>When your domain <strong>is</strong> a tree, Composite is often the first structural pattern:</p>
 <ul>
 <li>MDWeb: folders contain pages and subfolders.</li>
-<li>SkyUI: AND/OR groups contain conditions and nested groups.</li>
+<li>SastrugiUI: AND/OR groups contain conditions and nested groups.</li>
 <li>Afire (future): scene graphs, UI trees.</li>
 </ul>
-<p>Once the tree is stable, <strong>Visitor</strong> adds operations (SQL export, validation, JSON export) without modifying node classes — see SkyUI's <code>IFilterNodeVisitor&lt;T&gt;</code>.</p>
+<p>Once the tree is stable, <strong>Visitor</strong> adds operations (SQL export, validation, JSON export) without modifying node classes — see SastrugiUI's <code>IFilterNodeVisitor&lt;T&gt;</code>.</p>
 <h3 id="identify-request-flows">4. Identify request flows</h3>
 <p>HTTP endpoints, CLI commands, and UI button clicks share a shape: <em>encapsulate the request, route it, optionally wrap it in middleware</em>. ImgKit's <code>ResizeImageCommand</code> → <code>IMediator.SendAsync</code> → <code>ElapsedRequestLoggingMiddleware</code> → <code>ResizeImageHandler</code> is the canonical stack. LightMediator provides the Mediator + Command + Chain (middleware) infrastructure; ImgKit provides domain handlers.</p>
 <h3 id="dont-name-drop-patterns-should-emerge-from-forces">5. Don't name-drop — patterns should emerge from forces</h3>

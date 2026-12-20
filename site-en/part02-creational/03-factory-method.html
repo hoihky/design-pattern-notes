@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -656,7 +656,7 @@ static Mesh CreateSkySphere(float radius);
 <h3 id="when-you-see-this-in-the-wild-2">When You See This in the Wild</h3>
 <p>Free-function factories in C++ to avoid exposing implementation types in public headers.</p>
 <hr>
-<h2 id="example-4-skyui-diagramnodepresenterfactory">Example 4: SkyUI — DiagramNodePresenterFactory</h2>
+<h2 id="example-4-sastrugiui-diagramnodepresenterfactory">Example 4: SastrugiUI — DiagramNodePresenterFactory</h2>
 <h3 id="the-problem-3">The Problem</h3>
 <p><code>DiagramSurface</code> renders graph nodes. Default nodes use standard chrome; host applications may need custom presenters for domain-specific nodes (ER diagrams, state machines). The surface must not hardcode <code>new DiagramNodePresenter(...)</code> for every node added.</p>
 <h3 id="classes-and-responsibilities-3">Classes and Responsibilities</h3>
@@ -714,7 +714,7 @@ static Mesh CreateSkySphere(float radius);
 <thead>
 <tr>
 <th>GoF</th>
-<th>SkyUI</th>
+<th>SastrugiUI</th>
 </tr>
 </thead>
 <tbody>
@@ -744,9 +744,9 @@ static Mesh CreateSkySphere(float radius);
 <li>Creating presenters in the model layer — keep creation at the view boundary</li>
 </ul>
 <hr>
-<h2 id="example-5-skyui-skyvalidators-factory-methods">Example 5: SkyUI — SkyValidators Factory Methods</h2>
+<h2 id="example-5-sastrugiui-sastrugivalidators-factory-methods">Example 5: SastrugiUI — SastrugiValidators Factory Methods</h2>
 <h3 id="the-problem-4">The Problem</h3>
-<p>Form fields need validators (<code>Required</code>, <code>Email</code>, <code>Range</code>) composed at declaration time. Callers should depend on <code>ISkyValidator</code>, not concrete validator classes, so validation rules stay swappable and composable.</p>
+<p>Form fields need validators (<code>Required</code>, <code>Email</code>, <code>Range</code>) composed at declaration time. Callers should depend on <code>ISastrugiValidator</code>, not concrete validator classes, so validation rules stay swappable and composable.</p>
 <h3 id="classes-and-responsibilities-4">Classes and Responsibilities</h3>
 <table class="table">
 <thead>
@@ -758,12 +758,12 @@ static Mesh CreateSkySphere(float radius);
 </thead>
 <tbody>
 <tr>
-<td><strong><code>SkyValidators</code></strong></td>
+<td><strong><code>SastrugiValidators</code></strong></td>
 <td>Creator (static)</td>
 <td>Named factory methods per rule type</td>
 </tr>
 <tr>
-<td><strong><code>ISkyValidator</code></strong></td>
+<td><strong><code>ISastrugiValidator</code></strong></td>
 <td>Product</td>
 <td><code>Validate(value)</code> contract</td>
 </tr>
@@ -776,10 +776,10 @@ static Mesh CreateSkySphere(float radius);
 </table>
 <h3 id="object-creation-flow-4">Object Creation Flow</h3>
 <ol>
-<li>ViewModel declares: <code>SkyValidators.Required("Email is required.")</code>, <code>SkyValidators.Email()</code></li>
-<li>Each static method allocates concrete validator, returns <code>ISkyValidator</code></li>
-<li><code>SkyFormField</code> runs validators on value change — depends only on interface</li>
-<li><code>CompositeSkyValidator</code> combines multiple <code>ISkyValidator</code> instances (related composite pattern)</li>
+<li>ViewModel declares: <code>SastrugiValidators.Required("Email is required.")</code>, <code>SastrugiValidators.Email()</code></li>
+<li>Each static method allocates concrete validator, returns <code>ISastrugiValidator</code></li>
+<li><code>SastrugiFormField</code> runs validators on value change — depends only on interface</li>
+<li><code>CompositeSastrugiValidator</code> combines multiple <code>ISastrugiValidator</code> instances (related composite pattern)</li>
 </ol>
 <h3 id="when-you-see-this-in-the-wild-4">When You See This in the Wild</h3>
 <p><code>Enum.Parse&lt;T&gt;</code>, logging <code>Log.ForContext&lt;T&gt;()</code>, FluentValidation <code>RuleFor</code> builders that return configured validators.</p>
@@ -1107,7 +1107,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-4-skyui-diagramnodepresenterfactory">Example 4: SkyUI — DiagramNodePresenterFactory</a>
+                          <a href="#example-4-sastrugiui-diagramnodepresenterfactory">Example 4: SastrugiUI — DiagramNodePresenterFactory</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -1135,7 +1135,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-5-skyui-skyvalidators-factory-methods">Example 5: SkyUI — SkyValidators Factory Methods</a>
+                          <a href="#example-5-sastrugiui-sastrugivalidators-factory-methods">Example 5: SastrugiUI — SastrugiValidators Factory Methods</a>
                         </li>
                         
                         <li class="toc-h3">

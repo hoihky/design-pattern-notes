@@ -1,11 +1,11 @@
 ---
-title: SkyUI 过滤编辑器
+title: SastrugiUI 过滤编辑器
 order: 5
 ---
 
-# SkyUI：过滤编辑器（组合 + 访问者）
+# SastrugiUI：过滤编辑器（组合 + 访问者）
 
-SkyUI 的数据网格过滤编辑器，展示**组合**和**访问者**怎样从两个角度解决同一个问题：**结构**与**操作**。用户搭建嵌套的 AND/OR 过滤表达式；界面交互式地编辑它们，导出 SQL，校验字段，并让 Avalonia 绑定保持同步。不需要一个什么都知道的上帝类。
+SastrugiUI 的数据网格过滤编辑器，展示**组合**和**访问者**怎样从两个角度解决同一个问题：**结构**与**操作**。用户搭建嵌套的 AND/OR 过滤表达式；界面交互式地编辑它们，导出 SQL，校验字段，并让 Avalonia 绑定保持同步。不需要一个什么都知道的上帝类。
 
 这一章跟着用户搭一个过滤器，看着 SQL 实时更新，并说明为什么在这里组合和访问者拆不开。
 
@@ -18,7 +18,7 @@ sequenceDiagram
     participant VM as FilterEditorViewModel
     participant Tree as FilterGroupNode / FilterConditionNode
     participant Exp as BasicFilterSqlExporter
-    participant Val as CompositeSkyValidator
+    participant Val as CompositeSastrugiValidator
 
     User->>View: 点击「添加 AND 分组」
     View->>VM: AddAndGroupCommand.Execute()
@@ -43,7 +43,7 @@ sequenceDiagram
 2. 点击**添加条件**。出现一行，带字段选择器、运算符下拉框和值文本框。
 3. 点击**添加 AND 分组**。出现一个嵌套的分组容器；里面的条件用 AND 组合。
 4. **SQL 预览**窗格在每次编辑时更新，不需要“导出”按钮。
-5. 别处的表单字段使用校验器（`Required`、`Range`），经 `CompositeSkyValidator` 组合起来。
+5. 别处的表单字段使用校验器（`Required`、`Range`），经 `CompositeSastrugiValidator` 组合起来。
 
 引擎盖下面，树是组合；SQL 生成是访问者；命令改写树；观察者让界面保持同步。
 
@@ -182,7 +182,7 @@ private sealed class Visitor : IFilterNodeVisitor<string>
 组合**要求**所有节点上都有统一的 `Accept`。访问者**要求**节点类型稳定。两者合在一起：
 
 - 新的导出格式等于一个新的 `IFilterNodeVisitor<string>` 实现（或一个调用 Accept 的新导出器类）。
-- 新的节点类型（例如 `FilterNotNode`）等于加一个类，并更新**全部**访问者。只有节点类型稳定时，这才划算。SkyUI 的节点类型是稳定的。
+- 新的节点类型（例如 `FilterNotNode`）等于加一个类，并更新**全部**访问者。只有节点类型稳定时，这才划算。SastrugiUI 的节点类型是稳定的。
 
 `FilterEditorViewModel.SetSqlExporter(IFilterSqlExporter exporter)` 在运行时更换方言。这是**导出器上的策略**，访问者住在它里面。
 
@@ -249,7 +249,7 @@ RemoveNodeCommand = new FilterEditorNodeCommand(RemoveNode);
 
 ### 如果去掉命令
 
-逻辑会落到 `FilterEditor.axaml.cs` 的代码后置里。没法测试，也破坏 SkyUI 演示里的 MVVM 绑定约定。
+逻辑会落到 `FilterEditor.axaml.cs` 的代码后置里。没法测试，也破坏 SastrugiUI 演示里的 MVVM 绑定约定。
 
 ## 观察者：属性通知
 
@@ -289,21 +289,21 @@ public void SetSqlExporter(IFilterSqlExporter exporter)
 这和过滤树是分开的，但用的是同一种组合模式：
 
 ```csharp
-public sealed class CompositeSkyValidator : ISkyValidator
+public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 ```
 
-`SkyValidators.Required()`、`SkyValidators.Range(min, max)` 是工厂方法，返回校验器叶子，再放进 `new CompositeSkyValidator(required, range)` 里组合。
+`SastrugiValidators.Required()`、`SastrugiValidators.Range(min, max)` 是工厂方法，返回校验器叶子，再放进 `new CompositeSastrugiValidator(required, range)` 里组合。
 
 过滤编辑器的**字段选择器**和网格的**表单字段**共享校验基础设施。过滤**树**用访问者；过滤**表单值**用组合校验器。模式名字相同，领域对象不同。
 
@@ -317,7 +317,7 @@ flowchart TB
     TREE --> OBS[INotifyPropertyChanged]
     VM --> EXP[IFilterSqlExporter：策略]
     EXP --> VIS[BasicFilterSqlExporter.Visitor]
-    FORM[表单字段] --> COMPV[CompositeSkyValidator]
+    FORM[表单字段] --> COMPV[CompositeSastrugiValidator]
 ```
 
 ## 为什么不是一个大类？
@@ -345,7 +345,7 @@ class FilterEditor {
 
 ## 测试
 
-`CompositeSkyValidatorTests` 验证校验器的组合顺序（第一个失败的获胜）。过滤 SQL 的测试用程序构造 `FilterDocument`，调用 `BasicFilterSqlExporter.ToSql`，再断言字符串。**不需要界面。** 结构与操作分开，单元测试才做得成：
+`CompositeSastrugiValidatorTests` 验证校验器的组合顺序（第一个失败的获胜）。过滤 SQL 的测试用程序构造 `FilterDocument`，调用 `BasicFilterSqlExporter.ToSql`，再断言字符串。**不需要界面。** 结构与操作分开，单元测试才做得成：
 
 ```csharp
 var doc = new FilterDocument(…);
@@ -376,7 +376,7 @@ Assert.Contains("\"Price\" > '100'", sql);
 | MVVM 按钮绑定 | 命令 | `FilterEditorRelayCommand` |
 | 界面实时同步 | 观察者 | `FilterNodeBase` 上的 `INotifyPropertyChanged` |
 | SQL 方言的变化 | 策略 | `IFilterSqlExporter` |
-| 可组合的字段规则 | 组合 | `CompositeSkyValidator` |
+| 可组合的字段规则 | 组合 | `CompositeSastrugiValidator` |
 
 ## 下一章
 

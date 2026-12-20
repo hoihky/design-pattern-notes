@@ -80,7 +80,7 @@ These repositories appear repeatedly because they exercise multiple patterns wit
 
 4. **ImgKit** — Command, Strategy, Template Method, Chain (middleware). End-to-end from multipart upload to PillowNet transform, with cross-cutting concerns in the base handler.
 
-5. **SkyUI** — Visitor (`IFilterNodeVisitor`), Command (MVVM `ICommand`), Observer (`INotifyPropertyChanged` on filter nodes). Filter tree is Composite + Visitor + data binding.
+5. **SastrugiUI** — Visitor (`IFilterNodeVisitor`), Command (MVVM `ICommand`), Observer (`INotifyPropertyChanged` on filter nodes). Filter tree is Composite + Visitor + data binding.
 
 ## GoF Vocabulary vs Modern Frameworks
 

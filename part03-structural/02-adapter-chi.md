@@ -45,7 +45,7 @@ flowchart LR
 
 ---
 
-## 例子 1：SkyUI — ICheckedListItemAdapter（很充分）
+## 例子 1：SastrugiUI — ICheckedListItemAdapter（很充分）
 
 ### 对不上的地方
 
@@ -56,7 +56,7 @@ flowchart LR
 | 类 | 模式角色 | 它包装 / 包含什么 | 为什么这样设计 |
 |-------|--------------|--------------------------|-----------------|
 | **`ICheckedListItemAdapter`** | 目标 | — | 稳定契约：`GetIsChecked`、`SetIsChecked`、`GetIsExpanded`、`GetChildren`、`HasChildren`。`CheckedListBox` 依赖的是这个接口，不是你的视图模型。 |
-| **`DefaultCheckedListItemAdapter`** | 适配器 | `ICheckedListBoxItem` 实例 | 给 SkyUI 自己的条目接口做的默认翻译。把 `item.IsChecked` 和适配器调用对上。 |
+| **`DefaultCheckedListItemAdapter`** | 适配器 | `ICheckedListBoxItem` 实例 | 给 SastrugiUI 自己的条目接口做的默认翻译。把 `item.IsChecked` 和适配器调用对上。 |
 | **`CheckedListBox`** | 客户端 | 持有 `ItemAdapter` 属性（默认是 `DefaultCheckedListItemAdapter`） | 绘制行，并通过 `CheckedListCheckCoordinator` 处理三态级联；从不查看具体条目类型。 |
 | **你的领域模型** | 被适配者（经自定义适配器） | 例如 `FileTreeNode`、`FilterPreset` | 不必沾上勾选列表的 API；你提供自定义的 `ICheckedListItemAdapter`，去读写自己的属性。 |
 
@@ -173,7 +173,7 @@ public interface ILightMapper<TSource, TDestination>
 
 ---
 
-## 例子 5：SkyUI — ListVirtualGridDataSource
+## 例子 5：SastrugiUI — ListVirtualGridDataSource
 
 虚拟网格说的是 `IVirtualGridDataSource`：`RowCount`、`GetRow(long index)`、`StructureChanged`。应用代码手里往往已经有一个 `IList`。
 

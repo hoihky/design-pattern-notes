@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -734,7 +734,7 @@ private:
 <li>每次调用的映射上下文都不一样，却仍用单例——把上下文改成方法参数传进去</li>
 </ul>
 <hr>
-<h2 id="skyui">示例 5：SkyUI — 不可变调色板单例</h2>
+<h2 id="sastrugiui">示例 5：SastrugiUI — 不可变调色板单例</h2>
 <h3 id="section-27">问题</h3>
 <p>Avalonia 主题需要共享的画刷和颜色令牌，成百上千处 XAML <code>{StaticResource}</code> 和代码隐藏都要引用它们。每个控件都新分配一份调色板会浪费内存；改动一份共享调色板又会串到别的控件上。</p>
 <h3 id="section-28">类与职责</h3>
@@ -748,12 +748,12 @@ private:
 </thead>
 <tbody>
 <tr>
-<td><strong><code>SkyDarkColorPalette</code></strong></td>
+<td><strong><code>SastrugiDarkColorPalette</code></strong></td>
 <td>单例享元</td>
 <td>不可变的颜色令牌；<code>Instance</code> 属性</td>
 </tr>
 <tr>
-<td><strong><code>ISkyColorPalette</code></strong></td>
+<td><strong><code>ISastrugiColorPalette</code></strong></td>
 <td>接口</td>
 <td>供主题切换使用的调色板契约</td>
 </tr>
@@ -764,9 +764,9 @@ private:
 </tr>
 </tbody>
 </table>
-<pre><code class="language-csharp">public sealed class SkyDarkColorPalette : ISkyColorPalette
+<pre><code class="language-csharp">public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
+    public static SastrugiDarkColorPalette Instance { get; } = new();
     // read-only color properties...
 }
 </code></pre>
@@ -782,13 +782,13 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>SkyUI 中的类</th>
+<th>SastrugiUI 中的类</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>单例</td>
-<td><code>SkyDarkColorPalette.Instance</code></td>
+<td><code>SastrugiDarkColorPalette.Instance</code></td>
 </tr>
 <tr>
 <td>享元（第 3 部分）</td>
@@ -1024,7 +1024,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#5skyui">示例 5：SkyUI — 不可变调色板单例</a>
+                          <a href="#5sastrugiui">示例 5：SastrugiUI — 不可变调色板单例</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -64,9 +64,9 @@ sequenceDiagram
 
 ---
 
-## GoF Participants → SkyUI Filter Editor
+## GoF Participants → SastrugiUI Filter Editor
 
-| GoF role | SkyUI class | State |
+| GoF role | SastrugiUI class | State |
 |----------|-------------|-------|
 | **Visitor** | `IFilterNodeVisitor<T>` | Operation logic in concrete visitor |
 | **ConcreteVisitor** | `BasicFilterSqlExporter.Visitor` | StringBuilder during walk |
@@ -77,7 +77,7 @@ sequenceDiagram
 
 ---
 
-## Example 1: SkyUI — Filter Tree → SQL (Primary)
+## Example 1: SastrugiUI — Filter Tree → SQL (Primary)
 
 Filter editor builds a **Composite** tree (Part 3): groups contain conditions and nested groups. Export to SQL is one **operation** over that tree — ideal Visitor.
 
@@ -194,7 +194,7 @@ Visitor trades **operation extensibility** for **structure stability**.
 
 ---
 
-## Visitor + Composite + Observer in SkyUI
+## Visitor + Composite + Observer in SastrugiUI
 
 | Pattern | Role in filter editor |
 |---------|----------------------|
@@ -203,7 +203,7 @@ Visitor trades **operation extensibility** for **structure stability**.
 | **Observer** | `INotifyPropertyChanged` refreshes UI on edit |
 | **Command** | `FilterEditorRelayCommand` for add/remove/export buttons |
 
-Part 5 (`05-skyui-filter-editor.md`) combines these — Visitor chapter completes the behavioral layer.
+Part 5 (`05-sastrugiui-filter-editor.md`) combines these — Visitor chapter completes the behavioral layer.
 
 ---
 
@@ -237,7 +237,7 @@ Choose Visitor when **operations multiply**; choose switch when **node types mul
 - Only one simple operation — `Accept` ceremony adds indirection.
 - Cross-cutting node behavior (validation on set) belongs in node, not visitor.
 
-SkyUI filter editor: **stable** node kinds (group, condition), **multiple** export/analysis targets — Visitor fits.
+SastrugiUI filter editor: **stable** node kinds (group, condition), **multiple** export/analysis targets — Visitor fits.
 
 ---
 
@@ -266,7 +266,7 @@ Could iterate tree with Iterator and switch on types — loses compiler-enforced
 | State | Afire `FsmStateMachine` | Polymorphic lifecycle modes |
 | Strategy | ImgKit filters, MDWeb renderers | Interchangeable algorithms |
 | Template Method | `ImageProcessingHandlerBase` | Fixed skeleton, hook for variation |
-| Visitor | SkyUI `IFilterNodeVisitor` | Operations over stable composite |
+| Visitor | SastrugiUI `IFilterNodeVisitor` | Operations over stable composite |
 
 Behavioral patterns collectively answer: **who talks to whom, who owns which algorithm, and how variation stays extensible** without god classes.
 

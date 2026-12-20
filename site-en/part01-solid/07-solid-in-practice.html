@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -441,11 +441,11 @@
 <td>Handlers → abstractions</td>
 </tr>
 <tr>
-<td>SkyUI</td>
+<td>SastrugiUI</td>
 <td>Validator per rule</td>
-<td><code>CompositeSkyValidator</code></td>
+<td><code>CompositeSastrugiValidator</code></td>
 <td>Validator substitutability</td>
-<td><code>ISkyValidator</code></td>
+<td><code>ISastrugiValidator</code></td>
 <td>MVVM + services</td>
 </tr>
 </tbody>
@@ -550,21 +550,21 @@
 <p><strong>What would break without SOLID?</strong> Controllers would call PillowNet directly — untestable, no gate for concurrency limits. New filters would edit controller switch statements.</p>
 <p><strong>Key files:</strong> <code>ImgKit.Application/Processing/ImageProcessingStrategies.cs</code>, <code>ImgKit.Application/Handlers/ImageHandlers.cs</code>.</p>
 <hr>
-<h3 id="skyui-solid-in-avalonia-form-controls">SkyUI — SOLID in Avalonia form controls</h3>
+<h3 id="sastrugiui-solid-in-avalonia-form-controls">SastrugiUI — SOLID in Avalonia form controls</h3>
 <p><strong>SRP:</strong> One validator class per rule (<code>RequiredValidator</code> via factory, <code>EmailValidator</code>, …).</p>
-<p><strong>OCP:</strong> <code>CompositeSkyValidator</code> adds rules by composition — new validator type, append to composite, no edit to existing validators.</p>
-<p><strong>ISP:</strong> <code>ISkyValidator</code> single method — form fields never depend on a validation service with unrelated rule methods.</p>
-<p><strong>LSP:</strong> Any <code>ISkyValidator</code> returns consistent <code>SkyValidationResult</code> — composite, delegate-backed, or concrete validators substitute cleanly.</p>
+<p><strong>OCP:</strong> <code>CompositeSastrugiValidator</code> adds rules by composition — new validator type, append to composite, no edit to existing validators.</p>
+<p><strong>ISP:</strong> <code>ISastrugiValidator</code> single method — form fields never depend on a validation service with unrelated rule methods.</p>
+<p><strong>LSP:</strong> Any <code>ISastrugiValidator</code> returns consistent <code>SastrugiValidationResult</code> — composite, delegate-backed, or concrete validators substitute cleanly.</p>
 <p><strong>Problem → Solution → Walkthrough (form field validation):</strong></p>
 <ol>
-<li>ViewModel defines <code>CompositeSkyValidator</code> with <code>Required()</code> + <code>Email()</code>.</li>
-<li><code>SkyFormField</code> binds to input control and validator.</li>
+<li>ViewModel defines <code>CompositeSastrugiValidator</code> with <code>Required()</code> + <code>Email()</code>.</li>
+<li><code>SastrugiFormField</code> binds to input control and validator.</li>
 <li>On value change or focus loss, field calls <code>validator.Validate(value)</code>.</li>
 <li>First failure sets error message on field; success clears error.</li>
 <li>Form submit checks all fields — each uses its own composed validator.</li>
 </ol>
-<p><strong>What would break without SOLID?</strong> New validation rules would edit <code>SkyFormField</code> internals. Fields would couple to email regex logic when they only need required check.</p>
-<p><strong>Key files:</strong> <code>SkyUI/Controls/Forms/Validation/ISkyValidator.cs</code>, <code>CompositeSkyValidator.cs</code>, <code>SkyValidators.cs</code>.</p>
+<p><strong>What would break without SOLID?</strong> New validation rules would edit <code>SastrugiFormField</code> internals. Fields would couple to email regex logic when they only need required check.</p>
+<p><strong>Key files:</strong> <code>SastrugiUI/Controls/Forms/Validation/ISastrugiValidator.cs</code>, <code>CompositeSastrugiValidator.cs</code>, <code>SastrugiValidators.cs</code>.</p>
 <hr>
 <h2 id="pitfall-1-solid-as-dogma">Pitfall 1: SOLID as Dogma</h2>
 <p>Applying every principle to every class produces:</p>
@@ -605,7 +605,7 @@
 <p><strong>What would break if confused?</strong> Developers avoid <code>AddSingleton</code> thinking it is an anti-pattern, then create static globals that are harder to test than container-managed singletons.</p>
 <h2 id="pitfall-3-lsp-ignored-in-read-only-implementations">Pitfall 3: LSP Ignored in "Read-Only" Implementations</h2>
 <p>Implementing full <code>IList&lt;T&gt;</code> but throwing on mutators breaks substitutability. Prefer <code>IReadOnlyList&lt;T&gt;</code> at API boundaries.</p>
-<p>RainDB's interface layering (<code>ITableSource</code> vs <code>IColumnarTableSource</code>) avoids this by not forcing columnar concepts on metadata-only clients. SkyUI's <code>ISkyValidator</code> has one method — no throw-on-unused-method problem.</p>
+<p>RainDB's interface layering (<code>ITableSource</code> vs <code>IColumnarTableSource</code>) avoids this by not forcing columnar concepts on metadata-only clients. SastrugiUI's <code>ISastrugiValidator</code> has one method — no throw-on-unused-method problem.</p>
 <p><strong>What would break?</strong> Callers pass read-only list to code that calls <code>.Add()</code>, expecting <code>IList</code> contract to hold. Runtime <code>NotSupportedException</code> in production.</p>
 <h2 id="pitfall-4-isp-fragmentation">Pitfall 4: ISP Fragmentation</h2>
 <p>Splitting <code>IUserService</code> into <code>IUserReader</code>, <code>IUserWriter</code>, <code>IUserDeleter</code>, <code>IUserSearcher</code> when every handler needs all four creates injection fatigue.</p>
@@ -663,7 +663,7 @@
 <tr>
 <td>ISP</td>
 <td>Composite</td>
-<td>SkyUI <code>CompositeSkyValidator</code></td>
+<td>SastrugiUI <code>CompositeSastrugiValidator</code></td>
 </tr>
 <tr>
 <td>DIP</td>
@@ -713,7 +713,7 @@
 <tr>
 <td>ISP</td>
 <td>Adapter, Composite</td>
-<td>Afire UI controls, SkyUI validators</td>
+<td>Afire UI controls, SastrugiUI validators</td>
 </tr>
 <tr>
 <td>LSP</td>
@@ -787,7 +787,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#skyui-solid-in-avalonia-form-controls">SkyUI — SOLID in Avalonia form controls</a>
+                          <a href="#sastrugiui-solid-in-avalonia-form-controls">SastrugiUI — SOLID in Avalonia form controls</a>
                         </li>
                         
                         <li class="toc-h2">

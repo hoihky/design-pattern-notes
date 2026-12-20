@@ -54,7 +54,7 @@ classDiagram
 
 | 技术 | 项目 | 它做什么 | 是享元吗？ |
 |-----------|---------|--------------|------------|
-| 不可变调色板单例 | SkyUI 的 `SkyDarkColorPalette.Instance` | 每种主题一份共享的颜色资源 URI | **像享元**——共享的是内在的主题数据 |
+| 不可变调色板单例 | SastrugiUI 的 `SastrugiDarkColorPalette.Instance` | 每种主题一份共享的颜色资源 URI | **像享元**——共享的是内在的主题数据 |
 | 资源去重 | Afire 渲染 | 同一个纹理 ID 被引用许多次 | **缓存 / 驻留**——没有外在/内在的 API 拆分 |
 | 缓冲池 | RainDB 的 `IBufferPool`、`HybridBufferPool` | 在查询之间复用字节缓冲 | **对象池**——可变复用，不是不可变共享 |
 | 生成的映射器单例 | LightMapper | 无状态的 `Map()` 服务 | **单例（Singleton）**——一个实例，不是许多逻辑对象共享状态 |
@@ -70,33 +70,33 @@ classDiagram
 | **目标** | 许多逻辑对象，很少几个共享实例 | 减少分配抖动 | 避免重复计算 / 重新加载 | 一个协调者 |
 | **对象可变性** | 享元不可变 | 池中对象在两次使用之间重置 | 缓存的值可能变化 | 视情况而定 |
 | **状态拆分** | 内在状态在享元里；外在状态在每次调用 | 状态住在池中对象里 | 键 → 值 | 不适用 |
-| **例子** | 字体字形被一万个字符共享 | `ArrayPool<byte>.Shared` | 纹理按路径只加载一次 | `SkyDarkColorPalette.Instance` |
+| **例子** | 字体字形被一万个字符共享 | `ArrayPool<byte>.Shared` | 纹理按路径只加载一次 | `SastrugiDarkColorPalette.Instance` |
 
 RainDB 的 `PooledFixedWidthColumnChunk` 和 `HybridBufferPool` 回收的是**可变缓冲**，供向量化查询执行使用。取出之后，算子把行批写进缓冲；用完后，内存回到池里。这是**为了分配性能而做的池化**，不是在坐标之间共享不可变的瓦片定义。
 
 ---
 
-## SkyUI 调色板——非正式的享元教学例子
+## SastrugiUI 调色板——非正式的享元教学例子
 
 ### 现有的东西
 
 主题调色板为每种变体暴露**一个共享实例**：
 
 ```csharp
-public sealed class SkyDarkColorPalette : ISkyColorPalette
+public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
-    public string ResourceUri => SkyPaletteUris.Dark;
+    public static SastrugiDarkColorPalette Instance { get; } = new();
+    public string ResourceUri => SastrugiPaletteUris.Dark;
 }
 ```
 
-并列的类型：`SkyLightColorPalette.Instance`、`SkyHighContrastColorPalette.Instance`。
+并列的类型：`SastrugiLightColorPalette.Instance`、`SastrugiHighContrastColorPalette.Instance`。
 
 ### 映射到享元的词汇
 
-| 概念 | SkyUI 中的落实 |
+| 概念 | SastrugiUI 中的落实 |
 |---------|-------------------|
-| **内在状态** | Avalonia 资源 URI，指向共享的 XAML 颜色字典（`SkyPalette.Dark.axaml`） |
+| **内在状态** | Avalonia 资源 URI，指向共享的 XAML 颜色字典（`SastrugiPalette.Dark.axaml`） |
 | **外在状态** | 哪个控件引用了调色板；当前的 `ThemeVariant`；正在解析哪个画笔属性 |
 | **工厂** | 并不显式——静态 `Instance` 属性充当**固定的享元登记表**（每种主题一条） |
 | **客户端** | 跨窗口的成千上万个控件——都通过同一个调色板实例解析颜色 |
@@ -110,7 +110,7 @@ GoF 享元通常涉及：
 - 工厂里有**许多键**（字体 X 里的字符 “A”，瓦片 ID 42）。
 - 运行时的**动态查找**。
 
-SkyUI 只有**三个**调色板享元（深色/浅色/高对比）——本质上是枚举规模的共享。模式的想法用得上；工厂那套机器则会过度设计。
+SastrugiUI 只有**三个**调色板享元（深色/浅色/高对比）——本质上是枚举规模的共享。模式的想法用得上；工厂那套机器则会过度设计。
 
 ---
 
@@ -197,7 +197,7 @@ void DrawTile(const TileFlyweight& fw, int worldX, int worldY);  // extrinsic po
 3. 对每一行调用 `flyweight.Paint(canvas, x, y, color)`——每次调用传入**外在的**位置和色调。
 4. 内存：一个享元 + 1,000 个轻量行模型——不是 1,000 份 SVG 路径字符串的拷贝。
 
-本书没有项目逐字实现这个循环；SkyUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。
+本书没有项目逐字实现这个循环；SastrugiUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。
 
 ---
 
@@ -205,7 +205,7 @@ void DrawTile(const TileFlyweight& fw, int worldX, int worldY);  // extrinsic po
 
 | 项目 | 机制 | 最接近的模式标签 |
 |---------|-----------|----------------------|
-| SkyUI 主题 | `SkyDarkColorPalette.Instance` | 非正式享元（共享的内在主题） |
+| SastrugiUI 主题 | `SastrugiDarkColorPalette.Instance` | 非正式享元（共享的内在主题） |
 | RainDB | `HybridBufferPool` | 对象池 |
 | Afire | 资源 ID + GPU 合批 | 缓存 / 共享，但没有享元 API |
 | LightMapper | 生成的映射器单例 | 单例服务 |

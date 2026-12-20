@@ -61,7 +61,7 @@ CQRS 在这里的意思是：用户的一次操作收成一条应用消息，经
 
 ### INotifyPropertyChanged — SetField 写法
 
-和 SkyUI 演示里同一套习惯：
+和 SastrugiUI 演示里同一套习惯：
 
 ```csharp
 private bool SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
@@ -150,9 +150,9 @@ Spark Studio 并不是百分之百纯粹的 MVVM：
 
 **要记住的是：** 生产应用是一点点迁过去的。MVVM 是一个方向，不是纯度考试。
 
-## 对照：SkyUI 演示与 Spark Studio
+## 对照：SastrugiUI 演示与 Spark Studio
 
-| 方面 | SkyUI.Demo | Spark Studio |
+| 方面 | SastrugiUI.Demo | Spark Studio |
 |--------|------------|--------------|
 | 视图模型怎么创建 | 代码隐藏里 `new` | 依赖注入的单例 |
 | 服务 | 没有（演示自包含） | 中介者、引擎会话、层级 |

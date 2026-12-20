@@ -65,7 +65,7 @@ Each pattern chapter in Part 2 follows a consistent structure:
 5. **Participant mapping** — GoF names mapped to real classes in this corpus
 6. **When you see this in the wild** — production signals that the pattern fits
 7. **Common mistakes** — anti-patterns and mislabeling traps
-8. **Project examples** from MDWeb, Afire, RainDB, SkyUI, ImgKit, LightMapper, LightMediator
+8. **Project examples** from MDWeb, Afire, RainDB, SastrugiUI, ImgKit, LightMapper, LightMediator
 
 ## Project Coverage Summary
 
@@ -75,7 +75,7 @@ Each pattern chapter in Part 2 follows a consistent structure:
 | Factory Method | Afire `ShapeFactory2D`, `Mesh::CreateUnitCube` | Interface-returning creators with non-trivial construction |
 | Abstract Factory | Afire `IUiControlsFactory` | Backend-scoped families of UI controls |
 | Builder | MDWeb `SiteBuilder` | Fluent assembly + validation gate at `Build()` |
-| Prototype | RainDB `CompositeJoinKey.DeepClone`, SkyUI `CloneProto` | Independent copies for hash keys and clipboard state |
+| Prototype | RainDB `CompositeJoinKey.DeepClone`, SastrugiUI `CloneProto` | Independent copies for hash keys and clipboard state |
 
 These examples were chosen because the source code documents the intent (`/// Builder pattern`, `/** Factory Method */`, `/** Abstract Factory */`) or because the structure makes the pattern unmistakable in review.
 
@@ -126,7 +126,7 @@ When construction requires domain knowledge (world-space AABB from a collider, M
 - **Plugin or backend switches** — UI toolkit selection, markdown renderer selection, spill writer injection
 - **Test doubles** — `NoOpSpillWriter.Instance`, fake `IDiagramNodePresenterFactory`, headless `DearImguiControlsFactory`
 - **Generated code** — LightMapper emits singleton mappers; the generator *is* the factory
-- **Static convenience APIs** — `Mesh::CreateUnitCube()`, `SkyValidators.Email()`: acceptable when construction is stable and returns abstractions
+- **Static convenience APIs** — `Mesh::CreateUnitCube()`, `SastrugiValidators.Email()`: acceptable when construction is stable and returns abstractions
 
 ## Common Mistakes
 

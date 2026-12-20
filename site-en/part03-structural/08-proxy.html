@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -670,7 +670,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <tbody>
 <tr>
 <td><strong>Adapter</strong></td>
-<td>SkyUI <code>ICheckedListItemAdapter</code></td>
+<td>SastrugiUI <code>ICheckedListItemAdapter</code></td>
 <td>Target → adapter → domain model / Markdig</td>
 </tr>
 <tr>
@@ -695,7 +695,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 </tr>
 <tr>
 <td><strong>Flyweight</strong></td>
-<td>SkyUI palettes (informal)</td>
+<td>SastrugiUI palettes (informal)</td>
 <td>Shared <code>Instance</code> + extrinsic control context</td>
 </tr>
 <tr>
@@ -708,7 +708,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 <hr>
 <h2 id="cross-part-connections">Cross-Part Connections</h2>
 <ul>
-<li><strong>Composite + Visitor</strong> — SkyUI filter SQL export (Part 4).</li>
+<li><strong>Composite + Visitor</strong> — SastrugiUI filter SQL export (Part 4).</li>
 <li><strong>Facade + Pipeline</strong> — MDWeb generation steps share <code>SiteContext</code>.</li>
 <li><strong>Bridge + Abstract Factory</strong> — Afire UI backends and control factories.</li>
 <li><strong>Adapter vs Facade</strong> — <code>MarkdigMarkdownRenderer</code> converts one API; <code>SiteGenerator</code> simplifies many.</li>

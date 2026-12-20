@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI 过滤编辑器</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI 过滤编辑器</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">SkyUI 中的模型-视图-视图模型（MVVM）</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">SastrugiUI 中的模型-视图-视图模型（MVVM）</a>
                             
                         </li>
                         
@@ -452,7 +452,7 @@
 <tr>
 <td>领域里的树形结构</td>
 <td>组合</td>
-<td>MDWeb 文件夹、SkyUI 过滤器</td>
+<td>MDWeb 文件夹、SastrugiUI 过滤器</td>
 <td><code>ContentFolder</code>、<code>FilterGroupNode</code></td>
 </tr>
 <tr>
@@ -488,7 +488,7 @@
 <tr>
 <td>把变化通知依赖方</td>
 <td>观察者</td>
-<td>SkyUI 绑定、Afire 信号</td>
+<td>SastrugiUI 绑定、Afire 信号</td>
 <td><code>INotifyPropertyChanged</code></td>
 </tr>
 <tr>
@@ -512,7 +512,7 @@
 <tr>
 <td>对稳定的树做操作</td>
 <td>访问者</td>
-<td>SkyUI 的 SQL 导出</td>
+<td>SastrugiUI 的 SQL 导出</td>
 <td><code>IFilterNodeVisitor&lt;T&gt;</code></td>
 </tr>
 <tr>
@@ -551,7 +551,7 @@ ImageProcessingHandlerBase.ProcessAsync → transform lambda 或 IImageFilterStr
 <p><strong>作用力：</strong> 两根变化轴，后端技术，以及控件产品族。</p>
 <p><strong>规则：</strong> 如果只有一根轴在变，单独用策略就够了。如果<strong>后端和产品族一起变</strong>，桥接加抽象工厂就能防止具体类型混用。</p>
 <h3 id="section-7">配方 4：组合，然后访问者（界面再加观察者）</h3>
-<p><strong>SkyUI 过滤编辑器</strong>：</p>
+<p><strong>SastrugiUI 过滤编辑器</strong>：</p>
 <pre><code>FilterGroupNode 树（组合）
 BasicFilterSqlExporter 经 Accept 访问（访问者）
 FilterEditorViewModel 接上 PropertyChanged（观察者）
@@ -682,7 +682,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <td>在不稳定的结构上用访问者</td>
 <td>每周都有新节点类型</td>
 <td>等到节点类型稳定</td>
-<td>SkyUI 的过滤节点是稳定的 AND、OR 和条件</td>
+<td>SastrugiUI 的过滤节点是稳定的 AND、OR 和条件</td>
 </tr>
 <tr>
 <td>一种产品也上抽象工厂</td>
@@ -757,7 +757,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </tr>
 <tr>
 <td>4</td>
-<td>SkyUI</td>
+<td>SastrugiUI</td>
 <td>组合加访问者的展示；MVVM 的命令加观察者</td>
 <td><code>FilterNodeBase.cs</code>、<code>BasicFilterSqlExporter.cs</code></td>
 </tr>
@@ -842,7 +842,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <h3 id="section-17">职责链与中介者中间件</h3>
 <p>两者都把处理器串起来。<strong>职责链（MDWeb 流水线）：</strong> 每一步总是按顺序运行；有共享的累加器。<strong>中间件（ImgKit）：</strong> 包住一个处理器；可以提前短路；委托是洋葱式的。批处理阶段选流水线式的职责链；请求包裹选中间件式的职责链。</p>
 <h3 id="section-18">组合与嵌套的数据传输对象列表</h3>
-<p>如果界面要渲染层次，而且操作要递归，就用带 <code>Accept</code> 的组合。如果 JSON 被摊平成带 <code>parentId</code> 的列表，你会把组合重新发明得很糟。应当一开始就用正经的树模型。这是 SkyUI 的教训。</p>
+<p>如果界面要渲染层次，而且操作要递归，就用带 <code>Accept</code> 的组合。如果 JSON 被摊平成带 <code>parentId</code> 的列表，你会把组合重新发明得很糟。应当一开始就用正经的树模型。这是 SastrugiUI 的教训。</p>
 <h2 id="section-19">建议的研读路径</h2>
 <p>按顺序做。每一步都在积累对组合配方的识别：</p>
 <ol>
@@ -852,7 +852,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </li>
 <li><p><strong>Afire 的 UI 桥接加工厂。</strong> 打开 <code>IUiControlsFactory.hpp</code>、<code>AfireUiControlsFactory</code>、<code>DearImguiControlsFactory</code>。找一个调用 <code>CreateTreeView</code> 的编辑器面板。</p>
 </li>
-<li><p><strong>SkyUI 的过滤树。</strong> 在演示里建一棵树，在 <code>BasicFilterSqlExporter.Visitor.VisitGroup</code> 里下断点，看双分派。</p>
+<li><p><strong>SastrugiUI 的过滤树。</strong> 在演示里建一棵树，在 <code>BasicFilterSqlExporter.Visitor.VisitGroup</code> 里下断点，看双分派。</p>
 </li>
 <li><p><strong>RainDB 的执行路径。</strong> 跑分析演示的 SQL，在 <code>DefaultQueryExecutor.ExecuteAsync</code> 里下断点，跟着一种计划类型走进引擎。</p>
 </li>
@@ -899,7 +899,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <li>打开对应的章节，并在你本地的项目副本里读对应的源文件。</li>
 <li>做影响分析。如果去掉这个模式会痛，它就该留在那里。</li>
 </ol>
-<p>第六部分接着讲<strong>应用架构</strong>：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SkyUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 RainDB 里是怎么工作的。</p>
+<p>第六部分接着讲<strong>应用架构</strong>：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SastrugiUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 RainDB 里是怎么工作的。</p>
 <h2 id="section-22">下一章</h2>
 <p><a href="../part06-architecture/01-introduction.html">第六部分：应用架构导论 →</a></p>
 </div>

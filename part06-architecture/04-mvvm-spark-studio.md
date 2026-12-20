@@ -59,7 +59,7 @@ desktop.MainWindow = new MainWindow
 
 ### INotifyPropertyChanged — SetField Pattern
 
-Same idiom as SkyUI demos:
+Same idiom as SastrugiUI demos:
 
 ```csharp
 private bool SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
@@ -148,9 +148,9 @@ Spark Studio is not 100% pure MVVM:
 
 **Lesson:** production apps migrate incrementally. MVVM is a direction, not a purity test.
 
-## Comparison: SkyUI Demo vs Spark Studio
+## Comparison: SastrugiUI Demo vs Spark Studio
 
-| Aspect | SkyUI.Demo | Spark Studio |
+| Aspect | SastrugiUI.Demo | Spark Studio |
 |--------|------------|--------------|
 | ViewModel creation | `new` in code-behind | DI singleton |
 | Services | None (self-contained demos) | Mediator, engine session, hierarchy |

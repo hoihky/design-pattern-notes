@@ -1,11 +1,11 @@
 ---
-title: SkyUI Filter Editor
+title: SastrugiUI Filter Editor
 order: 5
 ---
 
-# SkyUI — Filter Editor (Composite + Visitor)
+# SastrugiUI — Filter Editor (Composite + Visitor)
 
-SkyUI's data-grid filter editor demonstrates how **Composite** and **Visitor** solve the same problem from two angles: **structure** vs **operations**. Users build nested AND/OR filter expressions; the UI edits them interactively, exports SQL, validates fields, and keeps Avalonia bindings synchronized — without one god class that knows everything.
+SastrugiUI's data-grid filter editor demonstrates how **Composite** and **Visitor** solve the same problem from two angles: **structure** vs **operations**. Users build nested AND/OR filter expressions; the UI edits them interactively, exports SQL, validates fields, and keeps Avalonia bindings synchronized — without one god class that knows everything.
 
 This chapter traces a user building a filter, watching SQL update live, and explains why Composite and Visitor are inseparable here.
 
@@ -18,7 +18,7 @@ sequenceDiagram
     participant VM as FilterEditorViewModel
     participant Tree as FilterGroupNode / FilterConditionNode
     participant Exp as BasicFilterSqlExporter
-    participant Val as CompositeSkyValidator
+    participant Val as CompositeSastrugiValidator
 
     User->>View: click "Add AND group"
     View->>VM: AddAndGroupCommand.Execute()
@@ -43,7 +43,7 @@ sequenceDiagram
 2. Click **Add condition** — a row appears with field picker, operator dropdown, value textbox.
 3. Click **Add AND group** — a nested group container appears; conditions inside combine with AND.
 4. **SQL preview** pane updates on every edit — no "Export" button needed.
-5. Form fields elsewhere use validators (`Required`, `Range`) composed via `CompositeSkyValidator`.
+5. Form fields elsewhere use validators (`Required`, `Range`) composed via `CompositeSastrugiValidator`.
 
 Under the hood, the tree is a Composite; SQL generation is a Visitor; commands mutate the tree; Observer keeps UI in sync.
 
@@ -182,7 +182,7 @@ private sealed class Visitor : IFilterNodeVisitor<string>
 Composite **requires** uniform `Accept` on all nodes. Visitor **requires** stable node types. Together:
 
 - New export format = new `IFilterNodeVisitor<string>` implementation (or new exporter class calling Accept).
-- New node type (e.g., `FilterNotNode`) = add class + update **all** visitors — acceptable only when node types are stable (SkyUI's are).
+- New node type (e.g., `FilterNotNode`) = add class + update **all** visitors — acceptable only when node types are stable (SastrugiUI's are).
 
 `FilterEditorViewModel.SetSqlExporter(IFilterSqlExporter exporter)` swaps dialect at runtime — **Strategy on the exporter**, Visitor inside it.
 
@@ -249,7 +249,7 @@ Command → ViewModel → Composite tree → CollectionChanged/PropertyChanged �
 
 ### If we removed Command
 
-Code-behind in `FilterEditor.axaml.cs` — untestable, breaks MVVM binding conventions in SkyUI demos.
+Code-behind in `FilterEditor.axaml.cs` — untestable, breaks MVVM binding conventions in SastrugiUI demos.
 
 ## Observer — Property Notifications
 
@@ -289,21 +289,21 @@ This is **Strategy** at the exporter level wrapping **Visitor** at the walk leve
 Separate from filter tree but same Composite pattern:
 
 ```csharp
-public sealed class CompositeSkyValidator : ISkyValidator
+public sealed class CompositeSastrugiValidator : ISastrugiValidator
 {
-    public SkyValidationResult Validate(object? value)
+    public SastrugiValidationResult Validate(object? value)
     {
         foreach (var validator in _validators)
         {
             var result = validator.Validate(value);
             if (!result.IsValid) return result;
         }
-        return SkyValidationResult.Valid;
+        return SastrugiValidationResult.Valid;
     }
 }
 ```
 
-`SkyValidators.Required()`, `SkyValidators.Range(min, max)` — Factory Method returning validator leaves composed in `new CompositeSkyValidator(required, range)`.
+`SastrugiValidators.Required()`, `SastrugiValidators.Range(min, max)` — Factory Method returning validator leaves composed in `new CompositeSastrugiValidator(required, range)`.
 
 Filter editor **field pickers** and grid **form fields** share validation infrastructure. Filter **tree** uses Visitor; filter **form values** use Composite validator — same pattern name, different domain object.
 
@@ -317,7 +317,7 @@ flowchart TB
     TREE --> OBS[INotifyPropertyChanged]
     VM --> EXP[IFilterSqlExporter — Strategy]
     EXP --> VIS[BasicFilterSqlExporter.Visitor]
-    FORM[Form fields] --> COMPV[CompositeSkyValidator]
+    FORM[Form fields] --> COMPV[CompositeSastrugiValidator]
 ```
 
 ## Why Not One Big Class?
@@ -345,7 +345,7 @@ Problems:
 
 ## Tests
 
-`CompositeSkyValidatorTests` verify validator composition order (first failure wins). Filter SQL tests build `FilterDocument` programmatically, call `BasicFilterSqlExporter.ToSql`, assert string — **no UI required**. Structure/operation separation enables unit tests:
+`CompositeSastrugiValidatorTests` verify validator composition order (first failure wins). Filter SQL tests build `FilterDocument` programmatically, call `BasicFilterSqlExporter.ToSql`, assert string — **no UI required**. Structure/operation separation enables unit tests:
 
 ```csharp
 var doc = new FilterDocument(…);
@@ -376,7 +376,7 @@ Removing **Visitor** while keeping Composite hurts most when adding second outpu
 | MVVM button binding | Command | `FilterEditorRelayCommand` |
 | Live UI sync | Observer | `INotifyPropertyChanged` on `FilterNodeBase` |
 | SQL dialect variation | Strategy | `IFilterSqlExporter` |
-| Composable field rules | Composite | `CompositeSkyValidator` |
+| Composable field rules | Composite | `CompositeSastrugiValidator` |
 
 ## Next
 

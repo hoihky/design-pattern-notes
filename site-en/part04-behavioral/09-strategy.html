@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -656,8 +656,8 @@ private:
 </ul>
 <p><strong>Context:</strong> <code>Mediator.PublishAsync</code>. <strong>Selection:</strong> DI singleton/scoped registration. Swaps fan-out <strong>algorithm</strong> without editing notification handlers.</p>
 <hr>
-<h2 id="example-6-skyui-validators-and-sql-exporters">Example 6: SkyUI — Validators and SQL Exporters</h2>
-<p><code>ISkyValidator</code>, <code>IFilterSqlExporter</code> (<code>BasicFilterSqlExporter</code>) allow swapping validation rules and SQL dialect logic without changing <code>FilterEditorViewModel</code> core. Exporter uses Visitor internally (chapter 11) — Strategy at module boundary, Visitor for tree walk.</p>
+<h2 id="example-6-sastrugiui-validators-and-sql-exporters">Example 6: SastrugiUI — Validators and SQL Exporters</h2>
+<p><code>ISastrugiValidator</code>, <code>IFilterSqlExporter</code> (<code>BasicFilterSqlExporter</code>) allow swapping validation rules and SQL dialect logic without changing <code>FilterEditorViewModel</code> core. Exporter uses Visitor internally (chapter 11) — Strategy at module boundary, Visitor for tree walk.</p>
 <hr>
 <h2 id="example-7-raindb-implicit-strategy-dispatch">Example 7: RainDB — Implicit Strategy Dispatch</h2>
 <p><code>DefaultQueryExecutor</code> switches on <code>IPhysicalPlan</code> runtime type to delegate to <code>VectorizedScanEngine</code>, <code>HashAggregateEngine</code>, <code>JoinExecutionEngine</code>. <strong>Strategy-like</strong> without shared <code>IExecutionStrategy</code> interface — pragmatic when plan types are closed and owned by the engine. Refactoring to explicit strategy interface would help if third-party plan nodes appear.</p>
@@ -832,7 +832,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-6-skyui-validators-and-sql-exporters">Example 6: SkyUI — Validators and SQL Exporters</a>
+                          <a href="#example-6-sastrugiui-validators-and-sql-exporters">Example 6: SastrugiUI — Validators and SQL Exporters</a>
                         </li>
                         
                         <li class="toc-h2">

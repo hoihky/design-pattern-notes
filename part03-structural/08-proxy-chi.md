@@ -205,19 +205,19 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 
 | 模式 | 语料中最好的例子 | UML → 真实映射 |
 |---------|---------------------|-------------------|
-| **适配器（Adapter）** | SkyUI 的 `ICheckedListItemAdapter` | 目标 → 适配器 → 领域模型 / Markdig |
+| **适配器（Adapter）** | SastrugiUI 的 `ICheckedListItemAdapter` | 目标 → 适配器 → 领域模型 / Markdig |
 | **桥接（Bridge）** | Afire 的 `IUiBackend` | 抽象（`UiSystem`）→ 实现者（`AfireUiBackend`、`DearImguiUiBackend`） |
 | **组合（Composite）** | MDWeb 的 `ContentNode` | 组件 → `ContentFolder`（组合节点）/ `MarkdownPage`（叶子） |
 | **装饰器（Decorator）** | 并不显式——用中间件（第 4 部分）或策略（Strategy） | 有包装意图，但没有共享的组件栈 |
 | **外观（Facade）** | MDWeb 的 `SiteGenerator`，RainDB 的 `RainDbEngine` | 客户端 → 外观 → 流水线 / 编译器 / 执行器 |
-| **享元（Flyweight）** | SkyUI 调色板（非正式） | 共享的 `Instance` + 外在的控件上下文 |
+| **享元（Flyweight）** | SastrugiUI 调色板（非正式） | 共享的 `Instance` + 外在的控件上下文 |
 | **代理** | 现代依赖注入、闸门、`TryGet*` 取代经典替身 | 闸门 ≠ 代理；要知道差别 |
 
 ---
 
 ## 跨部分的联系
 
-- **组合 + 访问者（Visitor）**——SkyUI 筛选的 SQL 导出（第 4 部分）。
+- **组合 + 访问者（Visitor）**——SastrugiUI 筛选的 SQL 导出（第 4 部分）。
 - **外观 + 流水线**——MDWeb 的生成步骤共享 `SiteContext`。
 - **桥接 + 抽象工厂（Abstract Factory）**——Afire 的 UI 后端和控件工厂。
 - **适配器与外观**——`MarkdigMarkdownRenderer` 转换一个 API；`SiteGenerator` 简化许多个。

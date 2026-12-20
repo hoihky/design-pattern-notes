@@ -40,17 +40,17 @@ The flowchart ends with **review questions**, not automatic pattern selection. I
 | Global coordinator (use sparingly) | Singleton | Afire UI runtime | `UiSystem::Get()` |
 | Third-party API mismatch | Adapter | MDWeb markdown | `MarkdigMarkdownRenderer` |
 | Two independent variation axes | Bridge | Afire UI backend | `IUiBackend` |
-| Tree structures in domain | Composite | MDWeb folders, SkyUI filters | `ContentFolder`, `FilterGroupNode` |
+| Tree structures in domain | Composite | MDWeb folders, SastrugiUI filters | `ContentFolder`, `FilterGroupNode` |
 | Simplify subsystem entry | Facade | MDWeb, RainDB, ImgKit studio | `SiteGenerator`, `RainDbEngine` |
 | Ordered processing stages | Chain of Responsibility | MDWeb pipeline, ImgKit middleware | `SiteGenerationPipeline`, `IRequestMiddleware` |
 | Encapsulate user/HTTP actions | Command | ImgKit operations | `ResizeImageCommand` |
 | Decouple request routing | Mediator | ImgKit + LightMediator | `IMediator.SendAsync` |
 | Save/restore snapshots | Memento | Afire scenes | `SceneDocument` |
-| Notify dependents of changes | Observer | SkyUI bindings, Afire signals | `INotifyPropertyChanged` |
+| Notify dependents of changes | Observer | SastrugiUI bindings, Afire signals | `INotifyPropertyChanged` |
 | Behavior modes with transitions | State | Afire AI FSM | `FsmStateMachine` |
 | Swappable algorithms | Strategy | ImgKit filters, MDWeb renderers | `IImageFilterStrategy`, `IMarkdownRenderer` |
 | Fixed shell, variable step | Template Method | ImgKit processing | `ImageProcessingHandlerBase.ProcessAsync` |
-| Operations on stable tree | Visitor | SkyUI SQL export | `IFilterNodeVisitor<T>` |
+| Operations on stable tree | Visitor | SastrugiUI SQL export | `IFilterNodeVisitor<T>` |
 | DTO mapping boilerplate | Generated Adapter | LightMapper | `ILightMapper<TSource,TDest>` |
 
 Use the cheat sheet as **hypothesis generator**, not checklist. RainDB's executor dispatch is Strategy-like but intentionally not `IExecutionStrategy` — symptom "swappable algorithms" applies only when algorithms are truly pluggable.
@@ -105,7 +105,7 @@ UiSystem.SetActiveBackend → IUiBackend → IUiControlsFactory → IUiButton*, 
 
 ### Recipe 4: Composite → Visitor (+ Observer for UI)
 
-**SkyUI filter editor**:
+**SastrugiUI filter editor**:
 
 ```
 FilterGroupNode tree (Composite)
@@ -224,7 +224,7 @@ Each library owns one concern. Removing LightMediator returns fat controllers; r
 | Pattern every class | Interfaces with one impl, no variation | YAGNI — wait for second force | RainDB executor dispatch without `IExecutionStrategy` |
 | Singleton for all shared services | Global hidden state, untestable | DI singleton lifetime in C# | Afire uses Singleton only for C++ coordinators |
 | God Mediator (all logic in one handler) | 500-line `HandleAsync` | SRP — split handlers per command | ImgKit: one handler per operation |
-| Visitor on unstable structure | New node type weekly | Wait until node types stabilize | SkyUI filter nodes are stable AND/OR/condition |
+| Visitor on unstable structure | New node type weekly | Wait until node types stabilize | SastrugiUI filter nodes are stable AND/OR/condition |
 | Abstract Factory for one product | Factory creates only buttons | Factory Method or `new` | Use Abstract Factory when **family** varies |
 | Decorator chains without shared interface | Unrelated wrappers | Middleware/pipeline with common delegate | LightMediator `RequestHandlerDelegate` |
 | Builder for two fields | `new Config(a, b)` suffices | Plain constructor | MDWeb Builder justified by 10+ optional fields |
@@ -253,7 +253,7 @@ Use these when reviewing PRs in any of the seven projects:
 | 1 | Afire | Widest variety: UI Bridge+Factory, Memento+registry, State, physics Strategy, ECS Observer | `include/afire/ui/runtime/UiSystem.hpp` |
 | 2 | ImgKit + LightMediator | Full application stack: Command through Strategy | `ImageProcessingHandlerBase.cs`, `Mediator.cs` |
 | 3 | MDWeb | Clean pipeline + content tree; self-hosting book | `SiteGenerationPipeline.cs`, `NavigationBuilder.cs` |
-| 4 | SkyUI | Composite + Visitor showcase; MVVM Command + Observer | `FilterNodeBase.cs`, `BasicFilterSqlExporter.cs` |
+| 4 | SastrugiUI | Composite + Visitor showcase; MVVM Command + Observer | `FilterNodeBase.cs`, `BasicFilterSqlExporter.cs` |
 | 5 | RainDB | SOLID architecture; pragmatic over ceremonial | `RainDbEngine.cs`, `DefaultQueryExecutor.cs` |
 | 6 | LightMapper | Focused codegen: generated Adapter, DI registration | `ILightMapper.cs`, generated mappers in consumer projects |
 | 7 | LightMediator | Mediator + middleware + notifications infrastructure | `Mediator.cs`, `IRequestMiddleware.cs` |
@@ -288,7 +288,7 @@ Both chain handlers. **Chain (MDWeb pipeline):** each step always runs in order;
 
 ### Composite vs nested DTO lists
 
-If UI renders hierarchy and operations recurse, use Composite with `Accept`. If JSON flattens to list with `parentId`, you will reinvent Composite poorly — consider proper tree model upfront (SkyUI lesson).
+If UI renders hierarchy and operations recurse, use Composite with `Accept`. If JSON flattens to list with `parentId`, you will reinvent Composite poorly — consider proper tree model upfront (SastrugiUI lesson).
 
 ## Suggested Study Path
 
@@ -300,7 +300,7 @@ Work through in order — each step builds recognition of composition recipes:
 
 3. **Afire UI Bridge + Factory** — open `IUiControlsFactory.hpp`, `AfireUiControlsFactory`, `DearImguiControlsFactory`. Find one editor panel calling `CreateTreeView`.
 
-4. **SkyUI filter tree** — build tree in demo, set breakpoint in `BasicFilterSqlExporter.Visitor.VisitGroup`, watch double dispatch.
+4. **SastrugiUI filter tree** — build tree in demo, set breakpoint in `BasicFilterSqlExporter.Visitor.VisitGroup`, watch double dispatch.
 
 5. **RainDB execute path** — run analytics demo SQL, breakpoint in `DefaultQueryExecutor.ExecuteAsync`, follow one plan type into engine.
 
@@ -336,7 +336,7 @@ Use this book as a map back to real code. When you face a design problem:
 3. Open the matching chapter and read the corresponding source file in your local project copy.
 4. Run the impact analysis — if removing the pattern hurts, it belongs.
 
-Part 6 continues with **application architecture**: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SkyUI, Spark Studio, MDWeb, ImgKit, LightMediator, and RainDB.
+Part 6 continues with **application architecture**: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SastrugiUI, Spark Studio, MDWeb, ImgKit, LightMediator, and RainDB.
 
 ## Next
 

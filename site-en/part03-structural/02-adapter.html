@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -453,7 +453,7 @@
 </tbody>
 </table>
 <hr>
-<h2 id="example-1-skyui-icheckedlistitemadapter-excellent">Example 1: SkyUI — ICheckedListItemAdapter (Excellent)</h2>
+<h2 id="example-1-sastrugiui-icheckedlistitemadapter-excellent">Example 1: SastrugiUI — ICheckedListItemAdapter (Excellent)</h2>
 <h3 id="the-mismatch">The mismatch</h3>
 <p><code>CheckedListBox</code> is a hierarchical checklist control. It must display check state, expand/collapse state, and parent/child relationships for <strong>arbitrary</strong> model objects bound via <code>ItemsSource</code>. The control cannot hard-code every domain type (file nodes, permission trees, filter presets).</p>
 <h3 id="class-roles">Class roles</h3>
@@ -477,7 +477,7 @@
 <td><strong><code>DefaultCheckedListItemAdapter</code></strong></td>
 <td>Adapter</td>
 <td><code>ICheckedListBoxItem</code> instances</td>
-<td>Default translation for SkyUI's own item interface. Maps <code>item.IsChecked</code> ↔ adapter calls.</td>
+<td>Default translation for SastrugiUI's own item interface. Maps <code>item.IsChecked</code> ↔ adapter calls.</td>
 </tr>
 <tr>
 <td><strong><code>CheckedListBox</code></strong></td>
@@ -650,7 +650,7 @@ private:
 </table>
 <p>Thin adapter layer: the "adaptee" is mechanical property copying; the value is a <strong>uniform Map API</strong> over heterogeneous type pairs.</p>
 <hr>
-<h2 id="example-5-skyui-listvirtualgriddatasource">Example 5: SkyUI — ListVirtualGridDataSource</h2>
+<h2 id="example-5-sastrugiui-listvirtualgriddatasource">Example 5: SastrugiUI — ListVirtualGridDataSource</h2>
 <p>Virtual grids speak <code>IVirtualGridDataSource</code>: <code>RowCount</code>, <code>GetRow(long index)</code>, <code>StructureChanged</code>. Application code often already holds an <code>IList</code>.</p>
 <table class="table">
 <thead>
@@ -757,7 +757,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-skyui-icheckedlistitemadapter-excellent">Example 1: SkyUI — ICheckedListItemAdapter (Excellent)</a>
+                          <a href="#example-1-sastrugiui-icheckedlistitemadapter-excellent">Example 1: SastrugiUI — ICheckedListItemAdapter (Excellent)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -805,7 +805,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-5-skyui-listvirtualgriddatasource">Example 5: SkyUI — ListVirtualGridDataSource</a>
+                          <a href="#example-5-sastrugiui-listvirtualgriddatasource">Example 5: SastrugiUI — ListVirtualGridDataSource</a>
                         </li>
                         
                         <li class="toc-h2">

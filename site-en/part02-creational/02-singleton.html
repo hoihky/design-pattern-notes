@@ -286,7 +286,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/05-skyui-filter-editor.html" class="nav-link">SkyUI Filter Editor</a>
+                            <a href="../part05-combining/05-sastrugiui-filter-editor.html" class="nav-link">SastrugiUI Filter Editor</a>
                             
                         </li>
                         
@@ -322,7 +322,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/03-mvvm-skyui.html" class="nav-link">MVVM in SkyUI</a>
+                            <a href="../part06-architecture/03-mvvm-sastrugiui.html" class="nav-link">MVVM in SastrugiUI</a>
                             
                         </li>
                         
@@ -734,7 +734,7 @@ private:
 <li>Using Singleton here when mapping context varies per call — pass context as method parameters instead</li>
 </ul>
 <hr>
-<h2 id="example-5-skyui-immutable-palette-singletons">Example 5: SkyUI — Immutable Palette Singletons</h2>
+<h2 id="example-5-sastrugiui-immutable-palette-singletons">Example 5: SastrugiUI — Immutable Palette Singletons</h2>
 <h3 id="the-problem-4">The Problem</h3>
 <p>Avalonia themes need shared brush and color tokens referenced from hundreds of XAML <code>{StaticResource}</code> and code-behind lookups. Allocating a new palette per control would waste memory; mutating a shared palette would cause cross-control bleed.</p>
 <h3 id="classes-and-responsibilities-4">Classes and Responsibilities</h3>
@@ -748,12 +748,12 @@ private:
 </thead>
 <tbody>
 <tr>
-<td><strong><code>SkyDarkColorPalette</code></strong></td>
+<td><strong><code>SastrugiDarkColorPalette</code></strong></td>
 <td>Singleton flyweight</td>
 <td>Immutable color tokens; <code>Instance</code> property</td>
 </tr>
 <tr>
-<td><strong><code>ISkyColorPalette</code></strong></td>
+<td><strong><code>ISastrugiColorPalette</code></strong></td>
 <td>Interface</td>
 <td>Palette contract for theme switching</td>
 </tr>
@@ -764,9 +764,9 @@ private:
 </tr>
 </tbody>
 </table>
-<pre><code class="language-csharp">public sealed class SkyDarkColorPalette : ISkyColorPalette
+<pre><code class="language-csharp">public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
+    public static SastrugiDarkColorPalette Instance { get; } = new();
     // read-only color properties...
 }
 </code></pre>
@@ -782,13 +782,13 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>SkyUI class</th>
+<th>SastrugiUI class</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Singleton</td>
-<td><code>SkyDarkColorPalette.Instance</code></td>
+<td><code>SastrugiDarkColorPalette.Instance</code></td>
 </tr>
 <tr>
 <td>Flyweight (Part 3)</td>
@@ -1024,7 +1024,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-5-skyui-immutable-palette-singletons">Example 5: SkyUI — Immutable Palette Singletons</a>
+                          <a href="#example-5-sastrugiui-immutable-palette-singletons">Example 5: SastrugiUI — Immutable Palette Singletons</a>
                         </li>
                         
                         <li class="toc-h3">

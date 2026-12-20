@@ -238,15 +238,15 @@ Same dependency rule, native code idioms.
 
 ---
 
-## SkyUI — Package Layering (Not Domain CA)
+## SastrugiUI — Package Layering (Not Domain CA)
 
-SkyUI is a **UI framework**, not a business application. Layering is horizontal:
+SastrugiUI is a **UI framework**, not a business application. Layering is horizontal:
 
 ```
-SkyUI.Core → SkyUI → SkyUI.Data / SkyUI.Diagram
+SastrugiUI.Core → SastrugiUI → SastrugiUI.Data / SastrugiUI.Diagram
 ```
 
-`ISkyColorPalette`, `IVirtualGridDataSource`, `IEdgePathComputer` are **framework extension ports** — OCP for themes and routing, not enterprise domain.
+`ISastrugiColorPalette`, `IVirtualGridDataSource`, `IEdgePathComputer` are **framework extension ports** — OCP for themes and routing, not enterprise domain.
 
 Still teaches **modular presentation architecture**.
 
@@ -260,7 +260,7 @@ Still teaches **modular presentation architecture**.
 | ImgKit | Application abstractions | `ImgKit.Api/Program.cs` | CQRS + hexagonal pragmatism |
 | RainDB | `RainDB.Abstractions` | `RainDbEngine.CreateDefault` | Engine/library CA |
 | Afire | `include/afire/` | `main.cpp` / `Engine` ctor | C++ DIP |
-| SkyUI | `SkyUI.Core` | Demo `App.axaml` | UI package modularity |
+| SastrugiUI | `SastrugiUI.Core` | Demo `App.axaml` | UI package modularity |
 
 ## Next
 

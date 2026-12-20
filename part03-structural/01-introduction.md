@@ -46,23 +46,23 @@ Where a pattern is absent or replaced by a modern idiom (Decorator, Flyweight, P
 
 ## Coverage in This Book's Projects
 
-The seven projects in this book (MDWeb, SkyUI, Afire, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:
+The seven projects in this book (MDWeb, SastrugiUI, Afire, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:
 
 | Pattern | Strength in corpus | Primary examples |
 |---------|-------------------|------------------|
-| **Adapter** | Excellent | SkyUI `ICheckedListItemAdapter`, MDWeb `MarkdigMarkdownRenderer`, Afire `ManagedGameBridge` |
+| **Adapter** | Excellent | SastrugiUI `ICheckedListItemAdapter`, MDWeb `MarkdigMarkdownRenderer`, Afire `ManagedGameBridge` |
 | **Bridge** | Excellent | Afire `IUiBackend` + `AfireUiBackend` / `DearImguiUiBackend` |
-| **Composite** | Excellent | MDWeb `ContentNode` tree, SkyUI `FilterGroupNode`, `CompositeSkyValidator` |
+| **Composite** | Excellent | MDWeb `ContentNode` tree, SastrugiUI `FilterGroupNode`, `CompositeSastrugiValidator` |
 | **Decorator** | Weak — Strategy and pipeline steps used instead | MDWeb `IHtmlPostProcessor`, LightMediator middleware |
 | **Facade** | Excellent | MDWeb `SiteGenerator`, Afire `IEngineContext`, RainDB `RainDbEngine` |
-| **Flyweight** | Discussed — pooling and singleton palettes vs true Flyweight | SkyUI `SkyDarkColorPalette.Instance`, RainDB `IBufferPool` |
+| **Flyweight** | Discussed — pooling and singleton palettes vs true Flyweight | SastrugiUI `SastrugiDarkColorPalette.Instance`, RainDB `IBufferPool` |
 | **Proxy** | Discussed — DI, gates, and `Lazy<T>` replace classic wrappers | ImgKit `IPillowNetProcessingGate`, Afire `TryGet*` accessors |
 
 ### Cross-cutting themes
 
 **Composition over inheritance.** Object adapters (`MarkdigMarkdownRenderer` wrapping Markdig), bridge implementors (`DearImguiUiBackend` holding an `IImGuiLayer*`), and composite children lists (`ContentFolder.Children`) all delegate rather than multiply inherit.
 
-**Interfaces as structural glue.** `IMarkdownRenderer`, `ISkyValidator`, `IUiBackend`, and `IVirtualGridDataSource` let clients depend on stable shapes while implementations vary.
+**Interfaces as structural glue.** `IMarkdownRenderer`, `ISastrugiValidator`, `IUiBackend`, and `IVirtualGridDataSource` let clients depend on stable shapes while implementations vary.
 
 **Honest gaps teach too.** Not finding a textbook Decorator chain in production code is informative: when publish modes are mutually exclusive, **Strategy** is clearer than stacking decorators; when concurrency limits matter, a **gate** beats a proxy implementing the full service interface.
 
@@ -70,7 +70,7 @@ The seven projects in this book (MDWeb, SkyUI, Afire, RainDB, ImgKit, LightMappe
 
 Some patterns blur category lines:
 
-- **Composite + Visitor** — SkyUI filter trees use Composite for structure and Visitor (`IFilterNodeVisitor<T>`) for operations like SQL export. Composite is Part 3; Visitor is Part 4.
+- **Composite + Visitor** — SastrugiUI filter trees use Composite for structure and Visitor (`IFilterNodeVisitor<T>`) for operations like SQL export. Composite is Part 3; Visitor is Part 4.
 - **Bridge + Abstract Factory** — Afire backends expose `IUiControlsFactory`; each backend ships a matching control family. Bridge holds the relationship; Factory builds the products.
 - **Facade vs Mediator** — `SiteGenerator` simplifies subsystem access for the CLI (Facade). `LightMediator.Mediator` routes messages between handlers (Mediator, Part 4).
 

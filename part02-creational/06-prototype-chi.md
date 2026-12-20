@@ -127,7 +127,7 @@ public CompositeJoinKey DeepClone()
 
 ---
 
-## 示例 2：SkyUI — VideoTimeline.CloneProto
+## 示例 2：SastrugiUI — VideoTimeline.CloneProto
 
 ### 问题
 
@@ -166,7 +166,7 @@ public CompositeJoinKey DeepClone()
 
 ### 参与者对应
 
-| GoF | SkyUI |
+| GoF | SastrugiUI |
 |-----|-------|
 | 具体原型 | `TimelineClipItem` |
 | 客户端 | `VideoTimeline` |

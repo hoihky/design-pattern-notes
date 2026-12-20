@@ -15,7 +15,7 @@ Parts 2–4 taught patterns **one at a time**, each with a minimal example. That
 
 - MDWeb must accept many optional CLI flags **and** run nine ordered stages **and** treat the filesystem as navigation **and** swap markdown engines per publish mode.
 - Afire must swap entire UI backends **and** serialize heterogeneous ECS components **and** drive AI without `switch` explosion.
-- SkyUI must edit a nested filter tree **and** export SQL **and** keep Avalonia bindings live — three different operation families over one stable structure.
+- SastrugiUI must edit a nested filter tree **and** export SQL **and** keep Avalonia bindings live — three different operation families over one stable structure.
 
 Part 5 walks those subsystems end-to-end. Each chapter traces a **user-visible feature** through every pattern layer and explains what breaks if you remove one layer.
 
@@ -55,7 +55,7 @@ The arrow `creation → structure → behavior` is typical: you build configurat
 | MDWeb pipeline | Static site generation | Builder, Facade, Chain, Composite, Strategy, Adapter | One CLI command → validated config → ordered generation → folder-shaped navigation → swappable renderers |
 | Afire engine | Game/editor runtime | Facade, Bridge, Abstract Factory, State, Memento, Strategy | Game code sees `IEngineContext`; editor swaps UI backends; scenes save/load without monolithic serializers |
 | ImgKit stack | Image processing API | Command, Mediator, Chain, Template Method, Strategy | Thin controllers; cross-cutting logging; identical I/O shell; swappable pixel algorithms |
-| SkyUI filter editor | Query filter UI | Composite, Visitor, Command, Strategy, Observer | One tree edited in UI, exported to SQL, validated in forms — without duplicating tree walks |
+| SastrugiUI filter editor | Query filter UI | Composite, Visitor, Command, Strategy, Observer | One tree edited in UI, exported to SQL, validated in forms — without duplicating tree walks |
 | RainDB engine | Columnar query execution | Facade, SRP split, Strategy-like dispatch, Prototype, DIP | Compile SQL separately from execute; inject test doubles via `IExecutionContext` |
 | Choosing patterns | Decision guide | Heuristics across all projects | When to combine vs when YAGNI applies |
 
@@ -116,10 +116,10 @@ If two axes vary together (control type **and** rendering style), consider Abstr
 When your domain **is** a tree, Composite is often the first structural pattern:
 
 - MDWeb: folders contain pages and subfolders.
-- SkyUI: AND/OR groups contain conditions and nested groups.
+- SastrugiUI: AND/OR groups contain conditions and nested groups.
 - Afire (future): scene graphs, UI trees.
 
-Once the tree is stable, **Visitor** adds operations (SQL export, validation, JSON export) without modifying node classes — see SkyUI's `IFilterNodeVisitor<T>`.
+Once the tree is stable, **Visitor** adds operations (SQL export, validation, JSON export) without modifying node classes — see SastrugiUI's `IFilterNodeVisitor<T>`.
 
 ### 4. Identify request flows
 

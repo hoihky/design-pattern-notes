@@ -253,7 +253,7 @@ internal sealed class LightMapper__Order__OrderDto : ILightMapper<Order, OrderDt
 
 ---
 
-## 示例 5：SkyUI — 不可变调色板单例
+## 示例 5：SastrugiUI — 不可变调色板单例
 
 ### 问题
 
@@ -263,14 +263,14 @@ Avalonia 主题需要共享的画刷和颜色令牌，成百上千处 XAML `{Sta
 
 | 类 | 角色 | 职责 |
 |-------|------|----------------|
-| **`SkyDarkColorPalette`** | 单例享元 | 不可变的颜色令牌；`Instance` 属性 |
-| **`ISkyColorPalette`** | 接口 | 供主题切换使用的调色板契约 |
+| **`SastrugiDarkColorPalette`** | 单例享元 | 不可变的颜色令牌；`Instance` 属性 |
+| **`ISastrugiColorPalette`** | 接口 | 供主题切换使用的调色板契约 |
 | **主题 XAML** | 调用方 | 引用调色板资源 |
 
 ```csharp
-public sealed class SkyDarkColorPalette : ISkyColorPalette
+public sealed class SastrugiDarkColorPalette : ISastrugiColorPalette
 {
-    public static SkyDarkColorPalette Instance { get; } = new();
+    public static SastrugiDarkColorPalette Instance { get; } = new();
     // read-only color properties...
 }
 ```
@@ -284,9 +284,9 @@ public sealed class SkyDarkColorPalette : ISkyColorPalette
 
 ### 参与者对应
 
-| GoF | SkyUI 中的类 |
+| GoF | SastrugiUI 中的类 |
 |-----|-------------|
-| 单例 | `SkyDarkColorPalette.Instance` |
+| 单例 | `SastrugiDarkColorPalette.Instance` |
 | 享元（第 3 部分） | 共享的不可变主题令牌 |
 
 ---
