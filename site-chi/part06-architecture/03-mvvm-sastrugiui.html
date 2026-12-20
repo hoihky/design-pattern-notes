@@ -380,7 +380,7 @@
           <div class="doc-body"><h1 id="sastrugiui-mvvm">SastrugiUI 中的模型-视图-视图模型（MVVM）</h1>
 <p>SastrugiUI 是一套 Avalonia 界面工具包。<strong>模型-视图-视图模型（MVVM）</strong> 在这里把标记、可绑定状态和命令分开，于是界面可以不靠事件函数堆逻辑。它的 <strong>SastrugiUI.Demo</strong> 展廊和 <strong>SastrugiUI.Data</strong> 控件，把这种拆法放在两个尺度上：演示页用 <code>Models/</code>、<code>ViewModels/</code>、<code>Views/</code> 三个文件夹摆开；可复用控件则把视图模型嵌在控件里面。</p>
 <h2 id="mvvm">项目布局 — MVVM 的典型文件夹</h2>
-<pre><code>sastrugiui/src/SastrugiUI.Demo/
+<pre><code>SastrugiUI/srcSastrugiUI.Demo/
 ├── Models/           # 演示用的数据对象（DemoCheckedListNode、DemoTreeData）
 ├── ViewModels/       # 每个演示页一个视图模型
 └── Views/Demos/      # XAML + 极薄的代码隐藏

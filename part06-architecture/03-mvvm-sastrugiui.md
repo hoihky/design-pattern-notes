@@ -10,7 +10,7 @@ SastrugiUI is an Avalonia UI toolkit. Its **SastrugiUI.Demo** gallery and **Sast
 ## Project Layout — The Canonical MVVM Folder Structure
 
 ```
-sastrugiui/src/SastrugiUI.Demo/
+SastrugiUI/src/SastrugiUI.Demo/
 ├── Models/           # Demo data objects (DemoCheckedListNode, DemoTreeData)
 ├── ViewModels/       # One ViewModel per demo page
 └── Views/Demos/      # XAML + thin code-behind

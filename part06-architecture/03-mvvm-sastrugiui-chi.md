@@ -10,7 +10,7 @@ SastrugiUI 是一套 Avalonia 界面工具包。**模型-视图-视图模型（M
 ## 项目布局 — MVVM 的典型文件夹
 
 ```
-sastrugiui/src/SastrugiUI.Demo/
+SastrugiUI/src/SastrugiUI.Demo/
 ├── Models/           # 演示用的数据对象（DemoCheckedListNode、DemoTreeData）
 ├── ViewModels/       # 每个演示页一个视图模型
 └── Views/Demos/      # XAML + 极薄的代码隐藏
