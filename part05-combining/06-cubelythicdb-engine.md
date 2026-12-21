@@ -5,7 +5,7 @@ order: 6
 
 # CubelythicDB — Query Engine Composition
 
-CubelythicDB is a columnar analytics database. Its architecture emphasizes **SOLID separation** and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.
+CubelythicDB ([github.com/hoihky/CubelythicDB](https://github.com/hoihky/CubelythicDB)) is a columnar analytics database. Its architecture emphasizes **SOLID separation** and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.
 
 This chapter traces an analyst running SQL through CubelythicDB, follows the compile/execute split, and explains when CubelythicDB deliberately **does not** label a pattern.
 
@@ -19,7 +19,7 @@ sequenceDiagram
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
     participant Ctx as IExecutionContext
-    participant Scan as VectorizedScanEngine
+    participant Scan as VectorizedScanOperator
 
     Analyst->>Engine: ExecuteSqlAsync("SELECT …")
     Engine->>Engine: CreateSession() → CubelythicDbExecutionContext
@@ -102,7 +102,7 @@ Every sample and test repeats:
 ```csharp
 var catalog = new InMemoryCatalog();
 var buffers = new HybridBufferPool();
-var executor = new DefaultQueryExecutor();
+var executor = new DefaultQueryExecutor(new DefaultQueryOperatorSuite());
 var sql = new DefaultSqlCompiler();
 var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
@@ -149,26 +149,26 @@ Optimizer experiments re-parse SQL on every execution iteration. Unit tests for 
 
 ### Force
 
-Each physical plan type runs a different algorithm: vectorized scan, hash aggregate, hash join, sort/top-N, grouped join (join then aggregate on ephemeral table). Execution code must route plan → engine.
+Each physical plan type runs a different algorithm: vectorized scan, hash aggregate, hash join, sort/top-N, grouped join (join then aggregate on ephemeral table). Execution code must route plan → operator via `IQueryOperatorSuite`.
 
 ### Why pattern-match dispatch (Strategy-like, not formal Strategy)
 
 ```csharp
 public async ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    if (plan is VectorizedScanPhysicalPlan vs) { … return await VectorizedScanEngine.ExecuteAsync(vs, cols, context); }
-    if (plan is HashAggregatePhysicalPlan ha) { … return await HashAggregateEngine.ExecuteAsync(ha, cols2, context); }
-    if (plan is JoinPhysicalPlan join) { … return await JoinExecutionEngine.ExecuteAsync(…); }
+    if (plan is VectorizedScanPhysicalPlan vs) { … return await _operators.Scan.ExecuteAsync(vs, cols, context); }
+    if (plan is HashAggregatePhysicalPlan ha) { … return await _operators.HashAggregate.ExecuteAsync(ha, cols2, context); }
+    if (plan is JoinPhysicalPlan join) { … return await _operators.Join.ExecuteAsync(…); }
     // SortTopNPhysicalPlan, JoinSortTopNPhysicalPlan, GroupedJoinPhysicalPlan …
 }
 ```
 
-Each `*Engine` class is a specialized algorithm — **Strategy object without shared `IExecutionStrategy` interface**.
+Each `*Operator` class behind `DefaultQueryOperatorSuite` is a specialized algorithm — **Strategy object without shared `IExecutionStrategy` interface**.
 
 **Class-level detail:**
 
 - Executor resolves `IColumnarTableSource` from `context.Catalog` by table id — fail fast if table missing or not columnar.
-- `GroupedJoinPhysicalPlan` runs join, wraps result in `EphemeralColumnarTableSource`, runs hash aggregate, disposes join result in `finally` — **composition of engines** inside executor for one plan type.
+- `GroupedJoinPhysicalPlan` runs join, wraps result in `EphemeralColumnarTableSource`, runs hash aggregate, disposes join result in `finally` — **composition of operators** inside the executor for one plan type.
 - Unknown plan returns `EmptyQueryResult(0)` — placeholder for future plan types.
 
 ### Why not formal Strategy interface (yet)
@@ -176,8 +176,8 @@ Each `*Engine` class is a specialized algorithm — **Strategy object without sh
 Forces satisfied today:
 
 - Plan types are **closed set** (~7 variants), stable.
-- Engines are static classes — no runtime plugin registration needed.
-- Pattern-match is readable in one file for debugger stepping.
+- The default operator suite is closed — no runtime plugin registration needed.
+- Dispatch stays readable in the executor for debugger stepping.
 
 Forces that would trigger refactor to explicit Strategy + registry:
 
@@ -188,7 +188,7 @@ CubelythicDB documents this as **pragmatic dispatch** — patterns are forces sa
 
 ### Interaction with IExecutionContext
 
-Every engine receives same `IExecutionContext` — swap spill writer or buffer pool without changing executor dispatch or engine signatures.
+Every operator receives the same `IExecutionContext` — swap spill writer or buffer pool without changing executor dispatch or operator signatures.
 
 ### If we removed dispatch layer
 
@@ -209,7 +209,7 @@ IBufferPool               // general byte buffers
 IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
 ```
 
-**Class-level detail:** `VectorizedScanEngine` requests `IAlignedBufferPool` from context for SIMD kernels. Catalog listing in demos uses `ICatalog.TryGetTable` returning `ITableSource` — does not pull in columnar dependencies.
+**Class-level detail:** `VectorizedScanOperator` (via `_operators.Scan`) requests `IAlignedBufferPool` from context for SIMD kernels. Catalog listing in demos uses `ICatalog.TryGetTable` returning `ITableSource` — does not pull in columnar dependencies.
 
 `HybridBufferPool` implements both pool interfaces — one object, multiple roles, but clients depend only on what they need.
 
@@ -267,13 +267,13 @@ public CompositeJoinKey DeepClone()
 }
 ```
 
-**Class-level detail:** `CompositeJoinKeyBuilder.Build` constructs keys from columnar batch rows — reads null bitmap, copies UTF-8 payload spans into owned byte arrays. `CompositeJoinKeyComparer` compares keys for sort-merge operations. `DeepClone` ensures hash table stability when keys are stored after batch memory is recycled.
+**Class-level detail:** `CompositeJoinKeyFactory.Build` constructs keys from columnar batch rows — reads null bitmap, copies UTF-8 payload spans into owned byte arrays. `CompositeJoinKeyComparer` compares keys for sort-merge operations. `DeepClone` ensures hash table stability when keys are stored after batch memory is recycled.
 
 This is Prototype in the **minimal GoF sense** — clone expensive composite state — not a public `IPrototype` interface.
 
 ### Interaction with execution engines
 
-`HashAggregateEngine` and `JoinExecutionEngine` use keys internally — Prototype is a **value-object concern** inside execution, invisible to SQL caller.
+`HashAggregateOperator` and `JoinOperator` use keys internally — Prototype is a **value-object concern** inside execution, invisible to SQL caller.
 
 ### If we removed DeepClone
 

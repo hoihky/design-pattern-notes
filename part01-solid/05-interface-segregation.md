@@ -164,7 +164,7 @@ Vectorized operators depend on `IAlignedBufferPool`; spill writers use `IBufferP
   1. SQL compiler binds table name → `TableId` via `ICatalog`.
   2. Physical plan carries `TableId` only.
   3. Executor resolves `ITableSource` from catalog.
-  4. Scan plan: cast to `IColumnarTableSource`, pass batches to `VectorizedScanEngine`.
+  4. Scan plan: cast to `IColumnarTableSource`, pass batches to `VectorizedScanOperator`.
   5. Explain-only plan: reads schema from `ITableSource`, never touches batches.
 
 **What would break without this?** Catalog listing would pull in columnar dependencies. Tests for schema validation would allocate aligned buffers unnecessarily. Interface segregation keeps compile-time dependencies minimal per client.

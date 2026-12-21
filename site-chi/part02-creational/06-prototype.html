@@ -434,7 +434,7 @@
 <h2 id="cubelythicdb-compositejoinkey.deepclone">示例 1：CubelythicDB — CompositeJoinKey.DeepClone</h2>
 <h3 id="section-4">问题</h3>
 <p>CubelythicDB 的哈希聚合和哈希连接按<strong>组合键</strong>给行分组。键里可以有定宽的数值部分，也可以有从列式批次里抽出的 UTF-8 字符串载荷。并行聚合时，每个工作线程累积自己的局部字典。局部结果合并进全局字典时，来自批次内存的键不能按引用存放——下一批到来时，底层字节数组可能被复用。</p>
-<p>若直接使用 <code>CompositeJoinKeyBuilder.Build(...)</code> 造出来的键、不做复制，两个字典条目就会共享同一块 <code>byte[]</code> 后盾；改动或回收批次内存，会让哈希查找在无声中损坏。</p>
+<p>若直接使用 <code>CompositeJoinKeyFactory.Build(...)</code> 造出来的键、不做复制，两个字典条目就会共享同一块 <code>byte[]</code> 后盾；改动或回收批次内存，会让哈希查找在无声中损坏。</p>
 <h3 id="section-5">类与职责</h3>
 <table class="table">
 <thead>
@@ -451,7 +451,7 @@
 <td>持有 <code>NullMask</code>、<code>NumericParts</code>、<code>Utf8Payloads</code>；实现 <code>DeepClone()</code></td>
 </tr>
 <tr>
-<td><strong><code>CompositeJoinKeyBuilder</code></strong></td>
+<td><strong><code>CompositeJoinKeyFactory</code></strong></td>
 <td>工厂（相关）</td>
 <td>从批次行造出键——<strong>不是</strong>原型；它从列数据创建全新的键</td>
 </tr>
@@ -461,23 +461,23 @@
 <td>排序 / 比较键；不负责克隆</td>
 </tr>
 <tr>
-<td><strong><code>HashAggregateEngine</code></strong></td>
+<td><strong><code>HashAggregateOperator</code></strong></td>
 <td>客户端</td>
 <td>合并局部字典；插入全局表时调用 <code>DeepClone()</code></td>
 </tr>
 <tr>
-<td><strong><code>JoinExecutionEngine</code></strong></td>
+<td><strong><code>JoinOperator</code></strong></td>
 <td>客户端</td>
 <td>在构建 / 探测哈希表里使用这些键</td>
 </tr>
 </tbody>
 </table>
-<p><strong>关系：</strong> 键由 <code>CompositeJoinKeyBuilder</code> 根据还在使用的批次数据造出来。只有当一把键变成<strong>字典自己持有的状态</strong>时，引擎才去克隆。相等性和哈希用的是键的各个部分；克隆产出一把逻辑值相同、数组却彼此独立的新键。</p>
+<p><strong>关系：</strong> 键由 <code>CompositeJoinKeyFactory</code> 根据还在使用的批次数据造出来。只有当一把键变成<strong>字典自己持有的状态</strong>时，引擎才去克隆。相等性和哈希用的是键的各个部分；克隆产出一把逻辑值相同、数组却彼此独立的新键。</p>
 <h3 id="section-6">对象创建流程</h3>
 <p><strong>造一把键（工厂，不是原型）：</strong></p>
 <ol>
 <li>算子扫描列式批次里的行 <code>r</code></li>
-<li><code>CompositeJoinKeyBuilder.Build(schema, batch, r, keyIndices)</code> 分配 <code>numeric[]</code>、<code>utf8Payloads[]</code></li>
+<li><code>CompositeJoinKeyFactory.Build(schema, batch, r, keyIndices)</code> 分配 <code>numeric[]</code>、<code>utf8Payloads[]</code></li>
 <li>对 UTF-8 列，<code>CopyUtf8Payload</code> 把块里的一段拷进新的 <code>byte[]</code></li>
 <li>返回新的 <code>CompositeJoinKey(mask, numeric, utf8Payloads)</code></li>
 </ol>
@@ -516,7 +516,7 @@
 </tr>
 <tr>
 <td>客户端</td>
-<td><code>HashAggregateEngine.MergePartialsComposite</code></td>
+<td><code>HashAggregateOperator.MergePartialsComposite</code></td>
 </tr>
 <tr>
 <td>克隆操作</td>
@@ -524,7 +524,7 @@
 </tr>
 </tbody>
 </table>
-<p>说明：<code>CompositeJoinKeyBuilder</code> 是<strong>简单工厂（Simple Factory）</strong>，不属于原型。模式的边界是那次作为稳定键创建手段的 <strong><code>DeepClone()</code> 复制</strong>。</p>
+<p>说明：<code>CompositeJoinKeyFactory</code> 是<strong>简单工厂（Simple Factory）</strong>，不属于原型。模式的边界是那次作为稳定键创建手段的 <strong><code>DeepClone()</code> 复制</strong>。</p>
 <h3 id="section-8">在真实项目里会看到</h3>
 <ul>
 <li>包着可变字节缓冲的字典键</li>

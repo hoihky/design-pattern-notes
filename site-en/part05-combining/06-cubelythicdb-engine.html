@@ -378,7 +378,7 @@
             <h1>CubelythicDB Query Engine</h1>
           </header>
           <div class="doc-body"><h1 id="cubelythicdb-query-engine-composition">CubelythicDB — Query Engine Composition</h1>
-<p>CubelythicDB is a columnar analytics database. Its architecture emphasizes <strong>SOLID separation</strong> and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.</p>
+<p>CubelythicDB (<a href="https://github.com/hoihky/CubelythicDB">github.com/hoihky/CubelythicDB</a>) is a columnar analytics database. Its architecture emphasizes <strong>SOLID separation</strong> and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.</p>
 <p>This chapter traces an analyst running SQL through CubelythicDB, follows the compile/execute split, and explains when CubelythicDB deliberately <strong>does not</strong> label a pattern.</p>
 <h2 id="end-to-end-user-journey">End-to-End User Journey</h2>
 <pre class="mermaid">sequenceDiagram
@@ -388,7 +388,7 @@
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
     participant Ctx as IExecutionContext
-    participant Scan as VectorizedScanEngine
+    participant Scan as VectorizedScanOperator
 
     Analyst-&gt;&gt;Engine: ExecuteSqlAsync("SELECT …")
     Engine-&gt;&gt;Engine: CreateSession() → CubelythicDbExecutionContext
@@ -453,7 +453,7 @@
 <p>Every sample and test repeats:</p>
 <pre><code class="language-csharp">var catalog = new InMemoryCatalog();
 var buffers = new HybridBufferPool();
-var executor = new DefaultQueryExecutor();
+var executor = new DefaultQueryExecutor(new DefaultQueryOperatorSuite());
 var sql = new DefaultSqlCompiler();
 var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
@@ -503,29 +503,29 @@ await executor.ExecuteAsync(plan, ctx);
 <p>Optimizer experiments re-parse SQL on every execution iteration. Unit tests for hash aggregate require SQL strings instead of <code>HashAggregatePhysicalPlan</code> fixtures.</p>
 <h2 id="strategy-like-dispatch-defaultqueryexecutor">Strategy-Like Dispatch — DefaultQueryExecutor</h2>
 <h3 id="force-2">Force</h3>
-<p>Each physical plan type runs a different algorithm: vectorized scan, hash aggregate, hash join, sort/top-N, grouped join (join then aggregate on ephemeral table). Execution code must route plan → engine.</p>
+<p>Each physical plan type runs a different algorithm: vectorized scan, hash aggregate, hash join, sort/top-N, grouped join (join then aggregate on ephemeral table). Execution code must route plan → operator via <code>IQueryOperatorSuite</code>.</p>
 <h3 id="why-pattern-match-dispatch-strategy-like-not-formal-strategy">Why pattern-match dispatch (Strategy-like, not formal Strategy)</h3>
 <pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    if (plan is VectorizedScanPhysicalPlan vs) { … return await VectorizedScanEngine.ExecuteAsync(vs, cols, context); }
-    if (plan is HashAggregatePhysicalPlan ha) { … return await HashAggregateEngine.ExecuteAsync(ha, cols2, context); }
-    if (plan is JoinPhysicalPlan join) { … return await JoinExecutionEngine.ExecuteAsync(…); }
+    if (plan is VectorizedScanPhysicalPlan vs) { … return await _operators.Scan.ExecuteAsync(vs, cols, context); }
+    if (plan is HashAggregatePhysicalPlan ha) { … return await _operators.HashAggregate.ExecuteAsync(ha, cols2, context); }
+    if (plan is JoinPhysicalPlan join) { … return await _operators.Join.ExecuteAsync(…); }
     // SortTopNPhysicalPlan, JoinSortTopNPhysicalPlan, GroupedJoinPhysicalPlan …
 }
 </code></pre>
-<p>Each <code>*Engine</code> class is a specialized algorithm — <strong>Strategy object without shared <code>IExecutionStrategy</code> interface</strong>.</p>
+<p>Each <code>*Operator</code> class behind <code>DefaultQueryOperatorSuite</code> is a specialized algorithm — <strong>Strategy object without shared <code>IExecutionStrategy</code> interface</strong>.</p>
 <p><strong>Class-level detail:</strong></p>
 <ul>
 <li>Executor resolves <code>IColumnarTableSource</code> from <code>context.Catalog</code> by table id — fail fast if table missing or not columnar.</li>
-<li><code>GroupedJoinPhysicalPlan</code> runs join, wraps result in <code>EphemeralColumnarTableSource</code>, runs hash aggregate, disposes join result in <code>finally</code> — <strong>composition of engines</strong> inside executor for one plan type.</li>
+<li><code>GroupedJoinPhysicalPlan</code> runs join, wraps result in <code>EphemeralColumnarTableSource</code>, runs hash aggregate, disposes join result in <code>finally</code> — <strong>composition of operators</strong> inside the executor for one plan type.</li>
 <li>Unknown plan returns <code>EmptyQueryResult(0)</code> — placeholder for future plan types.</li>
 </ul>
 <h3 id="why-not-formal-strategy-interface-yet">Why not formal Strategy interface (yet)</h3>
 <p>Forces satisfied today:</p>
 <ul>
 <li>Plan types are <strong>closed set</strong> (~7 variants), stable.</li>
-<li>Engines are static classes — no runtime plugin registration needed.</li>
-<li>Pattern-match is readable in one file for debugger stepping.</li>
+<li>The default operator suite is closed — no runtime plugin registration needed.</li>
+<li>Dispatch stays readable in the executor for debugger stepping.</li>
 </ul>
 <p>Forces that would trigger refactor to explicit Strategy + registry:</p>
 <ul>
@@ -534,7 +534,7 @@ await executor.ExecuteAsync(plan, ctx);
 </ul>
 <p>CubelythicDB documents this as <strong>pragmatic dispatch</strong> — patterns are forces satisfied, not badges.</p>
 <h3 id="interaction-with-iexecutioncontext">Interaction with IExecutionContext</h3>
-<p>Every engine receives same <code>IExecutionContext</code> — swap spill writer or buffer pool without changing executor dispatch or engine signatures.</p>
+<p>Every operator receives the same <code>IExecutionContext</code> — swap spill writer or buffer pool without changing executor dispatch or operator signatures.</p>
 <h3 id="if-we-removed-dispatch-layer">If we removed dispatch layer</h3>
 <p>One <code>ExecuteEverything()</code> method with intertwined scan/join/agg logic — untestable, violates OCP when adding <code>SortTopNPhysicalPlan</code>.</p>
 <h2 id="isp-interface-layering">ISP — Interface Layering</h2>
@@ -546,7 +546,7 @@ IColumnarTableSource      // + columnar batches
 IBufferPool               // general byte buffers
 IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
 </code></pre>
-<p><strong>Class-level detail:</strong> <code>VectorizedScanEngine</code> requests <code>IAlignedBufferPool</code> from context for SIMD kernels. Catalog listing in demos uses <code>ICatalog.TryGetTable</code> returning <code>ITableSource</code> — does not pull in columnar dependencies.</p>
+<p><strong>Class-level detail:</strong> <code>VectorizedScanOperator</code> (via <code>_operators.Scan</code>) requests <code>IAlignedBufferPool</code> from context for SIMD kernels. Catalog listing in demos uses <code>ICatalog.TryGetTable</code> returning <code>ITableSource</code> — does not pull in columnar dependencies.</p>
 <p><code>HybridBufferPool</code> implements both pool interfaces — one object, multiple roles, but clients depend only on what they need.</p>
 <h3 id="interaction-with-dip">Interaction with DIP</h3>
 <p><code>IExecutionContext</code> exposes all execution dependencies in one bundle for <strong>operator convenience</strong>, while interface segregation applies at <strong>type definition</strong> level — operators that only read catalog don't take <code>IAlignedBufferPool</code> as separate parameter if they don't need it; they simply don't use that property.</p>
@@ -582,10 +582,10 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
     return new CompositeJoinKey(NullMask, nums, utf);
 }
 </code></pre>
-<p><strong>Class-level detail:</strong> <code>CompositeJoinKeyBuilder.Build</code> constructs keys from columnar batch rows — reads null bitmap, copies UTF-8 payload spans into owned byte arrays. <code>CompositeJoinKeyComparer</code> compares keys for sort-merge operations. <code>DeepClone</code> ensures hash table stability when keys are stored after batch memory is recycled.</p>
+<p><strong>Class-level detail:</strong> <code>CompositeJoinKeyFactory.Build</code> constructs keys from columnar batch rows — reads null bitmap, copies UTF-8 payload spans into owned byte arrays. <code>CompositeJoinKeyComparer</code> compares keys for sort-merge operations. <code>DeepClone</code> ensures hash table stability when keys are stored after batch memory is recycled.</p>
 <p>This is Prototype in the <strong>minimal GoF sense</strong> — clone expensive composite state — not a public <code>IPrototype</code> interface.</p>
 <h3 id="interaction-with-execution-engines">Interaction with execution engines</h3>
-<p><code>HashAggregateEngine</code> and <code>JoinExecutionEngine</code> use keys internally — Prototype is a <strong>value-object concern</strong> inside execution, invisible to SQL caller.</p>
+<p><code>HashAggregateOperator</code> and <code>JoinOperator</code> use keys internally — Prototype is a <strong>value-object concern</strong> inside execution, invisible to SQL caller.</p>
 <h3 id="if-we-removed-deepclone">If we removed DeepClone</h3>
 <p>Subtle hash corruption when batch memory reused — keys share mutable byte[] backing arrays.</p>
 <h2 id="singleton-null-object">Singleton — Null Object</h2>

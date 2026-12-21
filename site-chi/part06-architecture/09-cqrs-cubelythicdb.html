@@ -378,7 +378,7 @@
             <h1>CubelythicDB 中的存储层 CQRS</h1>
           </header>
           <div class="doc-body"><h1 id="cubelythicdb-cqrs">CubelythicDB 中的存储层 CQRS</h1>
-<p>命令查询职责分离（CQRS）拆的是「改状态」和「读状态」，不一定要出现 <code>IMediator</code> 或 <code>IRequestHandler</code>。CubelythicDB 把这件事放在<strong>存储引擎</strong>上：<strong>只追加的写入</strong>，对照<strong>编译好的读取查询</strong>。看清这种变体，就不会误以为 CQRS 必须靠一个 C# 中介者库才能成立。</p>
+<p>命令查询职责分离（CQRS）拆的是「改状态」和「读状态」，不一定要出现 <code>IMediator</code> 或 <code>IRequestHandler</code>。CubelythicDB（<a href="https://github.com/hoihky/CubelythicDB">github.com/hoihky/CubelythicDB</a>）把这件事放在<strong>存储引擎</strong>上：<strong>只追加的写入</strong>，对照<strong>编译好的读取查询</strong>。看清这种变体，就不会误以为 CQRS 必须靠一个 C# 中介者库才能成立。</p>
 <h2 id="section">数据库这一层的问题</h2>
 <p>一个嵌入式分析引擎必须同时做到：</p>
 <ul>
@@ -435,8 +435,9 @@ catalog.Register(table);
 <h3 id="cubelythicdbengine.executesqlasync">入口——CubelythicDbEngine.ExecuteSqlAsync</h3>
 <pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteSqlAsync(string sql, CancellationToken ct = default)
 {
+    var ctx = CreateSession(ct);
     var plan = await SqlCompiler.CompileAsync(sql, Catalog, ct);
-    return await Executor.ExecuteAsync(plan, CreateContext(ct));
+    return await Executor.ExecuteAsync(plan, ctx);
 }
 </code></pre>
 <p><strong>两个阶段：</strong></p>
@@ -448,15 +449,28 @@ catalog.Register(table);
 <h3 id="linq">LINQ 这条替代入口</h3>
 <p><code>ILinqCompiler</code> 接收表达式树——物理计划的产出相同，前端不同。这是<strong>接口隔离原则（ISP）</strong>：SQL 用户和 LINQ 用户各有编译器表面；两边都喂给同一个执行器。</p>
 <h3 id="defaultqueryexecutor">DefaultQueryExecutor——按算子分发</h3>
-<pre><code class="language-csharp">public ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
+<pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    return plan switch
+    if (plan is VectorizedScanPhysicalPlan vs)
     {
-        VectorizedScanPhysicalPlan scan =&gt; _scanEngine.ExecuteAsync(scan, context),
-        HashAggregatePhysicalPlan agg =&gt; _hashEngine.ExecuteAsync(agg, context),
-        JoinPhysicalPlan join =&gt; _joinEngine.ExecuteAsync(join, context),
-        // ...
-    };
+        var cols = RequireColumnarTable(context, vs.TableId);
+        return await _operators.Scan.ExecuteAsync(vs, cols, context);
+    }
+
+    if (plan is HashAggregatePhysicalPlan ha)
+    {
+        var cols = RequireColumnarTable(context, ha.TableId);
+        return await _operators.HashAggregate.ExecuteAsync(ha, cols, context);
+    }
+
+    if (plan is JoinPhysicalPlan join)
+    {
+        var probe = RequireColumnarTable(context, join.ProbeTableId);
+        var build = RequireColumnarTable(context, join.BuildTableId);
+        return await _operators.Join.ExecuteAsync(join, probe, build, context);
+    }
+
+    // ...
 }
 </code></pre>
 <p>每个引擎读取列式数据，产出 <code>IColumnarQueryResult</code> 或 <code>IAggregateQueryResult</code>。<strong>读模型</strong>是投影，和写入时的那批对象不是同一批实例。</p>
@@ -495,7 +509,7 @@ public interface IColumnarQueryResult : IQueryResult
 <tr>
 <td>处理器</td>
 <td><code>CreateOrderHandler</code></td>
-<td><code>VectorizedScanEngine</code> 等</td>
+<td><code>VectorizedScanOperator</code> 等</td>
 </tr>
 <tr>
 <td>总线</td>
@@ -536,7 +550,7 @@ public interface IColumnarQueryResult : IQueryResult
 <li><strong>写：</strong> 把事件批次追加到 <code>events</code> 表</li>
 <li><strong>读：</strong> <code>SELECT region, COUNT(*) FROM events GROUP BY region</code></li>
 <li>编译器把 <code>events</code> 解析成 <code>MemoryTable</code> 的元数据，再得到扫描计划</li>
-<li><code>HashAggregateEngine</code> 读取这些批次，不会写回去</li>
+<li><code>HashAggregateOperator</code> 读取这些批次，不会写回去</li>
 </ol>
 <p><code>Phase1ReadPathTests</code> 用追加进去的数据验证扫描、过滤和投影。</p>
 <h2 id="cubelythicdb">为什么 CubelythicDB 内部不用中介者？</h2>

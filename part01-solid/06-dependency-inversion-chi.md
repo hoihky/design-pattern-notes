@@ -224,7 +224,7 @@ public interface IExecutionContext
   1. 客户端把 SQL 编译成 `IPhysicalPlan`。
   2. 引擎用目录、缓冲池、溢出写入器创建 `CubelythicDbExecutionContext`。
   3. `DefaultQueryExecutor.ExecuteAsync(plan, context)` 分派到引擎。
-  4. `VectorizedScanEngine` 从 `context.AlignedBufferPool` 分配。
+  4. `VectorizedScanOperator` 从 `context.AlignedBufferPool` 分配。
   5. 大的连接可能经 `context.SpillWriter` 溢出；测试使用空操作的溢出。
 
 **没有这一层会坏掉什么？** 执行器测试会在磁盘上写临时文件。SIMD 基准测试用不了自定义的池实现。取消也无法传进算子。

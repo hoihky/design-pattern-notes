@@ -660,7 +660,7 @@ private:
 <p><code>ISastrugiValidator</code>、<code>IFilterSqlExporter</code>（<code>BasicFilterSqlExporter</code>）让校验规则和 SQL 方言可以换，<code>FilterEditorViewModel</code> 的核心保持不动。导出器内部使用访问者（Visitor）（第 11 章）——模块边界上是策略，树的遍历用访问者。</p>
 <hr>
 <h2 id="cubelythicdb">示例 7：CubelythicDB — 隐式的策略分发</h2>
-<p><code>DefaultQueryExecutor</code> 按 <code>IPhysicalPlan</code> 的运行时类型做 switch，再委托给 <code>VectorizedScanEngine</code>、<code>HashAggregateEngine</code>、<code>JoinExecutionEngine</code>。这是<strong>类似策略</strong>的做法，但没有共享的 <code>IExecutionStrategy</code> 接口——计划类型封闭、且归引擎所有时，这样很务实。一旦出现第三方计划节点，改成显式策略接口会更合适。</p>
+<p><code>DefaultQueryExecutor</code> 按 <code>IPhysicalPlan</code> 的运行时类型做分发，再经 <code>IQueryOperatorSuite</code>（<code>DefaultQueryOperatorSuite</code>）委托给 <code>VectorizedScanOperator</code>、<code>HashAggregateOperator</code>、<code>JoinOperator</code>。这是<strong>类似策略</strong>的做法，但没有共享的 <code>IExecutionStrategy</code> 接口——计划类型封闭、且归引擎所有时，这样很务实。一旦出现第三方计划节点，改成显式策略接口会更合适。</p>
 <hr>
 <h2 id="ifelse">策略与 if/else — 决策指南</h2>
 <table class="table">

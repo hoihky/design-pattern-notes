@@ -57,7 +57,7 @@ The table is a map, not a scorecard. No project "implements all five perfectly" 
 
 1. Client: `engine.ExecuteAsync("SELECT id, name FROM users WHERE age > 18")`.
 2. `DefaultSqlCompiler` parses, binds tables, emits `VectorizedScanPhysicalPlan`.
-3. `DefaultQueryExecutor` matches plan type, resolves `IColumnarTableSource`, calls `VectorizedScanEngine`.
+3. `DefaultQueryExecutor` matches plan type, resolves `IColumnarTableSource`, calls `VectorizedScanOperator`.
 4. Engine reads batches via `SelectionEvaluator`, returns `IColumnarQueryResult`.
 5. Client disposes result; buffers return to pools via context.
 

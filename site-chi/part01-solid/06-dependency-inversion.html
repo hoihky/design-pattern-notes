@@ -607,7 +607,7 @@ public:
 <li>客户端把 SQL 编译成 <code>IPhysicalPlan</code>。</li>
 <li>引擎用目录、缓冲池、溢出写入器创建 <code>CubelythicDbExecutionContext</code>。</li>
 <li><code>DefaultQueryExecutor.ExecuteAsync(plan, context)</code> 分派到引擎。</li>
-<li><code>VectorizedScanEngine</code> 从 <code>context.AlignedBufferPool</code> 分配。</li>
+<li><code>VectorizedScanOperator</code> 从 <code>context.AlignedBufferPool</code> 分配。</li>
 <li>大的连接可能经 <code>context.SpillWriter</code> 溢出；测试使用空操作的溢出。</li>
 </ol>
 </li>

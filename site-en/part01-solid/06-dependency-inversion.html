@@ -607,7 +607,7 @@ public:
 <li>Client compiles SQL → <code>IPhysicalPlan</code>.</li>
 <li>Engine creates <code>CubelythicDbExecutionContext</code> with catalog, pools, spill writer.</li>
 <li><code>DefaultQueryExecutor.ExecuteAsync(plan, context)</code> dispatches to engine.</li>
-<li><code>VectorizedScanEngine</code> allocates from <code>context.AlignedBufferPool</code>.</li>
+<li><code>VectorizedScanOperator</code> allocates from <code>context.AlignedBufferPool</code>.</li>
 <li>Large join may spill via <code>context.SpillWriter</code>; tests use no-op spill.</li>
 </ol>
 </li>

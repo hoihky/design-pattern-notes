@@ -526,7 +526,7 @@ public interface IColumnarTableSource : ITableSource
 <li>SQL 编译器经 <code>ICatalog</code> 把表名绑定成 <code>TableId</code>。</li>
 <li>物理计划只携带 <code>TableId</code>。</li>
 <li>执行器从目录解析出 <code>ITableSource</code>。</li>
-<li>扫描计划：转型为 <code>IColumnarTableSource</code>，把批次交给 <code>VectorizedScanEngine</code>。</li>
+<li>扫描计划：转型为 <code>IColumnarTableSource</code>，把批次交给 <code>VectorizedScanOperator</code>。</li>
 <li>只做解释的计划：从 <code>ITableSource</code> 读模式，从不碰批次。</li>
 </ol>
 </li>

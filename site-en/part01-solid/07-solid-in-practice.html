@@ -479,7 +479,7 @@
 <ol>
 <li>Client: <code>engine.ExecuteAsync("SELECT id, name FROM users WHERE age &gt; 18")</code>.</li>
 <li><code>DefaultSqlCompiler</code> parses, binds tables, emits <code>VectorizedScanPhysicalPlan</code>.</li>
-<li><code>DefaultQueryExecutor</code> matches plan type, resolves <code>IColumnarTableSource</code>, calls <code>VectorizedScanEngine</code>.</li>
+<li><code>DefaultQueryExecutor</code> matches plan type, resolves <code>IColumnarTableSource</code>, calls <code>VectorizedScanOperator</code>.</li>
 <li>Engine reads batches via <code>SelectionEvaluator</code>, returns <code>IColumnarQueryResult</code>.</li>
 <li>Client disposes result; buffers return to pools via context.</li>
 </ol>

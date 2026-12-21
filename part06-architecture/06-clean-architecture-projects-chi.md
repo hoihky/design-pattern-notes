@@ -178,7 +178,7 @@ public sealed class CubelythicDbEngine
     {
         var buffers = new HybridBufferPool();
         return new CubelythicDbEngine(catalog, buffers, buffers,
-            new DefaultQueryExecutor(), new DefaultSqlCompiler(), new DefaultLinqCompiler(),
+            new DefaultQueryExecutor(new DefaultQueryOperatorSuite()), new DefaultSqlCompiler(), new DefaultLinqCompiler(),
             NoOpSpillWriter.Instance);
     }
 }

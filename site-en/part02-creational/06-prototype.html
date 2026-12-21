@@ -434,7 +434,7 @@
 <h2 id="example-1-cubelythicdb-compositejoinkey.deepclone">Example 1: CubelythicDB — CompositeJoinKey.DeepClone</h2>
 <h3 id="the-problem">The Problem</h3>
 <p>CubelythicDB's hash aggregation and hash join operators group rows by <strong>composite keys</strong> that may include fixed-width numeric parts and UTF-8 string payloads extracted from columnar batches. During parallel aggregation, each worker thread accumulates partial dictionaries. When partials merge into a global dictionary, keys from batch memory cannot be stored by reference — the underlying byte arrays may be reused when the next batch arrives.</p>
-<p>Using keys directly from <code>CompositeJoinKeyBuilder.Build(...)</code> without copying would mean two dictionary entries share the same <code>byte[]</code> backing store; mutating or recycling batch memory corrupts hash lookups silently.</p>
+<p>Using keys directly from <code>CompositeJoinKeyFactory.Build(...)</code> without copying would mean two dictionary entries share the same <code>byte[]</code> backing store; mutating or recycling batch memory corrupts hash lookups silently.</p>
 <h3 id="classes-and-responsibilities">Classes and Responsibilities</h3>
 <table class="table">
 <thead>
@@ -451,7 +451,7 @@
 <td>Holds <code>NullMask</code>, <code>NumericParts</code>, <code>Utf8Payloads</code>; implements <code>DeepClone()</code></td>
 </tr>
 <tr>
-<td><strong><code>CompositeJoinKeyBuilder</code></strong></td>
+<td><strong><code>CompositeJoinKeyFactory</code></strong></td>
 <td>Factory (related)</td>
 <td>Builds keys from batch rows — <strong>not</strong> prototype; creates fresh keys from column data</td>
 </tr>
@@ -461,12 +461,12 @@
 <td>Sorts/compares keys; does not clone</td>
 </tr>
 <tr>
-<td><strong><code>HashAggregateEngine</code></strong></td>
+<td><strong><code>HashAggregateOperator</code></strong></td>
 <td>Client</td>
 <td>Merges partial dictionaries; calls <code>DeepClone()</code> when inserting into global map</td>
 </tr>
 <tr>
-<td><strong><code>JoinExecutionEngine</code></strong></td>
+<td><strong><code>JoinOperator</code></strong></td>
 <td>Client</td>
 <td>Uses keys in build/probe hash tables</td>
 </tr>
@@ -477,7 +477,7 @@
 <p><strong>Building a key (Factory, not Prototype):</strong></p>
 <ol>
 <li>Operator scans row <code>r</code> in columnar batch</li>
-<li><code>CompositeJoinKeyBuilder.Build(schema, batch, r, keyIndices)</code> allocates <code>numeric[]</code>, <code>utf8Payloads[]</code></li>
+<li><code>CompositeJoinKeyFactory.Build(schema, batch, r, keyIndices)</code> allocates <code>numeric[]</code>, <code>utf8Payloads[]</code></li>
 <li>For UTF-8 columns, <code>CopyUtf8Payload</code> copies span from chunk into new <code>byte[]</code></li>
 <li>Returns new <code>CompositeJoinKey(mask, numeric, utf8Payloads)</code></li>
 </ol>
@@ -516,7 +516,7 @@
 </tr>
 <tr>
 <td>Client</td>
-<td><code>HashAggregateEngine.MergePartialsComposite</code></td>
+<td><code>HashAggregateOperator.MergePartialsComposite</code></td>
 </tr>
 <tr>
 <td>Clone operation</td>
@@ -524,7 +524,7 @@
 </tr>
 </tbody>
 </table>
-<p>Note: <code>CompositeJoinKeyBuilder</code> is a <strong>Simple Factory</strong>, not part of Prototype. The pattern boundary is the <strong><code>DeepClone()</code> copy</strong> used as the creation mechanism for stable keys.</p>
+<p>Note: <code>CompositeJoinKeyFactory</code> is a <strong>Simple Factory</strong>, not part of Prototype. The pattern boundary is the <strong><code>DeepClone()</code> copy</strong> used as the creation mechanism for stable keys.</p>
 <h3 id="when-you-see-this-in-the-wild">When You See This in the Wild</h3>
 <ul>
 <li>Dictionary keys wrapping mutable byte buffers</li>

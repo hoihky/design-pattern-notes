@@ -57,7 +57,7 @@ order: 7
 
 1. 客户端：`engine.ExecuteAsync("SELECT id, name FROM users WHERE age > 18")`。
 2. `DefaultSqlCompiler` 解析、绑定表，发出 `VectorizedScanPhysicalPlan`。
-3. `DefaultQueryExecutor` 匹配计划类型，解析出 `IColumnarTableSource`，调用 `VectorizedScanEngine`。
+3. `DefaultQueryExecutor` 匹配计划类型，解析出 `IColumnarTableSource`，调用 `VectorizedScanOperator`。
 4. 引擎经 `SelectionEvaluator` 读取批次，返回 `IColumnarQueryResult`。
 5. 客户端释放结果；缓冲区经上下文归还到池里。
 

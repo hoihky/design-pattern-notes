@@ -224,7 +224,7 @@ Operators never `new` concrete allocators. Tests substitute `NoOpSpillWriter.Ins
   1. Client compiles SQL → `IPhysicalPlan`.
   2. Engine creates `CubelythicDbExecutionContext` with catalog, pools, spill writer.
   3. `DefaultQueryExecutor.ExecuteAsync(plan, context)` dispatches to engine.
-  4. `VectorizedScanEngine` allocates from `context.AlignedBufferPool`.
+  4. `VectorizedScanOperator` allocates from `context.AlignedBufferPool`.
   5. Large join may spill via `context.SpillWriter`; tests use no-op spill.
 
 **What would break without this?** Executor tests would write temp files on disk. SIMD benchmarks could not use custom pool implementations. Cancellation would not propagate into operators.

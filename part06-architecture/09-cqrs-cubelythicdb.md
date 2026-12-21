@@ -5,7 +5,7 @@ order: 9
 
 # Storage-Layer CQRS in CubelythicDB
 
-CubelythicDB does not use `IMediator` or `IRequestHandler`. Instead, it applies **CQRS at the storage engine level**: **append-only writes** vs **compiled read queries**. Understanding this variant prevents the mistake of thinking CQRS requires a C# mediator library.
+CubelythicDB ([github.com/hoihky/CubelythicDB](https://github.com/hoihky/CubelythicDB)) does not use `IMediator` or `IRequestHandler`. Instead, it applies **CQRS at the storage engine level**: **append-only writes** vs **compiled read queries**. Understanding this variant prevents the mistake of thinking CQRS requires a C# mediator library.
 
 ## The Problem at Database Layer
 
@@ -59,8 +59,9 @@ Data is now visible to the read path via catalog metadata.
 ```csharp
 public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, CancellationToken ct = default)
 {
+    var ctx = CreateSession(ct);
     var plan = await SqlCompiler.CompileAsync(sql, Catalog, ct);
-    return await Executor.ExecuteAsync(plan, CreateContext(ct));
+    return await Executor.ExecuteAsync(plan, ctx);
 }
 ```
 
@@ -78,15 +79,28 @@ Read path never calls `AppendBatch`.
 ### DefaultQueryExecutor — Operator Dispatch
 
 ```csharp
-public ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
+public async ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    return plan switch
+    if (plan is VectorizedScanPhysicalPlan vs)
     {
-        VectorizedScanPhysicalPlan scan => _scanEngine.ExecuteAsync(scan, context),
-        HashAggregatePhysicalPlan agg => _hashEngine.ExecuteAsync(agg, context),
-        JoinPhysicalPlan join => _joinEngine.ExecuteAsync(join, context),
-        // ...
-    };
+        var cols = RequireColumnarTable(context, vs.TableId);
+        return await _operators.Scan.ExecuteAsync(vs, cols, context);
+    }
+
+    if (plan is HashAggregatePhysicalPlan ha)
+    {
+        var cols = RequireColumnarTable(context, ha.TableId);
+        return await _operators.HashAggregate.ExecuteAsync(ha, cols, context);
+    }
+
+    if (plan is JoinPhysicalPlan join)
+    {
+        var probe = RequireColumnarTable(context, join.ProbeTableId);
+        var build = RequireColumnarTable(context, join.BuildTableId);
+        return await _operators.Join.ExecuteAsync(join, probe, build, context);
+    }
+
+    // ...
 }
 ```
 
@@ -114,7 +128,7 @@ Callers consuming only `RowCount` work with any result type (LSP, Part 1).
 |--------------|---------------------|------------------|
 | Command | `CreateOrderCommand` | `AppendBatch` |
 | Query | `GetOrderSummaryQuery` | `ExecuteSqlAsync` |
-| Handler | `CreateOrderHandler` | `VectorizedScanEngine`, etc. |
+| Handler | `CreateOrderHandler` | `VectorizedScanOperator`, etc. |
 | Bus | `IMediator` | `CubelythicDbEngine` facade |
 | Read model | `GetOrderSummaryResponse` | `IColumnarQueryResult` |
 | Write model | `CreateOrderResult` in store | Stored `IColumnarBatch` segments |
@@ -143,7 +157,7 @@ flowchart TB
 1. **Write:** append events batch to `events` table
 2. **Read:** `SELECT region, COUNT(*) FROM events GROUP BY region`
 3. Compiler resolves `events` → `MemoryTable` metadata → scan plan
-4. `HashAggregateEngine` reads batches, never writes back
+4. `HashAggregateOperator` reads batches, never writes back
 
 Tests in `Phase1ReadPathTests` validate scan/filter/project over appended data.
 

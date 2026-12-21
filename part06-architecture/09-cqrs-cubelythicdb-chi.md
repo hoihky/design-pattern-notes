@@ -5,7 +5,7 @@ order: 9
 
 # CubelythicDB 中的存储层 CQRS
 
-命令查询职责分离（CQRS）拆的是「改状态」和「读状态」，不一定要出现 `IMediator` 或 `IRequestHandler`。CubelythicDB 把这件事放在**存储引擎**上：**只追加的写入**，对照**编译好的读取查询**。看清这种变体，就不会误以为 CQRS 必须靠一个 C# 中介者库才能成立。
+命令查询职责分离（CQRS）拆的是「改状态」和「读状态」，不一定要出现 `IMediator` 或 `IRequestHandler`。CubelythicDB（[github.com/hoihky/CubelythicDB](https://github.com/hoihky/CubelythicDB)）把这件事放在**存储引擎**上：**只追加的写入**，对照**编译好的读取查询**。看清这种变体，就不会误以为 CQRS 必须靠一个 C# 中介者库才能成立。
 
 ## 数据库这一层的问题
 
@@ -59,8 +59,9 @@ catalog.Register(table);
 ```csharp
 public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, CancellationToken ct = default)
 {
+    var ctx = CreateSession(ct);
     var plan = await SqlCompiler.CompileAsync(sql, Catalog, ct);
-    return await Executor.ExecuteAsync(plan, CreateContext(ct));
+    return await Executor.ExecuteAsync(plan, ctx);
 }
 ```
 
@@ -78,15 +79,28 @@ public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, CancellationTok
 ### DefaultQueryExecutor——按算子分发
 
 ```csharp
-public ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
+public async ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    return plan switch
+    if (plan is VectorizedScanPhysicalPlan vs)
     {
-        VectorizedScanPhysicalPlan scan => _scanEngine.ExecuteAsync(scan, context),
-        HashAggregatePhysicalPlan agg => _hashEngine.ExecuteAsync(agg, context),
-        JoinPhysicalPlan join => _joinEngine.ExecuteAsync(join, context),
-        // ...
-    };
+        var cols = RequireColumnarTable(context, vs.TableId);
+        return await _operators.Scan.ExecuteAsync(vs, cols, context);
+    }
+
+    if (plan is HashAggregatePhysicalPlan ha)
+    {
+        var cols = RequireColumnarTable(context, ha.TableId);
+        return await _operators.HashAggregate.ExecuteAsync(ha, cols, context);
+    }
+
+    if (plan is JoinPhysicalPlan join)
+    {
+        var probe = RequireColumnarTable(context, join.ProbeTableId);
+        var build = RequireColumnarTable(context, join.BuildTableId);
+        return await _operators.Join.ExecuteAsync(join, probe, build, context);
+    }
+
+    // ...
 }
 ```
 
@@ -114,7 +128,7 @@ public interface IColumnarQueryResult : IQueryResult
 |--------------|---------------------|------------------|
 | 命令 | `CreateOrderCommand` | `AppendBatch` |
 | 查询 | `GetOrderSummaryQuery` | `ExecuteSqlAsync` |
-| 处理器 | `CreateOrderHandler` | `VectorizedScanEngine` 等 |
+| 处理器 | `CreateOrderHandler` | `VectorizedScanOperator` 等 |
 | 总线 | `IMediator` | `CubelythicDbEngine` 外观 |
 | 读模型 | `GetOrderSummaryResponse` | `IColumnarQueryResult` |
 | 写模型 | 存进存储的 `CreateOrderResult` | 存下来的 `IColumnarBatch` 段 |
@@ -143,7 +157,7 @@ flowchart TB
 1. **写：** 把事件批次追加到 `events` 表
 2. **读：** `SELECT region, COUNT(*) FROM events GROUP BY region`
 3. 编译器把 `events` 解析成 `MemoryTable` 的元数据，再得到扫描计划
-4. `HashAggregateEngine` 读取这些批次，不会写回去
+4. `HashAggregateOperator` 读取这些批次，不会写回去
 
 `Phase1ReadPathTests` 用追加进去的数据验证扫描、过滤和投影。
 

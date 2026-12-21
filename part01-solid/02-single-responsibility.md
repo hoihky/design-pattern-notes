@@ -147,7 +147,7 @@ public interface IQueryExecutor
 }
 ```
 
-**What `IQueryExecutor` does:** Accepts an already-compiled `IPhysicalPlan` and an `IExecutionContext` (catalog, buffer pools, spill writer, cancellation), then dispatches to the appropriate engine (`VectorizedScanEngine`, `HashAggregateEngine`, `JoinExecutionEngine`, …).
+**What `IQueryExecutor` does:** Accepts an already-compiled `IPhysicalPlan` and an `IExecutionContext` (catalog, buffer pools, spill writer, cancellation), then dispatches to the appropriate engine (`VectorizedScanOperator`, `HashAggregateOperator`, `JoinOperator`, …).
 
 **Why it exists:** Execution operators should not re-parse SQL on every query. Compilation produces a plan artifact; execution consumes it. This mirrors real databases (PostgreSQL's parse/plan/execute separation).
 

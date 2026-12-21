@@ -58,17 +58,17 @@ Defensive copies in constructors (`plan.Nodes.ToArray()`) protect internal state
 
 CubelythicDB's hash aggregation and hash join operators group rows by **composite keys** that may include fixed-width numeric parts and UTF-8 string payloads extracted from columnar batches. During parallel aggregation, each worker thread accumulates partial dictionaries. When partials merge into a global dictionary, keys from batch memory cannot be stored by reference — the underlying byte arrays may be reused when the next batch arrives.
 
-Using keys directly from `CompositeJoinKeyBuilder.Build(...)` without copying would mean two dictionary entries share the same `byte[]` backing store; mutating or recycling batch memory corrupts hash lookups silently.
+Using keys directly from `CompositeJoinKeyFactory.Build(...)` without copying would mean two dictionary entries share the same `byte[]` backing store; mutating or recycling batch memory corrupts hash lookups silently.
 
 ### Classes and Responsibilities
 
 | Class | Role | Responsibility |
 |-------|------|----------------|
 | **`CompositeJoinKey`** | ConcretePrototype | Holds `NullMask`, `NumericParts`, `Utf8Payloads`; implements `DeepClone()` |
-| **`CompositeJoinKeyBuilder`** | Factory (related) | Builds keys from batch rows — **not** prototype; creates fresh keys from column data |
+| **`CompositeJoinKeyFactory`** | Factory (related) | Builds keys from batch rows — **not** prototype; creates fresh keys from column data |
 | **`CompositeJoinKeyComparer`** | Client helper | Sorts/compares keys; does not clone |
-| **`HashAggregateEngine`** | Client | Merges partial dictionaries; calls `DeepClone()` when inserting into global map |
-| **`JoinExecutionEngine`** | Client | Uses keys in build/probe hash tables |
+| **`HashAggregateOperator`** | Client | Merges partial dictionaries; calls `DeepClone()` when inserting into global map |
+| **`JoinOperator`** | Client | Uses keys in build/probe hash tables |
 
 **Relationships:** Keys are built by the builder from live batch data. Only when a key becomes **owned dictionary state** does the engine clone. Equality/hash use the key's parts; clone produces a new key with identical logical value but independent arrays.
 
@@ -77,7 +77,7 @@ Using keys directly from `CompositeJoinKeyBuilder.Build(...)` without copying wo
 **Building a key (Factory, not Prototype):**
 
 1. Operator scans row `r` in columnar batch
-2. `CompositeJoinKeyBuilder.Build(schema, batch, r, keyIndices)` allocates `numeric[]`, `utf8Payloads[]`
+2. `CompositeJoinKeyFactory.Build(schema, batch, r, keyIndices)` allocates `numeric[]`, `utf8Payloads[]`
 3. For UTF-8 columns, `CopyUtf8Payload` copies span from chunk into new `byte[]`
 4. Returns new `CompositeJoinKey(mask, numeric, utf8Payloads)`
 
@@ -108,10 +108,10 @@ public CompositeJoinKey DeepClone()
 | GoF | CubelythicDB |
 |-----|--------|
 | ConcretePrototype | `CompositeJoinKey` |
-| Client | `HashAggregateEngine.MergePartialsComposite` |
+| Client | `HashAggregateOperator.MergePartialsComposite` |
 | Clone operation | `DeepClone()` |
 
-Note: `CompositeJoinKeyBuilder` is a **Simple Factory**, not part of Prototype. The pattern boundary is the **`DeepClone()` copy** used as the creation mechanism for stable keys.
+Note: `CompositeJoinKeyFactory` is a **Simple Factory**, not part of Prototype. The pattern boundary is the **`DeepClone()` copy** used as the creation mechanism for stable keys.
 
 ### When You See This in the Wild
 

@@ -479,7 +479,7 @@
 <ol>
 <li>客户端：<code>engine.ExecuteAsync("SELECT id, name FROM users WHERE age &gt; 18")</code>。</li>
 <li><code>DefaultSqlCompiler</code> 解析、绑定表，发出 <code>VectorizedScanPhysicalPlan</code>。</li>
-<li><code>DefaultQueryExecutor</code> 匹配计划类型，解析出 <code>IColumnarTableSource</code>，调用 <code>VectorizedScanEngine</code>。</li>
+<li><code>DefaultQueryExecutor</code> 匹配计划类型，解析出 <code>IColumnarTableSource</code>，调用 <code>VectorizedScanOperator</code>。</li>
 <li>引擎经 <code>SelectionEvaluator</code> 读取批次，返回 <code>IColumnarQueryResult</code>。</li>
 <li>客户端释放结果；缓冲区经上下文归还到池里。</li>
 </ol>

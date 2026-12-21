@@ -147,7 +147,7 @@ public interface IQueryExecutor
 }
 ```
 
-**`IQueryExecutor` 做什么：** 接收一份已经编译好的 `IPhysicalPlan`，以及一个 `IExecutionContext`（目录、缓冲池、溢出写入器、取消标记），再分派到合适的引擎（`VectorizedScanEngine`、`HashAggregateEngine`、`JoinExecutionEngine` 等）。
+**`IQueryExecutor` 做什么：** 接收一份已经编译好的 `IPhysicalPlan`，以及一个 `IExecutionContext`（目录、缓冲池、溢出写入器、取消标记），再分派到合适的引擎（`VectorizedScanOperator`、`HashAggregateOperator`、`JoinOperator` 等）。
 
 **它为什么存在：** 执行算子不该在每次查询时重新解析 SQL。编译产出一份计划；执行消费这份计划。真实的数据库也是这样分的（PostgreSQL 把解析、规划、执行分开）。
 

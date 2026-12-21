@@ -378,7 +378,7 @@
             <h1>Storage-Layer CQRS in CubelythicDB</h1>
           </header>
           <div class="doc-body"><h1 id="storage-layer-cqrs-in-cubelythicdb">Storage-Layer CQRS in CubelythicDB</h1>
-<p>CubelythicDB does not use <code>IMediator</code> or <code>IRequestHandler</code>. Instead, it applies <strong>CQRS at the storage engine level</strong>: <strong>append-only writes</strong> vs <strong>compiled read queries</strong>. Understanding this variant prevents the mistake of thinking CQRS requires a C# mediator library.</p>
+<p>CubelythicDB (<a href="https://github.com/hoihky/CubelythicDB">github.com/hoihky/CubelythicDB</a>) does not use <code>IMediator</code> or <code>IRequestHandler</code>. Instead, it applies <strong>CQRS at the storage engine level</strong>: <strong>append-only writes</strong> vs <strong>compiled read queries</strong>. Understanding this variant prevents the mistake of thinking CQRS requires a C# mediator library.</p>
 <h2 id="the-problem-at-database-layer">The Problem at Database Layer</h2>
 <p>An embedded analytics engine must:</p>
 <ul>
@@ -435,8 +435,9 @@ catalog.Register(table);
 <h3 id="entry-point-cubelythicdbengine.executesqlasync">Entry Point — CubelythicDbEngine.ExecuteSqlAsync</h3>
 <pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteSqlAsync(string sql, CancellationToken ct = default)
 {
+    var ctx = CreateSession(ct);
     var plan = await SqlCompiler.CompileAsync(sql, Catalog, ct);
-    return await Executor.ExecuteAsync(plan, CreateContext(ct));
+    return await Executor.ExecuteAsync(plan, ctx);
 }
 </code></pre>
 <p><strong>Two phases:</strong></p>
@@ -448,15 +449,28 @@ catalog.Register(table);
 <h3 id="linq-alternative">LINQ Alternative</h3>
 <p><code>ILinqCompiler</code> accepts expression trees — same physical plan output, different front-end. <strong>ISP</strong> — SQL users and LINQ users get separate compiler surfaces; both feed the same executor.</p>
 <h3 id="defaultqueryexecutor-operator-dispatch">DefaultQueryExecutor — Operator Dispatch</h3>
-<pre><code class="language-csharp">public ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
+<pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    return plan switch
+    if (plan is VectorizedScanPhysicalPlan vs)
     {
-        VectorizedScanPhysicalPlan scan =&gt; _scanEngine.ExecuteAsync(scan, context),
-        HashAggregatePhysicalPlan agg =&gt; _hashEngine.ExecuteAsync(agg, context),
-        JoinPhysicalPlan join =&gt; _joinEngine.ExecuteAsync(join, context),
-        // ...
-    };
+        var cols = RequireColumnarTable(context, vs.TableId);
+        return await _operators.Scan.ExecuteAsync(vs, cols, context);
+    }
+
+    if (plan is HashAggregatePhysicalPlan ha)
+    {
+        var cols = RequireColumnarTable(context, ha.TableId);
+        return await _operators.HashAggregate.ExecuteAsync(ha, cols, context);
+    }
+
+    if (plan is JoinPhysicalPlan join)
+    {
+        var probe = RequireColumnarTable(context, join.ProbeTableId);
+        var build = RequireColumnarTable(context, join.BuildTableId);
+        return await _operators.Join.ExecuteAsync(join, probe, build, context);
+    }
+
+    // ...
 }
 </code></pre>
 <p>Each engine reads columnar data, produces <code>IColumnarQueryResult</code> or <code>IAggregateQueryResult</code>. <strong>Read models</strong> are projections — not the same objects as write batches.</p>
@@ -495,7 +509,7 @@ public interface IColumnarQueryResult : IQueryResult
 <tr>
 <td>Handler</td>
 <td><code>CreateOrderHandler</code></td>
-<td><code>VectorizedScanEngine</code>, etc.</td>
+<td><code>VectorizedScanOperator</code>, etc.</td>
 </tr>
 <tr>
 <td>Bus</td>
@@ -536,7 +550,7 @@ public interface IColumnarQueryResult : IQueryResult
 <li><strong>Write:</strong> append events batch to <code>events</code> table</li>
 <li><strong>Read:</strong> <code>SELECT region, COUNT(*) FROM events GROUP BY region</code></li>
 <li>Compiler resolves <code>events</code> → <code>MemoryTable</code> metadata → scan plan</li>
-<li><code>HashAggregateEngine</code> reads batches, never writes back</li>
+<li><code>HashAggregateOperator</code> reads batches, never writes back</li>
 </ol>
 <p>Tests in <code>Phase1ReadPathTests</code> validate scan/filter/project over appended data.</p>
 <h2 id="why-not-mediator-inside-cubelythicdb">Why Not Mediator Inside CubelythicDB?</h2>

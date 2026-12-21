@@ -553,7 +553,7 @@ public interface IQueryExecutor
     ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context);
 }
 </code></pre>
-<p><strong>What <code>IQueryExecutor</code> does:</strong> Accepts an already-compiled <code>IPhysicalPlan</code> and an <code>IExecutionContext</code> (catalog, buffer pools, spill writer, cancellation), then dispatches to the appropriate engine (<code>VectorizedScanEngine</code>, <code>HashAggregateEngine</code>, <code>JoinExecutionEngine</code>, …).</p>
+<p><strong>What <code>IQueryExecutor</code> does:</strong> Accepts an already-compiled <code>IPhysicalPlan</code> and an <code>IExecutionContext</code> (catalog, buffer pools, spill writer, cancellation), then dispatches to the appropriate engine (<code>VectorizedScanOperator</code>, <code>HashAggregateOperator</code>, <code>JoinOperator</code>, …).</p>
 <p><strong>Why it exists:</strong> Execution operators should not re-parse SQL on every query. Compilation produces a plan artifact; execution consumes it. This mirrors real databases (PostgreSQL's parse/plan/execute separation).</p>
 <p><strong>Problem → Solution → Walkthrough:</strong></p>
 <ul>

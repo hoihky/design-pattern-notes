@@ -660,7 +660,7 @@ private:
 <p><code>ISastrugiValidator</code>, <code>IFilterSqlExporter</code> (<code>BasicFilterSqlExporter</code>) allow swapping validation rules and SQL dialect logic without changing <code>FilterEditorViewModel</code> core. Exporter uses Visitor internally (chapter 11) — Strategy at module boundary, Visitor for tree walk.</p>
 <hr>
 <h2 id="example-7-cubelythicdb-implicit-strategy-dispatch">Example 7: CubelythicDB — Implicit Strategy Dispatch</h2>
-<p><code>DefaultQueryExecutor</code> switches on <code>IPhysicalPlan</code> runtime type to delegate to <code>VectorizedScanEngine</code>, <code>HashAggregateEngine</code>, <code>JoinExecutionEngine</code>. <strong>Strategy-like</strong> without shared <code>IExecutionStrategy</code> interface — pragmatic when plan types are closed and owned by the engine. Refactoring to explicit strategy interface would help if third-party plan nodes appear.</p>
+<p><code>DefaultQueryExecutor</code> switches on <code>IPhysicalPlan</code> runtime type and delegates through <code>IQueryOperatorSuite</code> (<code>DefaultQueryOperatorSuite</code>) to <code>VectorizedScanOperator</code>, <code>HashAggregateOperator</code>, and <code>JoinOperator</code>. <strong>Strategy-like</strong> without a shared <code>IExecutionStrategy</code> interface — pragmatic when plan types are closed and owned by the engine. Refactoring to an explicit strategy interface would help if third-party plan nodes appear.</p>
 <hr>
 <h2 id="strategy-vs-ifelse-decision-guide">Strategy vs if/else — Decision Guide</h2>
 <table class="table">

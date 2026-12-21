@@ -5,7 +5,7 @@ order: 6
 
 # CubelythicDB：查询引擎的组合
 
-CubelythicDB 是一个列式分析数据库。它的架构强调 **SOLID 的分离**，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。
+CubelythicDB（[github.com/hoihky/CubelythicDB](https://github.com/hoihky/CubelythicDB)）是一个列式分析数据库。它的架构强调 **SOLID 的分离**，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。
 
 这一章跟着分析师在 CubelythicDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 CubelythicDB 在什么时候**故意不给**一种做法贴上模式的名字。
 
@@ -19,7 +19,7 @@ sequenceDiagram
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
     participant Ctx as IExecutionContext
-    participant Scan as VectorizedScanEngine
+    participant Scan as VectorizedScanOperator
 
     Analyst->>Engine: ExecuteSqlAsync("SELECT …")
     Engine->>Engine: CreateSession() 得到 CubelythicDbExecutionContext
@@ -102,7 +102,7 @@ public sealed class CubelythicDbEngine
 ```csharp
 var catalog = new InMemoryCatalog();
 var buffers = new HybridBufferPool();
-var executor = new DefaultQueryExecutor();
+var executor = new DefaultQueryExecutor(new DefaultQueryOperatorSuite());
 var sql = new DefaultSqlCompiler();
 var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
@@ -149,26 +149,26 @@ ExecuteSqlAsync
 
 ### 作用力
 
-每种物理计划类型跑一种不同的算法：向量化扫描、哈希聚合、哈希连接、排序与 Top-N、分组连接（先连接，再在临时表上聚合）。执行代码必须把计划路由到引擎。
+每种物理计划类型跑一种不同的算法：向量化扫描、哈希聚合、哈希连接、排序与 Top-N、分组连接（先连接，再在临时表上聚合）。执行代码必须经 `IQueryOperatorSuite` 把计划路由到算子。
 
 ### 为什么用模式匹配来分发（类似策略，但不是正式的策略）
 
 ```csharp
 public async ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    if (plan is VectorizedScanPhysicalPlan vs) { … return await VectorizedScanEngine.ExecuteAsync(vs, cols, context); }
-    if (plan is HashAggregatePhysicalPlan ha) { … return await HashAggregateEngine.ExecuteAsync(ha, cols2, context); }
-    if (plan is JoinPhysicalPlan join) { … return await JoinExecutionEngine.ExecuteAsync(…); }
+    if (plan is VectorizedScanPhysicalPlan vs) { … return await _operators.Scan.ExecuteAsync(vs, cols, context); }
+    if (plan is HashAggregatePhysicalPlan ha) { … return await _operators.HashAggregate.ExecuteAsync(ha, cols2, context); }
+    if (plan is JoinPhysicalPlan join) { … return await _operators.Join.ExecuteAsync(…); }
     // SortTopNPhysicalPlan, JoinSortTopNPhysicalPlan, GroupedJoinPhysicalPlan …
 }
 ```
 
-每个 `*Engine` 类都是一种专门算法。它们是**策略对象，但没有共享的 `IExecutionStrategy` 接口**。
+`DefaultQueryOperatorSuite` 背后的每个 `*Operator` 类都是一种专门算法。它们是**策略对象，但没有共享的 `IExecutionStrategy` 接口**。
 
 **类一级的细节：**
 
 - 执行器按表标识从 `context.Catalog` 解析 `IColumnarTableSource`。表缺失或不是列式的，就尽快失败。
-- `GroupedJoinPhysicalPlan` 先跑连接，把结果包进 `EphemeralColumnarTableSource`，再跑哈希聚合，并在 `finally` 里释放连接结果。这是执行器内部、针对一种计划类型的**引擎组合**。
+- `GroupedJoinPhysicalPlan` 先跑连接，把结果包进 `EphemeralColumnarTableSource`，再跑哈希聚合，并在 `finally` 里释放连接结果。这是执行器内部、针对一种计划类型的**算子组合**。
 - 不认识的计划返回 `EmptyQueryResult(0)`，给将来的计划类型留个占位。
 
 ### 为什么（目前）不用正式的策略接口
@@ -176,8 +176,8 @@ public async ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecution
 今天已经满足的作用力：
 
 - 计划类型是**封闭集合**（大约七种变体），而且稳定。
-- 引擎是静态类，不需要运行时的插件注册。
-- 模式匹配在一个文件里就读得懂，调试时也方便单步。
+- 算子套件默认封闭，不需要运行时的插件注册。
+- 分发逻辑集中在执行器里，调试时也方便单步。
 
 会触发重构、改成显式策略加注册表的作用力：
 
@@ -188,7 +188,7 @@ CubelythicDB 把这记成**务实分发**。模式是被满足的作用力，不
 
 ### 与 IExecutionContext 的交互
 
-每个引擎收到同一个 `IExecutionContext`。更换溢出写入器或缓冲池，不必改执行器的分发，也不必改引擎的签名。
+每个算子收到同一个 `IExecutionContext`。更换溢出写入器或缓冲池，不必改执行器的分发，也不必改算子的签名。
 
 ### 如果去掉分发层
 
@@ -209,7 +209,7 @@ IBufferPool               // 一般的字节缓冲
 IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切）
 ```
 
-**类一级的细节：** `VectorizedScanEngine` 从上下文请求 `IAlignedBufferPool`，给 SIMD 内核用。演示里的目录列表使用 `ICatalog.TryGetTable`，返回 `ITableSource`，不会把列式依赖拉进来。
+**类一级的细节：** `VectorizedScanOperator`（经 `_operators.Scan`）从上下文请求 `IAlignedBufferPool`，给 SIMD 内核用。演示里的目录列表使用 `ICatalog.TryGetTable`，返回 `ITableSource`，不会把列式依赖拉进来。
 
 `HybridBufferPool` 同时实现两种池接口。一个对象，多种角色，但客户只依赖自己需要的那一面。
 
@@ -267,13 +267,13 @@ public CompositeJoinKey DeepClone()
 }
 ```
 
-**类一级的细节：** `CompositeJoinKeyBuilder.Build` 从列式批次的行构造键：读取空位图，把 UTF-8 载荷区间复制进自己拥有的字节数组。`CompositeJoinKeyComparer` 为排序合并比较这些键。`DeepClone` 保证：批次内存被回收之后，已经存进哈希表的键仍然稳定。
+**类一级的细节：** `CompositeJoinKeyFactory.Build` 从列式批次的行构造键：读取空位图，把 UTF-8 载荷区间复制进自己拥有的字节数组。`CompositeJoinKeyComparer` 为排序合并比较这些键。`DeepClone` 保证：批次内存被回收之后，已经存进哈希表的键仍然稳定。
 
 这是**最起码的 GoF 意义上的原型**：克隆昂贵的复合状态，并没有一个公开的 `IPrototype` 接口。
 
 ### 与执行引擎的交互
 
-`HashAggregateEngine` 和 `JoinExecutionEngine` 在内部使用这些键。原型是执行内部的**值对象关切**，SQL 调用方看不见。
+`HashAggregateOperator` 和 `JoinOperator` 在内部使用这些键。原型是执行内部的**值对象关切**，SQL 调用方看不见。
 
 ### 如果去掉 DeepClone
 

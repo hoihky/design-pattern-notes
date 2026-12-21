@@ -378,7 +378,7 @@
             <h1>CubelythicDB 查询引擎</h1>
           </header>
           <div class="doc-body"><h1 id="cubelythicdb">CubelythicDB：查询引擎的组合</h1>
-<p>CubelythicDB 是一个列式分析数据库。它的架构强调 <strong>SOLID 的分离</strong>，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。</p>
+<p>CubelythicDB（<a href="https://github.com/hoihky/CubelythicDB">github.com/hoihky/CubelythicDB</a>）是一个列式分析数据库。它的架构强调 <strong>SOLID 的分离</strong>，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。</p>
 <p>这一章跟着分析师在 CubelythicDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 CubelythicDB 在什么时候<strong>故意不给</strong>一种做法贴上模式的名字。</p>
 <h2 id="section">端到端的用户旅程</h2>
 <pre class="mermaid">sequenceDiagram
@@ -388,7 +388,7 @@
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
     participant Ctx as IExecutionContext
-    participant Scan as VectorizedScanEngine
+    participant Scan as VectorizedScanOperator
 
     Analyst-&gt;&gt;Engine: ExecuteSqlAsync("SELECT …")
     Engine-&gt;&gt;Engine: CreateSession() 得到 CubelythicDbExecutionContext
@@ -453,7 +453,7 @@
 <p>每个示例和测试都要重复：</p>
 <pre><code class="language-csharp">var catalog = new InMemoryCatalog();
 var buffers = new HybridBufferPool();
-var executor = new DefaultQueryExecutor();
+var executor = new DefaultQueryExecutor(new DefaultQueryOperatorSuite());
 var sql = new DefaultSqlCompiler();
 var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
@@ -503,29 +503,29 @@ await executor.ExecuteAsync(plan, ctx);
 <p>优化器实验会在每一次执行迭代里重新解析 SQL。哈希聚合的单元测试就得用 SQL 字符串，而不能用 <code>HashAggregatePhysicalPlan</code> 夹具。</p>
 <h2 id="defaultqueryexecutor">类似策略的分发：DefaultQueryExecutor</h2>
 <h3 id="section-11">作用力</h3>
-<p>每种物理计划类型跑一种不同的算法：向量化扫描、哈希聚合、哈希连接、排序与 Top-N、分组连接（先连接，再在临时表上聚合）。执行代码必须把计划路由到引擎。</p>
+<p>每种物理计划类型跑一种不同的算法：向量化扫描、哈希聚合、哈希连接、排序与 Top-N、分组连接（先连接，再在临时表上聚合）。执行代码必须经 <code>IQueryOperatorSuite</code> 把计划路由到算子。</p>
 <h3 id="section-12">为什么用模式匹配来分发（类似策略，但不是正式的策略）</h3>
 <pre><code class="language-csharp">public async ValueTask&lt;IQueryResult&gt; ExecuteAsync(IPhysicalPlan plan, IExecutionContext context)
 {
-    if (plan is VectorizedScanPhysicalPlan vs) { … return await VectorizedScanEngine.ExecuteAsync(vs, cols, context); }
-    if (plan is HashAggregatePhysicalPlan ha) { … return await HashAggregateEngine.ExecuteAsync(ha, cols2, context); }
-    if (plan is JoinPhysicalPlan join) { … return await JoinExecutionEngine.ExecuteAsync(…); }
+    if (plan is VectorizedScanPhysicalPlan vs) { … return await _operators.Scan.ExecuteAsync(vs, cols, context); }
+    if (plan is HashAggregatePhysicalPlan ha) { … return await _operators.HashAggregate.ExecuteAsync(ha, cols2, context); }
+    if (plan is JoinPhysicalPlan join) { … return await _operators.Join.ExecuteAsync(…); }
     // SortTopNPhysicalPlan, JoinSortTopNPhysicalPlan, GroupedJoinPhysicalPlan …
 }
 </code></pre>
-<p>每个 <code>*Engine</code> 类都是一种专门算法。它们是<strong>策略对象，但没有共享的 <code>IExecutionStrategy</code> 接口</strong>。</p>
+<p><code>DefaultQueryOperatorSuite</code> 背后的每个 <code>*Operator</code> 类都是一种专门算法。它们是<strong>策略对象，但没有共享的 <code>IExecutionStrategy</code> 接口</strong>。</p>
 <p><strong>类一级的细节：</strong></p>
 <ul>
 <li>执行器按表标识从 <code>context.Catalog</code> 解析 <code>IColumnarTableSource</code>。表缺失或不是列式的，就尽快失败。</li>
-<li><code>GroupedJoinPhysicalPlan</code> 先跑连接，把结果包进 <code>EphemeralColumnarTableSource</code>，再跑哈希聚合，并在 <code>finally</code> 里释放连接结果。这是执行器内部、针对一种计划类型的<strong>引擎组合</strong>。</li>
+<li><code>GroupedJoinPhysicalPlan</code> 先跑连接，把结果包进 <code>EphemeralColumnarTableSource</code>，再跑哈希聚合，并在 <code>finally</code> 里释放连接结果。这是执行器内部、针对一种计划类型的<strong>算子组合</strong>。</li>
 <li>不认识的计划返回 <code>EmptyQueryResult(0)</code>，给将来的计划类型留个占位。</li>
 </ul>
 <h3 id="section-13">为什么（目前）不用正式的策略接口</h3>
 <p>今天已经满足的作用力：</p>
 <ul>
 <li>计划类型是<strong>封闭集合</strong>（大约七种变体），而且稳定。</li>
-<li>引擎是静态类，不需要运行时的插件注册。</li>
-<li>模式匹配在一个文件里就读得懂，调试时也方便单步。</li>
+<li>算子套件默认封闭，不需要运行时的插件注册。</li>
+<li>分发逻辑集中在执行器里，调试时也方便单步。</li>
 </ul>
 <p>会触发重构、改成显式策略加注册表的作用力：</p>
 <ul>
@@ -534,7 +534,7 @@ await executor.ExecuteAsync(plan, ctx);
 </ul>
 <p>CubelythicDB 把这记成<strong>务实分发</strong>。模式是被满足的作用力，不是徽章。</p>
 <h3 id="iexecutioncontext">与 IExecutionContext 的交互</h3>
-<p>每个引擎收到同一个 <code>IExecutionContext</code>。更换溢出写入器或缓冲池，不必改执行器的分发，也不必改引擎的签名。</p>
+<p>每个算子收到同一个 <code>IExecutionContext</code>。更换溢出写入器或缓冲池，不必改执行器的分发，也不必改算子的签名。</p>
 <h3 id="section-14">如果去掉分发层</h3>
 <p>就会有一个 <code>ExecuteEverything()</code> 方法，扫描、连接和聚合的逻辑缠在一起。没法测试，加 <code>SortTopNPhysicalPlan</code> 时也会违反开闭原则。</p>
 <h2 id="section-15">接口隔离：接口分层</h2>
@@ -546,7 +546,7 @@ IColumnarTableSource      // 再加上列式批次
 IBufferPool               // 一般的字节缓冲
 IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切）
 </code></pre>
-<p><strong>类一级的细节：</strong> <code>VectorizedScanEngine</code> 从上下文请求 <code>IAlignedBufferPool</code>，给 SIMD 内核用。演示里的目录列表使用 <code>ICatalog.TryGetTable</code>，返回 <code>ITableSource</code>，不会把列式依赖拉进来。</p>
+<p><strong>类一级的细节：</strong> <code>VectorizedScanOperator</code>（经 <code>_operators.Scan</code>）从上下文请求 <code>IAlignedBufferPool</code>，给 SIMD 内核用。演示里的目录列表使用 <code>ICatalog.TryGetTable</code>，返回 <code>ITableSource</code>，不会把列式依赖拉进来。</p>
 <p><code>HybridBufferPool</code> 同时实现两种池接口。一个对象，多种角色，但客户只依赖自己需要的那一面。</p>
 <h3 id="section-18">与依赖倒置的交互</h3>
 <p><code>IExecutionContext</code> 把全部执行依赖捆成一包，是为了<strong>算子用起来方便</strong>。接口隔离则作用在<strong>类型定义</strong>这一层。只读目录的算子，如果用不到 <code>IAlignedBufferPool</code>，就不会把它当成单独的参数；它们只是不去用那个属性。</p>
@@ -582,10 +582,10 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
     return new CompositeJoinKey(NullMask, nums, utf);
 }
 </code></pre>
-<p><strong>类一级的细节：</strong> <code>CompositeJoinKeyBuilder.Build</code> 从列式批次的行构造键：读取空位图，把 UTF-8 载荷区间复制进自己拥有的字节数组。<code>CompositeJoinKeyComparer</code> 为排序合并比较这些键。<code>DeepClone</code> 保证：批次内存被回收之后，已经存进哈希表的键仍然稳定。</p>
+<p><strong>类一级的细节：</strong> <code>CompositeJoinKeyFactory.Build</code> 从列式批次的行构造键：读取空位图，把 UTF-8 载荷区间复制进自己拥有的字节数组。<code>CompositeJoinKeyComparer</code> 为排序合并比较这些键。<code>DeepClone</code> 保证：批次内存被回收之后，已经存进哈希表的键仍然稳定。</p>
 <p>这是<strong>最起码的 GoF 意义上的原型</strong>：克隆昂贵的复合状态，并没有一个公开的 <code>IPrototype</code> 接口。</p>
 <h3 id="section-25">与执行引擎的交互</h3>
-<p><code>HashAggregateEngine</code> 和 <code>JoinExecutionEngine</code> 在内部使用这些键。原型是执行内部的<strong>值对象关切</strong>，SQL 调用方看不见。</p>
+<p><code>HashAggregateOperator</code> 和 <code>JoinOperator</code> 在内部使用这些键。原型是执行内部的<strong>值对象关切</strong>，SQL 调用方看不见。</p>
 <h3 id="deepclone-1">如果去掉 DeepClone</h3>
 <p>批次内存被复用时，会出现隐蔽的哈希损坏。键共享可变的 <code>byte[]</code> 底层数组。</p>
 <h2 id="section-26">单例：空对象</h2>

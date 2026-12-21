@@ -58,26 +58,26 @@ classDiagram
 
 CubelythicDB 的哈希聚合和哈希连接按**组合键**给行分组。键里可以有定宽的数值部分，也可以有从列式批次里抽出的 UTF-8 字符串载荷。并行聚合时，每个工作线程累积自己的局部字典。局部结果合并进全局字典时，来自批次内存的键不能按引用存放——下一批到来时，底层字节数组可能被复用。
 
-若直接使用 `CompositeJoinKeyBuilder.Build(...)` 造出来的键、不做复制，两个字典条目就会共享同一块 `byte[]` 后盾；改动或回收批次内存，会让哈希查找在无声中损坏。
+若直接使用 `CompositeJoinKeyFactory.Build(...)` 造出来的键、不做复制，两个字典条目就会共享同一块 `byte[]` 后盾；改动或回收批次内存，会让哈希查找在无声中损坏。
 
 ### 类与职责
 
 | 类 | 角色 | 职责 |
 |-------|------|----------------|
 | **`CompositeJoinKey`** | 具体原型 | 持有 `NullMask`、`NumericParts`、`Utf8Payloads`；实现 `DeepClone()` |
-| **`CompositeJoinKeyBuilder`** | 工厂（相关） | 从批次行造出键——**不是**原型；它从列数据创建全新的键 |
+| **`CompositeJoinKeyFactory`** | 工厂（相关） | 从批次行造出键——**不是**原型；它从列数据创建全新的键 |
 | **`CompositeJoinKeyComparer`** | 客户端辅助 | 排序 / 比较键；不负责克隆 |
-| **`HashAggregateEngine`** | 客户端 | 合并局部字典；插入全局表时调用 `DeepClone()` |
-| **`JoinExecutionEngine`** | 客户端 | 在构建 / 探测哈希表里使用这些键 |
+| **`HashAggregateOperator`** | 客户端 | 合并局部字典；插入全局表时调用 `DeepClone()` |
+| **`JoinOperator`** | 客户端 | 在构建 / 探测哈希表里使用这些键 |
 
-**关系：** 键由 `CompositeJoinKeyBuilder` 根据还在使用的批次数据造出来。只有当一把键变成**字典自己持有的状态**时，引擎才去克隆。相等性和哈希用的是键的各个部分；克隆产出一把逻辑值相同、数组却彼此独立的新键。
+**关系：** 键由 `CompositeJoinKeyFactory` 根据还在使用的批次数据造出来。只有当一把键变成**字典自己持有的状态**时，引擎才去克隆。相等性和哈希用的是键的各个部分；克隆产出一把逻辑值相同、数组却彼此独立的新键。
 
 ### 对象创建流程
 
 **造一把键（工厂，不是原型）：**
 
 1. 算子扫描列式批次里的行 `r`
-2. `CompositeJoinKeyBuilder.Build(schema, batch, r, keyIndices)` 分配 `numeric[]`、`utf8Payloads[]`
+2. `CompositeJoinKeyFactory.Build(schema, batch, r, keyIndices)` 分配 `numeric[]`、`utf8Payloads[]`
 3. 对 UTF-8 列，`CopyUtf8Payload` 把块里的一段拷进新的 `byte[]`
 4. 返回新的 `CompositeJoinKey(mask, numeric, utf8Payloads)`
 
@@ -108,10 +108,10 @@ public CompositeJoinKey DeepClone()
 | GoF | CubelythicDB |
 |-----|--------|
 | 具体原型 | `CompositeJoinKey` |
-| 客户端 | `HashAggregateEngine.MergePartialsComposite` |
+| 客户端 | `HashAggregateOperator.MergePartialsComposite` |
 | 克隆操作 | `DeepClone()` |
 
-说明：`CompositeJoinKeyBuilder` 是**简单工厂（Simple Factory）**，不属于原型。模式的边界是那次作为稳定键创建手段的 **`DeepClone()` 复制**。
+说明：`CompositeJoinKeyFactory` 是**简单工厂（Simple Factory）**，不属于原型。模式的边界是那次作为稳定键创建手段的 **`DeepClone()` 复制**。
 
 ### 在真实项目里会看到
 

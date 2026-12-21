@@ -164,7 +164,7 @@ public interface IColumnarTableSource : ITableSource
   1. SQL 编译器经 `ICatalog` 把表名绑定成 `TableId`。
   2. 物理计划只携带 `TableId`。
   3. 执行器从目录解析出 `ITableSource`。
-  4. 扫描计划：转型为 `IColumnarTableSource`，把批次交给 `VectorizedScanEngine`。
+  4. 扫描计划：转型为 `IColumnarTableSource`，把批次交给 `VectorizedScanOperator`。
   5. 只做解释的计划：从 `ITableSource` 读模式，从不碰批次。
 
 **没有这一层会坏掉什么？** 列举目录会拖进列式依赖。模式校验的测试会无谓地分配对齐缓冲区。接口隔离让每个客户端在编译期的依赖保持最小。

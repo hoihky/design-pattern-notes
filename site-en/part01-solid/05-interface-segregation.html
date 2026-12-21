@@ -526,7 +526,7 @@ public interface IColumnarTableSource : ITableSource
 <li>SQL compiler binds table name → <code>TableId</code> via <code>ICatalog</code>.</li>
 <li>Physical plan carries <code>TableId</code> only.</li>
 <li>Executor resolves <code>ITableSource</code> from catalog.</li>
-<li>Scan plan: cast to <code>IColumnarTableSource</code>, pass batches to <code>VectorizedScanEngine</code>.</li>
+<li>Scan plan: cast to <code>IColumnarTableSource</code>, pass batches to <code>VectorizedScanOperator</code>.</li>
 <li>Explain-only plan: reads schema from <code>ITableSource</code>, never touches batches.</li>
 </ol>
 </li>

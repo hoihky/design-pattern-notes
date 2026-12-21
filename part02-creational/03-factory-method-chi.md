@@ -339,7 +339,7 @@ public static MarkdownPipeline CreateSitePipeline() =>
 public static CubelythicDbEngine CreateDefault(ICatalog catalog)
 {
     var buffers = new HybridBufferPool();
-    var executor = new DefaultQueryExecutor();
+    var executor = new DefaultQueryExecutor(new DefaultQueryOperatorSuite());
     var sql = new DefaultSqlCompiler();
     var linq = new DefaultLinqCompiler();
     return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
