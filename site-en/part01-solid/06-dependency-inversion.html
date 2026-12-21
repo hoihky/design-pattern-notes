@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -583,7 +583,7 @@ public:
 </li>
 </ul>
 <p><strong>What would break without this?</strong> Every new API command edits shared mapping utilities. Handlers reference generated concrete types — compile coupling to generator output names. Unit tests cannot replace mapping without rewriting handlers.</p>
-<h2 id="example-4-raindb-iexecutioncontext">Example 4: RainDB — IExecutionContext</h2>
+<h2 id="example-4-cubelythicdb-iexecutioncontext">Example 4: CubelythicDB — IExecutionContext</h2>
 <p><code>DefaultQueryExecutor</code> depends on a bundle of abstractions passed per query — not on concrete allocators or file paths.</p>
 <h3 id="iexecutioncontext-per-query-resource-bundle"><code>IExecutionContext</code> — per-query resource bundle</h3>
 <p><strong>What it does:</strong> Provides <code>ICatalog</code>, <code>IBufferPool</code>, <code>IAlignedBufferPool</code>, <code>ISpillWriter</code>, and <code>CancellationToken</code> to execution engines. <strong>Why it exists:</strong> Operators (scan, join, aggregate) need shared resources but should not locate them globally. <strong>DIP + OCP role:</strong> Add tracing or metrics to context without changing operator signatures.</p>
@@ -596,7 +596,7 @@ public:
     CancellationToken CancellationToken { get; }
 }
 </code></pre>
-<p><strong><code>RainDbExecutionContext</code></strong> — concrete implementation created per query in <code>RainDbEngine</code>.</p>
+<p><strong><code>CubelythicDbExecutionContext</code></strong> — concrete implementation created per query in <code>CubelythicDbEngine</code>.</p>
 <p>Operators never <code>new</code> concrete allocators. Tests substitute <code>NoOpSpillWriter.Instance</code> and in-memory catalogs via a test context.</p>
 <p><strong>Problem → Solution → Walkthrough:</strong></p>
 <ul>
@@ -605,7 +605,7 @@ public:
 <li><strong>Walkthrough:</strong>
 <ol>
 <li>Client compiles SQL → <code>IPhysicalPlan</code>.</li>
-<li>Engine creates <code>RainDbExecutionContext</code> with catalog, pools, spill writer.</li>
+<li>Engine creates <code>CubelythicDbExecutionContext</code> with catalog, pools, spill writer.</li>
 <li><code>DefaultQueryExecutor.ExecuteAsync(plan, context)</code> dispatches to engine.</li>
 <li><code>VectorizedScanEngine</code> allocates from <code>context.AlignedBufferPool</code>.</li>
 <li>Large join may spill via <code>context.SpillWriter</code>; tests use no-op spill.</li>
@@ -635,8 +635,8 @@ public:
 <td>Strategies, handlers, mapper registrations</td>
 </tr>
 <tr>
-<td>RainDB</td>
-<td><code>RainDbEngine.CreateDefault()</code></td>
+<td>CubelythicDB</td>
+<td><code>CubelythicDbEngine.CreateDefault()</code></td>
 <td>Catalog, compiler, executor, buffer pools</td>
 </tr>
 <tr>
@@ -733,7 +733,7 @@ public:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-4-raindb-iexecutioncontext">Example 4: RainDB — IExecutionContext</a>
+                          <a href="#example-4-cubelythicdb-iexecutioncontext">Example 4: CubelythicDB — IExecutionContext</a>
                         </li>
                         
                         <li class="toc-h3">

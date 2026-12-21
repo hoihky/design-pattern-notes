@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -426,7 +426,7 @@
 <li><strong>静态工厂方法</strong>——产品的伴随类型上的 <code>Mesh::CreateUnitCube()</code></li>
 <li><strong>接口工厂</strong>——<code>IDiagramNodePresenterFactory.CreatePresenter()</code></li>
 <li><strong>模板工厂</strong>——<code>GameObject::AddComponent&lt;T&gt;()</code>（Afire 的 ECS）</li>
-<li><strong>组合根工厂</strong>——<code>RainDbEngine.CreateDefault()</code> 把整张对象图接好</li>
+<li><strong>组合根工厂</strong>——<code>CubelythicDbEngine.CreateDefault()</code> 把整张对象图接好</li>
 </ol>
 <hr>
 <h2 id="afire-shapefactory2d">示例 1：Afire — ShapeFactory2D</h2>
@@ -855,9 +855,9 @@ new MarkdownPipelineBuilder()
 </table>
 <p>这是<strong>简单工厂</strong>（两种产品，一个创建者类），不是抽象工厂，因为这些产品并不是一整族彼此配套的控件。</p>
 <hr>
-<h2 id="raindb-raindbengine.createdefault">示例 7：RainDB — RainDbEngine.CreateDefault</h2>
+<h2 id="cubelythicdb-cubelythicdbengine.createdefault">示例 7：CubelythicDB — CubelythicDbEngine.CreateDefault</h2>
 <h3 id="section-32">问题</h3>
-<p>打开 RainDB 要把目录、缓冲池、SQL / LINQ 编译器、执行器和溢写器接成一台连贯的引擎。应用代码应该只调用一个入口，而不是按正确顺序自己构造八个协作者。</p>
+<p>打开 CubelythicDB 要把目录、缓冲池、SQL / LINQ 编译器、执行器和溢写器接成一台连贯的引擎。应用代码应该只调用一个入口，而不是按正确顺序自己构造八个协作者。</p>
 <h3 id="section-33">类与职责</h3>
 <table class="table">
 <thead>
@@ -869,17 +869,17 @@ new MarkdownPipelineBuilder()
 </thead>
 <tbody>
 <tr>
-<td><strong><code>RainDbEngine.CreateDefault()</code></strong></td>
+<td><strong><code>CubelythicDbEngine.CreateDefault()</code></strong></td>
 <td>工厂方法</td>
 <td>搭建默认的内存引擎对象图</td>
 </tr>
 <tr>
-<td><strong><code>RainDbEngine.OpenPersistent()</code></strong></td>
+<td><strong><code>CubelythicDbEngine.OpenPersistent()</code></strong></td>
 <td>工厂方法</td>
 <td>同一张图，加上文件支撑的目录</td>
 </tr>
 <tr>
-<td><strong><code>RainDbEngine</code></strong></td>
+<td><strong><code>CubelythicDbEngine</code></strong></td>
 <td>产品（门面）</td>
 <td>托管目录、缓冲池、编译器、执行器</td>
 </tr>
@@ -897,19 +897,19 @@ new MarkdownPipelineBuilder()
 </table>
 <h3 id="section-34">对象创建流程</h3>
 <ol>
-<li>调用方执行 <code>RainDbEngine.CreateDefault()</code> 或 <code>OpenPersistent(path)</code></li>
+<li>调用方执行 <code>CubelythicDbEngine.CreateDefault()</code> 或 <code>OpenPersistent(path)</code></li>
 <li>工厂分配 <code>HybridBufferPool</code>、<code>DefaultQueryExecutor</code>、各个编译器</li>
 <li>工厂把 <code>NoOpSpillWriter.Instance</code> 作为溢写器传进去</li>
-<li>返回已经接好的 <code>RainDbEngine</code></li>
+<li>返回已经接好的 <code>CubelythicDbEngine</code></li>
 <li>调用方执行 <code>ExecuteSqlAsync</code>——从未碰过各个协作者的构造函数</li>
 </ol>
-<pre><code class="language-csharp">public static RainDbEngine CreateDefault(ICatalog catalog)
+<pre><code class="language-csharp">public static CubelythicDbEngine CreateDefault(ICatalog catalog)
 {
     var buffers = new HybridBufferPool();
     var executor = new DefaultQueryExecutor();
     var sql = new DefaultSqlCompiler();
     var linq = new DefaultLinqCompiler();
-    return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
+    return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
 }
 </code></pre>
 <h3 id="section-35">在真实项目里会看到</h3>
@@ -1175,7 +1175,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#7raindb-raindbenginecreatedefault">示例 7：RainDB — RainDbEngine.CreateDefault</a>
+                          <a href="#7cubelythicdb-cubelythicdbenginecreatedefault">示例 7：CubelythicDB — CubelythicDbEngine.CreateDefault</a>
                         </li>
                         
                         <li class="toc-h3">

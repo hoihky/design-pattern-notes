@@ -28,7 +28,7 @@ Every chapter draws examples from these repositories
 | **[MDWeb](https://github.com/hoihky/MDWeb)** | C# | Static site generator — pipeline, Composite, Builder, Strategy |
 | **[Afire](https://github.com/hoihky/AfireGame)** | C++ | Game engine — Abstract Factory, State, Facade, Memento |
 | **[SastrugiUI](https://github.com/hoihky/SastrugiUI)** | C# | Avalonia UI toolkit — Visitor, Composite, Adapter |
-| **[RainDB](https://github.com/hoihky/RainDB)** | C# | Columnar query engine — SRP compile/execute, Prototype |
+| **[CubelythicDB](https://github.com/hoihky/CubelythicDB)** | C# | Columnar query engine — SRP compile/execute, Prototype |
 | **[ImgKit](https://github.com/hoihky/imgkit)** | C# | Image processing API — Command, Strategy, Template Method |
 | **[LightMediator](https://github.com/hoihky/lightmediator)** | C# | In-process mediator — Mediator, Command, Chain of Responsibility |
 | **[LightMapper](https://github.com/hoihky/lightmapper)** | C# | Source-generated object mapper — DIP, Facade, Adapter |
@@ -41,7 +41,7 @@ Every chapter draws examples from these repositories
 | **Part 2 — Creational Patterns** | 6 | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
 | **Part 3 — Structural Patterns** | 8 | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
 | **Part 4 — Behavioral Patterns** | 11 | Chain, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor |
-| **Part 5 — Combining Patterns** | 7 | MDWeb pipeline, Afire layering, ImgKit stack, SastrugiUI filter editor, RainDB engine, cross-library integration |
+| **Part 5 — Combining Patterns** | 7 | MDWeb pipeline, Afire layering, ImgKit stack, SastrugiUI filter editor, CubelythicDB engine, cross-library integration |
 | **Part 6 — Application Architecture** | 10 | MVVM, Clean Architecture, CQRS, and how they combine in real projects |
 
 ```mermaid
@@ -106,7 +106,7 @@ flowchart TB
 3. [Afire — Game Engine Layering](part05-combining/03-afire-engine.md)
 4. [ImgKit — Full-Stack CQRS](part05-combining/04-imgkit-stack.md)
 5. [SastrugiUI — Filter Editor (Composite + Visitor)](part05-combining/05-sastrugiui-filter-editor.md)
-6. [RainDB — Query Engine Composition](part05-combining/06-raindb-engine.md)
+6. [CubelythicDB — Query Engine Composition](part05-combining/06-cubelythicdb-engine.md)
 7. [Choosing Patterns for Real Problems](part05-combining/07-choosing-patterns.md)
 
 ### Part 6 — Application Architecture
@@ -119,7 +119,7 @@ flowchart TB
 6. [Clean Architecture in Practice](part06-architecture/06-clean-architecture-projects.md)
 7. [CQRS Fundamentals](part06-architecture/07-cqrs-fundamentals.md)
 8. [CQRS with LightMediator and ImgKit](part06-architecture/08-cqrs-practice.md)
-9. [Storage-Layer CQRS in RainDB](part06-architecture/09-cqrs-raindb.md)
+9. [Storage-Layer CQRS in CubelythicDB](part06-architecture/09-cqrs-cubelythicdb.md)
 10. [Combining MVVM, Clean Architecture, and CQRS](part06-architecture/10-combining-architecture.md)
 
 ## Building This Book

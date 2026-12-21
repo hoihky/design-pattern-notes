@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -513,8 +513,8 @@
 </tbody>
 </table>
 <p><strong>Reason to change for <code>RenderMarkdownStep</code>:</strong> how markdown is converted to HTML (e.g., new Markdig extensions). Not link rewriting, not PDF export.</p>
-<h2 id="example-2-raindb-compile-vs-execute">Example 2: RainDB — Compile vs Execute</h2>
-<p>RainDB enforces SRP at the <strong>subsystem</strong> level. A query engine naturally splits into "understand the query" and "run the plan" because those subsystems change for different reasons — SQL dialect features vs execution performance.</p>
+<h2 id="example-2-cubelythicdb-compile-vs-execute">Example 2: CubelythicDB — Compile vs Execute</h2>
+<p>CubelythicDB enforces SRP at the <strong>subsystem</strong> level. A query engine naturally splits into "understand the query" and "run the plan" because those subsystems change for different reasons — SQL dialect features vs execution performance.</p>
 <h3 id="subsystem-boundaries">Subsystem boundaries</h3>
 <table class="table">
 <thead>
@@ -610,12 +610,12 @@ RenderMarkdownStep.cs
 ExportPdfStep.cs
 </code></pre>
 <p>One class per file is not the goal — <strong>one reason to change per class</strong> is. You might legitimately co-locate small helper types with their step if they share the same change axis.</p>
-<p>RainDB mirrors this:</p>
-<pre><code>RainDB.Sql/Compilation/     ← ISqlCompiler implementations
-RainDB.Query/Execution/     ← IQueryExecutor, engines
-RainDB.Abstractions/        ← interfaces both sides depend on
+<p>CubelythicDB mirrors this:</p>
+<pre><code>CubelythicDB.Sql/Compilation/     ← ISqlCompiler implementations
+CubelythicDB.Query/Execution/     ← IQueryExecutor, engines
+CubelythicDB.Abstractions/        ← interfaces both sides depend on
 </code></pre>
-<p>The folder names encode responsibility boundaries. A developer fixing join performance knows to stay in <code>RainDB.Query/Execution/</code> without touching SQL parsing.</p>
+<p>The folder names encode responsibility boundaries. A developer fixing join performance knows to stay in <code>CubelythicDB.Query/Execution/</code> without touching SQL parsing.</p>
 <h2 id="common-misconceptions">Common Misconceptions</h2>
 <table class="table">
 <thead>
@@ -660,7 +660,7 @@ RainDB.Abstractions/        ← interfaces both sides depend on
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>Open <code>MDWeb/src/MDWeb.Application/Pipeline/</code> and list each step's single responsibility in one line.</li>
-<li>In RainDB, trace a SQL query from <code>ISqlCompiler</code> through <code>IQueryExecutor</code> — note where compilation ends and execution begins.</li>
+<li>In CubelythicDB, trace a SQL query from <code>ISqlCompiler</code> through <code>IQueryExecutor</code> — note where compilation ends and execution begins.</li>
 <li>Find one class in your own codebase that mixes I/O and business logic. Sketch how you would split it.</li>
 </ol>
 <h2 id="next">Next</h2>
@@ -713,7 +713,7 @@ RainDB.Abstractions/        ← interfaces both sides depend on
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-raindb-compile-vs-execute">Example 2: RainDB — Compile vs Execute</a>
+                          <a href="#example-2-cubelythicdb-compile-vs-execute">Example 2: CubelythicDB — Compile vs Execute</a>
                         </li>
                         
                         <li class="toc-h3">

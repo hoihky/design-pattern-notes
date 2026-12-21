@@ -36,12 +36,12 @@ flowchart TD
 | 参数层层叠加的构造函数，或许多可选参数 | 建造者 | MDWeb 的 CLI 配置 | `SiteBuilder.Build()` |
 | 一族相关产品 | 抽象工厂 | Afire 的 UI 控件 | `IUiControlsFactory` |
 | 一种产品，多个创建者 | 工厂方法 | Afire 的二维形状 | `ShapeFactory2D` |
-| 复制昂贵的可变状态 | 原型 | RainDB 的连接键 | `CompositeJoinKey.DeepClone()` |
+| 复制昂贵的可变状态 | 原型 | CubelythicDB 的连接键 | `CompositeJoinKey.DeepClone()` |
 | 全局协调者（少用） | 单例 | Afire 的 UI 运行时 | `UiSystem::Get()` |
 | 第三方 API 对不上 | 适配器 | MDWeb 的 Markdown | `MarkdigMarkdownRenderer` |
 | 两根独立的变化轴 | 桥接 | Afire 的 UI 后端 | `IUiBackend` |
 | 领域里的树形结构 | 组合 | MDWeb 文件夹、SastrugiUI 过滤器 | `ContentFolder`、`FilterGroupNode` |
-| 简化子系统入口 | 外观 | MDWeb、RainDB、ImgKit 工作室 | `SiteGenerator`、`RainDbEngine` |
+| 简化子系统入口 | 外观 | MDWeb、CubelythicDB、ImgKit 工作室 | `SiteGenerator`、`CubelythicDbEngine` |
 | 有序的处理阶段 | 职责链 | MDWeb 流水线、ImgKit 中间件 | `SiteGenerationPipeline`、`IRequestMiddleware` |
 | 封装用户动作或 HTTP 动作 | 命令 | ImgKit 的操作 | `ResizeImageCommand` |
 | 解开请求路由 | 中介者 | ImgKit + LightMediator | `IMediator.SendAsync` |
@@ -53,7 +53,7 @@ flowchart TD
 | 对稳定的树做操作 | 访问者 | SastrugiUI 的 SQL 导出 | `IFilterNodeVisitor<T>` |
 | 数据传输对象的映射样板 | 生成的适配器 | LightMapper | `ILightMapper<TSource,TDest>` |
 
-把这张表当作**假设发生器**，不要当作清单。RainDB 执行器的分发类似策略，却有意不是 `IExecutionStrategy`。“可替换的算法”这个症状，只有在算法真的可插拔时才适用。
+把这张表当作**假设发生器**，不要当作清单。CubelythicDB 执行器的分发类似策略，却有意不是 `IExecutionStrategy`。“可替换的算法”这个症状，只有在算法真的可插拔时才适用。
 
 ## 模式怎样组合：几种交互配方
 
@@ -132,10 +132,10 @@ SceneSerializer.Capture → SceneDocument（备忘录）
 
 ### 配方 6：外观，然后单一职责的阶段，然后上下文包（依赖倒置）
 
-**RainDB**：
+**CubelythicDB**：
 
 ```
-RainDbEngine.ExecuteSqlAsync
+CubelythicDbEngine.ExecuteSqlAsync
 DefaultSqlCompiler → IPhysicalPlan
 DefaultQueryExecutor → 各个引擎
 IExecutionContext → 目录、缓冲池、溢出
@@ -221,7 +221,7 @@ ImgKit 的一条完整纵向切片：
 
 | 反模式 | 症状 | 修法 | 语料里的反例 |
 |--------------|---------|-----|------------------------|
-| 每个类都套模式 | 接口只有一个实现，没有变化 | YAGNI：等到第二种作用力 | RainDB 执行器分发，没有 `IExecutionStrategy` |
+| 每个类都套模式 | 接口只有一个实现，没有变化 | YAGNI：等到第二种作用力 | CubelythicDB 执行器分发，没有 `IExecutionStrategy` |
 | 所有共享服务都用单例 | 全局的隐藏状态，无法测试 | C# 里用依赖注入的单例生命周期 | Afire 只对 C++ 协调者使用单例 |
 | 上帝中介者（全部逻辑在一个处理器里） | 500 行的 `HandleAsync` | 单一职责：按命令拆处理器 | ImgKit：一个操作一个处理器 |
 | 在不稳定的结构上用访问者 | 每周都有新节点类型 | 等到节点类型稳定 | SastrugiUI 的过滤节点是稳定的 AND、OR 和条件 |
@@ -254,11 +254,11 @@ ImgKit 的一条完整纵向切片：
 | 2 | ImgKit + LightMediator | 完整的应用栈：从命令一直到策略 | `ImageProcessingHandlerBase.cs`、`Mediator.cs` |
 | 3 | MDWeb | 干净的流水线加内容树；这本书自己托管自己 | `SiteGenerationPipeline.cs`、`NavigationBuilder.cs` |
 | 4 | SastrugiUI | 组合加访问者的展示；MVVM 的命令加观察者 | `FilterNodeBase.cs`、`BasicFilterSqlExporter.cs` |
-| 5 | RainDB | SOLID 架构；务实胜过仪式 | `RainDbEngine.cs`、`DefaultQueryExecutor.cs` |
+| 5 | CubelythicDB | SOLID 架构；务实胜过仪式 | `CubelythicDbEngine.cs`、`DefaultQueryExecutor.cs` |
 | 6 | LightMapper | 聚焦的代码生成：生成的适配器，依赖注入注册 | `ILightMapper.cs`，以及消费项目里生成的映射器 |
 | 7 | LightMediator | 中介者、中间件和通知的基础设施 | `Mediator.cs`、`IRequestMiddleware.cs` |
 
-密度名次不等于重要性。RainDB 在贴了名字的模式数量上排名靠后，但在**何时不该加接口**这件事上，架构教训更重。
+密度名次不等于重要性。CubelythicDB 在贴了名字的模式数量上排名靠后，但在**何时不该加接口**这件事上，架构教训更重。
 
 ## 在相近的模式之间选择
 
@@ -302,7 +302,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire �
 
 4. **SastrugiUI 的过滤树。** 在演示里建一棵树，在 `BasicFilterSqlExporter.Visitor.VisitGroup` 里下断点，看双分派。
 
-5. **RainDB 的执行路径。** 跑分析演示的 SQL，在 `DefaultQueryExecutor.ExecuteAsync` 里下断点，跟着一种计划类型走进引擎。
+5. **CubelythicDB 的执行路径。** 跑分析演示的 SQL，在 `DefaultQueryExecutor.ExecuteAsync` 里下断点，跟着一种计划类型走进引擎。
 
 6. **LightMediator 源码。** 读 `SendCore` 的中间件循环；拿它和 ASP.NET Core 的中间件比一比。作用力相同，领域不同。
 
@@ -326,8 +326,8 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire �
 2. **边界**必须保持可测试，就用依赖倒置、外观、接口分层（单一职责、接口隔离）。
 3. **结构**需要新的操作，就用访问者加组合。
 4. **请求**需要路由和横切，就用命令加中介者加中间件。
-5. **阶段**各自独立地变化，就把编译和执行拆开，把读取、变换、写出拆开（RainDB，以及 MDWeb 的职责链）。
-6. **仪式**必须挣回它的成本。RainDB 的分发、LightMapper 的代码生成、Afire 的单例协调者，每一项都有一条写得出来的作用力。
+5. **阶段**各自独立地变化，就把编译和执行拆开，把读取、变换、写出拆开（CubelythicDB，以及 MDWeb 的职责链）。
+6. **仪式**必须挣回它的成本。CubelythicDB 的分发、LightMapper 的代码生成、Afire 的单例协调者，每一项都有一条写得出来的作用力。
 
 把这本书当作回到真实代码的地图。遇到设计问题时：
 
@@ -336,7 +336,7 @@ ImgKit 的滤镜是策略：处理器在每次请求里选一次算法。Afire �
 3. 打开对应的章节，并在你本地的项目副本里读对应的源文件。
 4. 做影响分析。如果去掉这个模式会痛，它就该留在那里。
 
-第六部分接着讲**应用架构**：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SastrugiUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 RainDB 里是怎么工作的。
+第六部分接着讲**应用架构**：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SastrugiUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 CubelythicDB 里是怎么工作的。
 
 ## 下一章
 

@@ -84,7 +84,7 @@ public:
 
 **没有这一层会坏掉什么？** 一个在 `ComputeContact` 上抛异常的 `MeshShape2D`，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 `dynamic_cast` 守卫——多态被废掉。`afire/tests/physics/ShapeNarrowPhaseTest.cpp` 里的测试假定所有形状都可以完整替换。
 
-## 例子 2：RainDB——查询结果的层次
+## 例子 2：CubelythicDB——查询结果的层次
 
 查询结果是一小组以 `IQueryResult` 为根的层次。只需要行数的调用方可以面对任何子类型；需要列式批次的调用方再选用更丰富的接口。
 
@@ -120,7 +120,7 @@ public interface IColumnarQueryResult : IQueryResult
   3. 需要批次的客户端检查 `result is IColumnarQueryResult columnar`，再遍历 `Batches`。
   4. `await result.DisposeAsync()` 释放缓冲区，与子类型无关。
 
-**要避开的违反：** 一个在 `Dispose` 上抛异常、或报出负的 `RowCount` 的 `EmptyQueryResult`，可替换性就破了。RainDB 的实现从构造函数给出 `RowCount`，并同步完成释放。
+**要避开的违反：** 一个在 `Dispose` 上抛异常、或报出负的 `RowCount` 的 `EmptyQueryResult`，可替换性就破了。CubelythicDB 的实现从构造函数给出 `RowCount`，并同步完成释放。
 
 **没有这一层会坏掉什么？** 把所有结果塞进一个臃肿类型、再让 `Batches` 可空，会同时违反接口隔离，还引诱调用方忽略空值语义。在不支持的属性上抛异常，则会违反 LSP。
 
@@ -195,13 +195,13 @@ class ReadOnlyList : IList<T>
 
 对很多调用方来说，`IList<T>` 意味着可以修改。在抽象边界上更合适的是 `IReadOnlyList<T>`（接口隔离加上里氏替换）。
 
-RainDB 用接口分层避开这一点：只要元数据的消费者用 `ITableSource`，扫描引擎用 `IColumnarTableSource`。元数据的客户端永远看不到自己用不上的批次 API。
+CubelythicDB 用接口分层避开这一点：只要元数据的消费者用 `ITableSource`，扫描引擎用 `IColumnarTableSource`。元数据的客户端永远看不到自己用不上的批次 API。
 
 ## 测试里的 LSP
 
 可替换性让**测试替身**成为可能：
 
-- `NoOpSpillWriter.Instance`（RainDB）在单元测试里替换 `ISpillWriter`——什么都不写，但遵守释放语义
+- `NoOpSpillWriter.Instance`（CubelythicDB）在单元测试里替换 `ISpillWriter`——什么都不写，但遵守释放语义
 - `PassThroughHtmlPostProcessor` 在管线测试里替换真正的后处理——原样返回输入
 - 内存中的 `ICatalog` 在执行器测试里替换基于文件的目录
 

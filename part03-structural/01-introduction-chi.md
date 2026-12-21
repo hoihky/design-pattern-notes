@@ -48,7 +48,7 @@ GoF（四人组）结构型模式一共七个。下表按意图和核心想法�
 
 ## 本书项目中的覆盖情况
 
-本书的七个项目（MDWeb、SastrugiUI、Afire、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：
+本书的七个项目（MDWeb、SastrugiUI、Afire、CubelythicDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：
 
 | 模式 | 在语料中的强度 | 主要例子 |
 |---------|-------------------|------------------|
@@ -56,8 +56,8 @@ GoF（四人组）结构型模式一共七个。下表按意图和核心想法�
 | **桥接** | 很充分 | Afire 的 `IUiBackend`，加上 `AfireUiBackend` / `DearImguiUiBackend` |
 | **组合** | 很充分 | MDWeb 的 `ContentNode` 树，SastrugiUI 的 `FilterGroupNode`、`CompositeSastrugiValidator` |
 | **装饰器** | 弱——改用了策略和流水线步骤 | MDWeb 的 `IHtmlPostProcessor`，LightMediator 的中间件 |
-| **外观** | 很充分 | MDWeb 的 `SiteGenerator`，Afire 的 `IEngineContext`，RainDB 的 `RainDbEngine` |
-| **享元** | 有讨论——用的是池化和单例调色板，不是严格的享元 | SastrugiUI 的 `SastrugiDarkColorPalette.Instance`，RainDB 的 `IBufferPool` |
+| **外观** | 很充分 | MDWeb 的 `SiteGenerator`，Afire 的 `IEngineContext`，CubelythicDB 的 `CubelythicDbEngine` |
+| **享元** | 有讨论——用的是池化和单例调色板，不是严格的享元 | SastrugiUI 的 `SastrugiDarkColorPalette.Instance`，CubelythicDB 的 `IBufferPool` |
 | **代理** | 有讨论——依赖注入、闸门和 `Lazy<T>` 取代了经典包装类 | ImgKit 的 `IPillowNetProcessingGate`，Afire 的 `TryGet*` 访问器 |
 
 ### 贯穿各章的主题

@@ -125,9 +125,9 @@ Nine steps register independently in `MDWeb.Application/DependencyInjection.cs`:
 
 **Reason to change for `RenderMarkdownStep`:** how markdown is converted to HTML (e.g., new Markdig extensions). Not link rewriting, not PDF export.
 
-## Example 2: RainDB — Compile vs Execute
+## Example 2: CubelythicDB — Compile vs Execute
 
-RainDB enforces SRP at the **subsystem** level. A query engine naturally splits into "understand the query" and "run the plan" because those subsystems change for different reasons — SQL dialect features vs execution performance.
+CubelythicDB enforces SRP at the **subsystem** level. A query engine naturally splits into "understand the query" and "run the plan" because those subsystems change for different reasons — SQL dialect features vs execution performance.
 
 ### Subsystem boundaries
 
@@ -215,15 +215,15 @@ MDWeb.Application/Pipeline/
 
 One class per file is not the goal — **one reason to change per class** is. You might legitimately co-locate small helper types with their step if they share the same change axis.
 
-RainDB mirrors this:
+CubelythicDB mirrors this:
 
 ```
-RainDB.Sql/Compilation/     ← ISqlCompiler implementations
-RainDB.Query/Execution/     ← IQueryExecutor, engines
-RainDB.Abstractions/        ← interfaces both sides depend on
+CubelythicDB.Sql/Compilation/     ← ISqlCompiler implementations
+CubelythicDB.Query/Execution/     ← IQueryExecutor, engines
+CubelythicDB.Abstractions/        ← interfaces both sides depend on
 ```
 
-The folder names encode responsibility boundaries. A developer fixing join performance knows to stay in `RainDB.Query/Execution/` without touching SQL parsing.
+The folder names encode responsibility boundaries. A developer fixing join performance knows to stay in `CubelythicDB.Query/Execution/` without touching SQL parsing.
 
 ## Common Misconceptions
 
@@ -252,7 +252,7 @@ Ask these questions in code review:
 ## Exercises
 
 1. Open `MDWeb/src/MDWeb.Application/Pipeline/` and list each step's single responsibility in one line.
-2. In RainDB, trace a SQL query from `ISqlCompiler` through `IQueryExecutor` — note where compilation ends and execution begins.
+2. In CubelythicDB, trace a SQL query from `ISqlCompiler` through `IQueryExecutor` — note where compilation ends and execution begins.
 3. Find one class in your own codebase that mixes I/O and business logic. Sketch how you would split it.
 
 ## Next

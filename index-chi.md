@@ -28,7 +28,7 @@ order: 0
 | **[MDWeb](https://github.com/hoihky/MDWeb)** | C# | 静态站点生成器——流水线、组合、建造者、策略 |
 | **[Afire](https://github.com/hoihky/AfireGame)** | C++ | 游戏引擎——抽象工厂、状态、外观、备忘录 |
 | **[SastrugiUI](https://github.com/hoihky/SastrugiUI)** | C# | Avalonia 界面工具包——访问者、组合、适配器 |
-| **[RainDB](https://github.com/hoihky/RainDB)** | C# | 列式查询引擎——编译与执行分责（单一职责）、原型 |
+| **[CubelythicDB](https://github.com/hoihky/CubelythicDB)** | C# | 列式查询引擎——编译与执行分责（单一职责）、原型 |
 | **[ImgKit](https://github.com/hoihky/imgkit)** | C# | 图像处理 API——命令、策略、模板方法 |
 | **[LightMediator](https://github.com/hoihky/lightmediator)** | C# | 进程内中介者——中介者、命令、职责链 |
 | **[LightMapper](https://github.com/hoihky/lightmapper)** | C# | 源码生成的对象映射器——依赖倒置、外观、适配器 |
@@ -41,7 +41,7 @@ order: 0
 | **第 2 部分——创建型模式** | 6 | 单例、工厂方法、抽象工厂、生成器、原型 |
 | **第 3 部分——结构型模式** | 8 | 适配器、桥接、组合、装饰器、外观、享元、代理 |
 | **第 4 部分——行为型模式** | 11 | 责任链、命令、迭代器、中介者、备忘录、观察者、状态、策略、模板方法、访问者 |
-| **第 5 部分——组合模式** | 7 | MDWeb 流水线、Afire 分层、ImgKit 技术栈、SastrugiUI 过滤器编辑器、RainDB 引擎、跨库整合 |
+| **第 5 部分——组合模式** | 7 | MDWeb 流水线、Afire 分层、ImgKit 技术栈、SastrugiUI 过滤器编辑器、CubelythicDB 引擎、跨库整合 |
 | **第 6 部分——应用架构** | 10 | 模型-视图-视图模型（MVVM）、整洁架构（Clean Architecture）、命令查询职责分离（CQRS），以及它们在真实项目里如何叠在一起 |
 
 ```mermaid
@@ -106,7 +106,7 @@ flowchart TB
 3. [Afire 游戏引擎分层](part05-combining/03-afire-engine-chi.md)
 4. [ImgKit 全栈命令查询职责分离（CQRS）](part05-combining/04-imgkit-stack-chi.md)
 5. [SastrugiUI 过滤编辑器（组合 + 访问者）](part05-combining/05-sastrugiui-filter-editor-chi.md)
-6. [RainDB 查询引擎的组合](part05-combining/06-raindb-engine-chi.md)
+6. [CubelythicDB 查询引擎的组合](part05-combining/06-cubelythicdb-engine-chi.md)
 7. [为真实问题选择模式](part05-combining/07-choosing-patterns-chi.md)
 
 ### 第 6 部分——应用架构
@@ -119,7 +119,7 @@ flowchart TB
 6. [整洁架构实践](part06-architecture/06-clean-architecture-projects-chi.md)
 7. [命令查询职责分离（CQRS）基础](part06-architecture/07-cqrs-fundamentals-chi.md)
 8. [用 LightMediator 与 ImgKit 实践 CQRS](part06-architecture/08-cqrs-practice-chi.md)
-9. [RainDB 中的存储层 CQRS](part06-architecture/09-cqrs-raindb-chi.md)
+9. [CubelythicDB 中的存储层 CQRS](part06-architecture/09-cqrs-cubelythicdb-chi.md)
 10. [组合 MVVM、整洁架构与 CQRS](part06-architecture/10-combining-architecture-chi.md)
 
 ## 如何构建本书

@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -436,7 +436,7 @@ public:
 </ul>
 <p><strong>LSP 测试：</strong> 把任意 <code>IShape2D</code> 传给 <code>Overlaps</code>、<code>Raycast</code> 和 <code>ComputeContact</code>；行为会因形状而异，但绝不破坏接口上那些没写出来、却被默认保证的事（例如没有命中时，射线检测返回 false，且 <code>outDistance</code> 不变）。</p>
 <p><strong>没有这一层会坏掉什么？</strong> 一个在 <code>ComputeContact</code> 上抛异常的 <code>MeshShape2D</code>，一旦被宽相位配到一个圆，物理步进就会崩溃。调用方就得加上 <code>dynamic_cast</code> 守卫——多态被废掉。<code>afire/tests/physics/ShapeNarrowPhaseTest.cpp</code> 里的测试假定所有形状都可以完整替换。</p>
-<h2 id="raindb">例子 2：RainDB——查询结果的层次</h2>
+<h2 id="cubelythicdb">例子 2：CubelythicDB——查询结果的层次</h2>
 <p>查询结果是一小组以 <code>IQueryResult</code> 为根的层次。只需要行数的调用方可以面对任何子类型；需要列式批次的调用方再选用更丰富的接口。</p>
 <h3 id="section-4">接口分层</h3>
 <p><strong><code>IQueryResult</code></strong>——<strong>它做什么：</strong> 暴露 <code>RowCount</code> 和异步释放。<strong>它为什么存在：</strong> 每次查询都返回某种可计数、可释放的东西，不论是列式扫描还是聚合。<strong>在 LSP 里的角色：</strong> 所有结果类型都遵守的基契约。</p>
@@ -466,7 +466,7 @@ public interface IColumnarQueryResult : IQueryResult
 </ol>
 </li>
 </ul>
-<p><strong>要避开的违反：</strong> 一个在 <code>Dispose</code> 上抛异常、或报出负的 <code>RowCount</code> 的 <code>EmptyQueryResult</code>，可替换性就破了。RainDB 的实现从构造函数给出 <code>RowCount</code>，并同步完成释放。</p>
+<p><strong>要避开的违反：</strong> 一个在 <code>Dispose</code> 上抛异常、或报出负的 <code>RowCount</code> 的 <code>EmptyQueryResult</code>，可替换性就破了。CubelythicDB 的实现从构造函数给出 <code>RowCount</code>，并同步完成释放。</p>
 <p><strong>没有这一层会坏掉什么？</strong> 把所有结果塞进一个臃肿类型、再让 <code>Batches</code> 可空，会同时违反接口隔离，还引诱调用方忽略空值语义。在不支持的属性上抛异常，则会违反 LSP。</p>
 <h2 id="lightmediator">例子 3：LightMediator——通知发布器</h2>
 <p>LightMediator 把领域通知路由到处理器。扇出策略——顺序还是并行——可以通过 <code>INotificationPublisher</code> 换掉。</p>
@@ -521,11 +521,11 @@ public interface IColumnarQueryResult : IQueryResult
 }
 </code></pre>
 <p>对很多调用方来说，<code>IList&lt;T&gt;</code> 意味着可以修改。在抽象边界上更合适的是 <code>IReadOnlyList&lt;T&gt;</code>（接口隔离加上里氏替换）。</p>
-<p>RainDB 用接口分层避开这一点：只要元数据的消费者用 <code>ITableSource</code>，扫描引擎用 <code>IColumnarTableSource</code>。元数据的客户端永远看不到自己用不上的批次 API。</p>
+<p>CubelythicDB 用接口分层避开这一点：只要元数据的消费者用 <code>ITableSource</code>，扫描引擎用 <code>IColumnarTableSource</code>。元数据的客户端永远看不到自己用不上的批次 API。</p>
 <h2 id="lsp-2">测试里的 LSP</h2>
 <p>可替换性让<strong>测试替身</strong>成为可能：</p>
 <ul>
-<li><code>NoOpSpillWriter.Instance</code>（RainDB）在单元测试里替换 <code>ISpillWriter</code>——什么都不写，但遵守释放语义</li>
+<li><code>NoOpSpillWriter.Instance</code>（CubelythicDB）在单元测试里替换 <code>ISpillWriter</code>——什么都不写，但遵守释放语义</li>
 <li><code>PassThroughHtmlPostProcessor</code> 在管线测试里替换真正的后处理——原样返回输入</li>
 <li>内存中的 <code>ICatalog</code> 在执行器测试里替换基于文件的目录</li>
 </ul>
@@ -579,7 +579,7 @@ public interface IColumnarQueryResult : IQueryResult
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2raindb">例子 2：RainDB——查询结果的层次</a>
+                          <a href="#2cubelythicdb">例子 2：CubelythicDB——查询结果的层次</a>
                         </li>
                         
                         <li class="toc-h3">

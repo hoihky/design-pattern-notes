@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -431,9 +431,9 @@
 <h2 id="section-3">什么时候克隆并不是原型</h2>
 <p>构造函数里的防御性拷贝（<code>plan.Nodes.ToArray()</code>）是在保护内部状态。除非克隆是新领域对象的<strong>主要创建方式</strong>，否则这不算原型模式。</p>
 <hr>
-<h2 id="raindb-compositejoinkey.deepclone">示例 1：RainDB — CompositeJoinKey.DeepClone</h2>
+<h2 id="cubelythicdb-compositejoinkey.deepclone">示例 1：CubelythicDB — CompositeJoinKey.DeepClone</h2>
 <h3 id="section-4">问题</h3>
-<p>RainDB 的哈希聚合和哈希连接按<strong>组合键</strong>给行分组。键里可以有定宽的数值部分，也可以有从列式批次里抽出的 UTF-8 字符串载荷。并行聚合时，每个工作线程累积自己的局部字典。局部结果合并进全局字典时，来自批次内存的键不能按引用存放——下一批到来时，底层字节数组可能被复用。</p>
+<p>CubelythicDB 的哈希聚合和哈希连接按<strong>组合键</strong>给行分组。键里可以有定宽的数值部分，也可以有从列式批次里抽出的 UTF-8 字符串载荷。并行聚合时，每个工作线程累积自己的局部字典。局部结果合并进全局字典时，来自批次内存的键不能按引用存放——下一批到来时，底层字节数组可能被复用。</p>
 <p>若直接使用 <code>CompositeJoinKeyBuilder.Build(...)</code> 造出来的键、不做复制，两个字典条目就会共享同一块 <code>byte[]</code> 后盾；改动或回收批次内存，会让哈希查找在无声中损坏。</p>
 <h3 id="section-5">类与职责</h3>
 <table class="table">
@@ -506,7 +506,7 @@
 <thead>
 <tr>
 <th>GoF</th>
-<th>RainDB</th>
+<th>CubelythicDB</th>
 </tr>
 </thead>
 <tbody>
@@ -723,7 +723,7 @@ var shape = prototypes["circle"].Clone();
 </tr>
 </tbody>
 </table>
-<p>RainDB 的 <code>DeepClone</code> 把深度写明了——这对带 UTF-8 载荷、以 <code>byte[]</code> 存放的聚合键是一个教学点。</p>
+<p>CubelythicDB 的 <code>DeepClone</code> 把深度写明了——这对带 UTF-8 载荷、以 <code>byte[]</code> 存放的聚合键是一个教学点。</p>
 <h3 id="c-c">C# 与 C++ 的注意点</h3>
 <ul>
 <li><strong>C#：</strong> 不鼓励 <code>ICloneable</code>（返回 <code>object</code>，深度没有契约）；优先用带类型的 <code>DeepClone()</code>，或语义清楚的拷贝构造函数</li>
@@ -779,7 +779,7 @@ var shape = prototypes["circle"].Clone();
 <tbody>
 <tr>
 <td>嵌套状态可变时做了浅克隆</td>
-<td>明确的深克隆（RainDB）</td>
+<td>明确的深克隆（CubelythicDB）</td>
 </tr>
 <tr>
 <td>原型注册表没有说清克隆契约</td>
@@ -787,7 +787,7 @@ var shape = prototypes["circle"].Clone();
 </tr>
 <tr>
 <td>用克隆代替不可变</td>
-<td>不可变的键不需要克隆——RainDB 的键是可变数组，所以必须复制</td>
+<td>不可变的键不需要克隆——CubelythicDB 的键是可变数组，所以必须复制</td>
 </tr>
 <tr>
 <td>把构造函数里的防御性拷贝标成原型</td>
@@ -871,7 +871,7 @@ var shape = prototypes["circle"].Clone();
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1raindb-compositejoinkeydeepclone">示例 1：RainDB — CompositeJoinKey.DeepClone</a>
+                          <a href="#1cubelythicdb-compositejoinkeydeepclone">示例 1：CubelythicDB — CompositeJoinKey.DeepClone</a>
                         </li>
                         
                         <li class="toc-h3">

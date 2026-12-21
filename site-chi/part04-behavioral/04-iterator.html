@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -525,7 +525,7 @@ public:
 <li>UTF-8 前导字节和后续字节的解码规则</li>
 </ul>
 <p><strong>行为上的要点：</strong> <strong>聚合</strong>看起来仍是一块字节缓冲区；<strong>迭代器</strong>拥有「一个元素是什么」的算法。客户迭代的是<strong>字符</strong>，不必在每个循环里自己去调解码辅助函数。</p>
-<p>RainDB 扫描列式批次时是同一种做法：逻辑上的「行」迭代可以跳过内部的列布局——语言层面对抽象做 <code>foreach</code>，把物理存储藏起来。</p>
+<p>CubelythicDB 扫描列式批次时是同一种做法：逻辑上的「行」迭代可以跳过内部的列布局——语言层面对抽象做 <code>foreach</code>，把物理存储藏起来。</p>
 <hr>
 <h2 id="mdweb">示例 3：MDWeb —— 树遍历（隐式迭代器）</h2>
 <p>MDWeb 的内容模型是文件夹和 Markdown 页面组成的<strong>树</strong>。<code>ReadContentStep</code> 把树载入 <code>SiteContext.Root</code>。<code>NavigationBuilder.CollectPages</code> 递归走这棵树，把页面摊平进 <code>context.AllPages</code>：</p>
@@ -562,7 +562,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <li><code>foreach</code> —— 语法糖</li>
 </ul>
 <p>SastrugiUI 的 <code>FilterGroupNode.Children</code> 是 <code>ObservableCollection&lt;FilterNodeBase&gt;</code>。UI 和访问者（Visitor）用 <code>foreach</code> 迭代子节点——每个子节点可能是 <code>FilterConditionNode</code>，也可能是嵌套的 <code>FilterGroupNode</code>（组合（Composite）加上遍历）。</p>
-<p>RainDB 的执行引擎迭代 <code>IColumnarBatch</code> 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。</p>
+<p>CubelythicDB 的执行引擎迭代 <code>IColumnarBatch</code> 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。</p>
 <hr>
 <h2 id="section-8">外部迭代器与内部迭代器</h2>
 <table class="table">

@@ -5,7 +5,7 @@ order: 6
 
 # Clean Architecture in Practice
 
-This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first RainDB and header-based Afire.
+This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first CubelythicDB and header-based Afire.
 
 ---
 
@@ -139,19 +139,19 @@ ImgKit consumes **LightMediator** (dispatch) and **LightMapper** (DTO mapping) a
 
 ---
 
-## RainDB — Contracts-First Engine
+## CubelythicDB — Contracts-First Engine
 
-RainDB optimizes for **library consumers** embedding an analytics engine.
+CubelythicDB optimizes for **library consumers** embedding an analytics engine.
 
 ### Assembly Rings
 
 ```
-RainDB.Abstractions/   ← ICatalog, IQueryExecutor, IPhysicalPlan, IBufferPool
-RainDB.Core/           ← catalog impl, MemoryTable, columnar storage
-RainDB.Query/          ← execution engines, physical operators
-RainDB.Sql/            ← SQL text → physical plan
-RainDB.Linq/           ← expression trees → physical plan
-RainDB.Driver/           ← RainDbEngine composition root + public API
+CubelythicDB.Abstractions/   ← ICatalog, IQueryExecutor, IPhysicalPlan, IBufferPool
+CubelythicDB.Core/           ← catalog impl, MemoryTable, columnar storage
+CubelythicDB.Query/          ← execution engines, physical operators
+CubelythicDB.Sql/            ← SQL text → physical plan
+CubelythicDB.Linq/           ← expression trees → physical plan
+CubelythicDB.Driver/           ← CubelythicDbEngine composition root + public API
 ```
 
 ### SRP at Subsystem Boundary
@@ -164,20 +164,20 @@ RainDB.Driver/           ← RainDbEngine composition root + public API
 
 `IQueryExecutor` XML docs: *"SRP: parsing/planning live elsewhere."*
 
-### RainDbEngine — Facade + Composition Root
+### CubelythicDbEngine — Facade + Composition Root
 
 ```csharp
-public sealed class RainDbEngine
+public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public ISqlCompiler SqlCompiler { get; }
     public ILinqCompiler LinqCompiler { get; }
     public IQueryExecutor Executor { get; }
 
-    public static RainDbEngine CreateDefault(ICatalog catalog)
+    public static CubelythicDbEngine CreateDefault(ICatalog catalog)
     {
         var buffers = new HybridBufferPool();
-        return new RainDbEngine(catalog, buffers, buffers,
+        return new CubelythicDbEngine(catalog, buffers, buffers,
             new DefaultQueryExecutor(), new DefaultSqlCompiler(), new DefaultLinqCompiler(),
             NoOpSpillWriter.Instance);
     }
@@ -258,7 +258,7 @@ Still teaches **modular presentation architecture**.
 |---------|-----------|------------------|---------------------|
 | MDWeb | `MDWeb.Core` | `MDWeb.Cli/Program.cs` | Strict four-layer CA |
 | ImgKit | Application abstractions | `ImgKit.Api/Program.cs` | CQRS + hexagonal pragmatism |
-| RainDB | `RainDB.Abstractions` | `RainDbEngine.CreateDefault` | Engine/library CA |
+| CubelythicDB | `CubelythicDB.Abstractions` | `CubelythicDbEngine.CreateDefault` | Engine/library CA |
 | Afire | `include/afire/` | `main.cpp` / `Engine` ctor | C++ DIP |
 | SastrugiUI | `SastrugiUI.Core` | Demo `App.axaml` | UI package modularity |
 

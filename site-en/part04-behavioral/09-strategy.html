@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -659,7 +659,7 @@ private:
 <h2 id="example-6-sastrugiui-validators-and-sql-exporters">Example 6: SastrugiUI — Validators and SQL Exporters</h2>
 <p><code>ISastrugiValidator</code>, <code>IFilterSqlExporter</code> (<code>BasicFilterSqlExporter</code>) allow swapping validation rules and SQL dialect logic without changing <code>FilterEditorViewModel</code> core. Exporter uses Visitor internally (chapter 11) — Strategy at module boundary, Visitor for tree walk.</p>
 <hr>
-<h2 id="example-7-raindb-implicit-strategy-dispatch">Example 7: RainDB — Implicit Strategy Dispatch</h2>
+<h2 id="example-7-cubelythicdb-implicit-strategy-dispatch">Example 7: CubelythicDB — Implicit Strategy Dispatch</h2>
 <p><code>DefaultQueryExecutor</code> switches on <code>IPhysicalPlan</code> runtime type to delegate to <code>VectorizedScanEngine</code>, <code>HashAggregateEngine</code>, <code>JoinExecutionEngine</code>. <strong>Strategy-like</strong> without shared <code>IExecutionStrategy</code> interface — pragmatic when plan types are closed and owned by the engine. Refactoring to explicit strategy interface would help if third-party plan nodes appear.</p>
 <hr>
 <h2 id="strategy-vs-ifelse-decision-guide">Strategy vs if/else — Decision Guide</h2>
@@ -836,7 +836,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-7-raindb-implicit-strategy-dispatch">Example 7: RainDB — Implicit Strategy Dispatch</a>
+                          <a href="#example-7-cubelythicdb-implicit-strategy-dispatch">Example 7: CubelythicDB — Implicit Strategy Dispatch</a>
                         </li>
                         
                         <li class="toc-h2">

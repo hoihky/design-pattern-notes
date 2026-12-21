@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -458,7 +458,7 @@
 </tr>
 <tr>
 <td>Buffer pools</td>
-<td>RainDB <code>IBufferPool</code>, <code>HybridBufferPool</code></td>
+<td>CubelythicDB <code>IBufferPool</code>, <code>HybridBufferPool</code></td>
 <td>Reuse byte buffers across queries</td>
 <td><strong>Object pool</strong> — mutable reuse, not immutable sharing</td>
 </tr>
@@ -514,7 +514,7 @@
 </tr>
 </tbody>
 </table>
-<p>RainDB's <code>PooledFixedWidthColumnChunk</code> and <code>HybridBufferPool</code> recycle <strong>mutable buffers</strong> for vectorized query execution. After checkout, operators write row batches into the buffer; after use, memory returns to the pool. That is <strong>pooling for allocation performance</strong>, not sharing immutable tile definitions across coordinates.</p>
+<p>CubelythicDB's <code>PooledFixedWidthColumnChunk</code> and <code>HybridBufferPool</code> recycle <strong>mutable buffers</strong> for vectorized query execution. After checkout, operators write row batches into the buffer; after use, memory returns to the pool. That is <strong>pooling for allocation performance</strong>, not sharing immutable tile definitions across coordinates.</p>
 <hr>
 <h2 id="sastrugiui-palettes-informal-flyweight-teaching-example">SastrugiUI Palettes — Informal Flyweight Teaching Example</h2>
 <h3 id="what-exists">What exists</h3>
@@ -562,10 +562,10 @@
 </ul>
 <p>SastrugiUI has <strong>three</strong> palette flyweights (dark/light/high-contrast) — essentially enum-sized sharing. The pattern idea applies; the factory machinery would be over-engineering.</p>
 <hr>
-<h2 id="raindb-buffer-pools-not-flyweight">RainDB — Buffer Pools (Not Flyweight)</h2>
-<p><code>RainDbEngine</code> wires <code>HybridBufferPool</code> as both <code>IBufferPool</code> and <code>IAlignedBufferPool</code>:</p>
+<h2 id="cubelythicdb-buffer-pools-not-flyweight">CubelythicDB — Buffer Pools (Not Flyweight)</h2>
+<p><code>CubelythicDbEngine</code> wires <code>HybridBufferPool</code> as both <code>IBufferPool</code> and <code>IAlignedBufferPool</code>:</p>
 <pre><code class="language-csharp">var buffers = new HybridBufferPool();
-return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
+return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 </code></pre>
 <table class="table">
 <thead>
@@ -641,7 +641,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <li>For each row, calls <code>flyweight.Paint(canvas, x, y, color)</code> — <strong>extrinsic</strong> position and tint passed per call.</li>
 <li>Memory: one flyweight + 1,000 lightweight row models — not 1,000 copies of SVG path strings.</li>
 </ol>
-<p>No project in this book implements that loop verbatim; SastrugiUI palettes approximate step 1 with static instances; RainDB and Afire use other optimizations.</p>
+<p>No project in this book implements that loop verbatim; SastrugiUI palettes approximate step 1 with static instances; CubelythicDB and Afire use other optimizations.</p>
 <hr>
 <h2 id="summary">Summary</h2>
 <table class="table">
@@ -659,7 +659,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
 <td>Informal Flyweight (shared intrinsic theme)</td>
 </tr>
 <tr>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td><code>HybridBufferPool</code></td>
 <td>Object pool</td>
 </tr>
@@ -726,7 +726,7 @@ void DrawTile(const TileFlyweight&amp; fw, int worldX, int worldY);  // extrinsi
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#raindb-buffer-pools-not-flyweight">RainDB — Buffer Pools (Not Flyweight)</a>
+                          <a href="#cubelythicdb-buffer-pools-not-flyweight">CubelythicDB — Buffer Pools (Not Flyweight)</a>
                         </li>
                         
                         <li class="toc-h2">

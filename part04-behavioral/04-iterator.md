@@ -116,7 +116,7 @@ UTF-8 strings are **not** one codepoint per byte. Naive `for (i = 0; i < length;
 
 **Behavioral point:** The **aggregate** still looks like a byte buffer; the **iterator** owns the algorithm for "what is one element." Clients iterate **characters** without calling decode helpers in every loop.
 
-Same pattern appears in RainDB when scanning columnar batches: logical "row" iteration may skip internal column layout — language-level `foreach` over abstractions hides physical storage.
+Same pattern appears in CubelythicDB when scanning columnar batches: logical "row" iteration may skip internal column layout — language-level `foreach` over abstractions hides physical storage.
 
 ---
 
@@ -167,7 +167,7 @@ The iterator is C# compiler-generated over `List<T>` — still Iterator pattern 
 
 SastrugiUI's `FilterGroupNode.Children` is `ObservableCollection<FilterNodeBase>`. UI and visitors iterate children with `foreach` — each child may be `FilterConditionNode` or nested `FilterGroupNode` (Composite + traversal).
 
-RainDB execution engines iterate `IColumnarBatch` rows without exposing column buffers — same decoupling at data-plane scale.
+CubelythicDB execution engines iterate `IColumnarBatch` rows without exposing column buffers — same decoupling at data-plane scale.
 
 ---
 

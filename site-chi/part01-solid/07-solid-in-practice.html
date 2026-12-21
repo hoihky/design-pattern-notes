@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -401,7 +401,7 @@
 <td>Core ↔ Infrastructure</td>
 </tr>
 <tr>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td>编译 / 执行分开</td>
 <td>物理计划算子</td>
 <td>结果类型的层次</td>
@@ -470,11 +470,11 @@
 <p><strong>没有 SOLID 会坏掉什么？</strong> 监视模式下，Markdown 里一个错字也会把 Puppeteer 再跑一遍。微信的试验会把整个生成器分叉出去。PDF 导出的缺陷会挡住 Markdown 渲染的合并。</p>
 <p><strong>值得对着看的文件：</strong> <code>MDWeb.Application/Pipeline/SiteGenerationPipeline.cs</code>、<code>MDWeb.Infrastructure/DependencyInjection.cs</code>、<code>WeChatHtmlPostProcessor.cs</code>。</p>
 <hr>
-<h3 id="raindb-solid">RainDB——把 SOLID 做成查询引擎</h3>
-<p><strong>架构：</strong> <code>RainDB.Abstractions</code> ← <code>RainDB.Sql</code> + <code>RainDB.Linq</code>（编译器）← <code>RainDB.Query</code>（执行器、引擎）← <code>RainDB.Core</code>（列式、目录、持久化）。</p>
+<h3 id="cubelythicdb-solid">CubelythicDB——把 SOLID 做成查询引擎</h3>
+<p><strong>架构：</strong> <code>CubelythicDB.Abstractions</code> ← <code>CubelythicDB.Sql</code> + <code>CubelythicDB.Linq</code>（编译器）← <code>CubelythicDB.Query</code>（执行器、引擎）← <code>CubelythicDB.Core</code>（列式、目录、持久化）。</p>
 <p><strong>SRP 边界：</strong> <code>ISqlCompiler</code> 停在 <code>IPhysicalPlan</code>；<code>IQueryExecutor</code> 从那里开始。解析从不分配扫描缓冲区；执行从不对 SQL 做分词。</p>
 <p><strong>ISP 边界：</strong> 元数据用 <code>ITableSource</code>；扫描用 <code>IColumnarTableSource</code>。溢出用 <code>IBufferPool</code>，SIMD 用 <code>IAlignedBufferPool</code>。</p>
-<p><strong>DIP 边界：</strong> <code>IExecutionContext</code> 把目录、缓冲池、溢出写入器捆在一起——算子收到上下文，从不 <code>new RainDbFileDatabase()</code>。</p>
+<p><strong>DIP 边界：</strong> <code>IExecutionContext</code> 把目录、缓冲池、溢出写入器捆在一起——算子收到上下文，从不 <code>new CubelythicDbFileDatabase()</code>。</p>
 <p><strong>问题 → 方案 → 走读（一条 SQL）：</strong></p>
 <ol>
 <li>客户端：<code>engine.ExecuteAsync("SELECT id, name FROM users WHERE age &gt; 18")</code>。</li>
@@ -484,7 +484,7 @@
 <li>客户端释放结果；缓冲区经上下文归还到池里。</li>
 </ol>
 <p><strong>没有 SOLID 会坏掉什么？</strong> 调向量化内核就得改 SQL 解析器。测试没法直接注入计划。元数据 API 会拖进列式批次类型。</p>
-<p><strong>关键文件：</strong> <code>RainDB.Abstractions/Execution/IQueryExecutor.cs</code>、<code>RainDB.Query/Execution/DefaultQueryExecutor.cs</code>、<code>RainDB.Abstractions/Catalog/ITableSource.cs</code>。</p>
+<p><strong>关键文件：</strong> <code>CubelythicDB.Abstractions/Execution/IQueryExecutor.cs</code>、<code>CubelythicDB.Query/Execution/DefaultQueryExecutor.cs</code>、<code>CubelythicDB.Abstractions/Catalog/ITableSource.cs</code>。</p>
 <hr>
 <h3 id="afirec-solid">Afire——C++ 游戏引擎里的 SOLID</h3>
 <p><strong>SRP：</strong> 每个停靠区域一个 <code>IEditorPanel</code>；物理子系统和渲染子系统分开；场景序列化拆在多个处理器文件里。</p>
@@ -601,18 +601,18 @@
 </tr>
 </tbody>
 </table>
-<p>讲单例时，用 Afire 的静态子系统，或 RainDB 的 <code>NoOpSpillWriter.Instance</code>——这些是写明了测试用途的、明确的单实例类型——不要从 <code>AddSingleton</code> 讲起。</p>
+<p>讲单例时，用 Afire 的静态子系统，或 CubelythicDB 的 <code>NoOpSpillWriter.Instance</code>——这些是写明了测试用途的、明确的单实例类型——不要从 <code>AddSingleton</code> 讲起。</p>
 <p><strong>搞混了会坏掉什么？</strong> 开发者把 <code>AddSingleton</code> 当成反模式而躲开，转去造静态全局变量，那比容器管着的单例更难测。</p>
 <h2 id="lsp">陷阱 3：在“只读”实现里无视 LSP</h2>
 <p>实现了完整的 <code>IList&lt;T&gt;</code>，却在修改方法上抛异常，可替换性就破了。在 API 边界上更合适的是 <code>IReadOnlyList&lt;T&gt;</code>。</p>
-<p>RainDB 的接口分层（<code>ITableSource</code> 与 <code>IColumnarTableSource</code>）避开了这一点：不把列式概念强加给只需要元数据的客户端。SastrugiUI 的 <code>ISastrugiValidator</code> 只有一个方法——不存在“用不到的方法上抛异常”这个问题。</p>
+<p>CubelythicDB 的接口分层（<code>ITableSource</code> 与 <code>IColumnarTableSource</code>）避开了这一点：不把列式概念强加给只需要元数据的客户端。SastrugiUI 的 <code>ISastrugiValidator</code> 只有一个方法——不存在“用不到的方法上抛异常”这个问题。</p>
 <p><strong>会坏掉什么？</strong> 调用方把只读列表传给会调用 <code>.Add()</code> 的代码，以为 <code>IList</code> 的契约仍然成立。生产环境里就会冒出运行时的 <code>NotSupportedException</code>。</p>
 <h2 id="isp">陷阱 4：ISP 拆得太碎</h2>
 <p>把 <code>IUserService</code> 拆成 <code>IUserReader</code>、<code>IUserWriter</code>、<code>IUserDeleter</code>、<code>IUserSearcher</code>，而每个处理器又都需要这四个，注入就会让人疲劳。</p>
 <p><strong>规则：</strong> 当<strong>不同的模块</strong>需要<strong>不同的子集</strong>时再隔离。如果一个服务类什么都实现，而且每个客户端什么都用，就保留一个接口。</p>
-<p>ImgKit 之所以隔离，是因为<strong>滤镜处理器确实从不调用操作工厂</strong>。RainDB 之所以隔离，是因为<strong>目录的元数据客户端确实从不读批次</strong>。没有不同的客户端角色就去拆，只是给登记增加噪音。</p>
+<p>ImgKit 之所以隔离，是因为<strong>滤镜处理器确实从不调用操作工厂</strong>。CubelythicDB 之所以隔离，是因为<strong>目录的元数据客户端确实从不读批次</strong>。没有不同的客户端角色就去拆，只是给登记增加噪音。</p>
 <h2 id="dip">陷阱 5：有 DIP，却没有组合根</h2>
-<p>即便某处已经有接口，步骤里面仍然散落着 <code>new MarkdigMarkdownRenderer()</code>，倒置就被废掉了。<strong>所有</strong>具体类型的选择都属于 <code>Program.cs</code> / <code>DependencyInjection.cs</code> / <code>RainDbEngine.CreateDefault()</code>。</p>
+<p>即便某处已经有接口，步骤里面仍然散落着 <code>new MarkdigMarkdownRenderer()</code>，倒置就被废掉了。<strong>所有</strong>具体类型的选择都属于 <code>Program.cs</code> / <code>DependencyInjection.cs</code> / <code>CubelythicDbEngine.CreateDefault()</code>。</p>
 <p><strong>坏味道：</strong> 应用项目引用了 Infrastructure。<strong>改法：</strong> 把 <code>new</code> 挪到组合根；应用只引用 Core 里的抽象。</p>
 <p><strong>MDWeb 是这样守住的：</strong> <code>MDWeb.Application</code> 里没有任何 Markdig 的 using。<code>MDWeb.Infrastructure/DependencyInjection.cs</code> 拥有全部具体绑定，包括按发布模式选择渲染器。</p>
 <h2 id="ocp-srp">陷阱 6：有 OCP，却没有 SRP</h2>
@@ -767,7 +767,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#raindb-solid">RainDB——把 SOLID 做成查询引擎</a>
+                          <a href="#cubelythicdb-solid">CubelythicDB——把 SOLID 做成查询引擎</a>
                         </li>
                         
                         <li class="toc-h3">

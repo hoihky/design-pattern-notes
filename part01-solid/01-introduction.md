@@ -72,7 +72,7 @@ This book uses seven projects that share a common architectural style:
 | Project | Primary SOLID strengths | Key abstractions to study |
 |---------|------------------------|---------------------------|
 | MDWeb | SRP pipeline steps, OCP post-processors, DIP throughout | `IGenerationStep`, `IHtmlPostProcessor`, `IMarkdownRenderer` |
-| RainDB | SRP compile vs execute, ISP layered table interfaces | `ISqlCompiler`, `IQueryExecutor`, `ITableSource`, `IColumnarTableSource` |
+| CubelythicDB | SRP compile vs execute, ISP layered table interfaces | `ISqlCompiler`, `IQueryExecutor`, `ITableSource`, `IColumnarTableSource` |
 | Afire | ISP UI controls, LSP physics shapes, DIP engine facade | `IShape2D`, `IEditorPanel`, `IEngineContext`, `IComponentSnapshotHandler` |
 | LightMediator | SRP per-handler, LSP notification publishers | `IMediator`, `IRequestHandler<T,R>`, `INotificationPublisher` |
 | LightMapper | DIP generated mapper registrations | `ILightMapper<TSource,TDestination>` |
@@ -95,7 +95,7 @@ All seven follow a similar **onion**:
 └─────────────────────────────────────┘
 ```
 
-MDWeb's `MDWeb.Core` and RainDB's `RainDB.Abstractions` sit at the center. Afire achieves the same layering in C++ via header directories (`include/afire/engine/` vs `src/afire/`). The principle is identical: **high-level code never includes low-level headers unless through a narrow interface**.
+MDWeb's `MDWeb.Core` and CubelythicDB's `CubelythicDB.Abstractions` sit at the center. Afire achieves the same layering in C++ via header directories (`include/afire/engine/` vs `src/afire/`). The principle is identical: **high-level code never includes low-level headers unless through a narrow interface**.
 
 ## What "Practical" Means in This Book
 

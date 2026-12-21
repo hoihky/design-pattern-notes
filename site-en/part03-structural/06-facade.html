@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -412,7 +412,7 @@
 <tr>
 <td><strong>Facade</strong></td>
 <td>Simple API; delegates to subsystem</td>
-<td><code>SiteGenerator</code>, <code>RainDbEngine</code>, <code>IEngineContext</code></td>
+<td><code>SiteGenerator</code>, <code>CubelythicDbEngine</code>, <code>IEngineContext</code></td>
 </tr>
 <tr>
 <td><strong>Subsystem classes</strong></td>
@@ -422,7 +422,7 @@
 <tr>
 <td><strong>Client</strong></td>
 <td>Uses facade only</td>
-<td>MDWeb CLI, RainDB samples, Afire game <code>OnAttach</code></td>
+<td>MDWeb CLI, CubelythicDB samples, Afire game <code>OnAttach</code></td>
 </tr>
 </tbody>
 </table>
@@ -600,7 +600,7 @@ public:
 </table>
 <p><code>SceneSerializer::Capture</code> walks <code>GameWorld</code> entities, uses <code>ComponentSnapshotRegistry</code> for per-component serialization, produces <code>SceneDocument</code>. Clients call <code>WriteToFile</code> — not iterate component kinds manually.</p>
 <hr>
-<h2 id="example-3-raindb-raindbengine">Example 3: RainDB — RainDbEngine</h2>
+<h2 id="example-3-cubelythicdb-cubelythicdbengine">Example 3: CubelythicDB — CubelythicDbEngine</h2>
 <h3 id="the-problem-2">The problem</h3>
 <p>Embedded analytics engine assembly requires:</p>
 <ul>
@@ -608,7 +608,7 @@ public:
 <li><code>IBufferPool</code> / <code>IAlignedBufferPool</code> for vectorized memory</li>
 <li><code>ISqlCompiler</code> and <code>ILinqCompiler</code> for query text → plan</li>
 <li><code>IQueryExecutor</code> for plan → results</li>
-<li>Optional <code>ISpillWriter</code>, <code>RainDbFileDatabase</code> for persistence</li>
+<li>Optional <code>ISpillWriter</code>, <code>CubelythicDbFileDatabase</code> for persistence</li>
 </ul>
 <p>Sample apps and tests should not duplicate this wiring.</p>
 <h3 id="class-roles-2">Class roles</h3>
@@ -622,7 +622,7 @@ public:
 </thead>
 <tbody>
 <tr>
-<td><strong><code>RainDbEngine</code></strong></td>
+<td><strong><code>CubelythicDbEngine</code></strong></td>
 <td>Facade + composition root</td>
 <td>Properties: <code>Catalog</code>, <code>BufferPool</code>, <code>Executor</code>, <code>SqlCompiler</code>, <code>LinqCompiler</code>, <code>SpillWriter</code>, <code>FileDatabase</code></td>
 </tr>
@@ -644,18 +644,18 @@ public:
 <tr>
 <td><strong>Analytics demo / tests</strong></td>
 <td>Client</td>
-<td><code>RainDbEngine.CreateDefault()</code> then <code>ExecuteSqlAsync("SELECT ...")</code></td>
+<td><code>CubelythicDbEngine.CreateDefault()</code> then <code>ExecuteSqlAsync("SELECT ...")</code></td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-csharp">public sealed class RainDbEngine
+<pre><code class="language-csharp">public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public IQueryExecutor Executor { get; }
     public ISqlCompiler SqlCompiler { get; }
     // ...
 
-    public static RainDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
 
     public async ValueTask&lt;IQueryResult&gt; ExecuteSqlAsync(string sql, CancellationToken ct = default)
     {
@@ -667,11 +667,11 @@ public:
 </code></pre>
 <h3 id="step-by-step-run-a-sql-query">Step-by-step: run a SQL query</h3>
 <ol>
-<li>Client calls <code>RainDbEngine.CreateDefault()</code> or <code>OpenPersistent("./data")</code>.</li>
+<li>Client calls <code>CubelythicDbEngine.CreateDefault()</code> or <code>OpenPersistent("./data")</code>.</li>
 <li>Facade constructor stores shared collaborators (one buffer pool, one executor).</li>
 <li>Client optionally uses <code>engine.Catalog</code> to create tables via public catalog API.</li>
 <li>Client calls <code>await engine.ExecuteSqlAsync("SELECT * FROM t")</code>.</li>
-<li>Facade creates <code>RainDbExecutionContext</code> (session) with catalog + pools + spill writer.</li>
+<li>Facade creates <code>CubelythicDbExecutionContext</code> (session) with catalog + pools + spill writer.</li>
 <li>Facade delegates compile to <code>SqlCompiler</code>, execute to <code>Executor</code>.</li>
 <li>Client reads <code>IQueryResult</code> — never instantiated <code>DefaultSqlCompiler</code> directly.</li>
 </ol>
@@ -816,7 +816,7 @@ public static void MapTo&lt;TSource, TDestination&gt;(TSource source, TDestinati
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-raindb-raindbengine">Example 3: RainDB — RainDbEngine</a>
+                          <a href="#example-3-cubelythicdb-cubelythicdbengine">Example 3: CubelythicDB — CubelythicDbEngine</a>
                         </li>
                         
                         <li class="toc-h3">

@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -468,7 +468,7 @@
 <td><code>IGenerationStep</code>、<code>IHtmlPostProcessor</code>、<code>IMarkdownRenderer</code></td>
 </tr>
 <tr>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td>编译与执行分开的 SRP、分层表接口上的 ISP</td>
 <td><code>ISqlCompiler</code>、<code>IQueryExecutor</code>、<code>ITableSource</code>、<code>IColumnarTableSource</code></td>
 </tr>
@@ -511,7 +511,7 @@
 │  基础设施 / 引擎内部                │  ← Markdig、PillowNet、Vulkan……
 └─────────────────────────────────────┘
 </code></pre>
-<p>MDWeb 的 <code>MDWeb.Core</code> 和 RainDB 的 <code>RainDB.Abstractions</code> 坐在中心。Afire 用头文件目录在 C++ 里做出同样的分层（<code>include/afire/engine/</code> 相对于 <code>src/afire/</code>）。原则是同一条：<strong>高层代码除非经过一条窄接口，否则不去包含低层头文件</strong>。</p>
+<p>MDWeb 的 <code>MDWeb.Core</code> 和 CubelythicDB 的 <code>CubelythicDB.Abstractions</code> 坐在中心。Afire 用头文件目录在 C++ 里做出同样的分层（<code>include/afire/engine/</code> 相对于 <code>src/afire/</code>）。原则是同一条：<strong>高层代码除非经过一条窄接口，否则不去包含低层头文件</strong>。</p>
 <h2 id="section-2">这本书里“能用”是什么意思</h2>
 <p>我们不用课本里的 <code>Animal</code> / <code>Dog</code> 继承树。每个例子都：</p>
 <ul>

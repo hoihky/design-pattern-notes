@@ -81,7 +81,7 @@ services.AddMDWebInfrastructure(themeDir);
 
 Only `Program.cs` (or `DependencyInjection.cs` called from it) should choose `MarkdigMarkdownRenderer` vs `WeChatMarkdownRenderer`. Inner layers receive `IMarkdownRenderer` via constructor injection.
 
-**RainDbEngine.CreateDefault()** is another composition root — factory method assembling catalog, pools, compilers, executor.
+**CubelythicDbEngine.CreateDefault()** is another composition root — factory method assembling catalog, pools, compilers, executor.
 
 ## What Belongs in Core vs Application vs Infrastructure
 
@@ -121,7 +121,7 @@ MDWeb follows this exactly — `MDWeb.Infrastructure.csproj` references only `MD
 |---------|-----------|
 | **MDWeb** | Textbook four-project split |
 | **ImgKit** | Abstractions inside `Application`; thin `Infrastructure` |
-| **RainDB** | `Abstractions` ring + feature assemblies (`Query`, `Sql`, `Linq`) |
+| **CubelythicDB** | `Abstractions` ring + feature assemblies (`Query`, `Sql`, `Linq`) |
 | **Afire (C++)** | `include/afire/` public API vs `src/afire/` implementations |
 | **SastrugiUI** | Package layering (UI framework), not domain CA |
 

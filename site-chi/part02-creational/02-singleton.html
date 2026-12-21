@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -579,7 +579,7 @@ private:
 <li>把这份注册表当成通用的服务定位器——它只拥有一件事（渲染图层）</li>
 </ul>
 <hr>
-<h2 id="raindb-noopspillwriter">示例 3：RainDB — NoOpSpillWriter</h2>
+<h2 id="cubelythicdb-noopspillwriter">示例 3：CubelythicDB — NoOpSpillWriter</h2>
 <h3 id="section-15">问题</h3>
 <p>哈希聚合以及以后的连接算子都接受一个 <code>ISpillWriter</code>，部分状态超出内存阈值时，用来把溢出写到磁盘。多数部署和全部单元测试都完全在内存里跑。如果传入空引用，每个算子都得写 <code>if (spillEnabled)</code> 分支；测试也会在每次会话里分配用完即弃的写出器。</p>
 <h3 id="section-16">类与职责</h3>
@@ -603,12 +603,12 @@ private:
 <td>唯一共享实例；<code>IsEnabled == false</code>；溢写调用立即完成</td>
 </tr>
 <tr>
-<td><strong><code>RainDbEngine</code></strong></td>
+<td><strong><code>CubelythicDbEngine</code></strong></td>
 <td>调用方 / 组合根</td>
 <td>没有注入时，把 <code>SpillWriter</code> 默认成 <code>NoOpSpillWriter.Instance</code></td>
 </tr>
 <tr>
-<td><strong><code>RainDbExecutionContext</code></strong></td>
+<td><strong><code>CubelythicDbExecutionContext</code></strong></td>
 <td>会话调用方</td>
 <td>从引擎收到同一份溢写器</td>
 </tr>
@@ -618,9 +618,9 @@ private:
 <ol>
 <li><code>NoOpSpillWriter</code> 的静态属性初始化器只跑一次：<code>Instance { get; } = new()</code></li>
 <li>私有构造函数阻止别处再 <code>new NoOpSpillWriter()</code></li>
-<li><code>RainDbEngine.CreateDefault()</code> 把 <code>NoOpSpillWriter.Instance</code> 传进构造函数</li>
+<li><code>CubelythicDbEngine.CreateDefault()</code> 把 <code>NoOpSpillWriter.Instance</code> 传进构造函数</li>
 <li>构造函数里：<code>SpillWriter = spillWriter ?? NoOpSpillWriter.Instance</code></li>
-<li><code>CreateSession()</code> 用这份共享引用组装 <code>RainDbExecutionContext</code></li>
+<li><code>CreateSession()</code> 用这份共享引用组装 <code>CubelythicDbExecutionContext</code></li>
 <li>算子检查 <code>context.SpillWriter.IsEnabled</code>——对这个单例来说是 false——于是跳过溢写分支</li>
 </ol>
 <pre><code class="language-csharp">public sealed class NoOpSpillWriter : ISpillWriter
@@ -636,7 +636,7 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>RainDB 中的类</th>
+<th>CubelythicDB 中的类</th>
 </tr>
 </thead>
 <tbody>
@@ -968,7 +968,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#3raindb-noopspillwriter">示例 3：RainDB — NoOpSpillWriter</a>
+                          <a href="#3cubelythicdb-noopspillwriter">示例 3：CubelythicDB — NoOpSpillWriter</a>
                         </li>
                         
                         <li class="toc-h3">

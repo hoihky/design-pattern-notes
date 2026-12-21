@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -513,8 +513,8 @@
 </tbody>
 </table>
 <p><strong><code>RenderMarkdownStep</code> 的改变理由：</strong> Markdown 怎样转成 HTML（例如新的 Markdig 扩展）。不是链接改写，也不是 PDF 导出。</p>
-<h2 id="raindb">例子 2：RainDB——编译与执行</h2>
-<p>RainDB 把 SRP 落在<strong>子系统</strong>这一层。查询引擎自然分成“弄懂这条查询”和“跑这份计划”，因为两边变的理由不同——一边是 SQL 方言的特性，一边是执行性能。</p>
+<h2 id="cubelythicdb">例子 2：CubelythicDB——编译与执行</h2>
+<p>CubelythicDB 把 SRP 落在<strong>子系统</strong>这一层。查询引擎自然分成“弄懂这条查询”和“跑这份计划”，因为两边变的理由不同——一边是 SQL 方言的特性，一边是执行性能。</p>
 <h3 id="section-5">子系统边界</h3>
 <table class="table">
 <thead>
@@ -610,12 +610,12 @@ RenderMarkdownStep.cs
 ExportPdfStep.cs
 </code></pre>
 <p>目标不是一个类一个文件——目标是<strong>一个类一个改变的理由</strong>。如果几个很小的辅助类型和某个步骤共享同一条变化轴，把它们放在一起是正当的。</p>
-<p>RainDB 也是同样的镜像：</p>
-<pre><code>RainDB.Sql/Compilation/     ← ISqlCompiler 的实现
-RainDB.Query/Execution/     ← IQueryExecutor 与各个引擎
-RainDB.Abstractions/        ← 两边共同依赖的接口
+<p>CubelythicDB 也是同样的镜像：</p>
+<pre><code>CubelythicDB.Sql/Compilation/     ← ISqlCompiler 的实现
+CubelythicDB.Query/Execution/     ← IQueryExecutor 与各个引擎
+CubelythicDB.Abstractions/        ← 两边共同依赖的接口
 </code></pre>
-<p>目录名本身就标出了职责边界。修连接性能的人知道待在 <code>RainDB.Query/Execution/</code>，不必去碰 SQL 解析。</p>
+<p>目录名本身就标出了职责边界。修连接性能的人知道待在 <code>CubelythicDB.Query/Execution/</code>，不必去碰 SQL 解析。</p>
 <h2 id="section-6">常见误解</h2>
 <table class="table">
 <thead>
@@ -660,7 +660,7 @@ RainDB.Abstractions/        ← 两边共同依赖的接口
 <h2 id="section-8">练习</h2>
 <ol>
 <li>打开 <code>MDWeb/src/MDWeb.Application/Pipeline/</code>，用一行字写下每个步骤的单一职责。</li>
-<li>在 RainDB 里，从 <code>ISqlCompiler</code> 追一条 SQL 到 <code>IQueryExecutor</code>，标出编译在哪里结束、执行从哪里开始。</li>
+<li>在 CubelythicDB 里，从 <code>ISqlCompiler</code> 追一条 SQL 到 <code>IQueryExecutor</code>，标出编译在哪里结束、执行从哪里开始。</li>
 <li>在你自己的代码里找一个把 I/O 和业务逻辑混在一起的类。草拟一下你会怎样拆。</li>
 </ol>
 <h2 id="section-9">下一章</h2>
@@ -713,7 +713,7 @@ RainDB.Abstractions/        ← 两边共同依赖的接口
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2raindb">例子 2：RainDB——编译与执行</a>
+                          <a href="#2cubelythicdb">例子 2：CubelythicDB——编译与执行</a>
                         </li>
                         
                         <li class="toc-h3">

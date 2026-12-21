@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -468,7 +468,7 @@
 <td><code>IGenerationStep</code>, <code>IHtmlPostProcessor</code>, <code>IMarkdownRenderer</code></td>
 </tr>
 <tr>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td>SRP compile vs execute, ISP layered table interfaces</td>
 <td><code>ISqlCompiler</code>, <code>IQueryExecutor</code>, <code>ITableSource</code>, <code>IColumnarTableSource</code></td>
 </tr>
@@ -511,7 +511,7 @@
 │  Infrastructure / engine internals  │  ← Markdig, PillowNet, Vulkan, …
 └─────────────────────────────────────┘
 </code></pre>
-<p>MDWeb's <code>MDWeb.Core</code> and RainDB's <code>RainDB.Abstractions</code> sit at the center. Afire achieves the same layering in C++ via header directories (<code>include/afire/engine/</code> vs <code>src/afire/</code>). The principle is identical: <strong>high-level code never includes low-level headers unless through a narrow interface</strong>.</p>
+<p>MDWeb's <code>MDWeb.Core</code> and CubelythicDB's <code>CubelythicDB.Abstractions</code> sit at the center. Afire achieves the same layering in C++ via header directories (<code>include/afire/engine/</code> vs <code>src/afire/</code>). The principle is identical: <strong>high-level code never includes low-level headers unless through a narrow interface</strong>.</p>
 <h2 id="what-practical-means-in-this-book">What "Practical" Means in This Book</h2>
 <p>We avoid textbook <code>Animal</code> / <code>Dog</code> hierarchies. Every example:</p>
 <ul>

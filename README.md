@@ -5,7 +5,7 @@ See [LICENSE](LICENSE) for terms (CC BY-NC 4.0 — attribution, non-commercial u
 
 # Design Pattern Notes
 
-Markdown ebook on SOLID principles and design patterns, with examples from MDWeb, Afire, SastrugiUI, RainDB, ImgKit, LightMediator, and LightMapper.
+Markdown ebook on SOLID principles and design patterns, with examples from MDWeb, Afire, SastrugiUI, CubelythicDB, ImgKit, LightMediator, and LightMapper.
 
 ## License
 

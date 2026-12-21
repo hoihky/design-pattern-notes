@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -525,7 +525,7 @@ public:
 <li>Decode rules for UTF-8 leading/trailing bytes</li>
 </ul>
 <p><strong>Behavioral point:</strong> The <strong>aggregate</strong> still looks like a byte buffer; the <strong>iterator</strong> owns the algorithm for "what is one element." Clients iterate <strong>characters</strong> without calling decode helpers in every loop.</p>
-<p>Same pattern appears in RainDB when scanning columnar batches: logical "row" iteration may skip internal column layout — language-level <code>foreach</code> over abstractions hides physical storage.</p>
+<p>Same pattern appears in CubelythicDB when scanning columnar batches: logical "row" iteration may skip internal column layout — language-level <code>foreach</code> over abstractions hides physical storage.</p>
 <hr>
 <h2 id="example-3-mdweb-tree-traversal-implicit-iterator">Example 3: MDWeb — Tree Traversal (Implicit Iterator)</h2>
 <p>MDWeb's content model is a <strong>tree</strong> of folders and markdown pages. <code>ReadContentStep</code> loads the tree into <code>SiteContext.Root</code>. <code>NavigationBuilder.CollectPages</code> walks the tree recursively to flatten pages into <code>context.AllPages</code>:</p>
@@ -562,7 +562,7 @@ private static NavigationNode BuildNode(ContentNode node) { ... }
 <li><code>foreach</code> — syntactic sugar</li>
 </ul>
 <p>SastrugiUI's <code>FilterGroupNode.Children</code> is <code>ObservableCollection&lt;FilterNodeBase&gt;</code>. UI and visitors iterate children with <code>foreach</code> — each child may be <code>FilterConditionNode</code> or nested <code>FilterGroupNode</code> (Composite + traversal).</p>
-<p>RainDB execution engines iterate <code>IColumnarBatch</code> rows without exposing column buffers — same decoupling at data-plane scale.</p>
+<p>CubelythicDB execution engines iterate <code>IColumnarBatch</code> rows without exposing column buffers — same decoupling at data-plane scale.</p>
 <hr>
 <h2 id="external-vs-internal-iterator">External vs Internal Iterator</h2>
 <table class="table">

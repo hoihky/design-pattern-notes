@@ -72,7 +72,7 @@ flowchart LR
 | 项目 | SOLID 上最明显的长处 | 值得对着看的抽象 |
 |---------|------------------------|---------------------------|
 | MDWeb | 管线步骤上的 SRP、后处理器上的 OCP、贯穿各处的 DIP | `IGenerationStep`、`IHtmlPostProcessor`、`IMarkdownRenderer` |
-| RainDB | 编译与执行分开的 SRP、分层表接口上的 ISP | `ISqlCompiler`、`IQueryExecutor`、`ITableSource`、`IColumnarTableSource` |
+| CubelythicDB | 编译与执行分开的 SRP、分层表接口上的 ISP | `ISqlCompiler`、`IQueryExecutor`、`ITableSource`、`IColumnarTableSource` |
 | Afire | UI 控件上的 ISP、物理形状上的 LSP、引擎门面上的 DIP | `IShape2D`、`IEditorPanel`、`IEngineContext`、`IComponentSnapshotHandler` |
 | LightMediator | 每个处理器一条 SRP、通知发布器上的 LSP | `IMediator`、`IRequestHandler<T,R>`、`INotificationPublisher` |
 | LightMapper | 生成出来的映射器注册所体现的 DIP | `ILightMapper<TSource,TDestination>` |
@@ -95,7 +95,7 @@ flowchart LR
 └─────────────────────────────────────┘
 ```
 
-MDWeb 的 `MDWeb.Core` 和 RainDB 的 `RainDB.Abstractions` 坐在中心。Afire 用头文件目录在 C++ 里做出同样的分层（`include/afire/engine/` 相对于 `src/afire/`）。原则是同一条：**高层代码除非经过一条窄接口，否则不去包含低层头文件**。
+MDWeb 的 `MDWeb.Core` 和 CubelythicDB 的 `CubelythicDB.Abstractions` 坐在中心。Afire 用头文件目录在 C++ 里做出同样的分层（`include/afire/engine/` 相对于 `src/afire/`）。原则是同一条：**高层代码除非经过一条窄接口，否则不去包含低层头文件**。
 
 ## 这本书里“能用”是什么意思
 

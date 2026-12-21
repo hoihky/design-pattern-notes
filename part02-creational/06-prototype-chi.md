@@ -52,11 +52,11 @@ classDiagram
 
 ---
 
-## 示例 1：RainDB — CompositeJoinKey.DeepClone
+## 示例 1：CubelythicDB — CompositeJoinKey.DeepClone
 
 ### 问题
 
-RainDB 的哈希聚合和哈希连接按**组合键**给行分组。键里可以有定宽的数值部分，也可以有从列式批次里抽出的 UTF-8 字符串载荷。并行聚合时，每个工作线程累积自己的局部字典。局部结果合并进全局字典时，来自批次内存的键不能按引用存放——下一批到来时，底层字节数组可能被复用。
+CubelythicDB 的哈希聚合和哈希连接按**组合键**给行分组。键里可以有定宽的数值部分，也可以有从列式批次里抽出的 UTF-8 字符串载荷。并行聚合时，每个工作线程累积自己的局部字典。局部结果合并进全局字典时，来自批次内存的键不能按引用存放——下一批到来时，底层字节数组可能被复用。
 
 若直接使用 `CompositeJoinKeyBuilder.Build(...)` 造出来的键、不做复制，两个字典条目就会共享同一块 `byte[]` 后盾；改动或回收批次内存，会让哈希查找在无声中损坏。
 
@@ -105,7 +105,7 @@ public CompositeJoinKey DeepClone()
 
 ### 参与者对应
 
-| GoF | RainDB |
+| GoF | CubelythicDB |
 |-----|--------|
 | 具体原型 | `CompositeJoinKey` |
 | 客户端 | `HashAggregateEngine.MergePartialsComposite` |
@@ -268,7 +268,7 @@ Afire 的 `ShapeFactory2D` 用的是**工厂方法**——按参数显式创建�
 | 浅 | 拷贝顶层字段；嵌套引用仍然共享 | 共享可变状态 | `CloneProto`——字段是标量或字符串时是安全的 |
 | 深 | 递归拷贝嵌套数据 | 成本更高；隔离才正确 | `CompositeJoinKey.DeepClone`——拷贝全部字节数组 |
 
-RainDB 的 `DeepClone` 把深度写明了——这对带 UTF-8 载荷、以 `byte[]` 存放的聚合键是一个教学点。
+CubelythicDB 的 `DeepClone` 把深度写明了——这对带 UTF-8 载荷、以 `byte[]` 存放的聚合键是一个教学点。
 
 ### C# 与 C++ 的注意点
 
@@ -297,9 +297,9 @@ RainDB 的 `DeepClone` 把深度写明了——这对带 UTF-8 载荷、以 `byt
 
 | 错误 | 改法 |
 |---------|-----|
-| 嵌套状态可变时做了浅克隆 | 明确的深克隆（RainDB） |
+| 嵌套状态可变时做了浅克隆 | 明确的深克隆（CubelythicDB） |
 | 原型注册表没有说清克隆契约 | 写明深度；优先带类型的方法，而不是 `ICloneable` |
-| 用克隆代替不可变 | 不可变的键不需要克隆——RainDB 的键是可变数组，所以必须复制 |
+| 用克隆代替不可变 | 不可变的键不需要克隆——CubelythicDB 的键是可变数组，所以必须复制 |
 | 把构造函数里的防御性拷贝标成原型 | 这个名字留给“以复制为主要创建方式” |
 
 ## 第 2 部分小结

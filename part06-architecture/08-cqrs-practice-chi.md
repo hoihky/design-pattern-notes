@@ -259,4 +259,4 @@ public async Task<ActionResult<ImageInfoApiResponse>> Info(IFormFile image, ...)
 
 ## 下一章
 
-[RainDB 中的存储层 CQRS →](09-cqrs-raindb-chi.md)
+[CubelythicDB 中的存储层 CQRS →](09-cqrs-cubelythicdb-chi.md)

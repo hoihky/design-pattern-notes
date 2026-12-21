@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -426,7 +426,7 @@
 <li><strong>Static factory method</strong> — <code>Mesh::CreateUnitCube()</code> on the product's companion type</li>
 <li><strong>Interface factory</strong> — <code>IDiagramNodePresenterFactory.CreatePresenter()</code></li>
 <li><strong>Template factory</strong> — <code>GameObject::AddComponent&lt;T&gt;()</code> (Afire ECS)</li>
-<li><strong>Composition-root factory</strong> — <code>RainDbEngine.CreateDefault()</code> wires a full object graph</li>
+<li><strong>Composition-root factory</strong> — <code>CubelythicDbEngine.CreateDefault()</code> wires a full object graph</li>
 </ol>
 <hr>
 <h2 id="example-1-afire-shapefactory2d">Example 1: Afire — ShapeFactory2D</h2>
@@ -855,9 +855,9 @@ new MarkdownPipelineBuilder()
 </table>
 <p>This is a <strong>Simple Factory</strong> (two products, one creator class) — not Abstract Factory, because products are not a family of related controls.</p>
 <hr>
-<h2 id="example-7-raindb-raindbengine.createdefault">Example 7: RainDB — RainDbEngine.CreateDefault</h2>
+<h2 id="example-7-cubelythicdb-cubelythicdbengine.createdefault">Example 7: CubelythicDB — CubelythicDbEngine.CreateDefault</h2>
 <h3 id="the-problem-6">The Problem</h3>
-<p>Opening RainDB requires wiring catalog, buffer pools, SQL/LINQ compilers, executor, and spill writer into a coherent engine. Application code should call one entry point, not construct eight collaborators in the correct order.</p>
+<p>Opening CubelythicDB requires wiring catalog, buffer pools, SQL/LINQ compilers, executor, and spill writer into a coherent engine. Application code should call one entry point, not construct eight collaborators in the correct order.</p>
 <h3 id="classes-and-responsibilities-6">Classes and Responsibilities</h3>
 <table class="table">
 <thead>
@@ -869,17 +869,17 @@ new MarkdownPipelineBuilder()
 </thead>
 <tbody>
 <tr>
-<td><strong><code>RainDbEngine.CreateDefault()</code></strong></td>
+<td><strong><code>CubelythicDbEngine.CreateDefault()</code></strong></td>
 <td>Factory method</td>
 <td>Builds default in-memory engine graph</td>
 </tr>
 <tr>
-<td><strong><code>RainDbEngine.OpenPersistent()</code></strong></td>
+<td><strong><code>CubelythicDbEngine.OpenPersistent()</code></strong></td>
 <td>Factory method</td>
 <td>Same graph + file-backed catalog</td>
 </tr>
 <tr>
-<td><strong><code>RainDbEngine</code></strong></td>
+<td><strong><code>CubelythicDbEngine</code></strong></td>
 <td>Product (facade)</td>
 <td>Hosts catalog, pools, compilers, executor</td>
 </tr>
@@ -897,19 +897,19 @@ new MarkdownPipelineBuilder()
 </table>
 <h3 id="object-creation-flow-6">Object Creation Flow</h3>
 <ol>
-<li>Client calls <code>RainDbEngine.CreateDefault()</code> or <code>OpenPersistent(path)</code></li>
+<li>Client calls <code>CubelythicDbEngine.CreateDefault()</code> or <code>OpenPersistent(path)</code></li>
 <li>Factory allocates <code>HybridBufferPool</code>, <code>DefaultQueryExecutor</code>, compilers</li>
 <li>Factory passes <code>NoOpSpillWriter.Instance</code> as spill writer</li>
-<li>Returns fully wired <code>RainDbEngine</code></li>
+<li>Returns fully wired <code>CubelythicDbEngine</code></li>
 <li>Client calls <code>ExecuteSqlAsync</code> — never touched individual collaborators' constructors</li>
 </ol>
-<pre><code class="language-csharp">public static RainDbEngine CreateDefault(ICatalog catalog)
+<pre><code class="language-csharp">public static CubelythicDbEngine CreateDefault(ICatalog catalog)
 {
     var buffers = new HybridBufferPool();
     var executor = new DefaultQueryExecutor();
     var sql = new DefaultSqlCompiler();
     var linq = new DefaultLinqCompiler();
-    return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
+    return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
 }
 </code></pre>
 <h3 id="when-you-see-this-in-the-wild-5">When You See This in the Wild</h3>
@@ -1175,7 +1175,7 @@ new MarkdownPipelineBuilder()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-7-raindb-raindbenginecreatedefault">Example 7: RainDB — RainDbEngine.CreateDefault</a>
+                          <a href="#example-7-cubelythicdb-cubelythicdbenginecreatedefault">Example 7: CubelythicDB — CubelythicDbEngine.CreateDefault</a>
                         </li>
                         
                         <li class="toc-h3">

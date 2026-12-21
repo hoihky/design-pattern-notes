@@ -1,20 +1,20 @@
 ---
-title: RainDB 查询引擎
+title: CubelythicDB 查询引擎
 order: 6
 ---
 
-# RainDB：查询引擎的组合
+# CubelythicDB：查询引擎的组合
 
-RainDB 是一个列式分析数据库。它的架构强调 **SOLID 的分离**，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。
+CubelythicDB 是一个列式分析数据库。它的架构强调 **SOLID 的分离**，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。
 
-这一章跟着分析师在 RainDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 RainDB 在什么时候**故意不给**一种做法贴上模式的名字。
+这一章跟着分析师在 CubelythicDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 CubelythicDB 在什么时候**故意不给**一种做法贴上模式的名字。
 
 ## 端到端的用户旅程
 
 ```mermaid
 sequenceDiagram
     participant Analyst as 分析师
-    participant Engine as RainDbEngine
+    participant Engine as CubelythicDbEngine
     participant SQL as DefaultSqlCompiler
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
@@ -22,7 +22,7 @@ sequenceDiagram
     participant Scan as VectorizedScanEngine
 
     Analyst->>Engine: ExecuteSqlAsync("SELECT …")
-    Engine->>Engine: CreateSession() 得到 RainDbExecutionContext
+    Engine->>Engine: CreateSession() 得到 CubelythicDbExecutionContext
     Engine->>SQL: CompileAsync(sql, catalog)
     SQL-->>Engine: IPhysicalPlan（例如 VectorizedScanPhysicalPlan）
     Engine->>Exec: ExecuteAsync(plan, ctx)
@@ -34,7 +34,7 @@ sequenceDiagram
 
 **分析师实际经历的是：**
 
-1. `RainDbEngine.CreateDefault()` 或 `OpenPersistent("./data")`。一次调用，不必手工接上目录、缓冲池、编译器和执行器。
+1. `CubelythicDbEngine.CreateDefault()` 或 `OpenPersistent("./data")`。一次调用，不必手工接上目录、缓冲池、编译器和执行器。
 2. `await engine.ExecuteSqlAsync("SELECT sum(amount) FROM sales WHERE region = 'EU' GROUP BY product")`。
 3. 结果以列式批次到达。这对分析很高效，不是一行一行的 ORM 对象。
 4. `CancellationToken` 的取消会穿过 `IExecutionContext` 传播下去。
@@ -55,26 +55,26 @@ flowchart LR
     CTX --> CAT[ICatalog]
     CTX --> POOL[IBufferPool / IAlignedBufferPool]
     CTX --> SPILL[ISpillWriter]
-    FACADE[RainDbEngine] --> COMPILER
+    FACADE[CubelythicDbEngine] --> COMPILER
     FACADE --> EXEC
     FACADE --> CTX
 ```
 
 **编译路径**从不分配查询缓冲。**执行路径**从不解析 SQL。**外观**把两者都露出来，却不泄漏这张图。**上下文**把每次查询的资源捆在一起，这样引擎就不必自己去构造目录或缓冲池。
 
-## 外观：RainDbEngine
+## 外观：CubelythicDbEngine
 
 ### 作用力
 
-把 RainDB 嵌进去，需要目录、混合缓冲池、对齐的 SIMD 缓冲、SQL 编译器、LINQ 编译器、查询执行器、溢出写入器，以及可选的文件数据库。应用代码不该手工接十个服务，也不该知道构造顺序。
+把 CubelythicDB 嵌进去，需要目录、混合缓冲池、对齐的 SIMD 缓冲、SQL 编译器、LINQ 编译器、查询执行器、溢出写入器，以及可选的文件数据库。应用代码不该手工接十个服务，也不该知道构造顺序。
 
 ### 为什么用外观
 
 ```csharp
-public sealed class RainDbEngine
+public sealed class CubelythicDbEngine
 {
-    public static RainDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
-    public static RainDbEngine OpenPersistent(string directoryPath) { … }
+    public static CubelythicDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine OpenPersistent(string directoryPath) { … }
 
     public IExecutionContext CreateSession(CancellationToken cancellationToken = default);
     public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, …);
@@ -85,11 +85,11 @@ public sealed class RainDbEngine
 **类一级的细节：**
 
 - `CreateDefault()` 构造 `HybridBufferPool`（同时实现 `IBufferPool` 和 `IAlignedBufferPool`）、`DefaultQueryExecutor`、`DefaultSqlCompiler`、`DefaultLinqCompiler`、`NoOpSpillWriter.Instance` 和 `InMemoryCatalog`。
-- `OpenPersistent(path)` 打开 `RainDbFileDatabase`，使用它的目录，并保留 `FileDatabase` 引用，这样垃圾回收就不会把底层存储收走。
+- `OpenPersistent(path)` 打开 `CubelythicDbFileDatabase`，使用它的目录，并保留 `FileDatabase` 引用，这样垃圾回收就不会把底层存储收走。
 - `ExecuteSqlAsync` 是**方便路径**：`CreateSession`，然后 `CompileAsync`，然后 `ExecuteAsync`。三行藏起编译与执行的边界。
 - `ExecutePhysicalAsync` 绕过 SQL，给测试和那些直接构造计划的高级调用方用。
 
-`RainDbEngine` 自身的构造函数注入，让测试可以替换任意协作者。外观并不是到处硬编码 `new`，工厂才做那件事。
+`CubelythicDbEngine` 自身的构造函数注入，让测试可以替换任意协作者。外观并不是到处硬编码 `new`，工厂才做那件事。
 
 ### 与单一职责拆分的交互
 
@@ -104,7 +104,7 @@ var catalog = new InMemoryCatalog();
 var buffers = new HybridBufferPool();
 var executor = new DefaultQueryExecutor();
 var sql = new DefaultSqlCompiler();
-var ctx = new RainDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
+var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
 await executor.ExecuteAsync(plan, ctx);
 ```
@@ -121,9 +121,9 @@ SQL 解析、名称绑定、逻辑计划和物理计划，它们变化的理由�
 
 | 层 | 项目 | 职责 |
 |-------|---------|----------------|
-| 解析 + 绑定 + 计划 | `RainDB.Sql`、`RainDB.Linq` | 文本或表达式变成 `IPhysicalPlan` |
-| 执行算子 | `RainDB.Query` | `IPhysicalPlan` 加 `IExecutionContext` 变成 `IQueryResult` |
-| 存储与类型 | `RainDB.Core` | 目录、列块、持久化 |
+| 解析 + 绑定 + 计划 | `CubelythicDB.Sql`、`CubelythicDB.Linq` | 文本或表达式变成 `IPhysicalPlan` |
+| 执行算子 | `CubelythicDB.Query` | `IPhysicalPlan` 加 `IExecutionContext` 变成 `IQueryResult` |
+| 存储与类型 | `CubelythicDB.Core` | 目录、列块、持久化 |
 
 `IQueryExecutor` 的文档写明范围只到执行。解析住在别处。
 
@@ -184,7 +184,7 @@ public async ValueTask<IQueryResult> ExecuteAsync(IPhysicalPlan plan, IExecution
 - 第三方可插拔算子（用户定义聚合、自定义连接算法）。
 - 从序列化的计划文件加载计划节点。
 
-RainDB 把这记成**务实分发**。模式是被满足的作用力，不是徽章。
+CubelythicDB 把这记成**务实分发**。模式是被满足的作用力，不是徽章。
 
 ### 与 IExecutionContext 的交互
 
@@ -236,7 +236,7 @@ public interface IExecutionContext
 }
 ```
 
-`RainDbExecutionContext` 是具体实现。`RainDbEngine.CreateSession()` 为每次查询造出一个。
+`CubelythicDbExecutionContext` 是具体实现。`CubelythicDbEngine.CreateSession()` 为每次查询造出一个。
 
 **类一级的细节：** 测试注入 `NoOpSpillWriter.Instance`。这是**空对象**单例，内存中的引擎就可以跳过磁盘溢出，而不必在每个引擎里做空检查。测试使用预装了 `MemoryTable` 数据的 `InMemoryCatalog`。
 
@@ -291,9 +291,9 @@ NoOpSpillWriter.Instance
 
 `IColumnarQueryResult` 和 `IAggregateQueryResult` 扩展 `IQueryResult`。只用 `RowCount` 或 `DisposeAsync` 的调用方，可以跟任何结果类型一起工作。测试和演示里的通用结果处理因此具有可替换性。
 
-## RainDB 对模式组合教了什么
+## CubelythicDB 对模式组合教了什么
 
-不是每个子系统都需要贴上名字的模式。RainDB 优先做这几件事：
+不是每个子系统都需要贴上名字的模式。CubelythicDB 优先做这几件事：
 
 1. **清楚的编译与执行边界**（单一职责）。在这里，它比任何单个 GoF 模式都更强。
 2. **执行上下文包**（依赖倒置）。算子依赖的是抽象包，不是具体类。
@@ -304,14 +304,14 @@ NoOpSpillWriter.Instance
 
 ## 与第五部分其他系统的比较
 
-| 方面 | MDWeb | RainDB |
+| 方面 | MDWeb | CubelythicDB |
 |--------|-------|--------|
 | 流水线 | 显式职责链（`IGenerationStep`） | 隐式的编译到执行阶段 |
 | 共享状态 | `SiteContext` 可变累加器 | `IExecutionContext` 依赖包 |
 | 变化 | 经由依赖注入的策略（渲染器） | 按计划类型对引擎做模式匹配 |
 | 扩展 | 注册一个新的依赖注入步骤 | 若要插件，就需要策略注册表 |
 
-两者都用外观当入口。MDWeb 的职责链是显式的，因为阶段多，而且顺序是用户看得见的。RainDB 的阶段是两道稳定的闸门，编译器和执行器，所以再上职责链就是过度设计。
+两者都用外观当入口。MDWeb 的职责链是显式的，因为阶段多，而且顺序是用户看得见的。CubelythicDB 的阶段是两道稳定的闸门，编译器和执行器，所以再上职责链就是过度设计。
 
 ## 扩展路线图（模式的机会）
 
@@ -326,7 +326,7 @@ NoOpSpillWriter.Instance
 
 | 去掉的部分 | 效果 |
 |---------|--------|
-| **RainDbEngine 外观** | 构造样板；默认值一变，示例就坏 |
+| **CubelythicDbEngine 外观** | 构造样板；默认值一变，示例就坏 |
 | **编译与执行的拆分** | 不能用物理计划测试引擎；优化器和 I/O 耦在一起 |
 | **IExecutionContext** | 引擎签名爆炸；测试需要真实的文件溢出 |
 | **表接口上的接口隔离** | 只要元数据的调用方也被链上列式和 SIMD 依赖 |

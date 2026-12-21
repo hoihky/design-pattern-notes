@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -401,7 +401,7 @@
 <td>Core ↔ Infrastructure</td>
 </tr>
 <tr>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td>Compile/execute split</td>
 <td>Physical plan operators</td>
 <td>Result type hierarchy</td>
@@ -470,11 +470,11 @@
 <p><strong>What would break without SOLID?</strong> Watch-mode rebuilds would re-run Puppeteer on every markdown typo. WeChat experiments would fork the entire generator. PDF export bugs would block markdown rendering merges.</p>
 <p><strong>Key files to study:</strong> <code>MDWeb.Application/Pipeline/SiteGenerationPipeline.cs</code>, <code>MDWeb.Infrastructure/DependencyInjection.cs</code>, <code>WeChatHtmlPostProcessor.cs</code>.</p>
 <hr>
-<h3 id="raindb-solid-as-a-query-engine">RainDB — SOLID as a query engine</h3>
-<p><strong>Architecture:</strong> <code>RainDB.Abstractions</code> ← <code>RainDB.Sql</code> + <code>RainDB.Linq</code> (compilers) ← <code>RainDB.Query</code> (executor, engines) ← <code>RainDB.Core</code> (columnar, catalog, persistence).</p>
+<h3 id="cubelythicdb-solid-as-a-query-engine">CubelythicDB — SOLID as a query engine</h3>
+<p><strong>Architecture:</strong> <code>CubelythicDB.Abstractions</code> ← <code>CubelythicDB.Sql</code> + <code>CubelythicDB.Linq</code> (compilers) ← <code>CubelythicDB.Query</code> (executor, engines) ← <code>CubelythicDB.Core</code> (columnar, catalog, persistence).</p>
 <p><strong>SRP boundary:</strong> <code>ISqlCompiler</code> ends at <code>IPhysicalPlan</code>; <code>IQueryExecutor</code> begins there. Parsing never allocates scan buffers; execution never tokenizes SQL.</p>
 <p><strong>ISP boundary:</strong> <code>ITableSource</code> for metadata; <code>IColumnarTableSource</code> for scans. <code>IBufferPool</code> vs <code>IAlignedBufferPool</code> for spill vs SIMD.</p>
-<p><strong>DIP boundary:</strong> <code>IExecutionContext</code> bundles catalog, pools, spill writer — operators receive context, never <code>new RainDbFileDatabase()</code>.</p>
+<p><strong>DIP boundary:</strong> <code>IExecutionContext</code> bundles catalog, pools, spill writer — operators receive context, never <code>new CubelythicDbFileDatabase()</code>.</p>
 <p><strong>Problem → Solution → Walkthrough (SQL query):</strong></p>
 <ol>
 <li>Client: <code>engine.ExecuteAsync("SELECT id, name FROM users WHERE age &gt; 18")</code>.</li>
@@ -484,7 +484,7 @@
 <li>Client disposes result; buffers return to pools via context.</li>
 </ol>
 <p><strong>What would break without SOLID?</strong> Vectorized kernel tuning would require SQL parser changes. Tests could not inject plans directly. Metadata APIs would drag in columnar batch types.</p>
-<p><strong>Key files:</strong> <code>RainDB.Abstractions/Execution/IQueryExecutor.cs</code>, <code>RainDB.Query/Execution/DefaultQueryExecutor.cs</code>, <code>RainDB.Abstractions/Catalog/ITableSource.cs</code>.</p>
+<p><strong>Key files:</strong> <code>CubelythicDB.Abstractions/Execution/IQueryExecutor.cs</code>, <code>CubelythicDB.Query/Execution/DefaultQueryExecutor.cs</code>, <code>CubelythicDB.Abstractions/Catalog/ITableSource.cs</code>.</p>
 <hr>
 <h3 id="afire-solid-in-a-c-game-engine">Afire — SOLID in a C++ game engine</h3>
 <p><strong>SRP:</strong> <code>IEditorPanel</code> per dock region; physics subsystems separate from rendering subsystems; scene serialization split across handler files.</p>
@@ -601,18 +601,18 @@
 </tr>
 </tbody>
 </table>
-<p>Teach Singleton from Afire's static subsystems or RainDB's <code>NoOpSpillWriter.Instance</code> — explicit single-instance types with documented test purpose — not from <code>AddSingleton</code>.</p>
+<p>Teach Singleton from Afire's static subsystems or CubelythicDB's <code>NoOpSpillWriter.Instance</code> — explicit single-instance types with documented test purpose — not from <code>AddSingleton</code>.</p>
 <p><strong>What would break if confused?</strong> Developers avoid <code>AddSingleton</code> thinking it is an anti-pattern, then create static globals that are harder to test than container-managed singletons.</p>
 <h2 id="pitfall-3-lsp-ignored-in-read-only-implementations">Pitfall 3: LSP Ignored in "Read-Only" Implementations</h2>
 <p>Implementing full <code>IList&lt;T&gt;</code> but throwing on mutators breaks substitutability. Prefer <code>IReadOnlyList&lt;T&gt;</code> at API boundaries.</p>
-<p>RainDB's interface layering (<code>ITableSource</code> vs <code>IColumnarTableSource</code>) avoids this by not forcing columnar concepts on metadata-only clients. SastrugiUI's <code>ISastrugiValidator</code> has one method — no throw-on-unused-method problem.</p>
+<p>CubelythicDB's interface layering (<code>ITableSource</code> vs <code>IColumnarTableSource</code>) avoids this by not forcing columnar concepts on metadata-only clients. SastrugiUI's <code>ISastrugiValidator</code> has one method — no throw-on-unused-method problem.</p>
 <p><strong>What would break?</strong> Callers pass read-only list to code that calls <code>.Add()</code>, expecting <code>IList</code> contract to hold. Runtime <code>NotSupportedException</code> in production.</p>
 <h2 id="pitfall-4-isp-fragmentation">Pitfall 4: ISP Fragmentation</h2>
 <p>Splitting <code>IUserService</code> into <code>IUserReader</code>, <code>IUserWriter</code>, <code>IUserDeleter</code>, <code>IUserSearcher</code> when every handler needs all four creates injection fatigue.</p>
 <p><strong>Rule:</strong> segregate when <strong>different modules</strong> need <strong>different subsets</strong>. If one service class implements everything and every client uses everything, keep one interface.</p>
-<p>ImgKit segregates because <strong>filter handlers genuinely never call ops factories</strong>. RainDB segregates because <strong>catalog metadata clients genuinely never read batches</strong>. Fragmentation without distinct client roles adds registration noise only.</p>
+<p>ImgKit segregates because <strong>filter handlers genuinely never call ops factories</strong>. CubelythicDB segregates because <strong>catalog metadata clients genuinely never read batches</strong>. Fragmentation without distinct client roles adds registration noise only.</p>
 <h2 id="pitfall-5-dip-without-a-composition-root">Pitfall 5: DIP Without a Composition Root</h2>
-<p>Scattering <code>new MarkdigMarkdownRenderer()</code> inside steps defeats inversion even if an interface exists somewhere. <strong>All</strong> concretion choice belongs in <code>Program.cs</code> / <code>DependencyInjection.cs</code> / <code>RainDbEngine.CreateDefault()</code>.</p>
+<p>Scattering <code>new MarkdigMarkdownRenderer()</code> inside steps defeats inversion even if an interface exists somewhere. <strong>All</strong> concretion choice belongs in <code>Program.cs</code> / <code>DependencyInjection.cs</code> / <code>CubelythicDbEngine.CreateDefault()</code>.</p>
 <p><strong>Smell:</strong> Application project references Infrastructure. <strong>Fix:</strong> Move <code>new</code> to composition root; Application references Core abstractions only.</p>
 <p><strong>MDWeb enforces this:</strong> <code>MDWeb.Application</code> has zero Markdig usings. <code>MDWeb.Infrastructure/DependencyInjection.cs</code> owns all concrete bindings including publish-mode renderer selection.</p>
 <h2 id="pitfall-6-ocp-without-srp">Pitfall 6: OCP Without SRP</h2>
@@ -767,7 +767,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#raindb-solid-as-a-query-engine">RainDB — SOLID as a query engine</a>
+                          <a href="#cubelythicdb-solid-as-a-query-engine">CubelythicDB — SOLID as a query engine</a>
                         </li>
                         
                         <li class="toc-h3">

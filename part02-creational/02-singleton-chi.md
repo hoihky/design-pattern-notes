@@ -152,7 +152,7 @@ private:
 
 ---
 
-## 示例 3：RainDB — NoOpSpillWriter
+## 示例 3：CubelythicDB — NoOpSpillWriter
 
 ### 问题
 
@@ -164,16 +164,16 @@ private:
 |-------|------|----------------|
 | **`ISpillWriter`** | 产品接口 | `IsEnabled`、`SpillChunkAsync` 的契约 |
 | **`NoOpSpillWriter`** | 单例 + 空对象 | 唯一共享实例；`IsEnabled == false`；溢写调用立即完成 |
-| **`RainDbEngine`** | 调用方 / 组合根 | 没有注入时，把 `SpillWriter` 默认成 `NoOpSpillWriter.Instance` |
-| **`RainDbExecutionContext`** | 会话调用方 | 从引擎收到同一份溢写器 |
+| **`CubelythicDbEngine`** | 调用方 / 组合根 | 没有注入时，把 `SpillWriter` 默认成 `NoOpSpillWriter.Instance` |
+| **`CubelythicDbExecutionContext`** | 会话调用方 | 从引擎收到同一份溢写器 |
 
 ### 对象创建流程
 
 1. `NoOpSpillWriter` 的静态属性初始化器只跑一次：`Instance { get; } = new()`
 2. 私有构造函数阻止别处再 `new NoOpSpillWriter()`
-3. `RainDbEngine.CreateDefault()` 把 `NoOpSpillWriter.Instance` 传进构造函数
+3. `CubelythicDbEngine.CreateDefault()` 把 `NoOpSpillWriter.Instance` 传进构造函数
 4. 构造函数里：`SpillWriter = spillWriter ?? NoOpSpillWriter.Instance`
-5. `CreateSession()` 用这份共享引用组装 `RainDbExecutionContext`
+5. `CreateSession()` 用这份共享引用组装 `CubelythicDbExecutionContext`
 6. 算子检查 `context.SpillWriter.IsEnabled`——对这个单例来说是 false——于是跳过溢写分支
 
 ```csharp
@@ -188,7 +188,7 @@ public sealed class NoOpSpillWriter : ISpillWriter
 
 ### 参与者对应
 
-| GoF | RainDB 中的类 |
+| GoF | CubelythicDB 中的类 |
 |-----|--------------|
 | 单例 | `NoOpSpillWriter` |
 | 产品 / 接口 | `ISpillWriter` |

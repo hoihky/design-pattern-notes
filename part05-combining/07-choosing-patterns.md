@@ -36,12 +36,12 @@ The flowchart ends with **review questions**, not automatic pattern selection. I
 | Telescoping constructors / many optional params | Builder | MDWeb CLI config | `SiteBuilder.Build()` |
 | Families of related products | Abstract Factory | Afire UI controls | `IUiControlsFactory` |
 | One product, many creators | Factory Method | Afire 2D shapes | `ShapeFactory2D` |
-| Copy expensive mutable state | Prototype | RainDB join keys | `CompositeJoinKey.DeepClone()` |
+| Copy expensive mutable state | Prototype | CubelythicDB join keys | `CompositeJoinKey.DeepClone()` |
 | Global coordinator (use sparingly) | Singleton | Afire UI runtime | `UiSystem::Get()` |
 | Third-party API mismatch | Adapter | MDWeb markdown | `MarkdigMarkdownRenderer` |
 | Two independent variation axes | Bridge | Afire UI backend | `IUiBackend` |
 | Tree structures in domain | Composite | MDWeb folders, SastrugiUI filters | `ContentFolder`, `FilterGroupNode` |
-| Simplify subsystem entry | Facade | MDWeb, RainDB, ImgKit studio | `SiteGenerator`, `RainDbEngine` |
+| Simplify subsystem entry | Facade | MDWeb, CubelythicDB, ImgKit studio | `SiteGenerator`, `CubelythicDbEngine` |
 | Ordered processing stages | Chain of Responsibility | MDWeb pipeline, ImgKit middleware | `SiteGenerationPipeline`, `IRequestMiddleware` |
 | Encapsulate user/HTTP actions | Command | ImgKit operations | `ResizeImageCommand` |
 | Decouple request routing | Mediator | ImgKit + LightMediator | `IMediator.SendAsync` |
@@ -53,7 +53,7 @@ The flowchart ends with **review questions**, not automatic pattern selection. I
 | Operations on stable tree | Visitor | SastrugiUI SQL export | `IFilterNodeVisitor<T>` |
 | DTO mapping boilerplate | Generated Adapter | LightMapper | `ILightMapper<TSource,TDest>` |
 
-Use the cheat sheet as **hypothesis generator**, not checklist. RainDB's executor dispatch is Strategy-like but intentionally not `IExecutionStrategy` — symptom "swappable algorithms" applies only when algorithms are truly pluggable.
+Use the cheat sheet as **hypothesis generator**, not checklist. CubelythicDB's executor dispatch is Strategy-like but intentionally not `IExecutionStrategy` — symptom "swappable algorithms" applies only when algorithms are truly pluggable.
 
 ## How Patterns Combine — Interaction Patterns
 
@@ -132,10 +132,10 @@ Per component: ComponentSnapshotRegistry.Find(kind) → IComponentSnapshotHandle
 
 ### Recipe 6: Facade → SRP phases → Context bundle (DIP)
 
-**RainDB**:
+**CubelythicDB**:
 
 ```
-RainDbEngine.ExecuteSqlAsync
+CubelythicDbEngine.ExecuteSqlAsync
 DefaultSqlCompiler → IPhysicalPlan
 DefaultQueryExecutor → engines
 IExecutionContext → catalog, pools, spill
@@ -221,7 +221,7 @@ Each library owns one concern. Removing LightMediator returns fat controllers; r
 
 | Anti-pattern | Symptom | Fix | Corpus counter-example |
 |--------------|---------|-----|------------------------|
-| Pattern every class | Interfaces with one impl, no variation | YAGNI — wait for second force | RainDB executor dispatch without `IExecutionStrategy` |
+| Pattern every class | Interfaces with one impl, no variation | YAGNI — wait for second force | CubelythicDB executor dispatch without `IExecutionStrategy` |
 | Singleton for all shared services | Global hidden state, untestable | DI singleton lifetime in C# | Afire uses Singleton only for C++ coordinators |
 | God Mediator (all logic in one handler) | 500-line `HandleAsync` | SRP — split handlers per command | ImgKit: one handler per operation |
 | Visitor on unstable structure | New node type weekly | Wait until node types stabilize | SastrugiUI filter nodes are stable AND/OR/condition |
@@ -254,11 +254,11 @@ Use these when reviewing PRs in any of the seven projects:
 | 2 | ImgKit + LightMediator | Full application stack: Command through Strategy | `ImageProcessingHandlerBase.cs`, `Mediator.cs` |
 | 3 | MDWeb | Clean pipeline + content tree; self-hosting book | `SiteGenerationPipeline.cs`, `NavigationBuilder.cs` |
 | 4 | SastrugiUI | Composite + Visitor showcase; MVVM Command + Observer | `FilterNodeBase.cs`, `BasicFilterSqlExporter.cs` |
-| 5 | RainDB | SOLID architecture; pragmatic over ceremonial | `RainDbEngine.cs`, `DefaultQueryExecutor.cs` |
+| 5 | CubelythicDB | SOLID architecture; pragmatic over ceremonial | `CubelythicDbEngine.cs`, `DefaultQueryExecutor.cs` |
 | 6 | LightMapper | Focused codegen: generated Adapter, DI registration | `ILightMapper.cs`, generated mappers in consumer projects |
 | 7 | LightMediator | Mediator + middleware + notifications infrastructure | `Mediator.cs`, `IRequestMiddleware.cs` |
 
-Density rank ≠ importance. RainDB ranks lower on labeled pattern count but higher on **architectural lessons** about when not to add interfaces.
+Density rank ≠ importance. CubelythicDB ranks lower on labeled pattern count but higher on **architectural lessons** about when not to add interfaces.
 
 ## Choosing Between Similar Patterns
 
@@ -302,7 +302,7 @@ Work through in order — each step builds recognition of composition recipes:
 
 4. **SastrugiUI filter tree** — build tree in demo, set breakpoint in `BasicFilterSqlExporter.Visitor.VisitGroup`, watch double dispatch.
 
-5. **RainDB execute path** — run analytics demo SQL, breakpoint in `DefaultQueryExecutor.ExecuteAsync`, follow one plan type into engine.
+5. **CubelythicDB execute path** — run analytics demo SQL, breakpoint in `DefaultQueryExecutor.ExecuteAsync`, follow one plan type into engine.
 
 6. **LightMediator source** — read `SendCore` middleware loop; compare to ASP.NET Core middleware (same force, different domain).
 
@@ -326,8 +326,8 @@ From the seven projects together:
 2. **Boundaries** that must stay testable → DIP, Facade, interface layering (SRP, ISP).
 3. **Structures** that need new operations → Visitor + Composite.
 4. **Requests** that need routing and cross-cutting → Command + Mediator + middleware.
-5. **Phases** that change independently → split compile/execute, read/transform/write (RainDB, MDWeb Chain).
-6. **Ceremony** must earn its cost → RainDB dispatch, LightMapper codegen, Afire Singleton coordinators — each justified by a listed force.
+5. **Phases** that change independently → split compile/execute, read/transform/write (CubelythicDB, MDWeb Chain).
+6. **Ceremony** must earn its cost → CubelythicDB dispatch, LightMapper codegen, Afire Singleton coordinators — each justified by a listed force.
 
 Use this book as a map back to real code. When you face a design problem:
 
@@ -336,7 +336,7 @@ Use this book as a map back to real code. When you face a design problem:
 3. Open the matching chapter and read the corresponding source file in your local project copy.
 4. Run the impact analysis — if removing the pattern hurts, it belongs.
 
-Part 6 continues with **application architecture**: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SastrugiUI, Spark Studio, MDWeb, ImgKit, LightMediator, and RainDB.
+Part 6 continues with **application architecture**: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SastrugiUI, Spark Studio, MDWeb, ImgKit, LightMediator, and CubelythicDB.
 
 ## Next
 

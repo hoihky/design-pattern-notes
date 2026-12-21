@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -579,7 +579,7 @@ private:
 <li>Treating the registry as a general-purpose service locator — it owns one concern (render layers)</li>
 </ul>
 <hr>
-<h2 id="example-3-raindb-noopspillwriter">Example 3: RainDB — NoOpSpillWriter</h2>
+<h2 id="example-3-cubelythicdb-noopspillwriter">Example 3: CubelythicDB — NoOpSpillWriter</h2>
 <h3 id="the-problem-2">The Problem</h3>
 <p>Hash aggregation and future join operators accept an <code>ISpillWriter</code> for overflow-to-disk when partial state exceeds memory thresholds. Most deployments and all unit tests run fully in-memory. Every operator would need <code>if (spillEnabled)</code> branches if null were passed, or tests would allocate throwaway writers on every session.</p>
 <h3 id="classes-and-responsibilities-2">Classes and Responsibilities</h3>
@@ -603,12 +603,12 @@ private:
 <td>Single shared instance; <code>IsEnabled == false</code>; spill calls complete immediately</td>
 </tr>
 <tr>
-<td><strong><code>RainDbEngine</code></strong></td>
+<td><strong><code>CubelythicDbEngine</code></strong></td>
 <td>Client / composition root</td>
 <td>Defaults <code>SpillWriter</code> to <code>NoOpSpillWriter.Instance</code> when none injected</td>
 </tr>
 <tr>
-<td><strong><code>RainDbExecutionContext</code></strong></td>
+<td><strong><code>CubelythicDbExecutionContext</code></strong></td>
 <td>Session client</td>
 <td>Receives the same spill writer from the engine</td>
 </tr>
@@ -618,9 +618,9 @@ private:
 <ol>
 <li><code>NoOpSpillWriter</code> static property initializer runs once: <code>Instance { get; } = new()</code></li>
 <li>Private constructor prevents <code>new NoOpSpillWriter()</code> elsewhere</li>
-<li><code>RainDbEngine.CreateDefault()</code> passes <code>NoOpSpillWriter.Instance</code> into the constructor</li>
+<li><code>CubelythicDbEngine.CreateDefault()</code> passes <code>NoOpSpillWriter.Instance</code> into the constructor</li>
 <li>Constructor: <code>SpillWriter = spillWriter ?? NoOpSpillWriter.Instance</code></li>
-<li><code>CreateSession()</code> builds <code>RainDbExecutionContext</code> with that shared reference</li>
+<li><code>CreateSession()</code> builds <code>CubelythicDbExecutionContext</code> with that shared reference</li>
 <li>Operators check <code>context.SpillWriter.IsEnabled</code> — false for the singleton — and skip spill branches</li>
 </ol>
 <pre><code class="language-csharp">public sealed class NoOpSpillWriter : ISpillWriter
@@ -636,7 +636,7 @@ private:
 <thead>
 <tr>
 <th>GoF</th>
-<th>RainDB class</th>
+<th>CubelythicDB class</th>
 </tr>
 </thead>
 <tbody>
@@ -968,7 +968,7 @@ private:
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-3-raindb-noopspillwriter">Example 3: RainDB — NoOpSpillWriter</a>
+                          <a href="#example-3-cubelythicdb-noopspillwriter">Example 3: CubelythicDB — NoOpSpillWriter</a>
                         </li>
                         
                         <li class="toc-h3">

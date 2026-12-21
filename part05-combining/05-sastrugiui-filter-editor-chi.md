@@ -380,4 +380,4 @@ Assert.Contains("\"Price\" > '100'", sql);
 
 ## 下一章
 
-[RainDB 查询引擎 →](06-raindb-engine-chi.md)
+[CubelythicDB 查询引擎 →](06-cubelythicdb-engine-chi.md)

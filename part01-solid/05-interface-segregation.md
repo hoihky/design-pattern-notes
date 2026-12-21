@@ -119,7 +119,7 @@ public:
 
 **What would break without this?** Every UI consumer recompiles when any widget adds a method. Mock UI backends implement dozens of empty stubs. Virtual inheritance complexity explodes if one mega-interface tries to cover ImGui, native, and headless backends.
 
-## Example 2: RainDB — Layered Table Interfaces
+## Example 2: CubelythicDB — Layered Table Interfaces
 
 Table access splits by capability. Not every catalog consumer needs columnar batch layout.
 
@@ -245,7 +245,7 @@ Too many one-method interfaces create:
 
 **Balance:** segregate when **multiple clients** use **different subsets** of operations. If every client uses every method, one interface is fine.
 
-RainDB's two-level table hierarchy (`ITableSource` → `IColumnarTableSource`) is segregation with a meaningful base — not fragmentation into `ITableName`, `ITableSchema`, `ITableId` as separate injectables.
+CubelythicDB's two-level table hierarchy (`ITableSource` → `IColumnarTableSource`) is segregation with a meaningful base — not fragmentation into `ITableName`, `ITableSchema`, `ITableId` as separate injectables.
 
 ## Review Checklist
 

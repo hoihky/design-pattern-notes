@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -524,12 +524,12 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
 <p>它仍然是<strong>整洁架构</strong>——Core 里的端口、Application 里的用例、Infrastructure 里的适配器。</p>
 <p><strong>教训：</strong> 不是每个应用都需要 CQRS。流水线适合带共享累积状态的批处理。</p>
 <hr>
-<h2 id="raindb-cqrs-mvvm">配方 6：RainDB——存储层 CQRS，没有 MVVM，也没有中介者</h2>
+<h2 id="cubelythicdb-cqrs-mvvm">配方 6：CubelythicDB——存储层 CQRS，没有 MVVM，也没有中介者</h2>
 <p>可嵌入的引擎——界面和应用层由调用方自己带：</p>
 <pre><code class="language-csharp">table.AppendBatch(batch);           // write
 await engine.ExecuteSqlAsync(sql);  // read
 </code></pre>
-<p>RainDB 配上 ImgKit 那种 API，就可以用 HTTP 暴露 SQL 分析；配上 Spark Studio，就可以在表格视图模型里显示查询结果。</p>
+<p>CubelythicDB 配上 ImgKit 那种 API，就可以用 HTTP 暴露 SQL 分析；配上 Spark Studio，就可以在表格视图模型里显示查询结果。</p>
 <hr>
 <h2 id="section-3">决策表——哪种表面用哪些模式</h2>
 <table class="table">
@@ -623,12 +623,12 @@ public async Task SaveAsync()
 <tr>
 <td><strong>整洁架构</strong></td>
 <td>依赖指向内侧</td>
-<td>MDWeb、ImgKit、RainDB、Afire</td>
+<td>MDWeb、ImgKit、CubelythicDB、Afire</td>
 </tr>
 <tr>
 <td><strong>CQRS</strong></td>
 <td>读和写分开</td>
-<td>LightMediator、ImgKit、RainDB（存储层）</td>
+<td>LightMediator、ImgKit、CubelythicDB（存储层）</td>
 </tr>
 </tbody>
 </table>
@@ -638,7 +638,7 @@ public async Task SaveAsync()
 <li><strong>整洁架构：</strong> 数据库和框架怎样替换？</li>
 <li><strong>CQRS：</strong> 读和写怎样避免缠在一起？</li>
 </ul>
-<p>在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SastrugiUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ RainDB（存储层 CQRS）。</p>
+<p>在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SastrugiUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ CubelythicDB（存储层 CQRS）。</p>
 <hr>
 <p><em>第 6 部分完——应用架构。</em></p>
 <p><a href="../index.html">← 返回目录</a></p>
@@ -690,7 +690,7 @@ public async Task SaveAsync()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#6raindb-cqrs-mvvm">配方 6：RainDB——存储层 CQRS，没有 MVVM，也没有中介者</a>
+                          <a href="#6cubelythicdb-cqrs-mvvm">配方 6：CubelythicDB——存储层 CQRS，没有 MVVM，也没有中介者</a>
                         </li>
                         
                         <li class="toc-h2">

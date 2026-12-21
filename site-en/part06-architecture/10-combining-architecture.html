@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -522,12 +522,12 @@ await _mediator.SendAsync(new LoadHierarchyQuery(projectId), ct);
 <p>Still <strong>Clean Architecture</strong> — Core ports, Application use cases, Infrastructure adapters.</p>
 <p><strong>Lesson:</strong> not every app needs CQRS. Pipelines suit batch workflows with shared accumulation state.</p>
 <hr>
-<h2 id="recipe-6-raindb-storage-cqrs-without-mvvm-or-mediator">Recipe 6: RainDB — Storage CQRS Without MVVM or Mediator</h2>
+<h2 id="recipe-6-cubelythicdb-storage-cqrs-without-mvvm-or-mediator">Recipe 6: CubelythicDB — Storage CQRS Without MVVM or Mediator</h2>
 <p>Embeddable engine — consumers bring their own UI and application layer:</p>
 <pre><code class="language-csharp">table.AppendBatch(batch);           // write
 await engine.ExecuteSqlAsync(sql);  // read
 </code></pre>
-<p>RainDB + ImgKit-style API could expose SQL analytics over HTTP; RainDB + Spark Studio could show query results in a grid ViewModel.</p>
+<p>CubelythicDB + ImgKit-style API could expose SQL analytics over HTTP; CubelythicDB + Spark Studio could show query results in a grid ViewModel.</p>
 <hr>
 <h2 id="decision-matrix-which-pattern-where">Decision Matrix — Which Pattern Where?</h2>
 <table class="table">
@@ -621,12 +621,12 @@ public async Task SaveAsync()
 <tr>
 <td><strong>Clean Architecture</strong></td>
 <td>Dependencies point inward</td>
-<td>MDWeb, ImgKit, RainDB, Afire</td>
+<td>MDWeb, ImgKit, CubelythicDB, Afire</td>
 </tr>
 <tr>
 <td><strong>CQRS</strong></td>
 <td>Separate read and write concerns</td>
-<td>LightMediator, ImgKit, RainDB (storage)</td>
+<td>LightMediator, ImgKit, CubelythicDB (storage)</td>
 </tr>
 </tbody>
 </table>
@@ -636,7 +636,7 @@ public async Task SaveAsync()
 <li><strong>Clean Architecture:</strong> How do we swap databases and frameworks?</li>
 <li><strong>CQRS:</strong> How do we keep reads and writes from entangling?</li>
 </ul>
-<p>Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SastrugiUI FilterEditor (MVVM) → Spark Studio (combined direction) → RainDB (storage CQRS).</p>
+<p>Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SastrugiUI FilterEditor (MVVM) → Spark Studio (combined direction) → CubelythicDB (storage CQRS).</p>
 <hr>
 <p><em>End of Part 6 — Application Architecture.</em></p>
 <p><a href="../index.html">← Back to Table of Contents</a></p>
@@ -688,7 +688,7 @@ public async Task SaveAsync()
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#recipe-6-raindb-storage-cqrs-without-mvvm-or-mediator">Recipe 6: RainDB — Storage CQRS Without MVVM or Mediator</a>
+                          <a href="#recipe-6-cubelythicdb-storage-cqrs-without-mvvm-or-mediator">Recipe 6: CubelythicDB — Storage CQRS Without MVVM or Mediator</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -193,7 +193,7 @@ services.AddLightMapperMappers();
 
 **没有这一层会坏掉什么？** 每来一条新的 API 命令，都要改共享的映射工具。处理器会引用生成出来的具体类型——编译期耦到生成器输出的名字上。单元测试想替换映射，就得改写处理器。
 
-## 例子 4：RainDB——IExecutionContext
+## 例子 4：CubelythicDB——IExecutionContext
 
 `DefaultQueryExecutor` 依赖的是每次查询传进来的一束抽象，而不是具体的分配器或文件路径。
 
@@ -212,7 +212,7 @@ public interface IExecutionContext
 }
 ```
 
-**`RainDbExecutionContext`**——`RainDbEngine` 为每次查询创建的具体实现。
+**`CubelythicDbExecutionContext`**——`CubelythicDbEngine` 为每次查询创建的具体实现。
 
 算子从不 `new` 具体的分配器。测试通过测试用的上下文，换上 `NoOpSpillWriter.Instance` 和内存中的目录。
 
@@ -222,7 +222,7 @@ public interface IExecutionContext
 - **方案：** 把 `IExecutionContext` 传进每一次 `ExecuteAsync` 调用。
 - **走读：**
   1. 客户端把 SQL 编译成 `IPhysicalPlan`。
-  2. 引擎用目录、缓冲池、溢出写入器创建 `RainDbExecutionContext`。
+  2. 引擎用目录、缓冲池、溢出写入器创建 `CubelythicDbExecutionContext`。
   3. `DefaultQueryExecutor.ExecuteAsync(plan, context)` 分派到引擎。
   4. `VectorizedScanEngine` 从 `context.AlignedBufferPool` 分配。
   5. 大的连接可能经 `context.SpillWriter` 溢出；测试使用空操作的溢出。
@@ -237,7 +237,7 @@ DIP 要起作用，**总得有一个地方**把具体类型接上。那个地方
 |---------|------------------|-----------------|
 | MDWeb | `MDWeb.Cli/Program.cs`、`DependencyInjection.cs` | 渲染器、读取器、步骤、导出器 |
 | ImgKit | `ImgKit.Web/Program.cs`、`ImgKit.Application/DependencyInjection.cs` | 策略、处理器、映射器登记 |
-| RainDB | `RainDbEngine.CreateDefault()` | 目录、编译器、执行器、缓冲池 |
+| CubelythicDB | `CubelythicDbEngine.CreateDefault()` | 目录、编译器、执行器、缓冲池 |
 | Afire | 引擎启动 / 编辑器启动 | 上下文门面、UI 后端、快照处理器 |
 | LightMediator | `LightMediatorServiceCollectionExtensions` | 中介者、发布器、处理器发现 |
 | LightMapper | 生成的 `AddLightMapperMappers()` | 全部 `ILightMapper<,>` 单例 |

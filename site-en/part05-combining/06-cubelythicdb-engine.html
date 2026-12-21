@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RainDB Query Engine · Design Patterns & SOLID in Practice</title>
+  <title>CubelythicDB Query Engine · Design Patterns & SOLID in Practice</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1 is-active">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -375,15 +375,15 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>RainDB Query Engine</h1>
+            <h1>CubelythicDB Query Engine</h1>
           </header>
-          <div class="doc-body"><h1 id="raindb-query-engine-composition">RainDB — Query Engine Composition</h1>
-<p>RainDB is a columnar analytics database. Its architecture emphasizes <strong>SOLID separation</strong> and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.</p>
-<p>This chapter traces an analyst running SQL through RainDB, follows the compile/execute split, and explains when RainDB deliberately <strong>does not</strong> label a pattern.</p>
+          <div class="doc-body"><h1 id="cubelythicdb-query-engine-composition">CubelythicDB — Query Engine Composition</h1>
+<p>CubelythicDB is a columnar analytics database. Its architecture emphasizes <strong>SOLID separation</strong> and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.</p>
+<p>This chapter traces an analyst running SQL through CubelythicDB, follows the compile/execute split, and explains when CubelythicDB deliberately <strong>does not</strong> label a pattern.</p>
 <h2 id="end-to-end-user-journey">End-to-End User Journey</h2>
 <pre class="mermaid">sequenceDiagram
     participant Analyst
-    participant Engine as RainDbEngine
+    participant Engine as CubelythicDbEngine
     participant SQL as DefaultSqlCompiler
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
@@ -391,7 +391,7 @@
     participant Scan as VectorizedScanEngine
 
     Analyst-&gt;&gt;Engine: ExecuteSqlAsync("SELECT …")
-    Engine-&gt;&gt;Engine: CreateSession() → RainDbExecutionContext
+    Engine-&gt;&gt;Engine: CreateSession() → CubelythicDbExecutionContext
     Engine-&gt;&gt;SQL: CompileAsync(sql, catalog)
     SQL--&gt;&gt;Engine: IPhysicalPlan (e.g. VectorizedScanPhysicalPlan)
     Engine-&gt;&gt;Exec: ExecuteAsync(plan, ctx)
@@ -402,7 +402,7 @@
 </pre>
 <p><strong>What the analyst experiences:</strong></p>
 <ol>
-<li><code>RainDbEngine.CreateDefault()</code> or <code>OpenPersistent("./data")</code> — one call, no manual wiring of catalog, buffer pools, compilers, executor.</li>
+<li><code>CubelythicDbEngine.CreateDefault()</code> or <code>OpenPersistent("./data")</code> — one call, no manual wiring of catalog, buffer pools, compilers, executor.</li>
 <li><code>await engine.ExecuteSqlAsync("SELECT sum(amount) FROM sales WHERE region = 'EU' GROUP BY product")</code>.</li>
 <li>Results arrive as columnar batches — efficient for analytics, not row-by-row ORM objects.</li>
 <li>Cancellation via <code>CancellationToken</code> propagates through <code>IExecutionContext</code>.</li>
@@ -420,19 +420,19 @@
     CTX --&gt; CAT[ICatalog]
     CTX --&gt; POOL[IBufferPool / IAlignedBufferPool]
     CTX --&gt; SPILL[ISpillWriter]
-    FACADE[RainDbEngine] --&gt; COMPILER
+    FACADE[CubelythicDbEngine] --&gt; COMPILER
     FACADE --&gt; EXEC
     FACADE --&gt; CTX
 </pre>
 <p><strong>Compile path</strong> never allocates query buffers. <strong>Execute path</strong> never parses SQL. <strong>Facade</strong> exposes both without leaking the graph. <strong>Context</strong> bundles per-query resources so engines don't construct their own catalog or pools.</p>
-<h2 id="facade-raindbengine">Facade — RainDbEngine</h2>
+<h2 id="facade-cubelythicdbengine">Facade — CubelythicDbEngine</h2>
 <h3 id="force">Force</h3>
-<p>Embedding RainDB requires catalog, hybrid buffer pool, aligned SIMD buffers, SQL compiler, LINQ compiler, query executor, spill writer, and optional file database. Application code should not wire ten services manually or know construction order.</p>
+<p>Embedding CubelythicDB requires catalog, hybrid buffer pool, aligned SIMD buffers, SQL compiler, LINQ compiler, query executor, spill writer, and optional file database. Application code should not wire ten services manually or know construction order.</p>
 <h3 id="why-facade">Why Facade</h3>
-<pre><code class="language-csharp">public sealed class RainDbEngine
+<pre><code class="language-csharp">public sealed class CubelythicDbEngine
 {
-    public static RainDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
-    public static RainDbEngine OpenPersistent(string directoryPath) { … }
+    public static CubelythicDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine OpenPersistent(string directoryPath) { … }
 
     public IExecutionContext CreateSession(CancellationToken cancellationToken = default);
     public async ValueTask&lt;IQueryResult&gt; ExecuteSqlAsync(string sql, …);
@@ -442,11 +442,11 @@
 <p><strong>Class-level detail:</strong></p>
 <ul>
 <li><code>CreateDefault()</code> constructs <code>HybridBufferPool</code> (implements both <code>IBufferPool</code> and <code>IAlignedBufferPool</code>), <code>DefaultQueryExecutor</code>, <code>DefaultSqlCompiler</code>, <code>DefaultLinqCompiler</code>, <code>NoOpSpillWriter.Instance</code>, and <code>InMemoryCatalog</code>.</li>
-<li><code>OpenPersistent(path)</code> opens <code>RainDbFileDatabase</code>, uses its catalog, retains <code>FileDatabase</code> reference so GC does not collect backing store.</li>
+<li><code>OpenPersistent(path)</code> opens <code>CubelythicDbFileDatabase</code>, uses its catalog, retains <code>FileDatabase</code> reference so GC does not collect backing store.</li>
 <li><code>ExecuteSqlAsync</code> is the <strong>convenience path</strong>: <code>CreateSession</code> → <code>CompileAsync</code> → <code>ExecuteAsync</code> — three lines hiding the compile/execute boundary.</li>
 <li><code>ExecutePhysicalAsync</code> bypasses SQL for tests and advanced callers that construct plans directly.</li>
 </ul>
-<p>Constructor injection on <code>RainDbEngine</code> itself allows tests to substitute any collaborator — Facade does not hardcode <code>new</code> everywhere, factories do.</p>
+<p>Constructor injection on <code>CubelythicDbEngine</code> itself allows tests to substitute any collaborator — Facade does not hardcode <code>new</code> everywhere, factories do.</p>
 <h3 id="interaction-with-srp-split">Interaction with SRP split</h3>
 <p>Facade <strong>coordinates</strong> but does not compile or execute. <code>ExecuteSqlAsync</code> delegates to <code>SqlCompiler</code> and <code>Executor</code> — Facade is thin orchestration, not a god object containing parser code.</p>
 <h3 id="if-we-removed-facade">If we removed Facade</h3>
@@ -455,7 +455,7 @@
 var buffers = new HybridBufferPool();
 var executor = new DefaultQueryExecutor();
 var sql = new DefaultSqlCompiler();
-var ctx = new RainDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
+var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
 await executor.ExecuteAsync(plan, ctx);
 </code></pre>
@@ -475,17 +475,17 @@ await executor.ExecuteAsync(plan, ctx);
 <tbody>
 <tr>
 <td>Parse + bind + plan</td>
-<td><code>RainDB.Sql</code>, <code>RainDB.Linq</code></td>
+<td><code>CubelythicDB.Sql</code>, <code>CubelythicDB.Linq</code></td>
 <td>Text/expression → <code>IPhysicalPlan</code></td>
 </tr>
 <tr>
 <td>Execute operators</td>
-<td><code>RainDB.Query</code></td>
+<td><code>CubelythicDB.Query</code></td>
 <td><code>IPhysicalPlan</code> + <code>IExecutionContext</code> → <code>IQueryResult</code></td>
 </tr>
 <tr>
 <td>Storage + types</td>
-<td><code>RainDB.Core</code></td>
+<td><code>CubelythicDB.Core</code></td>
 <td>Catalog, column chunks, persistence</td>
 </tr>
 </tbody>
@@ -532,7 +532,7 @@ await executor.ExecuteAsync(plan, ctx);
 <li>Third-party pluggable operators (UDF aggregates, custom join algorithms).</li>
 <li>Plan nodes loaded from serialized plan files.</li>
 </ul>
-<p>RainDB documents this as <strong>pragmatic dispatch</strong> — patterns are forces satisfied, not badges.</p>
+<p>CubelythicDB documents this as <strong>pragmatic dispatch</strong> — patterns are forces satisfied, not badges.</p>
 <h3 id="interaction-with-iexecutioncontext">Interaction with IExecutionContext</h3>
 <p>Every engine receives same <code>IExecutionContext</code> — swap spill writer or buffer pool without changing executor dispatch or engine signatures.</p>
 <h3 id="if-we-removed-dispatch-layer">If we removed dispatch layer</h3>
@@ -563,7 +563,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
     CancellationToken CancellationToken { get; }
 }
 </code></pre>
-<p><code>RainDbExecutionContext</code> is concrete implementation. <code>RainDbEngine.CreateSession()</code> manufactures one per query.</p>
+<p><code>CubelythicDbExecutionContext</code> is concrete implementation. <code>CubelythicDbEngine.CreateSession()</code> manufactures one per query.</p>
 <p><strong>Class-level detail:</strong> Tests inject <code>NoOpSpillWriter.Instance</code> — <strong>Null Object</strong> singleton — so in-memory engines skip disk spill without null checks in every engine. Tests use <code>InMemoryCatalog</code> with preloaded <code>MemoryTable</code> data.</p>
 <h3 id="interaction-with-facade">Interaction with Facade</h3>
 <p>Facade creates session, passes to executor. Compiler does <strong>not</strong> receive context — compile phase has no spill/buffer needs. Clean phase separation.</p>
@@ -594,8 +594,8 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
 <p>In-memory default engines disable spill-to-disk without <code>if (spillWriter != null)</code> in every operator. <strong>Singleton</strong> for single shared no-op; <strong>Null Object</strong> for behavior.</p>
 <h2 id="lsp-query-results">LSP — Query Results</h2>
 <p><code>IColumnarQueryResult</code> and <code>IAggregateQueryResult</code> extend <code>IQueryResult</code>. Callers using only <code>RowCount</code> or <code>DisposeAsync</code> work with any result type — substitutability for generic result handling in tests and demos.</p>
-<h2 id="what-raindb-teaches-about-pattern-composition">What RainDB Teaches About Pattern Composition</h2>
-<p>Not every subsystem needs labeled patterns. RainDB prioritizes:</p>
+<h2 id="what-cubelythicdb-teaches-about-pattern-composition">What CubelythicDB Teaches About Pattern Composition</h2>
+<p>Not every subsystem needs labeled patterns. CubelythicDB prioritizes:</p>
 <ol>
 <li><strong>Clear compile/execute boundary</strong> (SRP) — stronger than any single GoF pattern here.</li>
 <li><strong>Execution context bundle</strong> (DIP) — operators depend on abstraction bundle, not concretes.</li>
@@ -609,7 +609,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
 <tr>
 <th>Aspect</th>
 <th>MDWeb</th>
-<th>RainDB</th>
+<th>CubelythicDB</th>
 </tr>
 </thead>
 <tbody>
@@ -635,7 +635,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
 </tr>
 </tbody>
 </table>
-<p>Both use Facade as entry point. MDWeb's Chain is explicit because stage count is high and order is user-visible. RainDB's phases are two stable gates — compiler and executor — so Chain would be over-engineering.</p>
+<p>Both use Facade as entry point. MDWeb's Chain is explicit because stage count is high and order is user-visible. CubelythicDB's phases are two stable gates — compiler and executor — so Chain would be over-engineering.</p>
 <h2 id="extension-roadmap-pattern-opportunities">Extension Roadmap (Pattern Opportunities)</h2>
 <table class="table">
 <thead>
@@ -678,7 +678,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
 </thead>
 <tbody>
 <tr>
-<td><strong>RainDbEngine Facade</strong></td>
+<td><strong>CubelythicDbEngine Facade</strong></td>
 <td>Construction boilerplate; samples break on default changes</td>
 </tr>
 <tr>
@@ -718,7 +718,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#raindb-query-engine-composition">RainDB — Query Engine Composition</a>
+                          <a href="#cubelythicdb-query-engine-composition">CubelythicDB — Query Engine Composition</a>
                         </li>
                         
                         <li class="toc-h2">
@@ -730,7 +730,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#facade-raindbengine">Facade — RainDbEngine</a>
+                          <a href="#facade-cubelythicdbengine">Facade — CubelythicDbEngine</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -858,7 +858,7 @@ IAlignedBufferPool        // SIMD-aligned buffers (extends memory concerns)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#what-raindb-teaches-about-pattern-composition">What RainDB Teaches About Pattern Composition</a>
+                          <a href="#what-cubelythicdb-teaches-about-pattern-composition">What CubelythicDB Teaches About Pattern Composition</a>
                         </li>
                         
                         <li class="toc-h2">

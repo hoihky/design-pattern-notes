@@ -380,4 +380,4 @@ Removing **Visitor** while keeping Composite hurts most when adding second outpu
 
 ## Next
 
-[RainDB Query Engine →](06-raindb-engine.md)
+[CubelythicDB Query Engine →](06-cubelythicdb-engine.md)

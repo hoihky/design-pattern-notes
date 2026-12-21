@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RainDB 查询引擎 · 设计模式与 SOLID 实践</title>
+  <title>CubelythicDB 查询引擎 · 设计模式与 SOLID 实践</title>
   <meta name="description" content="Generated documentation site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1 is-active">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -375,15 +375,15 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>RainDB 查询引擎</h1>
+            <h1>CubelythicDB 查询引擎</h1>
           </header>
-          <div class="doc-body"><h1 id="raindb">RainDB：查询引擎的组合</h1>
-<p>RainDB 是一个列式分析数据库。它的架构强调 <strong>SOLID 的分离</strong>，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。</p>
-<p>这一章跟着分析师在 RainDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 RainDB 在什么时候<strong>故意不给</strong>一种做法贴上模式的名字。</p>
+          <div class="doc-body"><h1 id="cubelythicdb">CubelythicDB：查询引擎的组合</h1>
+<p>CubelythicDB 是一个列式分析数据库。它的架构强调 <strong>SOLID 的分离</strong>，以及务实地使用模式，而不是把 GoF 的名字贴上去。同样的作用力仍然在：用外观藏起复杂度，编译和执行分开，按计划类型分发算法，为哈希表克隆键，通过上下文注入依赖。</p>
+<p>这一章跟着分析师在 CubelythicDB 里跑一条 SQL，顺着编译与执行的拆分走一遍，并说明 CubelythicDB 在什么时候<strong>故意不给</strong>一种做法贴上模式的名字。</p>
 <h2 id="section">端到端的用户旅程</h2>
 <pre class="mermaid">sequenceDiagram
     participant Analyst as 分析师
-    participant Engine as RainDbEngine
+    participant Engine as CubelythicDbEngine
     participant SQL as DefaultSqlCompiler
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
@@ -391,7 +391,7 @@
     participant Scan as VectorizedScanEngine
 
     Analyst-&gt;&gt;Engine: ExecuteSqlAsync("SELECT …")
-    Engine-&gt;&gt;Engine: CreateSession() 得到 RainDbExecutionContext
+    Engine-&gt;&gt;Engine: CreateSession() 得到 CubelythicDbExecutionContext
     Engine-&gt;&gt;SQL: CompileAsync(sql, catalog)
     SQL--&gt;&gt;Engine: IPhysicalPlan（例如 VectorizedScanPhysicalPlan）
     Engine-&gt;&gt;Exec: ExecuteAsync(plan, ctx)
@@ -402,7 +402,7 @@
 </pre>
 <p><strong>分析师实际经历的是：</strong></p>
 <ol>
-<li><code>RainDbEngine.CreateDefault()</code> 或 <code>OpenPersistent("./data")</code>。一次调用，不必手工接上目录、缓冲池、编译器和执行器。</li>
+<li><code>CubelythicDbEngine.CreateDefault()</code> 或 <code>OpenPersistent("./data")</code>。一次调用，不必手工接上目录、缓冲池、编译器和执行器。</li>
 <li><code>await engine.ExecuteSqlAsync("SELECT sum(amount) FROM sales WHERE region = 'EU' GROUP BY product")</code>。</li>
 <li>结果以列式批次到达。这对分析很高效，不是一行一行的 ORM 对象。</li>
 <li><code>CancellationToken</code> 的取消会穿过 <code>IExecutionContext</code> 传播下去。</li>
@@ -420,19 +420,19 @@
     CTX --&gt; CAT[ICatalog]
     CTX --&gt; POOL[IBufferPool / IAlignedBufferPool]
     CTX --&gt; SPILL[ISpillWriter]
-    FACADE[RainDbEngine] --&gt; COMPILER
+    FACADE[CubelythicDbEngine] --&gt; COMPILER
     FACADE --&gt; EXEC
     FACADE --&gt; CTX
 </pre>
 <p><strong>编译路径</strong>从不分配查询缓冲。<strong>执行路径</strong>从不解析 SQL。<strong>外观</strong>把两者都露出来，却不泄漏这张图。<strong>上下文</strong>把每次查询的资源捆在一起，这样引擎就不必自己去构造目录或缓冲池。</p>
-<h2 id="raindbengine">外观：RainDbEngine</h2>
+<h2 id="cubelythicdbengine">外观：CubelythicDbEngine</h2>
 <h3 id="section-2">作用力</h3>
-<p>把 RainDB 嵌进去，需要目录、混合缓冲池、对齐的 SIMD 缓冲、SQL 编译器、LINQ 编译器、查询执行器、溢出写入器，以及可选的文件数据库。应用代码不该手工接十个服务，也不该知道构造顺序。</p>
+<p>把 CubelythicDB 嵌进去，需要目录、混合缓冲池、对齐的 SIMD 缓冲、SQL 编译器、LINQ 编译器、查询执行器、溢出写入器，以及可选的文件数据库。应用代码不该手工接十个服务，也不该知道构造顺序。</p>
 <h3 id="section-3">为什么用外观</h3>
-<pre><code class="language-csharp">public sealed class RainDbEngine
+<pre><code class="language-csharp">public sealed class CubelythicDbEngine
 {
-    public static RainDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
-    public static RainDbEngine OpenPersistent(string directoryPath) { … }
+    public static CubelythicDbEngine CreateDefault() =&gt; CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine OpenPersistent(string directoryPath) { … }
 
     public IExecutionContext CreateSession(CancellationToken cancellationToken = default);
     public async ValueTask&lt;IQueryResult&gt; ExecuteSqlAsync(string sql, …);
@@ -442,11 +442,11 @@
 <p><strong>类一级的细节：</strong></p>
 <ul>
 <li><code>CreateDefault()</code> 构造 <code>HybridBufferPool</code>（同时实现 <code>IBufferPool</code> 和 <code>IAlignedBufferPool</code>）、<code>DefaultQueryExecutor</code>、<code>DefaultSqlCompiler</code>、<code>DefaultLinqCompiler</code>、<code>NoOpSpillWriter.Instance</code> 和 <code>InMemoryCatalog</code>。</li>
-<li><code>OpenPersistent(path)</code> 打开 <code>RainDbFileDatabase</code>，使用它的目录，并保留 <code>FileDatabase</code> 引用，这样垃圾回收就不会把底层存储收走。</li>
+<li><code>OpenPersistent(path)</code> 打开 <code>CubelythicDbFileDatabase</code>，使用它的目录，并保留 <code>FileDatabase</code> 引用，这样垃圾回收就不会把底层存储收走。</li>
 <li><code>ExecuteSqlAsync</code> 是<strong>方便路径</strong>：<code>CreateSession</code>，然后 <code>CompileAsync</code>，然后 <code>ExecuteAsync</code>。三行藏起编译与执行的边界。</li>
 <li><code>ExecutePhysicalAsync</code> 绕过 SQL，给测试和那些直接构造计划的高级调用方用。</li>
 </ul>
-<p><code>RainDbEngine</code> 自身的构造函数注入，让测试可以替换任意协作者。外观并不是到处硬编码 <code>new</code>，工厂才做那件事。</p>
+<p><code>CubelythicDbEngine</code> 自身的构造函数注入，让测试可以替换任意协作者。外观并不是到处硬编码 <code>new</code>，工厂才做那件事。</p>
 <h3 id="section-4">与单一职责拆分的交互</h3>
 <p>外观<strong>协调</strong>，但它既不编译也不执行。<code>ExecuteSqlAsync</code> 委托给 <code>SqlCompiler</code> 和 <code>Executor</code>。外观是薄的编排，不是装着解析器代码的上帝对象。</p>
 <h3 id="section-5">如果去掉外观</h3>
@@ -455,7 +455,7 @@
 var buffers = new HybridBufferPool();
 var executor = new DefaultQueryExecutor();
 var sql = new DefaultSqlCompiler();
-var ctx = new RainDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
+var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
 await executor.ExecuteAsync(plan, ctx);
 </code></pre>
@@ -475,17 +475,17 @@ await executor.ExecuteAsync(plan, ctx);
 <tbody>
 <tr>
 <td>解析 + 绑定 + 计划</td>
-<td><code>RainDB.Sql</code>、<code>RainDB.Linq</code></td>
+<td><code>CubelythicDB.Sql</code>、<code>CubelythicDB.Linq</code></td>
 <td>文本或表达式变成 <code>IPhysicalPlan</code></td>
 </tr>
 <tr>
 <td>执行算子</td>
-<td><code>RainDB.Query</code></td>
+<td><code>CubelythicDB.Query</code></td>
 <td><code>IPhysicalPlan</code> 加 <code>IExecutionContext</code> 变成 <code>IQueryResult</code></td>
 </tr>
 <tr>
 <td>存储与类型</td>
-<td><code>RainDB.Core</code></td>
+<td><code>CubelythicDB.Core</code></td>
 <td>目录、列块、持久化</td>
 </tr>
 </tbody>
@@ -532,7 +532,7 @@ await executor.ExecuteAsync(plan, ctx);
 <li>第三方可插拔算子（用户定义聚合、自定义连接算法）。</li>
 <li>从序列化的计划文件加载计划节点。</li>
 </ul>
-<p>RainDB 把这记成<strong>务实分发</strong>。模式是被满足的作用力，不是徽章。</p>
+<p>CubelythicDB 把这记成<strong>务实分发</strong>。模式是被满足的作用力，不是徽章。</p>
 <h3 id="iexecutioncontext">与 IExecutionContext 的交互</h3>
 <p>每个引擎收到同一个 <code>IExecutionContext</code>。更换溢出写入器或缓冲池，不必改执行器的分发，也不必改引擎的签名。</p>
 <h3 id="section-14">如果去掉分发层</h3>
@@ -563,7 +563,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
     CancellationToken CancellationToken { get; }
 }
 </code></pre>
-<p><code>RainDbExecutionContext</code> 是具体实现。<code>RainDbEngine.CreateSession()</code> 为每次查询造出一个。</p>
+<p><code>CubelythicDbExecutionContext</code> 是具体实现。<code>CubelythicDbEngine.CreateSession()</code> 为每次查询造出一个。</p>
 <p><strong>类一级的细节：</strong> 测试注入 <code>NoOpSpillWriter.Instance</code>。这是<strong>空对象</strong>单例，内存中的引擎就可以跳过磁盘溢出，而不必在每个引擎里做空检查。测试使用预装了 <code>MemoryTable</code> 数据的 <code>InMemoryCatalog</code>。</p>
 <h3 id="section-21">与外观的交互</h3>
 <p>外观创建会话，把它传给执行器。编译器<strong>不</strong>接收上下文。编译阶段不需要溢出和缓冲。阶段分得很干净。</p>
@@ -594,8 +594,8 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
 <p>内存中的默认引擎关掉溢出到磁盘，而不必在每个算子里写 <code>if (spillWriter != null)</code>。<strong>单例</strong>用来共享唯一一份空操作；<strong>空对象</strong>用来提供那种行为。</p>
 <h2 id="section-27">里氏替换：查询结果</h2>
 <p><code>IColumnarQueryResult</code> 和 <code>IAggregateQueryResult</code> 扩展 <code>IQueryResult</code>。只用 <code>RowCount</code> 或 <code>DisposeAsync</code> 的调用方，可以跟任何结果类型一起工作。测试和演示里的通用结果处理因此具有可替换性。</p>
-<h2 id="raindb-1">RainDB 对模式组合教了什么</h2>
-<p>不是每个子系统都需要贴上名字的模式。RainDB 优先做这几件事：</p>
+<h2 id="cubelythicdb-1">CubelythicDB 对模式组合教了什么</h2>
+<p>不是每个子系统都需要贴上名字的模式。CubelythicDB 优先做这几件事：</p>
 <ol>
 <li><strong>清楚的编译与执行边界</strong>（单一职责）。在这里，它比任何单个 GoF 模式都更强。</li>
 <li><strong>执行上下文包</strong>（依赖倒置）。算子依赖的是抽象包，不是具体类。</li>
@@ -609,7 +609,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
 <tr>
 <th>方面</th>
 <th>MDWeb</th>
-<th>RainDB</th>
+<th>CubelythicDB</th>
 </tr>
 </thead>
 <tbody>
@@ -635,7 +635,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
 </tr>
 </tbody>
 </table>
-<p>两者都用外观当入口。MDWeb 的职责链是显式的，因为阶段多，而且顺序是用户看得见的。RainDB 的阶段是两道稳定的闸门，编译器和执行器，所以再上职责链就是过度设计。</p>
+<p>两者都用外观当入口。MDWeb 的职责链是显式的，因为阶段多，而且顺序是用户看得见的。CubelythicDB 的阶段是两道稳定的闸门，编译器和执行器，所以再上职责链就是过度设计。</p>
 <h2 id="section-29">扩展路线图（模式的机会）</h2>
 <table class="table">
 <thead>
@@ -678,7 +678,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
 </thead>
 <tbody>
 <tr>
-<td><strong>RainDbEngine 外观</strong></td>
+<td><strong>CubelythicDbEngine 外观</strong></td>
 <td>构造样板；默认值一变，示例就坏</td>
 </tr>
 <tr>
@@ -718,7 +718,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#raindb">RainDB：查询引擎的组合</a>
+                          <a href="#cubelythicdb">CubelythicDB：查询引擎的组合</a>
                         </li>
                         
                         <li class="toc-h2">
@@ -730,7 +730,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#raindbengine">外观：RainDbEngine</a>
+                          <a href="#cubelythicdbengine">外观：CubelythicDbEngine</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -858,7 +858,7 @@ IAlignedBufferPool        // SIMD 对齐的缓冲（扩展内存方面的关切�
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#raindb">RainDB 对模式组合教了什么</a>
+                          <a href="#cubelythicdb">CubelythicDB 对模式组合教了什么</a>
                         </li>
                         
                         <li class="toc-h2">

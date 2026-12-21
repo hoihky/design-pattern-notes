@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -437,7 +437,7 @@
 <h2 id="solid">创建型模式与 SOLID</h2>
 <p>创建型模式不是 SOLID 旁边的另一套说法。它们就是 SOLID 出现在构造时刻的方式。</p>
 <h3 id="dip">依赖倒置（DIP）</h3>
-<p>工厂交出去的是接口（<code>IShape2D</code>、<code>IUiButton</code>、<code>ISpillWriter</code>），不是具体类。Afire 物理管线里的调用方依赖 <code>IShape2D</code>，它们的源文件里不会出现 <code>BoxShape2D.hpp</code>。RainDB 的哈希聚合算子依赖 <code>ISpillWriter</code>；测试把同一个接口换成什么都不做的实现再注进去。</p>
+<p>工厂交出去的是接口（<code>IShape2D</code>、<code>IUiButton</code>、<code>ISpillWriter</code>），不是具体类。Afire 物理管线里的调用方依赖 <code>IShape2D</code>，它们的源文件里不会出现 <code>BoxShape2D.hpp</code>。CubelythicDB 的哈希聚合算子依赖 <code>ISpillWriter</code>；测试把同一个接口换成什么都不做的实现再注进去。</p>
 <h3 id="ocp">开闭原则（OCP）</h3>
 <p>新产品以新的工厂类型或新的工厂方法出现，而不是去改业务逻辑里到处散落的 <code>new</code>。给 <code>ShapeFactory2D</code> 加上 <code>CreateCapsule()</code>，窄相位碰撞代码不用动。加上 <code>DearImguiControlsFactory</code>，编辑器面板不用重写——只有组合根（composition root）负责选定后端。</p>
 <h3 id="srp">单一职责（SRP）</h3>
@@ -454,7 +454,7 @@
 <li><strong>参与者对应</strong>——GoF 角色名对到这套示例里的真实类</li>
 <li><strong>在真实项目里会看到</strong>——说明这个模式贴切的生产环境信号</li>
 <li><strong>常见错误</strong>——反模式，以及名字贴错的陷阱</li>
-<li><strong>项目示例</strong>——取自 MDWeb、Afire、RainDB、SastrugiUI、ImgKit、LightMapper、LightMediator</li>
+<li><strong>项目示例</strong>——取自 MDWeb、Afire、CubelythicDB、SastrugiUI、ImgKit、LightMapper、LightMediator</li>
 </ol>
 <h2 id="section-4">项目覆盖一览</h2>
 <table class="table">
@@ -468,7 +468,7 @@
 <tbody>
 <tr>
 <td>单例</td>
-<td>Afire <code>UiSystem</code>，RainDB <code>NoOpSpillWriter</code></td>
+<td>Afire <code>UiSystem</code>，CubelythicDB <code>NoOpSpillWriter</code></td>
 <td>进程范围内的协调者，以及空对象服务</td>
 </tr>
 <tr>
@@ -488,7 +488,7 @@
 </tr>
 <tr>
 <td>原型</td>
-<td>RainDB <code>CompositeJoinKey.DeepClone</code>，SastrugiUI <code>CloneProto</code></td>
+<td>CubelythicDB <code>CompositeJoinKey.DeepClone</code>，SastrugiUI <code>CloneProto</code></td>
 <td>为哈希键和剪贴板状态准备彼此独立的副本</td>
 </tr>
 </tbody>
@@ -507,12 +507,12 @@
     COPY --&gt;|是| PROTO[原型]
     COPY --&gt;|否| FM[工厂方法]
 </pre>
-<p>模式可以叠在一起用。Afire 的 <code>UiSystem</code>（单例）选定一个 <code>IUiBackend</code>，后者再暴露 <code>IUiControlsFactory</code>（抽象工厂）。RainDB 的 <code>RainDbEngine.CreateDefault()</code>（工厂方法）把 <code>NoOpSpillWriter.Instance</code>（单例）接进引擎的对象图。</p>
+<p>模式可以叠在一起用。Afire 的 <code>UiSystem</code>（单例）选定一个 <code>IUiBackend</code>，后者再暴露 <code>IUiControlsFactory</code>（抽象工厂）。CubelythicDB 的 <code>CubelythicDbEngine.CreateDefault()</code>（工厂方法）把 <code>NoOpSpillWriter.Instance</code>（单例）接进引擎的对象图。</p>
 <h2 id="section-6">反模式：伪装成工厂的服务定位器</h2>
 <pre><code class="language-csharp">var renderer = ServiceLocator.Get&lt;IMarkdownRenderer&gt;(); // hides dependencies
 </code></pre>
 <p>服务定位器（Service Locator）看起来像工厂，依赖方向却反了：调用方伸手去一个全局登记处里取东西，而不是在自己的构造函数上声明需要什么。依赖因此从构造函数里消失，测试变得困难，调用图也无法再靠静态阅读追下去。</p>
-<p><strong>优先使用构造函数注入。</strong> 工厂放在组合根（<code>RainDbEngine.CreateDefault</code>、MDWeb 的 DI 注册、Afire 的 <code>Engine.cpp</code> 启动过程），或者放在调用方明确依赖的接口后面（<code>DiagramSurface</code> 上的 <code>IDiagramNodePresenterFactory</code>）。</p>
+<p><strong>优先使用构造函数注入。</strong> 工厂放在组合根（<code>CubelythicDbEngine.CreateDefault</code>、MDWeb 的 DI 注册、Afire 的 <code>Engine.cpp</code> 启动过程），或者放在调用方明确依赖的接口后面（<code>DiagramSurface</code> 上的 <code>IDiagramNodePresenterFactory</code>）。</p>
 <p>MDWeb 对 <code>IMarkdownRenderer</code> 这类服务使用的是 DI 的单例<em>生命周期</em>——这<strong>不是</strong> GoF 的单例。容器在一个作用域里持有一份实例；拿到它靠的是构造函数参数，不是 <code>Class.Instance</code>。审查代码时要把这个区别讲明白。</p>
 <h2 id="new">反模式：业务逻辑里四处散落的 <code>new</code></h2>
 <pre><code class="language-csharp">// scattered through handlers
@@ -522,7 +522,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 <p>构造若需要领域知识（从碰撞体算出世界空间的 AABB，按输出渠道挑选 Markdig 扩展集），这些知识属于工厂或生成器，不该在每个调用点各抄一份。</p>
 <h2 id="section-7">在真实项目里会看到</h2>
 <ul>
-<li><strong>启动阶段 / 组合根</strong>——<code>Program.cs</code>、<code>Engine.cpp</code>、<code>RainDbEngine.CreateDefault()</code>：对象图在这里接好</li>
+<li><strong>启动阶段 / 组合根</strong>——<code>Program.cs</code>、<code>Engine.cpp</code>、<code>CubelythicDbEngine.CreateDefault()</code>：对象图在这里接好</li>
 <li><strong>插件或后端切换</strong>——选择 UI 工具包、选择 Markdown 渲染器、注入溢写器</li>
 <li><strong>测试替身</strong>——<code>NoOpSpillWriter.Instance</code>、假的 <code>IDiagramNodePresenterFactory</code>、无界面运行的 <code>DearImguiControlsFactory</code></li>
 <li><strong>生成出来的代码</strong>——LightMapper 会发出单例映射器；那个源生成器本身就在充当工厂</li>
@@ -561,7 +561,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 <tr>
 <td>该深拷贝时只做了浅拷贝</td>
 <td>哈希表里共享着可变数组</td>
-<td>像 RainDB 那样，对组合键提供明确的 <code>DeepClone()</code></td>
+<td>像 CubelythicDB 那样，对组合键提供明确的 <code>DeepClone()</code></td>
 </tr>
 </tbody>
 </table>

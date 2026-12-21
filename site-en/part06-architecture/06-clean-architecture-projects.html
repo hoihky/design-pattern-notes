@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -378,7 +378,7 @@
             <h1>Clean Architecture in Practice</h1>
           </header>
           <div class="doc-body"><h1 id="clean-architecture-in-practice">Clean Architecture in Practice</h1>
-<p>This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first RainDB and header-based Afire.</p>
+<p>This chapter walks four projects that implement the dependency rule differently — from textbook four-layer MDWeb to contracts-first CubelythicDB and header-based Afire.</p>
 <hr>
 <h2 id="mdweb-textbook-four-layer-split">MDWeb — Textbook Four-Layer Split</h2>
 <p>MDWeb is the clearest Clean Architecture example in the corpus.</p>
@@ -501,15 +501,15 @@ public async Task&lt;IActionResult&gt; Resize(IFormFile image, [FromForm] Resize
 <h3 id="pragmatic-leak">Pragmatic Leak</h3>
 <p><code>TempImageFileStore</code> concrete class registers inside Application DI — file I/O slightly inside the "use case" ring. Acceptable for small apps; larger systems move it to Infrastructure.</p>
 <hr>
-<h2 id="raindb-contracts-first-engine">RainDB — Contracts-First Engine</h2>
-<p>RainDB optimizes for <strong>library consumers</strong> embedding an analytics engine.</p>
+<h2 id="cubelythicdb-contracts-first-engine">CubelythicDB — Contracts-First Engine</h2>
+<p>CubelythicDB optimizes for <strong>library consumers</strong> embedding an analytics engine.</p>
 <h3 id="assembly-rings">Assembly Rings</h3>
-<pre><code>RainDB.Abstractions/   ← ICatalog, IQueryExecutor, IPhysicalPlan, IBufferPool
-RainDB.Core/           ← catalog impl, MemoryTable, columnar storage
-RainDB.Query/          ← execution engines, physical operators
-RainDB.Sql/            ← SQL text → physical plan
-RainDB.Linq/           ← expression trees → physical plan
-RainDB.Driver/           ← RainDbEngine composition root + public API
+<pre><code>CubelythicDB.Abstractions/   ← ICatalog, IQueryExecutor, IPhysicalPlan, IBufferPool
+CubelythicDB.Core/           ← catalog impl, MemoryTable, columnar storage
+CubelythicDB.Query/          ← execution engines, physical operators
+CubelythicDB.Sql/            ← SQL text → physical plan
+CubelythicDB.Linq/           ← expression trees → physical plan
+CubelythicDB.Driver/           ← CubelythicDbEngine composition root + public API
 </code></pre>
 <h3 id="srp-at-subsystem-boundary">SRP at Subsystem Boundary</h3>
 <table class="table">
@@ -535,18 +535,18 @@ RainDB.Driver/           ← RainDbEngine composition root + public API
 </tbody>
 </table>
 <p><code>IQueryExecutor</code> XML docs: <em>"SRP: parsing/planning live elsewhere."</em></p>
-<h3 id="raindbengine-facade-composition-root">RainDbEngine — Facade + Composition Root</h3>
-<pre><code class="language-csharp">public sealed class RainDbEngine
+<h3 id="cubelythicdbengine-facade-composition-root">CubelythicDbEngine — Facade + Composition Root</h3>
+<pre><code class="language-csharp">public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public ISqlCompiler SqlCompiler { get; }
     public ILinqCompiler LinqCompiler { get; }
     public IQueryExecutor Executor { get; }
 
-    public static RainDbEngine CreateDefault(ICatalog catalog)
+    public static CubelythicDbEngine CreateDefault(ICatalog catalog)
     {
         var buffers = new HybridBufferPool();
-        return new RainDbEngine(catalog, buffers, buffers,
+        return new CubelythicDbEngine(catalog, buffers, buffers,
             new DefaultQueryExecutor(), new DefaultSqlCompiler(), new DefaultLinqCompiler(),
             NoOpSpillWriter.Instance);
     }
@@ -616,9 +616,9 @@ src/afire/         ← Vulkan, GLFW, implementations (games must not include)
 <td>CQRS + hexagonal pragmatism</td>
 </tr>
 <tr>
-<td>RainDB</td>
-<td><code>RainDB.Abstractions</code></td>
-<td><code>RainDbEngine.CreateDefault</code></td>
+<td>CubelythicDB</td>
+<td><code>CubelythicDB.Abstractions</code></td>
+<td><code>CubelythicDbEngine.CreateDefault</code></td>
 <td>Engine/library CA</td>
 </tr>
 <tr>
@@ -701,7 +701,7 @@ src/afire/         ← Vulkan, GLFW, implementations (games must not include)
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#raindb-contracts-first-engine">RainDB — Contracts-First Engine</a>
+                          <a href="#cubelythicdb-contracts-first-engine">CubelythicDB — Contracts-First Engine</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -713,7 +713,7 @@ src/afire/         ← Vulkan, GLFW, implementations (games must not include)
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#raindbengine-facade-composition-root">RainDbEngine — Facade + Composition Root</a>
+                          <a href="#cubelythicdbengine-facade-composition-root">CubelythicDbEngine — Facade + Composition Root</a>
                         </li>
                         
                         <li class="toc-h3">

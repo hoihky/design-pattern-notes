@@ -193,7 +193,7 @@ Handlers depend on `ILightMapper<SourceDto, TargetModel>` — inversion from inl
 
 **What would break without this?** Every new API command edits shared mapping utilities. Handlers reference generated concrete types — compile coupling to generator output names. Unit tests cannot replace mapping without rewriting handlers.
 
-## Example 4: RainDB — IExecutionContext
+## Example 4: CubelythicDB — IExecutionContext
 
 `DefaultQueryExecutor` depends on a bundle of abstractions passed per query — not on concrete allocators or file paths.
 
@@ -212,7 +212,7 @@ public interface IExecutionContext
 }
 ```
 
-**`RainDbExecutionContext`** — concrete implementation created per query in `RainDbEngine`.
+**`CubelythicDbExecutionContext`** — concrete implementation created per query in `CubelythicDbEngine`.
 
 Operators never `new` concrete allocators. Tests substitute `NoOpSpillWriter.Instance` and in-memory catalogs via a test context.
 
@@ -222,7 +222,7 @@ Operators never `new` concrete allocators. Tests substitute `NoOpSpillWriter.Ins
 - **Solution:** Pass `IExecutionContext` into every `ExecuteAsync` call.
 - **Walkthrough:**
   1. Client compiles SQL → `IPhysicalPlan`.
-  2. Engine creates `RainDbExecutionContext` with catalog, pools, spill writer.
+  2. Engine creates `CubelythicDbExecutionContext` with catalog, pools, spill writer.
   3. `DefaultQueryExecutor.ExecuteAsync(plan, context)` dispatches to engine.
   4. `VectorizedScanEngine` allocates from `context.AlignedBufferPool`.
   5. Large join may spill via `context.SpillWriter`; tests use no-op spill.
@@ -237,7 +237,7 @@ DIP only works if **something** wires concretions. That place is the composition
 |---------|------------------|-----------------|
 | MDWeb | `MDWeb.Cli/Program.cs`, `DependencyInjection.cs` | Renderers, readers, steps, exporters |
 | ImgKit | `ImgKit.Web/Program.cs`, `ImgKit.Application/DependencyInjection.cs` | Strategies, handlers, mapper registrations |
-| RainDB | `RainDbEngine.CreateDefault()` | Catalog, compiler, executor, buffer pools |
+| CubelythicDB | `CubelythicDbEngine.CreateDefault()` | Catalog, compiler, executor, buffer pools |
 | Afire | Engine bootstrap / editor startup | Context facade, UI backend, snapshot handlers |
 | LightMediator | `LightMediatorServiceCollectionExtensions` | Mediator, publisher, handler discovery |
 | LightMapper | Generated `AddLightMapperMappers()` | All `ILightMapper<,>` singletons |

@@ -300,7 +300,7 @@ Capture order array in `SceneSerializer.cpp` ensures deterministic mementos rega
 
 ---
 
-## Example 7: RainDB — Implicit Strategy Dispatch
+## Example 7: CubelythicDB — Implicit Strategy Dispatch
 
 `DefaultQueryExecutor` switches on `IPhysicalPlan` runtime type to delegate to `VectorizedScanEngine`, `HashAggregateEngine`, `JoinExecutionEngine`. **Strategy-like** without shared `IExecutionStrategy` interface — pragmatic when plan types are closed and owned by the engine. Refactoring to explicit strategy interface would help if third-party plan nodes appear.
 

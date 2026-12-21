@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -431,9 +431,9 @@
 <h2 id="when-cloning-is-not-prototype">When Cloning Is NOT Prototype</h2>
 <p>Defensive copies in constructors (<code>plan.Nodes.ToArray()</code>) protect internal state — not the Prototype pattern unless cloning is the <strong>primary creation mechanism</strong> for new domain objects.</p>
 <hr>
-<h2 id="example-1-raindb-compositejoinkey.deepclone">Example 1: RainDB — CompositeJoinKey.DeepClone</h2>
+<h2 id="example-1-cubelythicdb-compositejoinkey.deepclone">Example 1: CubelythicDB — CompositeJoinKey.DeepClone</h2>
 <h3 id="the-problem">The Problem</h3>
-<p>RainDB's hash aggregation and hash join operators group rows by <strong>composite keys</strong> that may include fixed-width numeric parts and UTF-8 string payloads extracted from columnar batches. During parallel aggregation, each worker thread accumulates partial dictionaries. When partials merge into a global dictionary, keys from batch memory cannot be stored by reference — the underlying byte arrays may be reused when the next batch arrives.</p>
+<p>CubelythicDB's hash aggregation and hash join operators group rows by <strong>composite keys</strong> that may include fixed-width numeric parts and UTF-8 string payloads extracted from columnar batches. During parallel aggregation, each worker thread accumulates partial dictionaries. When partials merge into a global dictionary, keys from batch memory cannot be stored by reference — the underlying byte arrays may be reused when the next batch arrives.</p>
 <p>Using keys directly from <code>CompositeJoinKeyBuilder.Build(...)</code> without copying would mean two dictionary entries share the same <code>byte[]</code> backing store; mutating or recycling batch memory corrupts hash lookups silently.</p>
 <h3 id="classes-and-responsibilities">Classes and Responsibilities</h3>
 <table class="table">
@@ -506,7 +506,7 @@
 <thead>
 <tr>
 <th>GoF</th>
-<th>RainDB</th>
+<th>CubelythicDB</th>
 </tr>
 </thead>
 <tbody>
@@ -723,7 +723,7 @@ var shape = prototypes["circle"].Clone();
 </tr>
 </tbody>
 </table>
-<p>RainDB's <code>DeepClone</code> is explicit about depth — teaching point for aggregate keys with UTF-8 payloads stored as <code>byte[]</code>.</p>
+<p>CubelythicDB's <code>DeepClone</code> is explicit about depth — teaching point for aggregate keys with UTF-8 payloads stored as <code>byte[]</code>.</p>
 <h3 id="c-and-c-notes">C# and C++ Notes</h3>
 <ul>
 <li><strong>C#:</strong> <code>ICloneable</code> is discouraged (returns <code>object</code>, no depth contract); prefer typed <code>DeepClone()</code> or copy constructors with clear semantics</li>
@@ -779,7 +779,7 @@ var shape = prototypes["circle"].Clone();
 <tbody>
 <tr>
 <td>Shallow clone with mutable nested state</td>
-<td>Explicit deep clone (RainDB)</td>
+<td>Explicit deep clone (CubelythicDB)</td>
 </tr>
 <tr>
 <td>Prototype registry without clear clone contract</td>
@@ -787,7 +787,7 @@ var shape = prototypes["circle"].Clone();
 </tr>
 <tr>
 <td>Cloning instead of immutability</td>
-<td>Immutable keys need no clone — RainDB keys are mutable arrays requiring copy</td>
+<td>Immutable keys need no clone — CubelythicDB keys are mutable arrays requiring copy</td>
 </tr>
 <tr>
 <td>Labeling defensive ctor copies as Prototype</td>
@@ -871,7 +871,7 @@ var shape = prototypes["circle"].Clone();
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-1-raindb-compositejoinkeydeepclone">Example 1: RainDB — CompositeJoinKey.DeepClone</a>
+                          <a href="#example-1-cubelythicdb-compositejoinkeydeepclone">Example 1: CubelythicDB — CompositeJoinKey.DeepClone</a>
                         </li>
                         
                         <li class="toc-h3">

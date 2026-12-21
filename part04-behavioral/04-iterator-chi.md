@@ -116,7 +116,7 @@ UTF-8 字符串**不是**一个字节对应一个码点。朴素的 `for (i = 0;
 
 **行为上的要点：** **聚合**看起来仍是一块字节缓冲区；**迭代器**拥有「一个元素是什么」的算法。客户迭代的是**字符**，不必在每个循环里自己去调解码辅助函数。
 
-RainDB 扫描列式批次时是同一种做法：逻辑上的「行」迭代可以跳过内部的列布局——语言层面对抽象做 `foreach`，把物理存储藏起来。
+CubelythicDB 扫描列式批次时是同一种做法：逻辑上的「行」迭代可以跳过内部的列布局——语言层面对抽象做 `foreach`，把物理存储藏起来。
 
 ---
 
@@ -167,7 +167,7 @@ foreach (var page in context.AllPages)
 
 SastrugiUI 的 `FilterGroupNode.Children` 是 `ObservableCollection<FilterNodeBase>`。UI 和访问者（Visitor）用 `foreach` 迭代子节点——每个子节点可能是 `FilterConditionNode`，也可能是嵌套的 `FilterGroupNode`（组合（Composite）加上遍历）。
 
-RainDB 的执行引擎迭代 `IColumnarBatch` 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。
+CubelythicDB 的执行引擎迭代 `IColumnarBatch` 的行，而不暴露列缓冲区——同一份解耦，发生在数据面这个尺度上。
 
 ---
 

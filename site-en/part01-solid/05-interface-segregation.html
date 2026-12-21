@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -493,7 +493,7 @@ public:
 </li>
 </ul>
 <p><strong>What would break without this?</strong> Every UI consumer recompiles when any widget adds a method. Mock UI backends implement dozens of empty stubs. Virtual inheritance complexity explodes if one mega-interface tries to cover ImGui, native, and headless backends.</p>
-<h2 id="example-2-raindb-layered-table-interfaces">Example 2: RainDB — Layered Table Interfaces</h2>
+<h2 id="example-2-cubelythicdb-layered-table-interfaces">Example 2: CubelythicDB — Layered Table Interfaces</h2>
 <p>Table access splits by capability. Not every catalog consumer needs columnar batch layout.</p>
 <h3 id="itablesource-metadata-only"><code>ITableSource</code> — metadata only</h3>
 <p><strong>What it does:</strong> Exposes <code>TableId</code>, <code>Name</code>, <code>TableSchema</code>, and <code>SchemaVersion</code>. <strong>Why it exists:</strong> Query planning, catalog listing, and schema validation need table identity without reading data pages. <strong>ISP role:</strong> Metadata clients avoid depending on columnar storage layout.</p>
@@ -604,7 +604,7 @@ public interface IColumnarTableSource : ITableSource
 <li>Unclear discovery ("which of 40 interfaces do I inject?")</li>
 </ul>
 <p><strong>Balance:</strong> segregate when <strong>multiple clients</strong> use <strong>different subsets</strong> of operations. If every client uses every method, one interface is fine.</p>
-<p>RainDB's two-level table hierarchy (<code>ITableSource</code> → <code>IColumnarTableSource</code>) is segregation with a meaningful base — not fragmentation into <code>ITableName</code>, <code>ITableSchema</code>, <code>ITableId</code> as separate injectables.</p>
+<p>CubelythicDB's two-level table hierarchy (<code>ITableSource</code> → <code>IColumnarTableSource</code>) is segregation with a meaningful base — not fragmentation into <code>ITableName</code>, <code>ITableSchema</code>, <code>ITableId</code> as separate injectables.</p>
 <h2 id="review-checklist">Review Checklist</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input disabled="disabled" type="checkbox"> Does this interface name describe a single client role?</li>
@@ -658,7 +658,7 @@ public interface IColumnarTableSource : ITableSource
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-raindb-layered-table-interfaces">Example 2: RainDB — Layered Table Interfaces</a>
+                          <a href="#example-2-cubelythicdb-layered-table-interfaces">Example 2: CubelythicDB — Layered Table Interfaces</a>
                         </li>
                         
                         <li class="toc-h3">

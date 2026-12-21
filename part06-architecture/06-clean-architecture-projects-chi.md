@@ -5,7 +5,7 @@ order: 6
 
 # 整洁架构实践
 
-整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 RainDB，再到用头文件划边界的 Afire。
+整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 CubelythicDB，再到用头文件划边界的 Afire。
 
 ---
 
@@ -139,19 +139,19 @@ ImgKit 把 **LightMediator**（负责分发）和 **LightMapper**（负责 DTO �
 
 ---
 
-## RainDB——契约优先的引擎
+## CubelythicDB——契约优先的引擎
 
-RainDB 要照顾的是**库的调用方**：把一个分析引擎嵌进别人的程序。
+CubelythicDB 要照顾的是**库的调用方**：把一个分析引擎嵌进别人的程序。
 
 ### 程序集的圈层
 
 ```
-RainDB.Abstractions/   ← ICatalog、IQueryExecutor、IPhysicalPlan、IBufferPool
-RainDB.Core/           ← 目录实现、MemoryTable、列式存储
-RainDB.Query/          ← 执行引擎、物理算子
-RainDB.Sql/            ← SQL 文本 → 物理计划
-RainDB.Linq/           ← 表达式树 → 物理计划
-RainDB.Driver/           ← RainDbEngine 组合根 + 公开 API
+CubelythicDB.Abstractions/   ← ICatalog、IQueryExecutor、IPhysicalPlan、IBufferPool
+CubelythicDB.Core/           ← 目录实现、MemoryTable、列式存储
+CubelythicDB.Query/          ← 执行引擎、物理算子
+CubelythicDB.Sql/            ← SQL 文本 → 物理计划
+CubelythicDB.Linq/           ← 表达式树 → 物理计划
+CubelythicDB.Driver/           ← CubelythicDbEngine 组合根 + 公开 API
 ```
 
 ### 子系统边界上的单一职责（SRP）
@@ -164,20 +164,20 @@ RainDB.Driver/           ← RainDbEngine 组合根 + 公开 API
 
 `IQueryExecutor` 的 XML 文档写着：*"SRP: parsing/planning live elsewhere."*（解析和计划活在别处。）
 
-### RainDbEngine——外观（Facade）与组合根
+### CubelythicDbEngine——外观（Facade）与组合根
 
 ```csharp
-public sealed class RainDbEngine
+public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public ISqlCompiler SqlCompiler { get; }
     public ILinqCompiler LinqCompiler { get; }
     public IQueryExecutor Executor { get; }
 
-    public static RainDbEngine CreateDefault(ICatalog catalog)
+    public static CubelythicDbEngine CreateDefault(ICatalog catalog)
     {
         var buffers = new HybridBufferPool();
-        return new RainDbEngine(catalog, buffers, buffers,
+        return new CubelythicDbEngine(catalog, buffers, buffers,
             new DefaultQueryExecutor(), new DefaultSqlCompiler(), new DefaultLinqCompiler(),
             NoOpSpillWriter.Instance);
     }
@@ -258,7 +258,7 @@ SastrugiUI.Core → SastrugiUI → SastrugiUI.Data / SastrugiUI.Diagram
 |---------|-----------|------------------|---------------------|
 | MDWeb | `MDWeb.Core` | `MDWeb.Cli/Program.cs` | 严格的四层整洁架构 |
 | ImgKit | Application 中的抽象 | `ImgKit.Api/Program.cs` | 命令查询职责分离（CQRS）与务实的六边形 |
-| RainDB | `RainDB.Abstractions` | `RainDbEngine.CreateDefault` | 引擎 / 库形态的整洁架构 |
+| CubelythicDB | `CubelythicDB.Abstractions` | `CubelythicDbEngine.CreateDefault` | 引擎 / 库形态的整洁架构 |
 | Afire | `include/afire/` | `main.cpp` / `Engine` 构造函数 | C++ 中的依赖倒置 |
 | SastrugiUI | `SastrugiUI.Core` | 演示项目的 `App.axaml` | UI 包怎样模块化 |
 

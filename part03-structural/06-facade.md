@@ -35,9 +35,9 @@ flowchart LR
 
 | GoF role | Responsibility | Examples |
 |----------|----------------|----------|
-| **Facade** | Simple API; delegates to subsystem | `SiteGenerator`, `RainDbEngine`, `IEngineContext` |
+| **Facade** | Simple API; delegates to subsystem | `SiteGenerator`, `CubelythicDbEngine`, `IEngineContext` |
 | **Subsystem classes** | Do real work | Pipeline steps, compilers, executors, engine internals |
-| **Client** | Uses facade only | MDWeb CLI, RainDB samples, Afire game `OnAttach` |
+| **Client** | Uses facade only | MDWeb CLI, CubelythicDB samples, Afire game `OnAttach` |
 
 A facade **must delegate**. If it reimplements parsing, compilation, or rendering logic, it becomes a **God object** and violates Single Responsibility.
 
@@ -152,7 +152,7 @@ public:
 
 ---
 
-## Example 3: RainDB — RainDbEngine
+## Example 3: CubelythicDB — CubelythicDbEngine
 
 ### The problem
 
@@ -162,7 +162,7 @@ Embedded analytics engine assembly requires:
 - `IBufferPool` / `IAlignedBufferPool` for vectorized memory
 - `ISqlCompiler` and `ILinqCompiler` for query text → plan
 - `IQueryExecutor` for plan → results
-- Optional `ISpillWriter`, `RainDbFileDatabase` for persistence
+- Optional `ISpillWriter`, `CubelythicDbFileDatabase` for persistence
 
 Sample apps and tests should not duplicate this wiring.
 
@@ -170,21 +170,21 @@ Sample apps and tests should not duplicate this wiring.
 
 | Class | Role | Contains / exposes |
 |-------|------|-------------------|
-| **`RainDbEngine`** | Facade + composition root | Properties: `Catalog`, `BufferPool`, `Executor`, `SqlCompiler`, `LinqCompiler`, `SpillWriter`, `FileDatabase` |
+| **`CubelythicDbEngine`** | Facade + composition root | Properties: `Catalog`, `BufferPool`, `Executor`, `SqlCompiler`, `LinqCompiler`, `SpillWriter`, `FileDatabase` |
 | **`CreateDefault()`** | Factory on facade | Wires `InMemoryCatalog`, `HybridBufferPool`, `DefaultQueryExecutor`, compilers |
 | **`OpenPersistent(path)`** | Factory on facade | Opens file-backed catalog, same executor/compiler wiring |
 | **`ExecuteSqlAsync`** | Convenience delegate | `CreateSession` → compile → execute — hides session object lifecycle for simple callers |
-| **Analytics demo / tests** | Client | `RainDbEngine.CreateDefault()` then `ExecuteSqlAsync("SELECT ...")` |
+| **Analytics demo / tests** | Client | `CubelythicDbEngine.CreateDefault()` then `ExecuteSqlAsync("SELECT ...")` |
 
 ```csharp
-public sealed class RainDbEngine
+public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public IQueryExecutor Executor { get; }
     public ISqlCompiler SqlCompiler { get; }
     // ...
 
-    public static RainDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
 
     public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, CancellationToken ct = default)
     {
@@ -197,11 +197,11 @@ public sealed class RainDbEngine
 
 ### Step-by-step: run a SQL query
 
-1. Client calls `RainDbEngine.CreateDefault()` or `OpenPersistent("./data")`.
+1. Client calls `CubelythicDbEngine.CreateDefault()` or `OpenPersistent("./data")`.
 2. Facade constructor stores shared collaborators (one buffer pool, one executor).
 3. Client optionally uses `engine.Catalog` to create tables via public catalog API.
 4. Client calls `await engine.ExecuteSqlAsync("SELECT * FROM t")`.
-5. Facade creates `RainDbExecutionContext` (session) with catalog + pools + spill writer.
+5. Facade creates `CubelythicDbExecutionContext` (session) with catalog + pools + spill writer.
 6. Facade delegates compile to `SqlCompiler`, execute to `Executor`.
 7. Client reads `IQueryResult` — never instantiated `DefaultSqlCompiler` directly.
 

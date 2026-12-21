@@ -218,7 +218,7 @@ Not every fluent API is Builder. Look for **complex product assembly + validatio
 
 | Name | Actual pattern | Why it is not Builder |
 |------|----------------|----------------------|
-| RainDB `CompositeJoinKeyBuilder` | Static construction helper | Builds a value in one shot; no fluent accumulation or `Build()` gate |
+| CubelythicDB `CompositeJoinKeyBuilder` | Static construction helper | Builds a value in one shot; no fluent accumulation or `Build()` gate |
 | MDWeb `NavigationBuilder` | Tree traversal / data assembly | Walks content graph; does not produce one immutable config object via steps |
 | Markdig `MarkdownPipelineBuilder` | Third-party fluent API | External library; similar shape but not MDWeb's domain builder |
 

@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -437,7 +437,7 @@
 <h2 id="creational-patterns-and-solid">Creational Patterns and SOLID</h2>
 <p>Creational patterns are not separate from SOLID — they are how SOLID shows up at construction time.</p>
 <h3 id="dependency-inversion-dip">Dependency Inversion (DIP)</h3>
-<p>Factories return interfaces (<code>IShape2D</code>, <code>IUiButton</code>, <code>ISpillWriter</code>), not concretions. Callers in Afire's physics pipeline depend on <code>IShape2D</code>; they never include <code>BoxShape2D.hpp</code>. RainDB's hash-aggregate operators depend on <code>ISpillWriter</code>; tests inject the same interface with a no-op implementation.</p>
+<p>Factories return interfaces (<code>IShape2D</code>, <code>IUiButton</code>, <code>ISpillWriter</code>), not concretions. Callers in Afire's physics pipeline depend on <code>IShape2D</code>; they never include <code>BoxShape2D.hpp</code>. CubelythicDB's hash-aggregate operators depend on <code>ISpillWriter</code>; tests inject the same interface with a no-op implementation.</p>
 <h3 id="openclosed-ocp">Open/Closed (OCP)</h3>
 <p>New products arrive as new factory types or new factory methods, not edited <code>new</code> calls scattered through business logic. Adding a <code>CreateCapsule()</code> to <code>ShapeFactory2D</code> does not require changing narrow-phase collision code. Adding <code>DearImguiControlsFactory</code> does not require rewriting editor panels — only the composition root selects the backend.</p>
 <h3 id="single-responsibility-srp">Single Responsibility (SRP)</h3>
@@ -454,7 +454,7 @@
 <li><strong>Participant mapping</strong> — GoF names mapped to real classes in this corpus</li>
 <li><strong>When you see this in the wild</strong> — production signals that the pattern fits</li>
 <li><strong>Common mistakes</strong> — anti-patterns and mislabeling traps</li>
-<li><strong>Project examples</strong> from MDWeb, Afire, RainDB, SastrugiUI, ImgKit, LightMapper, LightMediator</li>
+<li><strong>Project examples</strong> from MDWeb, Afire, CubelythicDB, SastrugiUI, ImgKit, LightMapper, LightMediator</li>
 </ol>
 <h2 id="project-coverage-summary">Project Coverage Summary</h2>
 <table class="table">
@@ -468,7 +468,7 @@
 <tbody>
 <tr>
 <td>Singleton</td>
-<td>Afire <code>UiSystem</code>, RainDB <code>NoOpSpillWriter</code></td>
+<td>Afire <code>UiSystem</code>, CubelythicDB <code>NoOpSpillWriter</code></td>
 <td>Process-wide coordinators and null-object services</td>
 </tr>
 <tr>
@@ -488,7 +488,7 @@
 </tr>
 <tr>
 <td>Prototype</td>
-<td>RainDB <code>CompositeJoinKey.DeepClone</code>, SastrugiUI <code>CloneProto</code></td>
+<td>CubelythicDB <code>CompositeJoinKey.DeepClone</code>, SastrugiUI <code>CloneProto</code></td>
 <td>Independent copies for hash keys and clipboard state</td>
 </tr>
 </tbody>
@@ -507,12 +507,12 @@
     COPY --&gt;|Yes| PROTO[Prototype]
     COPY --&gt;|No| FM[Factory Method]
 </pre>
-<p>Patterns compose. Afire's <code>UiSystem</code> (Singleton) selects an <code>IUiBackend</code>, which exposes an <code>IUiControlsFactory</code> (Abstract Factory). RainDB's <code>RainDbEngine.CreateDefault()</code> (Factory Method) wires <code>NoOpSpillWriter.Instance</code> (Singleton) into the engine graph.</p>
+<p>Patterns compose. Afire's <code>UiSystem</code> (Singleton) selects an <code>IUiBackend</code>, which exposes an <code>IUiControlsFactory</code> (Abstract Factory). CubelythicDB's <code>CubelythicDbEngine.CreateDefault()</code> (Factory Method) wires <code>NoOpSpillWriter.Instance</code> (Singleton) into the engine graph.</p>
 <h2 id="anti-pattern-service-locator-disguised-as-factory">Anti-Pattern: Service Locator Disguised as Factory</h2>
 <pre><code class="language-csharp">var renderer = ServiceLocator.Get&lt;IMarkdownRenderer&gt;(); // hides dependencies
 </code></pre>
 <p>A service locator looks like a factory but inverts the dependency direction: the client reaches into a global registry instead of declaring what it needs. That hides dependencies from constructors, breaks testability, and makes call graphs impossible to trace statically.</p>
-<p><strong>Prefer constructor injection.</strong> Factories belong at the composition root (<code>RainDbEngine.CreateDefault</code>, MDWeb DI registration, Afire's <code>Engine.cpp</code> bootstrap) or behind interfaces the client explicitly depends on (<code>IDiagramNodePresenterFactory</code> on <code>DiagramSurface</code>).</p>
+<p><strong>Prefer constructor injection.</strong> Factories belong at the composition root (<code>CubelythicDbEngine.CreateDefault</code>, MDWeb DI registration, Afire's <code>Engine.cpp</code> bootstrap) or behind interfaces the client explicitly depends on (<code>IDiagramNodePresenterFactory</code> on <code>DiagramSurface</code>).</p>
 <p>MDWeb uses DI singleton <em>lifetime</em> for services like <code>IMarkdownRenderer</code> — that is <strong>not</strong> GoF Singleton. The container owns one instance per scope; access is through constructor parameters, not <code>Class.Instance</code>. Teach the distinction explicitly when reviewing code.</p>
 <h2 id="anti-pattern-omnibus-new-in-business-logic">Anti-Pattern: Omnibus <code>new</code> in Business Logic</h2>
 <pre><code class="language-csharp">// scattered through handlers
@@ -522,7 +522,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 <p>When construction requires domain knowledge (world-space AABB from a collider, Markdig extension sets per output channel), that knowledge belongs in a factory or builder — not duplicated at every call site.</p>
 <h2 id="when-you-see-this-in-the-wild">When You See This in the Wild</h2>
 <ul>
-<li><strong>Startup / composition root</strong> — <code>Program.cs</code>, <code>Engine.cpp</code>, <code>RainDbEngine.CreateDefault()</code>: where graphs are wired</li>
+<li><strong>Startup / composition root</strong> — <code>Program.cs</code>, <code>Engine.cpp</code>, <code>CubelythicDbEngine.CreateDefault()</code>: where graphs are wired</li>
 <li><strong>Plugin or backend switches</strong> — UI toolkit selection, markdown renderer selection, spill writer injection</li>
 <li><strong>Test doubles</strong> — <code>NoOpSpillWriter.Instance</code>, fake <code>IDiagramNodePresenterFactory</code>, headless <code>DearImguiControlsFactory</code></li>
 <li><strong>Generated code</strong> — LightMapper emits singleton mappers; the generator <em>is</em> the factory</li>
@@ -561,7 +561,7 @@ var shape = new BoxShape2D(ComputeAabb(owner, collider));
 <tr>
 <td>Shallow clone where deep clone is required</td>
 <td>Shared mutable arrays in hash tables</td>
-<td>RainDB's explicit <code>DeepClone()</code> on composite keys</td>
+<td>CubelythicDB's explicit <code>DeepClone()</code> on composite keys</td>
 </tr>
 </tbody>
 </table>

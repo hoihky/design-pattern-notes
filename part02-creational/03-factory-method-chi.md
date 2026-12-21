@@ -41,7 +41,7 @@ classDiagram
 2. **静态工厂方法**——产品的伴随类型上的 `Mesh::CreateUnitCube()`
 3. **接口工厂**——`IDiagramNodePresenterFactory.CreatePresenter()`
 4. **模板工厂**——`GameObject::AddComponent<T>()`（Afire 的 ECS）
-5. **组合根工厂**——`RainDbEngine.CreateDefault()` 把整张对象图接好
+5. **组合根工厂**——`CubelythicDbEngine.CreateDefault()` 把整张对象图接好
 
 ---
 
@@ -311,38 +311,38 @@ public static MarkdownPipeline CreateSitePipeline() =>
 
 ---
 
-## 示例 7：RainDB — RainDbEngine.CreateDefault
+## 示例 7：CubelythicDB — CubelythicDbEngine.CreateDefault
 
 ### 问题
 
-打开 RainDB 要把目录、缓冲池、SQL / LINQ 编译器、执行器和溢写器接成一台连贯的引擎。应用代码应该只调用一个入口，而不是按正确顺序自己构造八个协作者。
+打开 CubelythicDB 要把目录、缓冲池、SQL / LINQ 编译器、执行器和溢写器接成一台连贯的引擎。应用代码应该只调用一个入口，而不是按正确顺序自己构造八个协作者。
 
 ### 类与职责
 
 | 类 | 角色 | 职责 |
 |-------|------|----------------|
-| **`RainDbEngine.CreateDefault()`** | 工厂方法 | 搭建默认的内存引擎对象图 |
-| **`RainDbEngine.OpenPersistent()`** | 工厂方法 | 同一张图，加上文件支撑的目录 |
-| **`RainDbEngine`** | 产品（门面） | 托管目录、缓冲池、编译器、执行器 |
+| **`CubelythicDbEngine.CreateDefault()`** | 工厂方法 | 搭建默认的内存引擎对象图 |
+| **`CubelythicDbEngine.OpenPersistent()`** | 工厂方法 | 同一张图，加上文件支撑的目录 |
+| **`CubelythicDbEngine`** | 产品（门面） | 托管目录、缓冲池、编译器、执行器 |
 | **`HybridBufferPool`** | 协作者 | 在工厂内部创建 |
 | **`NoOpSpillWriter.Instance`** | 协作者 | 默认注入 |
 
 ### 对象创建流程
 
-1. 调用方执行 `RainDbEngine.CreateDefault()` 或 `OpenPersistent(path)`
+1. 调用方执行 `CubelythicDbEngine.CreateDefault()` 或 `OpenPersistent(path)`
 2. 工厂分配 `HybridBufferPool`、`DefaultQueryExecutor`、各个编译器
 3. 工厂把 `NoOpSpillWriter.Instance` 作为溢写器传进去
-4. 返回已经接好的 `RainDbEngine`
+4. 返回已经接好的 `CubelythicDbEngine`
 5. 调用方执行 `ExecuteSqlAsync`——从未碰过各个协作者的构造函数
 
 ```csharp
-public static RainDbEngine CreateDefault(ICatalog catalog)
+public static CubelythicDbEngine CreateDefault(ICatalog catalog)
 {
     var buffers = new HybridBufferPool();
     var executor = new DefaultQueryExecutor();
     var sql = new DefaultSqlCompiler();
     var linq = new DefaultLinqCompiler();
-    return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
+    return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
 }
 ```
 

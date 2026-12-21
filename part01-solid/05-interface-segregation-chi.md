@@ -119,7 +119,7 @@ public:
 
 **没有这一层会坏掉什么？** 任何一个控件加一个方法，每个 UI 消费者都得重新编译。模拟用的 UI 后端要实现几十个空桩。如果一个巨型接口试图同时覆盖 ImGui、原生和无头后端，虚继承的复杂度会爆开。
 
-## 例子 2：RainDB——分层的表接口
+## 例子 2：CubelythicDB——分层的表接口
 
 表的访问按能力拆开。不是每个目录消费者都需要列式批次的布局。
 
@@ -245,7 +245,7 @@ ImgKit 在 `ImgKit.Application/DependencyInjection.cs` 里登记处理器时，�
 
 **平衡：** 当**多个客户端**使用操作的**不同子集**时再隔离。如果每个客户端都用到每个方法，一个接口就够了。
 
-RainDB 的两层表层次（`ITableSource` → `IColumnarTableSource`）是带着有意义基类的隔离——不是把 `ITableName`、`ITableSchema`、`ITableId` 拆成各自可注入的碎片。
+CubelythicDB 的两层表层次（`ITableSource` → `IColumnarTableSource`）是带着有意义基类的隔离——不是把 `ITableName`、`ITableSchema`、`ITableId` 拆成各自可注入的碎片。
 
 ## 评审检查清单
 

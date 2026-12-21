@@ -12,7 +12,7 @@ order: 7
 | 项目 | S | O | L | I | D |
 |---------|---|---|---|---|---|
 | MDWeb | 管线步骤 | `IHtmlPostProcessor` | 渲染器可替换 | 每一步的依赖都很窄 | Core ↔ Infrastructure |
-| RainDB | 编译 / 执行分开 | 物理计划算子 | 结果类型的层次 | 表与缓冲接口 | `IExecutionContext` |
+| CubelythicDB | 编译 / 执行分开 | 物理计划算子 | 结果类型的层次 | 表与缓冲接口 | `IExecutionContext` |
 | Afire | 编辑器面板、子系统 | 快照处理器、烘焙策略 | 物理形状 | UI 控件接口 | `IEngineContext`、`IUiBackend` |
 | LightMediator | 每个处理器一个类 | 中间件链 | 发布器可替换 | 小的处理器接口 | `IMediator` + DI |
 | LightMapper | 生成器与运行时分开 | 用代码生成增加映射配对 | 映射器契约 | `ILightMapper<T,T>` | 生成出来的 DI 登记 |
@@ -43,15 +43,15 @@ order: 7
 
 ---
 
-### RainDB——把 SOLID 做成查询引擎
+### CubelythicDB——把 SOLID 做成查询引擎
 
-**架构：** `RainDB.Abstractions` ← `RainDB.Sql` + `RainDB.Linq`（编译器）← `RainDB.Query`（执行器、引擎）← `RainDB.Core`（列式、目录、持久化）。
+**架构：** `CubelythicDB.Abstractions` ← `CubelythicDB.Sql` + `CubelythicDB.Linq`（编译器）← `CubelythicDB.Query`（执行器、引擎）← `CubelythicDB.Core`（列式、目录、持久化）。
 
 **SRP 边界：** `ISqlCompiler` 停在 `IPhysicalPlan`；`IQueryExecutor` 从那里开始。解析从不分配扫描缓冲区；执行从不对 SQL 做分词。
 
 **ISP 边界：** 元数据用 `ITableSource`；扫描用 `IColumnarTableSource`。溢出用 `IBufferPool`，SIMD 用 `IAlignedBufferPool`。
 
-**DIP 边界：** `IExecutionContext` 把目录、缓冲池、溢出写入器捆在一起——算子收到上下文，从不 `new RainDbFileDatabase()`。
+**DIP 边界：** `IExecutionContext` 把目录、缓冲池、溢出写入器捆在一起——算子收到上下文，从不 `new CubelythicDbFileDatabase()`。
 
 **问题 → 方案 → 走读（一条 SQL）：**
 
@@ -63,7 +63,7 @@ order: 7
 
 **没有 SOLID 会坏掉什么？** 调向量化内核就得改 SQL 解析器。测试没法直接注入计划。元数据 API 会拖进列式批次类型。
 
-**关键文件：** `RainDB.Abstractions/Execution/IQueryExecutor.cs`、`RainDB.Query/Execution/DefaultQueryExecutor.cs`、`RainDB.Abstractions/Catalog/ITableSource.cs`。
+**关键文件：** `CubelythicDB.Abstractions/Execution/IQueryExecutor.cs`、`CubelythicDB.Query/Execution/DefaultQueryExecutor.cs`、`CubelythicDB.Abstractions/Catalog/ITableSource.cs`。
 
 ---
 
@@ -213,7 +213,7 @@ services.AddSingleton<IMarkdownRenderer, MarkdigMarkdownRenderer>();
 | 经构造函数解析 | `Instance` 静态属性 |
 | 可测试（换掉登记即可） | 没有接缝就很难模拟 |
 
-讲单例时，用 Afire 的静态子系统，或 RainDB 的 `NoOpSpillWriter.Instance`——这些是写明了测试用途的、明确的单实例类型——不要从 `AddSingleton` 讲起。
+讲单例时，用 Afire 的静态子系统，或 CubelythicDB 的 `NoOpSpillWriter.Instance`——这些是写明了测试用途的、明确的单实例类型——不要从 `AddSingleton` 讲起。
 
 **搞混了会坏掉什么？** 开发者把 `AddSingleton` 当成反模式而躲开，转去造静态全局变量，那比容器管着的单例更难测。
 
@@ -221,7 +221,7 @@ services.AddSingleton<IMarkdownRenderer, MarkdigMarkdownRenderer>();
 
 实现了完整的 `IList<T>`，却在修改方法上抛异常，可替换性就破了。在 API 边界上更合适的是 `IReadOnlyList<T>`。
 
-RainDB 的接口分层（`ITableSource` 与 `IColumnarTableSource`）避开了这一点：不把列式概念强加给只需要元数据的客户端。SastrugiUI 的 `ISastrugiValidator` 只有一个方法——不存在“用不到的方法上抛异常”这个问题。
+CubelythicDB 的接口分层（`ITableSource` 与 `IColumnarTableSource`）避开了这一点：不把列式概念强加给只需要元数据的客户端。SastrugiUI 的 `ISastrugiValidator` 只有一个方法——不存在“用不到的方法上抛异常”这个问题。
 
 **会坏掉什么？** 调用方把只读列表传给会调用 `.Add()` 的代码，以为 `IList` 的契约仍然成立。生产环境里就会冒出运行时的 `NotSupportedException`。
 
@@ -231,11 +231,11 @@ RainDB 的接口分层（`ITableSource` 与 `IColumnarTableSource`）避开了�
 
 **规则：** 当**不同的模块**需要**不同的子集**时再隔离。如果一个服务类什么都实现，而且每个客户端什么都用，就保留一个接口。
 
-ImgKit 之所以隔离，是因为**滤镜处理器确实从不调用操作工厂**。RainDB 之所以隔离，是因为**目录的元数据客户端确实从不读批次**。没有不同的客户端角色就去拆，只是给登记增加噪音。
+ImgKit 之所以隔离，是因为**滤镜处理器确实从不调用操作工厂**。CubelythicDB 之所以隔离，是因为**目录的元数据客户端确实从不读批次**。没有不同的客户端角色就去拆，只是给登记增加噪音。
 
 ## 陷阱 5：有 DIP，却没有组合根
 
-即便某处已经有接口，步骤里面仍然散落着 `new MarkdigMarkdownRenderer()`，倒置就被废掉了。**所有**具体类型的选择都属于 `Program.cs` / `DependencyInjection.cs` / `RainDbEngine.CreateDefault()`。
+即便某处已经有接口，步骤里面仍然散落着 `new MarkdigMarkdownRenderer()`，倒置就被废掉了。**所有**具体类型的选择都属于 `Program.cs` / `DependencyInjection.cs` / `CubelythicDbEngine.CreateDefault()`。
 
 **坏味道：** 应用项目引用了 Infrastructure。**改法：** 把 `new` 挪到组合根；应用只引用 Core 里的抽象。
 

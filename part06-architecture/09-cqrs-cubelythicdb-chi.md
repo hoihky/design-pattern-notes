@@ -1,11 +1,11 @@
 ---
-title: RainDB 中的存储层 CQRS
+title: CubelythicDB 中的存储层 CQRS
 order: 9
 ---
 
-# RainDB 中的存储层 CQRS
+# CubelythicDB 中的存储层 CQRS
 
-命令查询职责分离（CQRS）拆的是「改状态」和「读状态」，不一定要出现 `IMediator` 或 `IRequestHandler`。RainDB 把这件事放在**存储引擎**上：**只追加的写入**，对照**编译好的读取查询**。看清这种变体，就不会误以为 CQRS 必须靠一个 C# 中介者库才能成立。
+命令查询职责分离（CQRS）拆的是「改状态」和「读状态」，不一定要出现 `IMediator` 或 `IRequestHandler`。CubelythicDB 把这件事放在**存储引擎**上：**只追加的写入**，对照**编译好的读取查询**。看清这种变体，就不会误以为 CQRS 必须靠一个 C# 中介者库才能成立。
 
 ## 数据库这一层的问题
 
@@ -29,7 +29,7 @@ table.AppendBatch(batch);
 catalog.Register(table);
 ```
 
-`MemoryTable` 把批次追加到内存里的段列表。可选的 `IRainDbBatchPersistence.OnBatchAppended` 钩子再序列化到磁盘——这是**写操作上的副作用**，相当于命令成功之后的通知。
+`MemoryTable` 把批次追加到内存里的段列表。可选的 `ICubelythicDbBatchPersistence.OnBatchAppended` 钩子再序列化到磁盘——这是**写操作上的副作用**，相当于命令成功之后的通知。
 
 ### 写路径的特征
 
@@ -38,13 +38,13 @@ catalog.Register(table);
 | 可变性 | 只追加；批次不会就地更新 |
 | 模型 | `IColumnarBatch`、`IColumnChunk` |
 | 并发 | 由引擎自己规定；追加是很窄的写入面 |
-| 持久化 | `RainDbFileDatabase`、`RainDbBatchBinaryCodec` |
+| 持久化 | `CubelythicDbFileDatabase`、`CubelythicDbBatchBinaryCodec` |
 
 教学模型里**没有 SQL UPDATE**——分析型负载更偏向插入和扫描，而不是逐行修改。
 
 ### 分析演示里的写入流程
 
-来自 `RainDB.AnalyticsDemo`：
+来自 `CubelythicDB.AnalyticsDemo`：
 
 1. 用事件数据构建 `ColumnarBatch`
 2. `table.AppendBatch(batch)`
@@ -54,7 +54,7 @@ catalog.Register(table);
 
 ## 读路径——查询不碰写 API
 
-### 入口——RainDbEngine.ExecuteSqlAsync
+### 入口——CubelythicDbEngine.ExecuteSqlAsync
 
 ```csharp
 public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, CancellationToken ct = default)
@@ -110,12 +110,12 @@ public interface IColumnarQueryResult : IQueryResult
 
 ## CQRS 对照——应用层与存储层
 
-| CQRS 概念 | LightMediator（应用层） | RainDB（存储层） |
+| CQRS 概念 | LightMediator（应用层） | CubelythicDB（存储层） |
 |--------------|---------------------|------------------|
 | 命令 | `CreateOrderCommand` | `AppendBatch` |
 | 查询 | `GetOrderSummaryQuery` | `ExecuteSqlAsync` |
 | 处理器 | `CreateOrderHandler` | `VectorizedScanEngine` 等 |
-| 总线 | `IMediator` | `RainDbEngine` 外观 |
+| 总线 | `IMediator` | `CubelythicDbEngine` 外观 |
 | 读模型 | `GetOrderSummaryResponse` | `IColumnarQueryResult` |
 | 写模型 | 存进存储的 `CreateOrderResult` | 存下来的 `IColumnarBatch` 段 |
 
@@ -147,12 +147,12 @@ flowchart TB
 
 `Phase1ReadPathTests` 用追加进去的数据验证扫描、过滤和投影。
 
-## 为什么 RainDB 内部不用中介者？
+## 为什么 CubelythicDB 内部不用中介者？
 
-RainDB 是一个**库**，不是 HTTP API。调用方把引擎嵌进来：
+CubelythicDB 是一个**库**，不是 HTTP API。调用方把引擎嵌进来：
 
 ```csharp
-var engine = RainDbEngine.CreateDefault(catalog);
+var engine = CubelythicDbEngine.CreateDefault(catalog);
 await engine.ExecuteSqlAsync("SELECT ...");
 ```
 
@@ -166,10 +166,10 @@ await engine.ExecuteSqlAsync("SELECT ...");
 
 | 教训 | 说明 |
 |--------|--------|
-| CQRS 是一条**拆分原则** | RainDB 证明存储层也能拆，不必绑定某个程序包 |
+| CQRS 是一条**拆分原则** | CubelythicDB 证明存储层也能拆，不必绑定某个程序包 |
 | 读写**不对称**很常见 | 分析场景：读很重，写是只追加 |
 | 编译器属于**查询** | 不要混进 `AppendBatch` |
-| 外观统一入口 | `RainDbEngine` 不必把每个内部类型都暴露出去 |
+| 外观统一入口 | `CubelythicDbEngine` 不必把每个内部类型都暴露出去 |
 
 ## 下一章
 

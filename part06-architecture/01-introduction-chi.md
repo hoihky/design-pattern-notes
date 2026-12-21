@@ -12,8 +12,8 @@ order: 1
 | 模式 | 它主要回答的问题 | 本书里最贴切的例子 |
 |---------|------------------|----------------------------|
 | **MVVM** | 界面怎样保持可测试，又不和业务逻辑缠在一起？ | SastrugiUI、Spark Studio |
-| **整洁架构** | 依赖怎样朝内，指向稳定的领域代码？ | MDWeb、ImgKit、RainDB |
-| **CQRS** | 在应用边界上，怎样把读和写拆开？ | LightMediator、ImgKit、RainDB |
+| **整洁架构** | 依赖怎样朝内，指向稳定的领域代码？ | MDWeb、ImgKit、CubelythicDB |
+| **CQRS** | 在应用边界上，怎样把读和写拆开？ | LightMediator、ImgKit、CubelythicDB |
 
 这三者不是互相替换的关系。一个真实产品往往**三种一起用**：
 
@@ -54,7 +54,7 @@ flowchart TB
 | **命令**（第 4 部分） | CQRS 的命令，就是放到应用层的命令模式 |
 | **中介者**（第 4 部分） | CQRS 的分发中枢——`IMediator.SendAsync` |
 | **观察者**（第 4 部分） | MVVM 的 `INotifyPropertyChanged`，加上 CQRS 的 `INotification` |
-| **外观**（第 3 部分） | 整洁架构的组合根（`SiteGenerator`、`RainDbEngine`） |
+| **外观**（第 3 部分） | 整洁架构的组合根（`SiteGenerator`、`CubelythicDbEngine`） |
 | **依赖倒置原则（DIP）**（第 1 部分） | 依赖规则*就是*整洁架构的核心约束 |
 | **策略**（第 4 部分） | 层边界上可替换的渲染器、图像滤镜、SQL 导出器 |
 
@@ -72,10 +72,10 @@ flowchart TB
 2. [SastrugiUI 中的 MVVM](03-mvvm-sastrugiui-chi.md) — 控件库里的筛选编辑器、表单、行模型
 3. [应用规模的 MVVM](04-mvvm-spark-studio-chi.md) — Spark Studio 的外壳、依赖注入、中介者集成
 4. [整洁架构基础](05-clean-architecture-chi.md) — 同心环、依赖规则、端口与适配器
-5. [整洁架构实践](06-clean-architecture-projects-chi.md) — MDWeb、ImgKit、RainDB、Afire
+5. [整洁架构实践](06-clean-architecture-projects-chi.md) — MDWeb、ImgKit、CubelythicDB、Afire
 6. [命令查询职责分离（CQRS）基础](07-cqrs-fundamentals-chi.md) — 命令、查询、通知，以及读写分离
 7. [用 LightMediator 与 ImgKit 实践 CQRS](08-cqrs-practice-chi.md) — 端到端的处理器流程
-8. [RainDB 中的存储层 CQRS](09-cqrs-raindb-chi.md) — 没有中介者时的追加与执行
+8. [CubelythicDB 中的存储层 CQRS](09-cqrs-cubelythicdb-chi.md) — 没有中介者时的追加与执行
 9. [组合 MVVM、整洁架构与 CQRS](10-combining-architecture-chi.md) — 全栈做法
 
 ## 下一章

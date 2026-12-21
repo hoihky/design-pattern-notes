@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -428,7 +428,7 @@
 <tr>
 <td>Copy expensive mutable state</td>
 <td>Prototype</td>
-<td>RainDB join keys</td>
+<td>CubelythicDB join keys</td>
 <td><code>CompositeJoinKey.DeepClone()</code></td>
 </tr>
 <tr>
@@ -458,8 +458,8 @@
 <tr>
 <td>Simplify subsystem entry</td>
 <td>Facade</td>
-<td>MDWeb, RainDB, ImgKit studio</td>
-<td><code>SiteGenerator</code>, <code>RainDbEngine</code></td>
+<td>MDWeb, CubelythicDB, ImgKit studio</td>
+<td><code>SiteGenerator</code>, <code>CubelythicDbEngine</code></td>
 </tr>
 <tr>
 <td>Ordered processing stages</td>
@@ -523,7 +523,7 @@
 </tr>
 </tbody>
 </table>
-<p>Use the cheat sheet as <strong>hypothesis generator</strong>, not checklist. RainDB's executor dispatch is Strategy-like but intentionally not <code>IExecutionStrategy</code> — symptom "swappable algorithms" applies only when algorithms are truly pluggable.</p>
+<p>Use the cheat sheet as <strong>hypothesis generator</strong>, not checklist. CubelythicDB's executor dispatch is Strategy-like but intentionally not <code>IExecutionStrategy</code> — symptom "swappable algorithms" applies only when algorithms are truly pluggable.</p>
 <h2 id="how-patterns-combine-interaction-patterns">How Patterns Combine — Interaction Patterns</h2>
 <p>Real systems repeat a few <strong>composition recipes</strong>. Recognizing the recipe helps you design without starting from zero.</p>
 <h3 id="recipe-1-build-facade-chain-strategy">Recipe 1: Build → Facade → Chain → Strategy</h3>
@@ -566,8 +566,8 @@ Per component: ComponentSnapshotRegistry.Find(kind) → IComponentSnapshotHandle
 <p><strong>Forces:</strong> heterogeneous parts in snapshot, extensible component types.</p>
 <p><strong>Handoff object:</strong> <code>SceneDocument</code> between capture and file I/O / restore.</p>
 <h3 id="recipe-6-facade-srp-phases-context-bundle-dip">Recipe 6: Facade → SRP phases → Context bundle (DIP)</h3>
-<p><strong>RainDB</strong>:</p>
-<pre><code>RainDbEngine.ExecuteSqlAsync
+<p><strong>CubelythicDB</strong>:</p>
+<pre><code>CubelythicDbEngine.ExecuteSqlAsync
 DefaultSqlCompiler → IPhysicalPlan
 DefaultQueryExecutor → engines
 IExecutionContext → catalog, pools, spill
@@ -664,7 +664,7 @@ IExecutionContext → catalog, pools, spill
 <td>Pattern every class</td>
 <td>Interfaces with one impl, no variation</td>
 <td>YAGNI — wait for second force</td>
-<td>RainDB executor dispatch without <code>IExecutionStrategy</code></td>
+<td>CubelythicDB executor dispatch without <code>IExecutionStrategy</code></td>
 </tr>
 <tr>
 <td>Singleton for all shared services</td>
@@ -763,9 +763,9 @@ IExecutionContext → catalog, pools, spill
 </tr>
 <tr>
 <td>5</td>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td>SOLID architecture; pragmatic over ceremonial</td>
-<td><code>RainDbEngine.cs</code>, <code>DefaultQueryExecutor.cs</code></td>
+<td><code>CubelythicDbEngine.cs</code>, <code>DefaultQueryExecutor.cs</code></td>
 </tr>
 <tr>
 <td>6</td>
@@ -781,7 +781,7 @@ IExecutionContext → catalog, pools, spill
 </tr>
 </tbody>
 </table>
-<p>Density rank ≠ importance. RainDB ranks lower on labeled pattern count but higher on <strong>architectural lessons</strong> about when not to add interfaces.</p>
+<p>Density rank ≠ importance. CubelythicDB ranks lower on labeled pattern count but higher on <strong>architectural lessons</strong> about when not to add interfaces.</p>
 <h2 id="choosing-between-similar-patterns">Choosing Between Similar Patterns</h2>
 <h3 id="facade-vs-mediator">Facade vs Mediator</h3>
 <table class="table">
@@ -854,7 +854,7 @@ IExecutionContext → catalog, pools, spill
 </li>
 <li><p><strong>SastrugiUI filter tree</strong> — build tree in demo, set breakpoint in <code>BasicFilterSqlExporter.Visitor.VisitGroup</code>, watch double dispatch.</p>
 </li>
-<li><p><strong>RainDB execute path</strong> — run analytics demo SQL, breakpoint in <code>DefaultQueryExecutor.ExecuteAsync</code>, follow one plan type into engine.</p>
+<li><p><strong>CubelythicDB execute path</strong> — run analytics demo SQL, breakpoint in <code>DefaultQueryExecutor.ExecuteAsync</code>, follow one plan type into engine.</p>
 </li>
 <li><p><strong>LightMediator source</strong> — read <code>SendCore</code> middleware loop; compare to ASP.NET Core middleware (same force, different domain).</p>
 </li>
@@ -889,8 +889,8 @@ IExecutionContext → catalog, pools, spill
 <li><strong>Boundaries</strong> that must stay testable → DIP, Facade, interface layering (SRP, ISP).</li>
 <li><strong>Structures</strong> that need new operations → Visitor + Composite.</li>
 <li><strong>Requests</strong> that need routing and cross-cutting → Command + Mediator + middleware.</li>
-<li><strong>Phases</strong> that change independently → split compile/execute, read/transform/write (RainDB, MDWeb Chain).</li>
-<li><strong>Ceremony</strong> must earn its cost → RainDB dispatch, LightMapper codegen, Afire Singleton coordinators — each justified by a listed force.</li>
+<li><strong>Phases</strong> that change independently → split compile/execute, read/transform/write (CubelythicDB, MDWeb Chain).</li>
+<li><strong>Ceremony</strong> must earn its cost → CubelythicDB dispatch, LightMapper codegen, Afire Singleton coordinators — each justified by a listed force.</li>
 </ol>
 <p>Use this book as a map back to real code. When you face a design problem:</p>
 <ol>
@@ -899,7 +899,7 @@ IExecutionContext → catalog, pools, spill
 <li>Open the matching chapter and read the corresponding source file in your local project copy.</li>
 <li>Run the impact analysis — if removing the pattern hurts, it belongs.</li>
 </ol>
-<p>Part 6 continues with <strong>application architecture</strong>: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SastrugiUI, Spark Studio, MDWeb, ImgKit, LightMediator, and RainDB.</p>
+<p>Part 6 continues with <strong>application architecture</strong>: MVVM, Clean Architecture, and CQRS — how presentation, layering, and read/write separation work in SastrugiUI, Spark Studio, MDWeb, ImgKit, LightMediator, and CubelythicDB.</p>
 <h2 id="next">Next</h2>
 <p><a href="../part06-architecture/01-introduction.html">Part 6: Introduction to Application Architecture →</a></p>
 </div>

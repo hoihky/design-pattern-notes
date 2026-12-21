@@ -56,7 +56,7 @@ classDiagram
 |-----------|---------|--------------|------------|
 | 不可变调色板单例 | SastrugiUI 的 `SastrugiDarkColorPalette.Instance` | 每种主题一份共享的颜色资源 URI | **像享元**——共享的是内在的主题数据 |
 | 资源去重 | Afire 渲染 | 同一个纹理 ID 被引用许多次 | **缓存 / 驻留**——没有外在/内在的 API 拆分 |
-| 缓冲池 | RainDB 的 `IBufferPool`、`HybridBufferPool` | 在查询之间复用字节缓冲 | **对象池**——可变复用，不是不可变共享 |
+| 缓冲池 | CubelythicDB 的 `IBufferPool`、`HybridBufferPool` | 在查询之间复用字节缓冲 | **对象池**——可变复用，不是不可变共享 |
 | 生成的映射器单例 | LightMapper | 无状态的 `Map()` 服务 | **单例（Singleton）**——一个实例，不是许多逻辑对象共享状态 |
 
 如实讲解享元，也包括说明这些项目**为什么**选了池和缓存。
@@ -72,7 +72,7 @@ classDiagram
 | **状态拆分** | 内在状态在享元里；外在状态在每次调用 | 状态住在池中对象里 | 键 → 值 | 不适用 |
 | **例子** | 字体字形被一万个字符共享 | `ArrayPool<byte>.Shared` | 纹理按路径只加载一次 | `SastrugiDarkColorPalette.Instance` |
 
-RainDB 的 `PooledFixedWidthColumnChunk` 和 `HybridBufferPool` 回收的是**可变缓冲**，供向量化查询执行使用。取出之后，算子把行批写进缓冲；用完后，内存回到池里。这是**为了分配性能而做的池化**，不是在坐标之间共享不可变的瓦片定义。
+CubelythicDB 的 `PooledFixedWidthColumnChunk` 和 `HybridBufferPool` 回收的是**可变缓冲**，供向量化查询执行使用。取出之后，算子把行批写进缓冲；用完后，内存回到池里。这是**为了分配性能而做的池化**，不是在坐标之间共享不可变的瓦片定义。
 
 ---
 
@@ -114,13 +114,13 @@ SastrugiUI 只有**三个**调色板享元（深色/浅色/高对比）——本
 
 ---
 
-## RainDB — 缓冲池（不是享元）
+## CubelythicDB — 缓冲池（不是享元）
 
-`RainDbEngine` 把 `HybridBufferPool` 同时接成 `IBufferPool` 和 `IAlignedBufferPool`：
+`CubelythicDbEngine` 把 `HybridBufferPool` 同时接成 `IBufferPool` 和 `IAlignedBufferPool`：
 
 ```csharp
 var buffers = new HybridBufferPool();
-return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
+return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, ...);
 ```
 
 | 角色 | 类型 |
@@ -197,7 +197,7 @@ void DrawTile(const TileFlyweight& fw, int worldX, int worldY);  // extrinsic po
 3. 对每一行调用 `flyweight.Paint(canvas, x, y, color)`——每次调用传入**外在的**位置和色调。
 4. 内存：一个享元 + 1,000 个轻量行模型——不是 1,000 份 SVG 路径字符串的拷贝。
 
-本书没有项目逐字实现这个循环；SastrugiUI 调色板用静态实例近似了第 1 步；RainDB 和 Afire 用的是别的优化。
+本书没有项目逐字实现这个循环；SastrugiUI 调色板用静态实例近似了第 1 步；CubelythicDB 和 Afire 用的是别的优化。
 
 ---
 
@@ -206,7 +206,7 @@ void DrawTile(const TileFlyweight& fw, int worldX, int worldY);  // extrinsic po
 | 项目 | 机制 | 最接近的模式标签 |
 |---------|-----------|----------------------|
 | SastrugiUI 主题 | `SastrugiDarkColorPalette.Instance` | 非正式享元（共享的内在主题） |
-| RainDB | `HybridBufferPool` | 对象池 |
+| CubelythicDB | `HybridBufferPool` | 对象池 |
 | Afire | 资源 ID + GPU 合批 | 缓存 / 共享，但没有享元 API |
 | LightMapper | 生成的映射器单例 | 单例服务 |
 

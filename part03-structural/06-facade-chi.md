@@ -35,9 +35,9 @@ flowchart LR
 
 | GoF 角色 | 职责 | 例子 |
 |----------|----------------|----------|
-| **外观** | 简单 API；委托给子系统 | `SiteGenerator`、`RainDbEngine`、`IEngineContext` |
+| **外观** | 简单 API；委托给子系统 | `SiteGenerator`、`CubelythicDbEngine`、`IEngineContext` |
 | **子系统类** | 做真正的工作 | 流水线步骤、编译器、执行器、引擎内部 |
-| **客户端（Client）** | 只用外观 | MDWeb 命令行、RainDB 示例、Afire 游戏的 `OnAttach` |
+| **客户端（Client）** | 只用外观 | MDWeb 命令行、CubelythicDB 示例、Afire 游戏的 `OnAttach` |
 
 外观**必须委托**。如果它自己重新实现解析、编译或渲染逻辑，它就变成**上帝对象**，也违背单一职责原则（SRP）。
 
@@ -152,7 +152,7 @@ public:
 
 ---
 
-## 例子 3：RainDB — RainDbEngine
+## 例子 3：CubelythicDB — CubelythicDbEngine
 
 ### 问题
 
@@ -162,7 +162,7 @@ public:
 - `IBufferPool` / `IAlignedBufferPool`，提供向量化内存
 - `ISqlCompiler` 和 `ILinqCompiler`，把查询文本变成计划
 - `IQueryExecutor`，把计划变成结果
-- 可选的 `ISpillWriter`、`RainDbFileDatabase`，用于持久化
+- 可选的 `ISpillWriter`、`CubelythicDbFileDatabase`，用于持久化
 
 示例程序和测试不该把这套接线复制一遍。
 
@@ -170,21 +170,21 @@ public:
 
 | 类 | 角色 | 包含 / 暴露 |
 |-------|------|-------------------|
-| **`RainDbEngine`** | 外观 + 组合根 | 属性：`Catalog`、`BufferPool`、`Executor`、`SqlCompiler`、`LinqCompiler`、`SpillWriter`、`FileDatabase` |
+| **`CubelythicDbEngine`** | 外观 + 组合根 | 属性：`Catalog`、`BufferPool`、`Executor`、`SqlCompiler`、`LinqCompiler`、`SpillWriter`、`FileDatabase` |
 | **`CreateDefault()`** | 外观上的工厂 | 接上 `InMemoryCatalog`、`HybridBufferPool`、`DefaultQueryExecutor`、编译器 |
 | **`OpenPersistent(path)`** | 外观上的工厂 | 打开基于文件的 catalog，执行器和编译器的接线相同 |
 | **`ExecuteSqlAsync`** | 便捷委托 | `CreateSession` → 编译 → 执行——对简单调用方藏起会话对象的生命周期 |
-| **分析演示 / 测试** | 客户端 | `RainDbEngine.CreateDefault()`，然后 `ExecuteSqlAsync("SELECT ...")` |
+| **分析演示 / 测试** | 客户端 | `CubelythicDbEngine.CreateDefault()`，然后 `ExecuteSqlAsync("SELECT ...")` |
 
 ```csharp
-public sealed class RainDbEngine
+public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public IQueryExecutor Executor { get; }
     public ISqlCompiler SqlCompiler { get; }
     // ...
 
-    public static RainDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
 
     public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, CancellationToken ct = default)
     {
@@ -197,11 +197,11 @@ public sealed class RainDbEngine
 
 ### 逐步：跑一条 SQL
 
-1. 客户端调用 `RainDbEngine.CreateDefault()` 或 `OpenPersistent("./data")`。
+1. 客户端调用 `CubelythicDbEngine.CreateDefault()` 或 `OpenPersistent("./data")`。
 2. 外观构造函数保存共享的协作者（一个缓冲池、一个执行器）。
 3. 客户端可以选用 `engine.Catalog`，经公开的目录 API 建表。
 4. 客户端调用 `await engine.ExecuteSqlAsync("SELECT * FROM t")`。
-5. 外观创建 `RainDbExecutionContext`（会话），带上目录、池和溢写器。
+5. 外观创建 `CubelythicDbExecutionContext`（会话），带上目录、池和溢写器。
 6. 外观把编译委托给 `SqlCompiler`，把执行委托给 `Executor`。
 7. 客户端读取 `IQueryResult`——从未直接实例化 `DefaultSqlCompiler`。
 

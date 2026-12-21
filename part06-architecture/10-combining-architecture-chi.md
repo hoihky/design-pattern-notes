@@ -148,7 +148,7 @@ MDWeb 用的是**流水线**（责任链），不是 CQRS：
 
 ---
 
-## 配方 6：RainDB——存储层 CQRS，没有 MVVM，也没有中介者
+## 配方 6：CubelythicDB——存储层 CQRS，没有 MVVM，也没有中介者
 
 可嵌入的引擎——界面和应用层由调用方自己带：
 
@@ -157,7 +157,7 @@ table.AppendBatch(batch);           // write
 await engine.ExecuteSqlAsync(sql);  // read
 ```
 
-RainDB 配上 ImgKit 那种 API，就可以用 HTTP 暴露 SQL 分析；配上 Spark Studio，就可以在表格视图模型里显示查询结果。
+CubelythicDB 配上 ImgKit 那种 API，就可以用 HTTP 暴露 SQL 分析；配上 Spark Studio，就可以在表格视图模型里显示查询结果。
 
 ---
 
@@ -212,8 +212,8 @@ public sealed record GetDashboardQuery : IRequest<DashboardViewModel>;
 | 模式 | 核心想法 | 主要项目 |
 |---------|-----------|----------------|
 | **MVVM** | 可绑定的视图模型把界面和逻辑分开 | SastrugiUI、Spark Studio |
-| **整洁架构** | 依赖指向内侧 | MDWeb、ImgKit、RainDB、Afire |
-| **CQRS** | 读和写分开 | LightMediator、ImgKit、RainDB（存储层） |
+| **整洁架构** | 依赖指向内侧 | MDWeb、ImgKit、CubelythicDB、Afire |
+| **CQRS** | 读和写分开 | LightMediator、ImgKit、CubelythicDB（存储层） |
 
 合在一起，它们回答的是：
 
@@ -221,7 +221,7 @@ public sealed record GetDashboardQuery : IRequest<DashboardViewModel>;
 - **整洁架构：** 数据库和框架怎样替换？
 - **CQRS：** 读和写怎样避免缠在一起？
 
-在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SastrugiUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ RainDB（存储层 CQRS）。
+在本地仓库里按这个顺序看：MDWeb（整洁架构）→ LightMediator 示例（CQRS）→ ImgKit（两者都有）→ SastrugiUI 的 FilterEditor（MVVM）→ Spark Studio（叠在一起的方向）→ CubelythicDB（存储层 CQRS）。
 
 ---
 

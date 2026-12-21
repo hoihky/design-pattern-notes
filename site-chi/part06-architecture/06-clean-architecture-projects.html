@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -378,7 +378,7 @@
             <h1>整洁架构实践</h1>
           </header>
           <div class="doc-body"><h1 id="section">整洁架构实践</h1>
-<p>整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 RainDB，再到用头文件划边界的 Afire。</p>
+<p>整洁架构（Clean Architecture）把稳定的规则留在内圈，把框架、文件和界面这类会变的细节放在外圈，并且只允许源代码依赖指向内侧。内层说出自己需要什么；外层去接上具体技术。本章走读四个落实方式并不相同的项目——从教科书式四层拆分的 MDWeb，到契约优先的 CubelythicDB，再到用头文件划边界的 Afire。</p>
 <hr>
 <h2 id="mdweb">MDWeb——教科书式的四层拆分</h2>
 <p>在这套笔记所对照的代码里，MDWeb 把整洁架构摊得最清楚。</p>
@@ -501,15 +501,15 @@ public async Task&lt;IActionResult&gt; Resize(IFormFile image, [FromForm] Resize
 <h3 id="section-8">一处务实的渗漏</h3>
 <p><code>TempImageFileStore</code> 这个具体类注册在 Application 的依赖注入里——文件读写稍微进了「用例」这一圈。小应用可以接受；系统变大以后，再把它挪到 Infrastructure。</p>
 <hr>
-<h2 id="raindb">RainDB——契约优先的引擎</h2>
-<p>RainDB 要照顾的是<strong>库的调用方</strong>：把一个分析引擎嵌进别人的程序。</p>
+<h2 id="cubelythicdb">CubelythicDB——契约优先的引擎</h2>
+<p>CubelythicDB 要照顾的是<strong>库的调用方</strong>：把一个分析引擎嵌进别人的程序。</p>
 <h3 id="section-9">程序集的圈层</h3>
-<pre><code>RainDB.Abstractions/   ← ICatalog、IQueryExecutor、IPhysicalPlan、IBufferPool
-RainDB.Core/           ← 目录实现、MemoryTable、列式存储
-RainDB.Query/          ← 执行引擎、物理算子
-RainDB.Sql/            ← SQL 文本 → 物理计划
-RainDB.Linq/           ← 表达式树 → 物理计划
-RainDB.Driver/           ← RainDbEngine 组合根 + 公开 API
+<pre><code>CubelythicDB.Abstractions/   ← ICatalog、IQueryExecutor、IPhysicalPlan、IBufferPool
+CubelythicDB.Core/           ← 目录实现、MemoryTable、列式存储
+CubelythicDB.Query/          ← 执行引擎、物理算子
+CubelythicDB.Sql/            ← SQL 文本 → 物理计划
+CubelythicDB.Linq/           ← 表达式树 → 物理计划
+CubelythicDB.Driver/           ← CubelythicDbEngine 组合根 + 公开 API
 </code></pre>
 <h3 id="srp">子系统边界上的单一职责（SRP）</h3>
 <table class="table">
@@ -535,18 +535,18 @@ RainDB.Driver/           ← RainDbEngine 组合根 + 公开 API
 </tbody>
 </table>
 <p><code>IQueryExecutor</code> 的 XML 文档写着：<em>"SRP: parsing/planning live elsewhere."</em>（解析和计划活在别处。）</p>
-<h3 id="raindbenginefacade">RainDbEngine——外观（Facade）与组合根</h3>
-<pre><code class="language-csharp">public sealed class RainDbEngine
+<h3 id="cubelythicdbenginefacade">CubelythicDbEngine——外观（Facade）与组合根</h3>
+<pre><code class="language-csharp">public sealed class CubelythicDbEngine
 {
     public ICatalog Catalog { get; }
     public ISqlCompiler SqlCompiler { get; }
     public ILinqCompiler LinqCompiler { get; }
     public IQueryExecutor Executor { get; }
 
-    public static RainDbEngine CreateDefault(ICatalog catalog)
+    public static CubelythicDbEngine CreateDefault(ICatalog catalog)
     {
         var buffers = new HybridBufferPool();
-        return new RainDbEngine(catalog, buffers, buffers,
+        return new CubelythicDbEngine(catalog, buffers, buffers,
             new DefaultQueryExecutor(), new DefaultSqlCompiler(), new DefaultLinqCompiler(),
             NoOpSpillWriter.Instance);
     }
@@ -616,9 +616,9 @@ src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
 <td>命令查询职责分离（CQRS）与务实的六边形</td>
 </tr>
 <tr>
-<td>RainDB</td>
-<td><code>RainDB.Abstractions</code></td>
-<td><code>RainDbEngine.CreateDefault</code></td>
+<td>CubelythicDB</td>
+<td><code>CubelythicDB.Abstractions</code></td>
+<td><code>CubelythicDbEngine.CreateDefault</code></td>
 <td>引擎 / 库形态的整洁架构</td>
 </tr>
 <tr>
@@ -702,7 +702,7 @@ src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#raindb">RainDB——契约优先的引擎</a>
+                          <a href="#cubelythicdb">CubelythicDB——契约优先的引擎</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -714,7 +714,7 @@ src/afire/         ← Vulkan、GLFW 以及各种实现（游戏不得引用这�
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#raindbenginefacade">RainDbEngine——外观（Facade）与组合根</a>
+                          <a href="#cubelythicdbenginefacade">CubelythicDbEngine——外观（Facade）与组合根</a>
                         </li>
                         
                         <li class="toc-h3">

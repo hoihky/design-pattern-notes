@@ -209,7 +209,7 @@ virtual IImGuiLayer* TryGetImGuiLayer() noexcept = 0;
 | **桥接（Bridge）** | Afire 的 `IUiBackend` | 抽象（`UiSystem`）→ 实现者（`AfireUiBackend`、`DearImguiUiBackend`） |
 | **组合（Composite）** | MDWeb 的 `ContentNode` | 组件 → `ContentFolder`（组合节点）/ `MarkdownPage`（叶子） |
 | **装饰器（Decorator）** | 并不显式——用中间件（第 4 部分）或策略（Strategy） | 有包装意图，但没有共享的组件栈 |
-| **外观（Facade）** | MDWeb 的 `SiteGenerator`，RainDB 的 `RainDbEngine` | 客户端 → 外观 → 流水线 / 编译器 / 执行器 |
+| **外观（Facade）** | MDWeb 的 `SiteGenerator`，CubelythicDB 的 `CubelythicDbEngine` | 客户端 → 外观 → 流水线 / 编译器 / 执行器 |
 | **享元（Flyweight）** | SastrugiUI 调色板（非正式） | 共享的 `Instance` + 外在的控件上下文 |
 | **代理** | 现代依赖注入、闸门、`TryGet*` 取代经典替身 | 闸门 ≠ 代理；要知道差别 |
 

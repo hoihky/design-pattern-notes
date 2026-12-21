@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -485,7 +485,7 @@
 </ol>
 <p>如果某个模式在这套代码里没有出现，或者被一种更现代的写法取代（本语料里的装饰器、享元、代理就是这样），那一章会如实说明，并解释<strong>为什么</strong>选了替代方案。</p>
 <h2 id="section-2">本书项目中的覆盖情况</h2>
-<p>本书的七个项目（MDWeb、SastrugiUI、Afire、RainDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：</p>
+<p>本书的七个项目（MDWeb、SastrugiUI、Afire、CubelythicDB、ImgKit、LightMapper、LightMediator）是按领域混着选的：静态站点生成、桌面 UI、游戏引擎、嵌入式数据库、图像 API，同时共用 C# 和 C++ 的习惯写法。结构型模式在其中的分量并不一样：</p>
 <table class="table">
 <thead>
 <tr>
@@ -518,12 +518,12 @@
 <tr>
 <td><strong>外观</strong></td>
 <td>很充分</td>
-<td>MDWeb 的 <code>SiteGenerator</code>，Afire 的 <code>IEngineContext</code>，RainDB 的 <code>RainDbEngine</code></td>
+<td>MDWeb 的 <code>SiteGenerator</code>，Afire 的 <code>IEngineContext</code>，CubelythicDB 的 <code>CubelythicDbEngine</code></td>
 </tr>
 <tr>
 <td><strong>享元</strong></td>
 <td>有讨论——用的是池化和单例调色板，不是严格的享元</td>
-<td>SastrugiUI 的 <code>SastrugiDarkColorPalette.Instance</code>，RainDB 的 <code>IBufferPool</code></td>
+<td>SastrugiUI 的 <code>SastrugiDarkColorPalette.Instance</code>，CubelythicDB 的 <code>IBufferPool</code></td>
 </tr>
 <tr>
 <td><strong>代理</strong></td>

@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -428,7 +428,7 @@
 <tr>
 <td>复制昂贵的可变状态</td>
 <td>原型</td>
-<td>RainDB 的连接键</td>
+<td>CubelythicDB 的连接键</td>
 <td><code>CompositeJoinKey.DeepClone()</code></td>
 </tr>
 <tr>
@@ -458,8 +458,8 @@
 <tr>
 <td>简化子系统入口</td>
 <td>外观</td>
-<td>MDWeb、RainDB、ImgKit 工作室</td>
-<td><code>SiteGenerator</code>、<code>RainDbEngine</code></td>
+<td>MDWeb、CubelythicDB、ImgKit 工作室</td>
+<td><code>SiteGenerator</code>、<code>CubelythicDbEngine</code></td>
 </tr>
 <tr>
 <td>有序的处理阶段</td>
@@ -523,7 +523,7 @@
 </tr>
 </tbody>
 </table>
-<p>把这张表当作<strong>假设发生器</strong>，不要当作清单。RainDB 执行器的分发类似策略，却有意不是 <code>IExecutionStrategy</code>。“可替换的算法”这个症状，只有在算法真的可插拔时才适用。</p>
+<p>把这张表当作<strong>假设发生器</strong>，不要当作清单。CubelythicDB 执行器的分发类似策略，却有意不是 <code>IExecutionStrategy</code>。“可替换的算法”这个症状，只有在算法真的可插拔时才适用。</p>
 <h2 id="section-3">模式怎样组合：几种交互配方</h2>
 <p>真实系统会重复少数几套<strong>组合配方</strong>。认出配方，你就不必从零开始设计。</p>
 <h3 id="section-4">配方 1：建造，然后外观，然后职责链，然后策略</h3>
@@ -566,8 +566,8 @@ FilterEditorViewModel 接上 PropertyChanged（观察者）
 <p><strong>作用力：</strong> 快照里的部件是异构的，组件类型可以扩展。</p>
 <p><strong>交接对象：</strong> 捕获与文件 I/O、还原之间的 <code>SceneDocument</code>。</p>
 <h3 id="section-9">配方 6：外观，然后单一职责的阶段，然后上下文包（依赖倒置）</h3>
-<p><strong>RainDB</strong>：</p>
-<pre><code>RainDbEngine.ExecuteSqlAsync
+<p><strong>CubelythicDB</strong>：</p>
+<pre><code>CubelythicDbEngine.ExecuteSqlAsync
 DefaultSqlCompiler → IPhysicalPlan
 DefaultQueryExecutor → 各个引擎
 IExecutionContext → 目录、缓冲池、溢出
@@ -664,7 +664,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <td>每个类都套模式</td>
 <td>接口只有一个实现，没有变化</td>
 <td>YAGNI：等到第二种作用力</td>
-<td>RainDB 执行器分发，没有 <code>IExecutionStrategy</code></td>
+<td>CubelythicDB 执行器分发，没有 <code>IExecutionStrategy</code></td>
 </tr>
 <tr>
 <td>所有共享服务都用单例</td>
@@ -763,9 +763,9 @@ IExecutionContext → 目录、缓冲池、溢出
 </tr>
 <tr>
 <td>5</td>
-<td>RainDB</td>
+<td>CubelythicDB</td>
 <td>SOLID 架构；务实胜过仪式</td>
-<td><code>RainDbEngine.cs</code>、<code>DefaultQueryExecutor.cs</code></td>
+<td><code>CubelythicDbEngine.cs</code>、<code>DefaultQueryExecutor.cs</code></td>
 </tr>
 <tr>
 <td>6</td>
@@ -781,7 +781,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </tr>
 </tbody>
 </table>
-<p>密度名次不等于重要性。RainDB 在贴了名字的模式数量上排名靠后，但在<strong>何时不该加接口</strong>这件事上，架构教训更重。</p>
+<p>密度名次不等于重要性。CubelythicDB 在贴了名字的模式数量上排名靠后，但在<strong>何时不该加接口</strong>这件事上，架构教训更重。</p>
 <h2 id="section-14">在相近的模式之间选择</h2>
 <h3 id="section-15">外观与中介者</h3>
 <table class="table">
@@ -854,7 +854,7 @@ IExecutionContext → 目录、缓冲池、溢出
 </li>
 <li><p><strong>SastrugiUI 的过滤树。</strong> 在演示里建一棵树，在 <code>BasicFilterSqlExporter.Visitor.VisitGroup</code> 里下断点，看双分派。</p>
 </li>
-<li><p><strong>RainDB 的执行路径。</strong> 跑分析演示的 SQL，在 <code>DefaultQueryExecutor.ExecuteAsync</code> 里下断点，跟着一种计划类型走进引擎。</p>
+<li><p><strong>CubelythicDB 的执行路径。</strong> 跑分析演示的 SQL，在 <code>DefaultQueryExecutor.ExecuteAsync</code> 里下断点，跟着一种计划类型走进引擎。</p>
 </li>
 <li><p><strong>LightMediator 源码。</strong> 读 <code>SendCore</code> 的中间件循环；拿它和 ASP.NET Core 的中间件比一比。作用力相同，领域不同。</p>
 </li>
@@ -889,8 +889,8 @@ IExecutionContext → 目录、缓冲池、溢出
 <li><strong>边界</strong>必须保持可测试，就用依赖倒置、外观、接口分层（单一职责、接口隔离）。</li>
 <li><strong>结构</strong>需要新的操作，就用访问者加组合。</li>
 <li><strong>请求</strong>需要路由和横切，就用命令加中介者加中间件。</li>
-<li><strong>阶段</strong>各自独立地变化，就把编译和执行拆开，把读取、变换、写出拆开（RainDB，以及 MDWeb 的职责链）。</li>
-<li><strong>仪式</strong>必须挣回它的成本。RainDB 的分发、LightMapper 的代码生成、Afire 的单例协调者，每一项都有一条写得出来的作用力。</li>
+<li><strong>阶段</strong>各自独立地变化，就把编译和执行拆开，把读取、变换、写出拆开（CubelythicDB，以及 MDWeb 的职责链）。</li>
+<li><strong>仪式</strong>必须挣回它的成本。CubelythicDB 的分发、LightMapper 的代码生成、Afire 的单例协调者，每一项都有一条写得出来的作用力。</li>
 </ol>
 <p>把这本书当作回到真实代码的地图。遇到设计问题时：</p>
 <ol>
@@ -899,7 +899,7 @@ IExecutionContext → 目录、缓冲池、溢出
 <li>打开对应的章节，并在你本地的项目副本里读对应的源文件。</li>
 <li>做影响分析。如果去掉这个模式会痛，它就该留在那里。</li>
 </ol>
-<p>第六部分接着讲<strong>应用架构</strong>：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SastrugiUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 RainDB 里是怎么工作的。</p>
+<p>第六部分接着讲<strong>应用架构</strong>：MVVM、整洁架构和 CQRS。呈现、分层，以及读写分离，在 SastrugiUI、Spark Studio、MDWeb、ImgKit、LightMediator 和 CubelythicDB 里是怎么工作的。</p>
 <h2 id="section-22">下一章</h2>
 <p><a href="../part06-architecture/01-introduction.html">第六部分：应用架构导论 →</a></p>
 </div>

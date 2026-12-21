@@ -209,7 +209,7 @@ If you need **transparent** lazy load or access control on a **wide interface**,
 | **Bridge** | Afire `IUiBackend` | Abstraction (`UiSystem`) → implementor (`AfireUiBackend`, `DearImguiUiBackend`) |
 | **Composite** | MDWeb `ContentNode` | Component → `ContentFolder` (composite) / `MarkdownPage` (leaf) |
 | **Decorator** | Not explicit — use middleware (Part 4) or Strategy | Wrapping intent without shared component stack |
-| **Facade** | MDWeb `SiteGenerator`, RainDB `RainDbEngine` | Client → facade → pipeline / compilers / executors |
+| **Facade** | MDWeb `SiteGenerator`, CubelythicDB `CubelythicDbEngine` | Client → facade → pipeline / compilers / executors |
 | **Flyweight** | SastrugiUI palettes (informal) | Shared `Instance` + extrinsic control context |
 | **Proxy** | Modern DI, gates, `TryGet*` replace classic surrogates | Gate ≠ Proxy; know the difference |
 

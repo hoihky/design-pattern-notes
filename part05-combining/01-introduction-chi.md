@@ -56,7 +56,7 @@ flowchart TB
 | Afire 引擎 | 游戏与编辑器运行时 | 外观、桥接、抽象工厂、状态、备忘录、策略 | 游戏代码只看见 `IEngineContext`；编辑器可更换 UI 后端；场景保存与加载不必靠一块巨型序列化器 |
 | ImgKit 技术栈 | 图像处理 API | 命令、中介者、职责链、模板方法、策略 | 控制器保持薄；横切日志统一；输入输出外壳相同；像素算法可以替换 |
 | SastrugiUI 过滤编辑器 | 查询过滤界面 | 组合、访问者、命令、策略、观察者 | 同一棵树在界面里编辑、导出成 SQL、在表单里校验，不必把树遍历写好几遍 |
-| RainDB 引擎 | 列式查询执行 | 外观、单一职责拆分、类似策略的分发、原型、依赖倒置 | SQL 的编译与执行分开；通过 `IExecutionContext` 注入测试替身 |
+| CubelythicDB 引擎 | 列式查询执行 | 外观、单一职责拆分、类似策略的分发、原型、依赖倒置 | SQL 的编译与执行分开；通过 `IExecutionContext` 注入测试替身 |
 | 如何选择模式 | 决策指南 | 贯穿全部项目的启发式 | 何时组合，何时该用 YAGNI 停手 |
 
 每一章都包含四件事：
@@ -99,7 +99,7 @@ public sealed class SiteContext
 
 ### 1. 先从职责出发（单一职责）
 
-给模式起名之前，先把职责列出来。MDWeb 的生成至少有九项不同职责：读取、规范化链接、渲染、改写、后处理、加载主题、生成页面、复制资源、导出 PDF。这份清单**本身**就是一条职责链，一项职责对应一个 `IGenerationStep`。RainDB 把编译（`ISqlCompiler`）和执行（`IQueryExecutor`）拆开，理由相同。
+给模式起名之前，先把职责列出来。MDWeb 的生成至少有九项不同职责：读取、规范化链接、渲染、改写、后处理、加载主题、生成页面、复制资源、导出 PDF。这份清单**本身**就是一条职责链，一项职责对应一个 `IGenerationStep`。CubelythicDB 把编译（`ISqlCompiler`）和执行（`IQueryExecutor`）拆开，理由相同。
 
 ### 2. 找出变化轴
 
@@ -127,7 +127,7 @@ HTTP 端点、CLI 命令和界面按钮点击共享同一种形状：把请求�
 
 ### 5. 不要挂名：模式应当从作用力里长出来
 
-RainDB 的 `DefaultQueryExecutor` 对 `IPhysicalPlan` 的子类型做模式匹配，再委托给专门的引擎。这是类似策略的分发，但代码里并没有 `IExecutionStrategy` 接口。原因是目前只有大约七种计划类型，插件式算子系统还构不成一种作用力。那一章会说明这种务实选择何时站得住，何时该改成显式模式。
+CubelythicDB 的 `DefaultQueryExecutor` 对 `IPhysicalPlan` 的子类型做模式匹配，再委托给专门的引擎。这是类似策略的分发，但代码里并没有 `IExecutionStrategy` 接口。原因是目前只有大约七种计划类型，插件式算子系统还构不成一种作用力。那一章会说明这种务实选择何时站得住，何时该改成显式模式。
 
 ## 跨项目反复出现的主题
 
@@ -135,7 +135,7 @@ RainDB 的 `DefaultQueryExecutor` 对 `IPhysicalPlan` 的子类型做模式匹�
 
 | 主题 | 出现在哪里 | 模式堆叠 |
 |-------|------------------|---------------|
-| 组合根与依赖注入 | `MDWeb.Cli/Program.cs`、`RainDbEngine.CreateDefault()`、ImgKit 的 `Program.cs` | 外观 + 工厂方法（服务注册） |
+| 组合根与依赖注入 | `MDWeb.Cli/Program.cs`、`CubelythicDbEngine.CreateDefault()`、ImgKit 的 `Program.cs` | 外观 + 工厂方法（服务注册） |
 | 共享上下文对象 | `SiteContext`、`IExecutionContext`、`AiBlackboard` | 依赖包（依赖倒置） |
 | 策略注册表 | `ComponentSnapshotRegistry`、`ImageFilterStrategyFactory` | 策略 + 开闭原则 |
 | 入口薄、流水线厚 | `SiteGenerator`、`ImagesController`、`FilterEditorViewModel` | 外观，或 MVVM 加委托出去的工作 |

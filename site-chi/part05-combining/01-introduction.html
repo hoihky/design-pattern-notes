@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB 查询引擎</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB 查询引擎</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">RainDB 中的存储层 CQRS</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">CubelythicDB 中的存储层 CQRS</a>
                             
                         </li>
                         
@@ -447,7 +447,7 @@
 <td>同一棵树在界面里编辑、导出成 SQL、在表单里校验，不必把树遍历写好几遍</td>
 </tr>
 <tr>
-<td>RainDB 引擎</td>
+<td>CubelythicDB 引擎</td>
 <td>列式查询执行</td>
 <td>外观、单一职责拆分、类似策略的分发、原型、依赖倒置</td>
 <td>SQL 的编译与执行分开；通过 <code>IExecutionContext</code> 注入测试替身</td>
@@ -519,7 +519,7 @@
 <h2 id="section-5">设计启发式预览</h2>
 <p>下面这些启发式，在全部七个项目里反复出现。</p>
 <h3 id="section-6">1. 先从职责出发（单一职责）</h3>
-<p>给模式起名之前，先把职责列出来。MDWeb 的生成至少有九项不同职责：读取、规范化链接、渲染、改写、后处理、加载主题、生成页面、复制资源、导出 PDF。这份清单<strong>本身</strong>就是一条职责链，一项职责对应一个 <code>IGenerationStep</code>。RainDB 把编译（<code>ISqlCompiler</code>）和执行（<code>IQueryExecutor</code>）拆开，理由相同。</p>
+<p>给模式起名之前，先把职责列出来。MDWeb 的生成至少有九项不同职责：读取、规范化链接、渲染、改写、后处理、加载主题、生成页面、复制资源、导出 PDF。这份清单<strong>本身</strong>就是一条职责链，一项职责对应一个 <code>IGenerationStep</code>。CubelythicDB 把编译（<code>ISqlCompiler</code>）和执行（<code>IQueryExecutor</code>）拆开，理由相同。</p>
 <h3 id="section-7">2. 找出变化轴</h3>
 <p>行为可以独立变化的每一根轴，都是策略或抽象工厂的候选：</p>
 <ul>
@@ -539,7 +539,7 @@
 <h3 id="section-9">4. 认出请求流</h3>
 <p>HTTP 端点、CLI 命令和界面按钮点击共享同一种形状：把请求封装起来，把它路由出去，需要时再用中间件包一层。ImgKit 里的 <code>ResizeImageCommand</code> → <code>IMediator.SendAsync</code> → <code>ElapsedRequestLoggingMiddleware</code> → <code>ResizeImageHandler</code> 就是这套典型堆叠。LightMediator 提供中介者、命令和职责链（中间件）这层基础设施；ImgKit 提供领域处理器。</p>
 <h3 id="section-10">5. 不要挂名：模式应当从作用力里长出来</h3>
-<p>RainDB 的 <code>DefaultQueryExecutor</code> 对 <code>IPhysicalPlan</code> 的子类型做模式匹配，再委托给专门的引擎。这是类似策略的分发，但代码里并没有 <code>IExecutionStrategy</code> 接口。原因是目前只有大约七种计划类型，插件式算子系统还构不成一种作用力。那一章会说明这种务实选择何时站得住，何时该改成显式模式。</p>
+<p>CubelythicDB 的 <code>DefaultQueryExecutor</code> 对 <code>IPhysicalPlan</code> 的子类型做模式匹配，再委托给专门的引擎。这是类似策略的分发，但代码里并没有 <code>IExecutionStrategy</code> 接口。原因是目前只有大约七种计划类型，插件式算子系统还构不成一种作用力。那一章会说明这种务实选择何时站得住，何时该改成显式模式。</p>
 <h2 id="section-11">跨项目反复出现的主题</h2>
 <p>把七个代码库放在一起读，会看到几套反复出现的组合手法：</p>
 <table class="table">
@@ -553,7 +553,7 @@
 <tbody>
 <tr>
 <td>组合根与依赖注入</td>
-<td><code>MDWeb.Cli/Program.cs</code>、<code>RainDbEngine.CreateDefault()</code>、ImgKit 的 <code>Program.cs</code></td>
+<td><code>MDWeb.Cli/Program.cs</code>、<code>CubelythicDbEngine.CreateDefault()</code>、ImgKit 的 <code>Program.cs</code></td>
 <td>外观 + 工厂方法（服务注册）</td>
 </tr>
 <tr>

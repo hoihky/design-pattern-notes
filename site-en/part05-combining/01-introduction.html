@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -447,7 +447,7 @@
 <td>One tree edited in UI, exported to SQL, validated in forms — without duplicating tree walks</td>
 </tr>
 <tr>
-<td>RainDB engine</td>
+<td>CubelythicDB engine</td>
 <td>Columnar query execution</td>
 <td>Facade, SRP split, Strategy-like dispatch, Prototype, DIP</td>
 <td>Compile SQL separately from execute; inject test doubles via <code>IExecutionContext</code></td>
@@ -519,7 +519,7 @@
 <h2 id="design-heuristics-preview">Design Heuristics Preview</h2>
 <p>These heuristics appear repeatedly across all seven projects:</p>
 <h3 id="start-with-responsibilities-srp">1. Start with responsibilities (SRP)</h3>
-<p>Before naming a pattern, list responsibilities. MDWeb's generation has at least nine distinct responsibilities (read, normalize links, render, rewrite, post-process, load theme, generate pages, copy assets, export PDF). That list <strong>is</strong> a Chain of Responsibility — one <code>IGenerationStep</code> per responsibility. RainDB splits compile (<code>ISqlCompiler</code>) from execute (<code>IQueryExecutor</code>) for the same reason.</p>
+<p>Before naming a pattern, list responsibilities. MDWeb's generation has at least nine distinct responsibilities (read, normalize links, render, rewrite, post-process, load theme, generate pages, copy assets, export PDF). That list <strong>is</strong> a Chain of Responsibility — one <code>IGenerationStep</code> per responsibility. CubelythicDB splits compile (<code>ISqlCompiler</code>) from execute (<code>IQueryExecutor</code>) for the same reason.</p>
 <h3 id="identify-variation-axes">2. Identify variation axes</h3>
 <p>Each axis where behavior changes independently is a Strategy or Abstract Factory candidate:</p>
 <ul>
@@ -539,7 +539,7 @@
 <h3 id="identify-request-flows">4. Identify request flows</h3>
 <p>HTTP endpoints, CLI commands, and UI button clicks share a shape: <em>encapsulate the request, route it, optionally wrap it in middleware</em>. ImgKit's <code>ResizeImageCommand</code> → <code>IMediator.SendAsync</code> → <code>ElapsedRequestLoggingMiddleware</code> → <code>ResizeImageHandler</code> is the canonical stack. LightMediator provides the Mediator + Command + Chain (middleware) infrastructure; ImgKit provides domain handlers.</p>
 <h3 id="dont-name-drop-patterns-should-emerge-from-forces">5. Don't name-drop — patterns should emerge from forces</h3>
-<p>RainDB's <code>DefaultQueryExecutor</code> pattern-matches on <code>IPhysicalPlan</code> subtypes and delegates to specialized engines. That is Strategy-like dispatch, but there is no <code>IExecutionStrategy</code> interface — because only seven plan types exist and a plugin operator system is not yet a force. The chapter explains when that pragmatic choice is correct and when to refactor.</p>
+<p>CubelythicDB's <code>DefaultQueryExecutor</code> pattern-matches on <code>IPhysicalPlan</code> subtypes and delegates to specialized engines. That is Strategy-like dispatch, but there is no <code>IExecutionStrategy</code> interface — because only seven plan types exist and a plugin operator system is not yet a force. The chapter explains when that pragmatic choice is correct and when to refactor.</p>
 <h2 id="cross-project-themes">Cross-Project Themes</h2>
 <p>Reading all seven codebases together reveals recurring composition tactics:</p>
 <table class="table">
@@ -553,7 +553,7 @@
 <tbody>
 <tr>
 <td>Composition root / DI</td>
-<td><code>MDWeb.Cli/Program.cs</code>, <code>RainDbEngine.CreateDefault()</code>, ImgKit <code>Program.cs</code></td>
+<td><code>MDWeb.Cli/Program.cs</code>, <code>CubelythicDbEngine.CreateDefault()</code>, ImgKit <code>Program.cs</code></td>
 <td>Facade + Factory Method (service registration)</td>
 </tr>
 <tr>

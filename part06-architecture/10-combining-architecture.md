@@ -144,7 +144,7 @@ Still **Clean Architecture** — Core ports, Application use cases, Infrastructu
 
 ---
 
-## Recipe 6: RainDB — Storage CQRS Without MVVM or Mediator
+## Recipe 6: CubelythicDB — Storage CQRS Without MVVM or Mediator
 
 Embeddable engine — consumers bring their own UI and application layer:
 
@@ -153,7 +153,7 @@ table.AppendBatch(batch);           // write
 await engine.ExecuteSqlAsync(sql);  // read
 ```
 
-RainDB + ImgKit-style API could expose SQL analytics over HTTP; RainDB + Spark Studio could show query results in a grid ViewModel.
+CubelythicDB + ImgKit-style API could expose SQL analytics over HTTP; CubelythicDB + Spark Studio could show query results in a grid ViewModel.
 
 ---
 
@@ -208,8 +208,8 @@ Blurs query with presentation. Return DTOs; ViewModel maps to bindable propertie
 | Pattern | Core idea | Primary projects |
 |---------|-----------|----------------|
 | **MVVM** | Bindable ViewModel separates UI from logic | SastrugiUI, Spark Studio |
-| **Clean Architecture** | Dependencies point inward | MDWeb, ImgKit, RainDB, Afire |
-| **CQRS** | Separate read and write concerns | LightMediator, ImgKit, RainDB (storage) |
+| **Clean Architecture** | Dependencies point inward | MDWeb, ImgKit, CubelythicDB, Afire |
+| **CQRS** | Separate read and write concerns | LightMediator, ImgKit, CubelythicDB (storage) |
 
 Together they answer:
 
@@ -217,7 +217,7 @@ Together they answer:
 - **Clean Architecture:** How do we swap databases and frameworks?
 - **CQRS:** How do we keep reads and writes from entangling?
 
-Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SastrugiUI FilterEditor (MVVM) → Spark Studio (combined direction) → RainDB (storage CQRS).
+Study them in your local repos in this order: MDWeb (Clean Architecture) → LightMediator sample (CQRS) → ImgKit (both) → SastrugiUI FilterEditor (MVVM) → Spark Studio (combined direction) → CubelythicDB (storage CQRS).
 
 ---
 

@@ -41,7 +41,7 @@ Modern code often collapses Creator and ConcreteCreator into a single static cla
 2. **Static factory method** — `Mesh::CreateUnitCube()` on the product's companion type
 3. **Interface factory** — `IDiagramNodePresenterFactory.CreatePresenter()`
 4. **Template factory** — `GameObject::AddComponent<T>()` (Afire ECS)
-5. **Composition-root factory** — `RainDbEngine.CreateDefault()` wires a full object graph
+5. **Composition-root factory** — `CubelythicDbEngine.CreateDefault()` wires a full object graph
 
 ---
 
@@ -311,38 +311,38 @@ This is a **Simple Factory** (two products, one creator class) — not Abstract 
 
 ---
 
-## Example 7: RainDB — RainDbEngine.CreateDefault
+## Example 7: CubelythicDB — CubelythicDbEngine.CreateDefault
 
 ### The Problem
 
-Opening RainDB requires wiring catalog, buffer pools, SQL/LINQ compilers, executor, and spill writer into a coherent engine. Application code should call one entry point, not construct eight collaborators in the correct order.
+Opening CubelythicDB requires wiring catalog, buffer pools, SQL/LINQ compilers, executor, and spill writer into a coherent engine. Application code should call one entry point, not construct eight collaborators in the correct order.
 
 ### Classes and Responsibilities
 
 | Class | Role | Responsibility |
 |-------|------|----------------|
-| **`RainDbEngine.CreateDefault()`** | Factory method | Builds default in-memory engine graph |
-| **`RainDbEngine.OpenPersistent()`** | Factory method | Same graph + file-backed catalog |
-| **`RainDbEngine`** | Product (facade) | Hosts catalog, pools, compilers, executor |
+| **`CubelythicDbEngine.CreateDefault()`** | Factory method | Builds default in-memory engine graph |
+| **`CubelythicDbEngine.OpenPersistent()`** | Factory method | Same graph + file-backed catalog |
+| **`CubelythicDbEngine`** | Product (facade) | Hosts catalog, pools, compilers, executor |
 | **`HybridBufferPool`** | Collaborator | Created inside factory |
 | **`NoOpSpillWriter.Instance`** | Collaborator | Injected by default |
 
 ### Object Creation Flow
 
-1. Client calls `RainDbEngine.CreateDefault()` or `OpenPersistent(path)`
+1. Client calls `CubelythicDbEngine.CreateDefault()` or `OpenPersistent(path)`
 2. Factory allocates `HybridBufferPool`, `DefaultQueryExecutor`, compilers
 3. Factory passes `NoOpSpillWriter.Instance` as spill writer
-4. Returns fully wired `RainDbEngine`
+4. Returns fully wired `CubelythicDbEngine`
 5. Client calls `ExecuteSqlAsync` — never touched individual collaborators' constructors
 
 ```csharp
-public static RainDbEngine CreateDefault(ICatalog catalog)
+public static CubelythicDbEngine CreateDefault(ICatalog catalog)
 {
     var buffers = new HybridBufferPool();
     var executor = new DefaultQueryExecutor();
     var sql = new DefaultSqlCompiler();
     var linq = new DefaultLinqCompiler();
-    return new RainDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
+    return new CubelythicDbEngine(catalog, buffers, buffers, executor, sql, linq, NoOpSpillWriter.Instance);
 }
 ```
 

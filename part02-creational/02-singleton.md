@@ -152,7 +152,7 @@ Global registries: MIME types, shader profile tables, animation state name hashe
 
 ---
 
-## Example 3: RainDB — NoOpSpillWriter
+## Example 3: CubelythicDB — NoOpSpillWriter
 
 ### The Problem
 
@@ -164,16 +164,16 @@ Hash aggregation and future join operators accept an `ISpillWriter` for overflow
 |-------|------|----------------|
 | **`ISpillWriter`** | Product interface | `IsEnabled`, `SpillChunkAsync` contract |
 | **`NoOpSpillWriter`** | Singleton + Null Object | Single shared instance; `IsEnabled == false`; spill calls complete immediately |
-| **`RainDbEngine`** | Client / composition root | Defaults `SpillWriter` to `NoOpSpillWriter.Instance` when none injected |
-| **`RainDbExecutionContext`** | Session client | Receives the same spill writer from the engine |
+| **`CubelythicDbEngine`** | Client / composition root | Defaults `SpillWriter` to `NoOpSpillWriter.Instance` when none injected |
+| **`CubelythicDbExecutionContext`** | Session client | Receives the same spill writer from the engine |
 
 ### Object Creation Flow
 
 1. `NoOpSpillWriter` static property initializer runs once: `Instance { get; } = new()`
 2. Private constructor prevents `new NoOpSpillWriter()` elsewhere
-3. `RainDbEngine.CreateDefault()` passes `NoOpSpillWriter.Instance` into the constructor
+3. `CubelythicDbEngine.CreateDefault()` passes `NoOpSpillWriter.Instance` into the constructor
 4. Constructor: `SpillWriter = spillWriter ?? NoOpSpillWriter.Instance`
-5. `CreateSession()` builds `RainDbExecutionContext` with that shared reference
+5. `CreateSession()` builds `CubelythicDbExecutionContext` with that shared reference
 6. Operators check `context.SpillWriter.IsEnabled` — false for the singleton — and skip spill branches
 
 ```csharp
@@ -188,7 +188,7 @@ public sealed class NoOpSpillWriter : ISpillWriter
 
 ### Participant Mapping
 
-| GoF | RainDB class |
+| GoF | CubelythicDB class |
 |-----|--------------|
 | Singleton | `NoOpSpillWriter` |
 | Product / Interface | `ISpillWriter` |

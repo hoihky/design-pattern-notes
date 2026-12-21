@@ -81,7 +81,7 @@ services.AddMDWebInfrastructure(themeDir);
 
 只有 `Program.cs`（或者被它调用的 `DependencyInjection.cs`）才应该在 `MarkdigMarkdownRenderer` 和 `WeChatMarkdownRenderer` 之间做选择。内层通过构造函数注入拿到的是 `IMarkdownRenderer`。
 
-**RainDbEngine.CreateDefault()** 是另一个组合根——工厂方法把目录、池、编译器、执行器装到一起。
+**CubelythicDbEngine.CreateDefault()** 是另一个组合根——工厂方法把目录、池、编译器、执行器装到一起。
 
 ## 什么归 Core，什么归 Application，什么归 Infrastructure
 
@@ -121,7 +121,7 @@ MDWeb 就是这样做的——`MDWeb.Infrastructure.csproj` 只引用 `MDWeb.Cor
 |---------|-----------|
 | **MDWeb** | 按标准拆成四个项目 |
 | **ImgKit** | 抽象放在 `Application` 里；`Infrastructure` 很薄 |
-| **RainDB** | `Abstractions` 这一环，加上按功能分的程序集（`Query`、`Sql`、`Linq`） |
+| **CubelythicDB** | `Abstractions` 这一环，加上按功能分的程序集（`Query`、`Sql`、`Linq`） |
 | **Afire（C++）** | `include/afire/` 的公开 API 对上 `src/afire/` 的实现 |
 | **SastrugiUI** | 包的分层（界面框架），不是领域上的整洁架构 |
 

@@ -52,11 +52,11 @@ Defensive copies in constructors (`plan.Nodes.ToArray()`) protect internal state
 
 ---
 
-## Example 1: RainDB — CompositeJoinKey.DeepClone
+## Example 1: CubelythicDB — CompositeJoinKey.DeepClone
 
 ### The Problem
 
-RainDB's hash aggregation and hash join operators group rows by **composite keys** that may include fixed-width numeric parts and UTF-8 string payloads extracted from columnar batches. During parallel aggregation, each worker thread accumulates partial dictionaries. When partials merge into a global dictionary, keys from batch memory cannot be stored by reference — the underlying byte arrays may be reused when the next batch arrives.
+CubelythicDB's hash aggregation and hash join operators group rows by **composite keys** that may include fixed-width numeric parts and UTF-8 string payloads extracted from columnar batches. During parallel aggregation, each worker thread accumulates partial dictionaries. When partials merge into a global dictionary, keys from batch memory cannot be stored by reference — the underlying byte arrays may be reused when the next batch arrives.
 
 Using keys directly from `CompositeJoinKeyBuilder.Build(...)` without copying would mean two dictionary entries share the same `byte[]` backing store; mutating or recycling batch memory corrupts hash lookups silently.
 
@@ -105,7 +105,7 @@ public CompositeJoinKey DeepClone()
 
 ### Participant Mapping
 
-| GoF | RainDB |
+| GoF | CubelythicDB |
 |-----|--------|
 | ConcretePrototype | `CompositeJoinKey` |
 | Client | `HashAggregateEngine.MergePartialsComposite` |
@@ -268,7 +268,7 @@ Choose Factory Method when construction rules are static and parameterized.
 | Shallow | Copy top-level fields; share nested references | Shared mutable state | `CloneProto` — safe when fields are scalars/strings |
 | Deep | Copy nested data recursively | Higher cost; correct isolation | `CompositeJoinKey.DeepClone` — copies all byte arrays |
 
-RainDB's `DeepClone` is explicit about depth — teaching point for aggregate keys with UTF-8 payloads stored as `byte[]`.
+CubelythicDB's `DeepClone` is explicit about depth — teaching point for aggregate keys with UTF-8 payloads stored as `byte[]`.
 
 ### C# and C++ Notes
 
@@ -297,9 +297,9 @@ RainDB's `DeepClone` is explicit about depth — teaching point for aggregate ke
 
 | Mistake | Fix |
 |---------|-----|
-| Shallow clone with mutable nested state | Explicit deep clone (RainDB) |
+| Shallow clone with mutable nested state | Explicit deep clone (CubelythicDB) |
 | Prototype registry without clear clone contract | Document depth; prefer typed methods over `ICloneable` |
-| Cloning instead of immutability | Immutable keys need no clone — RainDB keys are mutable arrays requiring copy |
+| Cloning instead of immutability | Immutable keys need no clone — CubelythicDB keys are mutable arrays requiring copy |
 | Labeling defensive ctor copies as Prototype | Reserve for primary creation-by-copy |
 
 ## Part 2 Summary

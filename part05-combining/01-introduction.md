@@ -56,7 +56,7 @@ The arrow `creation → structure → behavior` is typical: you build configurat
 | Afire engine | Game/editor runtime | Facade, Bridge, Abstract Factory, State, Memento, Strategy | Game code sees `IEngineContext`; editor swaps UI backends; scenes save/load without monolithic serializers |
 | ImgKit stack | Image processing API | Command, Mediator, Chain, Template Method, Strategy | Thin controllers; cross-cutting logging; identical I/O shell; swappable pixel algorithms |
 | SastrugiUI filter editor | Query filter UI | Composite, Visitor, Command, Strategy, Observer | One tree edited in UI, exported to SQL, validated in forms — without duplicating tree walks |
-| RainDB engine | Columnar query execution | Facade, SRP split, Strategy-like dispatch, Prototype, DIP | Compile SQL separately from execute; inject test doubles via `IExecutionContext` |
+| CubelythicDB engine | Columnar query execution | Facade, SRP split, Strategy-like dispatch, Prototype, DIP | Compile SQL separately from execute; inject test doubles via `IExecutionContext` |
 | Choosing patterns | Decision guide | Heuristics across all projects | When to combine vs when YAGNI applies |
 
 Each chapter includes:
@@ -99,7 +99,7 @@ These heuristics appear repeatedly across all seven projects:
 
 ### 1. Start with responsibilities (SRP)
 
-Before naming a pattern, list responsibilities. MDWeb's generation has at least nine distinct responsibilities (read, normalize links, render, rewrite, post-process, load theme, generate pages, copy assets, export PDF). That list **is** a Chain of Responsibility — one `IGenerationStep` per responsibility. RainDB splits compile (`ISqlCompiler`) from execute (`IQueryExecutor`) for the same reason.
+Before naming a pattern, list responsibilities. MDWeb's generation has at least nine distinct responsibilities (read, normalize links, render, rewrite, post-process, load theme, generate pages, copy assets, export PDF). That list **is** a Chain of Responsibility — one `IGenerationStep` per responsibility. CubelythicDB splits compile (`ISqlCompiler`) from execute (`IQueryExecutor`) for the same reason.
 
 ### 2. Identify variation axes
 
@@ -127,7 +127,7 @@ HTTP endpoints, CLI commands, and UI button clicks share a shape: *encapsulate t
 
 ### 5. Don't name-drop — patterns should emerge from forces
 
-RainDB's `DefaultQueryExecutor` pattern-matches on `IPhysicalPlan` subtypes and delegates to specialized engines. That is Strategy-like dispatch, but there is no `IExecutionStrategy` interface — because only seven plan types exist and a plugin operator system is not yet a force. The chapter explains when that pragmatic choice is correct and when to refactor.
+CubelythicDB's `DefaultQueryExecutor` pattern-matches on `IPhysicalPlan` subtypes and delegates to specialized engines. That is Strategy-like dispatch, but there is no `IExecutionStrategy` interface — because only seven plan types exist and a plugin operator system is not yet a force. The chapter explains when that pragmatic choice is correct and when to refactor.
 
 ## Cross-Project Themes
 
@@ -135,7 +135,7 @@ Reading all seven codebases together reveals recurring composition tactics:
 
 | Theme | Where it appears | Pattern stack |
 |-------|------------------|---------------|
-| Composition root / DI | `MDWeb.Cli/Program.cs`, `RainDbEngine.CreateDefault()`, ImgKit `Program.cs` | Facade + Factory Method (service registration) |
+| Composition root / DI | `MDWeb.Cli/Program.cs`, `CubelythicDbEngine.CreateDefault()`, ImgKit `Program.cs` | Facade + Factory Method (service registration) |
 | Shared context object | `SiteContext`, `IExecutionContext`, `AiBlackboard` | Dependency bundle (DIP) |
 | Registry of strategies | `ComponentSnapshotRegistry`, `ImageFilterStrategyFactory` | Strategy + OCP |
 | Thin entry, fat pipeline | `SiteGenerator`, `ImagesController`, `FilterEditorViewModel` | Facade or MVVM + delegated work |

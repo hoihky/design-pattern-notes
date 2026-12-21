@@ -1,20 +1,20 @@
 ---
-title: RainDB Query Engine
+title: CubelythicDB Query Engine
 order: 6
 ---
 
-# RainDB — Query Engine Composition
+# CubelythicDB — Query Engine Composition
 
-RainDB is a columnar analytics database. Its architecture emphasizes **SOLID separation** and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.
+CubelythicDB is a columnar analytics database. Its architecture emphasizes **SOLID separation** and pragmatic pattern use over explicit GoF naming — yet the same forces appear: hide complexity behind a facade, compile separately from execute, dispatch algorithms by plan type, clone keys for hash tables, inject dependencies via context.
 
-This chapter traces an analyst running SQL through RainDB, follows the compile/execute split, and explains when RainDB deliberately **does not** label a pattern.
+This chapter traces an analyst running SQL through CubelythicDB, follows the compile/execute split, and explains when CubelythicDB deliberately **does not** label a pattern.
 
 ## End-to-End User Journey
 
 ```mermaid
 sequenceDiagram
     participant Analyst
-    participant Engine as RainDbEngine
+    participant Engine as CubelythicDbEngine
     participant SQL as DefaultSqlCompiler
     participant Plan as IPhysicalPlan
     participant Exec as DefaultQueryExecutor
@@ -22,7 +22,7 @@ sequenceDiagram
     participant Scan as VectorizedScanEngine
 
     Analyst->>Engine: ExecuteSqlAsync("SELECT …")
-    Engine->>Engine: CreateSession() → RainDbExecutionContext
+    Engine->>Engine: CreateSession() → CubelythicDbExecutionContext
     Engine->>SQL: CompileAsync(sql, catalog)
     SQL-->>Engine: IPhysicalPlan (e.g. VectorizedScanPhysicalPlan)
     Engine->>Exec: ExecuteAsync(plan, ctx)
@@ -34,7 +34,7 @@ sequenceDiagram
 
 **What the analyst experiences:**
 
-1. `RainDbEngine.CreateDefault()` or `OpenPersistent("./data")` — one call, no manual wiring of catalog, buffer pools, compilers, executor.
+1. `CubelythicDbEngine.CreateDefault()` or `OpenPersistent("./data")` — one call, no manual wiring of catalog, buffer pools, compilers, executor.
 2. `await engine.ExecuteSqlAsync("SELECT sum(amount) FROM sales WHERE region = 'EU' GROUP BY product")`.
 3. Results arrive as columnar batches — efficient for analytics, not row-by-row ORM objects.
 4. Cancellation via `CancellationToken` propagates through `IExecutionContext`.
@@ -55,26 +55,26 @@ flowchart LR
     CTX --> CAT[ICatalog]
     CTX --> POOL[IBufferPool / IAlignedBufferPool]
     CTX --> SPILL[ISpillWriter]
-    FACADE[RainDbEngine] --> COMPILER
+    FACADE[CubelythicDbEngine] --> COMPILER
     FACADE --> EXEC
     FACADE --> CTX
 ```
 
 **Compile path** never allocates query buffers. **Execute path** never parses SQL. **Facade** exposes both without leaking the graph. **Context** bundles per-query resources so engines don't construct their own catalog or pools.
 
-## Facade — RainDbEngine
+## Facade — CubelythicDbEngine
 
 ### Force
 
-Embedding RainDB requires catalog, hybrid buffer pool, aligned SIMD buffers, SQL compiler, LINQ compiler, query executor, spill writer, and optional file database. Application code should not wire ten services manually or know construction order.
+Embedding CubelythicDB requires catalog, hybrid buffer pool, aligned SIMD buffers, SQL compiler, LINQ compiler, query executor, spill writer, and optional file database. Application code should not wire ten services manually or know construction order.
 
 ### Why Facade
 
 ```csharp
-public sealed class RainDbEngine
+public sealed class CubelythicDbEngine
 {
-    public static RainDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
-    public static RainDbEngine OpenPersistent(string directoryPath) { … }
+    public static CubelythicDbEngine CreateDefault() => CreateDefault(new InMemoryCatalog());
+    public static CubelythicDbEngine OpenPersistent(string directoryPath) { … }
 
     public IExecutionContext CreateSession(CancellationToken cancellationToken = default);
     public async ValueTask<IQueryResult> ExecuteSqlAsync(string sql, …);
@@ -85,11 +85,11 @@ public sealed class RainDbEngine
 **Class-level detail:**
 
 - `CreateDefault()` constructs `HybridBufferPool` (implements both `IBufferPool` and `IAlignedBufferPool`), `DefaultQueryExecutor`, `DefaultSqlCompiler`, `DefaultLinqCompiler`, `NoOpSpillWriter.Instance`, and `InMemoryCatalog`.
-- `OpenPersistent(path)` opens `RainDbFileDatabase`, uses its catalog, retains `FileDatabase` reference so GC does not collect backing store.
+- `OpenPersistent(path)` opens `CubelythicDbFileDatabase`, uses its catalog, retains `FileDatabase` reference so GC does not collect backing store.
 - `ExecuteSqlAsync` is the **convenience path**: `CreateSession` → `CompileAsync` → `ExecuteAsync` — three lines hiding the compile/execute boundary.
 - `ExecutePhysicalAsync` bypasses SQL for tests and advanced callers that construct plans directly.
 
-Constructor injection on `RainDbEngine` itself allows tests to substitute any collaborator — Facade does not hardcode `new` everywhere, factories do.
+Constructor injection on `CubelythicDbEngine` itself allows tests to substitute any collaborator — Facade does not hardcode `new` everywhere, factories do.
 
 ### Interaction with SRP split
 
@@ -104,7 +104,7 @@ var catalog = new InMemoryCatalog();
 var buffers = new HybridBufferPool();
 var executor = new DefaultQueryExecutor();
 var sql = new DefaultSqlCompiler();
-var ctx = new RainDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
+var ctx = new CubelythicDbExecutionContext(catalog, buffers, buffers, NoOpSpillWriter.Instance, ct);
 var plan = await sql.CompileAsync(…);
 await executor.ExecuteAsync(plan, ctx);
 ```
@@ -121,9 +121,9 @@ SQL parsing, name binding, logical planning, and physical planning change for di
 
 | Layer | Project | Responsibility |
 |-------|---------|----------------|
-| Parse + bind + plan | `RainDB.Sql`, `RainDB.Linq` | Text/expression → `IPhysicalPlan` |
-| Execute operators | `RainDB.Query` | `IPhysicalPlan` + `IExecutionContext` → `IQueryResult` |
-| Storage + types | `RainDB.Core` | Catalog, column chunks, persistence |
+| Parse + bind + plan | `CubelythicDB.Sql`, `CubelythicDB.Linq` | Text/expression → `IPhysicalPlan` |
+| Execute operators | `CubelythicDB.Query` | `IPhysicalPlan` + `IExecutionContext` → `IQueryResult` |
+| Storage + types | `CubelythicDB.Core` | Catalog, column chunks, persistence |
 
 `IQueryExecutor` documentation states execution-only scope — parsing lives elsewhere.
 
@@ -184,7 +184,7 @@ Forces that would trigger refactor to explicit Strategy + registry:
 - Third-party pluggable operators (UDF aggregates, custom join algorithms).
 - Plan nodes loaded from serialized plan files.
 
-RainDB documents this as **pragmatic dispatch** — patterns are forces satisfied, not badges.
+CubelythicDB documents this as **pragmatic dispatch** — patterns are forces satisfied, not badges.
 
 ### Interaction with IExecutionContext
 
@@ -236,7 +236,7 @@ public interface IExecutionContext
 }
 ```
 
-`RainDbExecutionContext` is concrete implementation. `RainDbEngine.CreateSession()` manufactures one per query.
+`CubelythicDbExecutionContext` is concrete implementation. `CubelythicDbEngine.CreateSession()` manufactures one per query.
 
 **Class-level detail:** Tests inject `NoOpSpillWriter.Instance` — **Null Object** singleton — so in-memory engines skip disk spill without null checks in every engine. Tests use `InMemoryCatalog` with preloaded `MemoryTable` data.
 
@@ -291,9 +291,9 @@ In-memory default engines disable spill-to-disk without `if (spillWriter != null
 
 `IColumnarQueryResult` and `IAggregateQueryResult` extend `IQueryResult`. Callers using only `RowCount` or `DisposeAsync` work with any result type — substitutability for generic result handling in tests and demos.
 
-## What RainDB Teaches About Pattern Composition
+## What CubelythicDB Teaches About Pattern Composition
 
-Not every subsystem needs labeled patterns. RainDB prioritizes:
+Not every subsystem needs labeled patterns. CubelythicDB prioritizes:
 
 1. **Clear compile/execute boundary** (SRP) — stronger than any single GoF pattern here.
 2. **Execution context bundle** (DIP) — operators depend on abstraction bundle, not concretes.
@@ -304,14 +304,14 @@ Patterns are **forces satisfied**. The Facade and Context bundle are the cleares
 
 ## Comparison to Other Part 5 Systems
 
-| Aspect | MDWeb | RainDB |
+| Aspect | MDWeb | CubelythicDB |
 |--------|-------|--------|
 | Pipeline | Explicit Chain (`IGenerationStep`) | Implicit compile → execute phases |
 | Shared state | `SiteContext` mutable accumulator | `IExecutionContext` dependency bundle |
 | Variation | Strategy via DI (renderer) | Pattern-match engines (plan type) |
 | Extension | Register new DI step | Would need Strategy registry for plugins |
 
-Both use Facade as entry point. MDWeb's Chain is explicit because stage count is high and order is user-visible. RainDB's phases are two stable gates — compiler and executor — so Chain would be over-engineering.
+Both use Facade as entry point. MDWeb's Chain is explicit because stage count is high and order is user-visible. CubelythicDB's phases are two stable gates — compiler and executor — so Chain would be over-engineering.
 
 ## Extension Roadmap (Pattern Opportunities)
 
@@ -326,7 +326,7 @@ Both use Facade as entry point. MDWeb's Chain is explicit because stage count is
 
 | Removed | Effect |
 |---------|--------|
-| **RainDbEngine Facade** | Construction boilerplate; samples break on default changes |
+| **CubelythicDbEngine Facade** | Construction boilerplate; samples break on default changes |
 | **Compile/execute split** | Cannot test engines with physical plans; optimizer coupled to I/O |
 | **IExecutionContext** | Engine signatures explode; testing requires real file spill |
 | **ISP on table interfaces** | Metadata callers link columnar/SIMD dependencies |

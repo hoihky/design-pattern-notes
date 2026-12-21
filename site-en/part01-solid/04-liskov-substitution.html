@@ -292,7 +292,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part05-combining/06-raindb-engine.html" class="nav-link">RainDB Query Engine</a>
+                            <a href="../part05-combining/06-cubelythicdb-engine.html" class="nav-link">CubelythicDB Query Engine</a>
                             
                         </li>
                         
@@ -358,7 +358,7 @@
                         
                         <li class="nav-item depth-1">
                           
-                            <a href="../part06-architecture/09-cqrs-raindb.html" class="nav-link">Storage-Layer CQRS in RainDB</a>
+                            <a href="../part06-architecture/09-cqrs-cubelythicdb.html" class="nav-link">Storage-Layer CQRS in CubelythicDB</a>
                             
                         </li>
                         
@@ -436,7 +436,7 @@ public:
 </ul>
 <p><strong>LSP test:</strong> pass any <code>IShape2D</code> to <code>Overlaps</code>, <code>Raycast</code>, and <code>ComputeContact</code>; behavior is shape-appropriate but never violates the interface's implicit guarantees (e.g., raycast returns false with <code>outDistance</code> unchanged when no hit).</p>
 <p><strong>What would break without this?</strong> A <code>MeshShape2D</code> that throws on <code>ComputeContact</code> would crash the physics step when broad phase pairs it with a circle. Callers would need <code>dynamic_cast</code> guards — polymorphism defeated. Tests in <code>afire/tests/physics/ShapeNarrowPhaseTest.cpp</code> assume all shapes are fully substitutable.</p>
-<h2 id="example-2-raindb-query-result-hierarchy">Example 2: RainDB — Query Result Hierarchy</h2>
+<h2 id="example-2-cubelythicdb-query-result-hierarchy">Example 2: CubelythicDB — Query Result Hierarchy</h2>
 <p>Query results form a small hierarchy rooted at <code>IQueryResult</code>. Callers that only need row counts work with any subtype; callers that need columnar batches opt into the richer interface.</p>
 <h3 id="interface-layering">Interface layering</h3>
 <p><strong><code>IQueryResult</code></strong> — <strong>What it does:</strong> Exposes <code>RowCount</code> and async disposal. <strong>Why it exists:</strong> Every query returns something countable and disposable, whether columnar scan or aggregate. <strong>LSP role:</strong> Base contract all result types honor.</p>
@@ -466,7 +466,7 @@ public interface IColumnarQueryResult : IQueryResult
 </ol>
 </li>
 </ul>
-<p><strong>Violation to avoid:</strong> an <code>EmptyQueryResult</code> that throws on <code>Dispose</code> or reports negative <code>RowCount</code> would break substitutability. RainDB's implementation returns <code>RowCount</code> from constructor and completes dispose synchronously.</p>
+<p><strong>Violation to avoid:</strong> an <code>EmptyQueryResult</code> that throws on <code>Dispose</code> or reports negative <code>RowCount</code> would break substitutability. CubelythicDB's implementation returns <code>RowCount</code> from constructor and completes dispose synchronously.</p>
 <p><strong>What would break without this?</strong> Forcing all results into one fat type with nullable <code>Batches</code> would violate ISP and tempt callers to ignore null semantics. Throwing on unsupported properties would violate LSP.</p>
 <h2 id="example-3-lightmediator-notification-publishers">Example 3: LightMediator — Notification Publishers</h2>
 <p>LightMediator routes domain notifications to handlers. The fan-out strategy — sequential vs parallel — is swappable via <code>INotificationPublisher</code>.</p>
@@ -521,11 +521,11 @@ public interface IColumnarQueryResult : IQueryResult
 }
 </code></pre>
 <p><code>IList&lt;T&gt;</code> implies mutability to many callers. Prefer <code>IReadOnlyList&lt;T&gt;</code> at the abstraction boundary (ISP + LSP).</p>
-<p>RainDB avoids this with interface layering: <code>ITableSource</code> for metadata-only consumers, <code>IColumnarTableSource</code> for scan engines. Metadata clients never see batch APIs they cannot use.</p>
+<p>CubelythicDB avoids this with interface layering: <code>ITableSource</code> for metadata-only consumers, <code>IColumnarTableSource</code> for scan engines. Metadata clients never see batch APIs they cannot use.</p>
 <h2 id="lsp-in-testing">LSP in Testing</h2>
 <p>Substitutability enables <strong>test doubles</strong>:</p>
 <ul>
-<li><code>NoOpSpillWriter.Instance</code> (RainDB) substitutes for <code>ISpillWriter</code> in unit tests — writes nothing, honors dispose semantics</li>
+<li><code>NoOpSpillWriter.Instance</code> (CubelythicDB) substitutes for <code>ISpillWriter</code> in unit tests — writes nothing, honors dispose semantics</li>
 <li><code>PassThroughHtmlPostProcessor</code> substitutes for real post-processing in pipeline tests — returns input unchanged</li>
 <li>In-memory <code>ICatalog</code> substitutes for file-backed catalog in executor tests</li>
 </ul>
@@ -579,7 +579,7 @@ public interface IColumnarQueryResult : IQueryResult
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#example-2-raindb-query-result-hierarchy">Example 2: RainDB — Query Result Hierarchy</a>
+                          <a href="#example-2-cubelythicdb-query-result-hierarchy">Example 2: CubelythicDB — Query Result Hierarchy</a>
                         </li>
                         
                         <li class="toc-h3">

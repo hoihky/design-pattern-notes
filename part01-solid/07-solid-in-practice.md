@@ -12,7 +12,7 @@ This chapter consolidates how SOLID appears across all seven reference projects 
 | Project | S | O | L | I | D |
 |---------|---|---|---|---|---|
 | MDWeb | Pipeline steps | `IHtmlPostProcessor` | Renderer substitutability | Per-step narrow deps | Core ↔ Infrastructure |
-| RainDB | Compile/execute split | Physical plan operators | Result type hierarchy | Table/buffer interfaces | `IExecutionContext` |
+| CubelythicDB | Compile/execute split | Physical plan operators | Result type hierarchy | Table/buffer interfaces | `IExecutionContext` |
 | Afire | Editor panels, subsystems | Snapshot handlers, bake strategies | Physics shapes | UI control interfaces | `IEngineContext`, `IUiBackend` |
 | LightMediator | Per-handler | Middleware chain | Publisher substitutability | Small handler interfaces | `IMediator` + DI |
 | LightMapper | Generator vs runtime | New map pairs via codegen | Mapper contract | `ILightMapper<T,T>` | Generated DI registration |
@@ -43,15 +43,15 @@ The table is a map, not a scorecard. No project "implements all five perfectly" 
 
 ---
 
-### RainDB — SOLID as a query engine
+### CubelythicDB — SOLID as a query engine
 
-**Architecture:** `RainDB.Abstractions` ← `RainDB.Sql` + `RainDB.Linq` (compilers) ← `RainDB.Query` (executor, engines) ← `RainDB.Core` (columnar, catalog, persistence).
+**Architecture:** `CubelythicDB.Abstractions` ← `CubelythicDB.Sql` + `CubelythicDB.Linq` (compilers) ← `CubelythicDB.Query` (executor, engines) ← `CubelythicDB.Core` (columnar, catalog, persistence).
 
 **SRP boundary:** `ISqlCompiler` ends at `IPhysicalPlan`; `IQueryExecutor` begins there. Parsing never allocates scan buffers; execution never tokenizes SQL.
 
 **ISP boundary:** `ITableSource` for metadata; `IColumnarTableSource` for scans. `IBufferPool` vs `IAlignedBufferPool` for spill vs SIMD.
 
-**DIP boundary:** `IExecutionContext` bundles catalog, pools, spill writer — operators receive context, never `new RainDbFileDatabase()`.
+**DIP boundary:** `IExecutionContext` bundles catalog, pools, spill writer — operators receive context, never `new CubelythicDbFileDatabase()`.
 
 **Problem → Solution → Walkthrough (SQL query):**
 
@@ -63,7 +63,7 @@ The table is a map, not a scorecard. No project "implements all five perfectly" 
 
 **What would break without SOLID?** Vectorized kernel tuning would require SQL parser changes. Tests could not inject plans directly. Metadata APIs would drag in columnar batch types.
 
-**Key files:** `RainDB.Abstractions/Execution/IQueryExecutor.cs`, `RainDB.Query/Execution/DefaultQueryExecutor.cs`, `RainDB.Abstractions/Catalog/ITableSource.cs`.
+**Key files:** `CubelythicDB.Abstractions/Execution/IQueryExecutor.cs`, `CubelythicDB.Query/Execution/DefaultQueryExecutor.cs`, `CubelythicDB.Abstractions/Catalog/ITableSource.cs`.
 
 ---
 
@@ -213,7 +213,7 @@ This is **one instance per container** for performance — not the GoF Singleton
 | Resolved via constructor | `Instance` static property |
 | Testable (replace registration) | Hard to mock without seams |
 
-Teach Singleton from Afire's static subsystems or RainDB's `NoOpSpillWriter.Instance` — explicit single-instance types with documented test purpose — not from `AddSingleton`.
+Teach Singleton from Afire's static subsystems or CubelythicDB's `NoOpSpillWriter.Instance` — explicit single-instance types with documented test purpose — not from `AddSingleton`.
 
 **What would break if confused?** Developers avoid `AddSingleton` thinking it is an anti-pattern, then create static globals that are harder to test than container-managed singletons.
 
@@ -221,7 +221,7 @@ Teach Singleton from Afire's static subsystems or RainDB's `NoOpSpillWriter.Inst
 
 Implementing full `IList<T>` but throwing on mutators breaks substitutability. Prefer `IReadOnlyList<T>` at API boundaries.
 
-RainDB's interface layering (`ITableSource` vs `IColumnarTableSource`) avoids this by not forcing columnar concepts on metadata-only clients. SastrugiUI's `ISastrugiValidator` has one method — no throw-on-unused-method problem.
+CubelythicDB's interface layering (`ITableSource` vs `IColumnarTableSource`) avoids this by not forcing columnar concepts on metadata-only clients. SastrugiUI's `ISastrugiValidator` has one method — no throw-on-unused-method problem.
 
 **What would break?** Callers pass read-only list to code that calls `.Add()`, expecting `IList` contract to hold. Runtime `NotSupportedException` in production.
 
@@ -231,11 +231,11 @@ Splitting `IUserService` into `IUserReader`, `IUserWriter`, `IUserDeleter`, `IUs
 
 **Rule:** segregate when **different modules** need **different subsets**. If one service class implements everything and every client uses everything, keep one interface.
 
-ImgKit segregates because **filter handlers genuinely never call ops factories**. RainDB segregates because **catalog metadata clients genuinely never read batches**. Fragmentation without distinct client roles adds registration noise only.
+ImgKit segregates because **filter handlers genuinely never call ops factories**. CubelythicDB segregates because **catalog metadata clients genuinely never read batches**. Fragmentation without distinct client roles adds registration noise only.
 
 ## Pitfall 5: DIP Without a Composition Root
 
-Scattering `new MarkdigMarkdownRenderer()` inside steps defeats inversion even if an interface exists somewhere. **All** concretion choice belongs in `Program.cs` / `DependencyInjection.cs` / `RainDbEngine.CreateDefault()`.
+Scattering `new MarkdigMarkdownRenderer()` inside steps defeats inversion even if an interface exists somewhere. **All** concretion choice belongs in `Program.cs` / `DependencyInjection.cs` / `CubelythicDbEngine.CreateDefault()`.
 
 **Smell:** Application project references Infrastructure. **Fix:** Move `new` to composition root; Application references Core abstractions only.
 

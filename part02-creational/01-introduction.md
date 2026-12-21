@@ -40,7 +40,7 @@ Creational patterns are not separate from SOLID — they are how SOLID shows up 
 
 ### Dependency Inversion (DIP)
 
-Factories return interfaces (`IShape2D`, `IUiButton`, `ISpillWriter`), not concretions. Callers in Afire's physics pipeline depend on `IShape2D`; they never include `BoxShape2D.hpp`. RainDB's hash-aggregate operators depend on `ISpillWriter`; tests inject the same interface with a no-op implementation.
+Factories return interfaces (`IShape2D`, `IUiButton`, `ISpillWriter`), not concretions. Callers in Afire's physics pipeline depend on `IShape2D`; they never include `BoxShape2D.hpp`. CubelythicDB's hash-aggregate operators depend on `ISpillWriter`; tests inject the same interface with a no-op implementation.
 
 ### Open/Closed (OCP)
 
@@ -65,17 +65,17 @@ Each pattern chapter in Part 2 follows a consistent structure:
 5. **Participant mapping** — GoF names mapped to real classes in this corpus
 6. **When you see this in the wild** — production signals that the pattern fits
 7. **Common mistakes** — anti-patterns and mislabeling traps
-8. **Project examples** from MDWeb, Afire, RainDB, SastrugiUI, ImgKit, LightMapper, LightMediator
+8. **Project examples** from MDWeb, Afire, CubelythicDB, SastrugiUI, ImgKit, LightMapper, LightMediator
 
 ## Project Coverage Summary
 
 | Pattern | Best examples in this corpus | Why they are canonical |
 |---------|------------------------------|------------------------|
-| Singleton | Afire `UiSystem`, RainDB `NoOpSpillWriter` | Process-wide coordinators and null-object services |
+| Singleton | Afire `UiSystem`, CubelythicDB `NoOpSpillWriter` | Process-wide coordinators and null-object services |
 | Factory Method | Afire `ShapeFactory2D`, `Mesh::CreateUnitCube` | Interface-returning creators with non-trivial construction |
 | Abstract Factory | Afire `IUiControlsFactory` | Backend-scoped families of UI controls |
 | Builder | MDWeb `SiteBuilder` | Fluent assembly + validation gate at `Build()` |
-| Prototype | RainDB `CompositeJoinKey.DeepClone`, SastrugiUI `CloneProto` | Independent copies for hash keys and clipboard state |
+| Prototype | CubelythicDB `CompositeJoinKey.DeepClone`, SastrugiUI `CloneProto` | Independent copies for hash keys and clipboard state |
 
 These examples were chosen because the source code documents the intent (`/// Builder pattern`, `/** Factory Method */`, `/** Abstract Factory */`) or because the structure makes the pattern unmistakable in review.
 
@@ -96,7 +96,7 @@ flowchart TD
     COPY -->|No| FM[Factory Method]
 ```
 
-Patterns compose. Afire's `UiSystem` (Singleton) selects an `IUiBackend`, which exposes an `IUiControlsFactory` (Abstract Factory). RainDB's `RainDbEngine.CreateDefault()` (Factory Method) wires `NoOpSpillWriter.Instance` (Singleton) into the engine graph.
+Patterns compose. Afire's `UiSystem` (Singleton) selects an `IUiBackend`, which exposes an `IUiControlsFactory` (Abstract Factory). CubelythicDB's `CubelythicDbEngine.CreateDefault()` (Factory Method) wires `NoOpSpillWriter.Instance` (Singleton) into the engine graph.
 
 ## Anti-Pattern: Service Locator Disguised as Factory
 
@@ -106,7 +106,7 @@ var renderer = ServiceLocator.Get<IMarkdownRenderer>(); // hides dependencies
 
 A service locator looks like a factory but inverts the dependency direction: the client reaches into a global registry instead of declaring what it needs. That hides dependencies from constructors, breaks testability, and makes call graphs impossible to trace statically.
 
-**Prefer constructor injection.** Factories belong at the composition root (`RainDbEngine.CreateDefault`, MDWeb DI registration, Afire's `Engine.cpp` bootstrap) or behind interfaces the client explicitly depends on (`IDiagramNodePresenterFactory` on `DiagramSurface`).
+**Prefer constructor injection.** Factories belong at the composition root (`CubelythicDbEngine.CreateDefault`, MDWeb DI registration, Afire's `Engine.cpp` bootstrap) or behind interfaces the client explicitly depends on (`IDiagramNodePresenterFactory` on `DiagramSurface`).
 
 MDWeb uses DI singleton *lifetime* for services like `IMarkdownRenderer` — that is **not** GoF Singleton. The container owns one instance per scope; access is through constructor parameters, not `Class.Instance`. Teach the distinction explicitly when reviewing code.
 
@@ -122,7 +122,7 @@ When construction requires domain knowledge (world-space AABB from a collider, M
 
 ## When You See This in the Wild
 
-- **Startup / composition root** — `Program.cs`, `Engine.cpp`, `RainDbEngine.CreateDefault()`: where graphs are wired
+- **Startup / composition root** — `Program.cs`, `Engine.cpp`, `CubelythicDbEngine.CreateDefault()`: where graphs are wired
 - **Plugin or backend switches** — UI toolkit selection, markdown renderer selection, spill writer injection
 - **Test doubles** — `NoOpSpillWriter.Instance`, fake `IDiagramNodePresenterFactory`, headless `DearImguiControlsFactory`
 - **Generated code** — LightMapper emits singleton mappers; the generator *is* the factory
@@ -136,7 +136,7 @@ When construction requires domain knowledge (world-space AABB from a collider, M
 | Calling every fluent API a "Builder" | `NavigationBuilder` may traverse, not assemble | Look for complex product + `Build()` validation gate |
 | Using Singleton for convenience | Hidden global state, untestable order dependencies | DI singleton lifetime + explicit injection |
 | Mixing product families | Afire button + ImGui panel | Abstract Factory boundary at backend |
-| Shallow clone where deep clone is required | Shared mutable arrays in hash tables | RainDB's explicit `DeepClone()` on composite keys |
+| Shallow clone where deep clone is required | Shared mutable arrays in hash tables | CubelythicDB's explicit `DeepClone()` on composite keys |
 
 ## Modern Alternatives Worth Knowing
 

@@ -300,7 +300,7 @@ sequenceDiagram
 
 ---
 
-## 示例 7：RainDB — 隐式的策略分发
+## 示例 7：CubelythicDB — 隐式的策略分发
 
 `DefaultQueryExecutor` 按 `IPhysicalPlan` 的运行时类型做 switch，再委托给 `VectorizedScanEngine`、`HashAggregateEngine`、`JoinExecutionEngine`。这是**类似策略**的做法，但没有共享的 `IExecutionStrategy` 接口——计划类型封闭、且归引擎所有时，这样很务实。一旦出现第三方计划节点，改成显式策略接口会更合适。
 

@@ -218,7 +218,7 @@ public abstract class ImageOperationRequestBuilderBase : IImageOperationRequestB
 
 | 名字 | 实际模式 | 为什么不是生成器 |
 |------|----------------|----------------------|
-| RainDB 的 `CompositeJoinKeyBuilder` | 静态构造辅助 | 一次做成一个值；没有链式累积，也没有 `Build()` 关口 |
+| CubelythicDB 的 `CompositeJoinKeyBuilder` | 静态构造辅助 | 一次做成一个值；没有链式累积，也没有 `Build()` 关口 |
 | MDWeb 的 `NavigationBuilder` | 树遍历 / 数据组装 | 走过内容图；并不经步骤产出一个不可变配置对象 |
 | Markdig 的 `MarkdownPipelineBuilder` | 第三方链式 API | 外部库；形状相似，但不是 MDWeb 自己领域里的生成器 |
 

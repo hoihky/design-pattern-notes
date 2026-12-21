@@ -189,7 +189,7 @@ sequenceDiagram
 |---------|-----------|
 | External snapshot for undo/save | Clone live object for **new** instance |
 | Caretaker stores opaque document | Client calls `Clone()` on originator |
-| Afire `.afirescene` scene files | RainDB `DeepClone` on keys |
+| Afire `.afirescene` scene files | CubelythicDB `DeepClone` on keys |
 | Time dimension: restore **same** entity identity later | Space dimension: duplicate for branching |
 
 Scene save **restores into** a world (possibly empty); prototype **creates another** object with copied state.

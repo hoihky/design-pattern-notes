@@ -84,7 +84,7 @@ public:
 
 **What would break without this?** A `MeshShape2D` that throws on `ComputeContact` would crash the physics step when broad phase pairs it with a circle. Callers would need `dynamic_cast` guards — polymorphism defeated. Tests in `afire/tests/physics/ShapeNarrowPhaseTest.cpp` assume all shapes are fully substitutable.
 
-## Example 2: RainDB — Query Result Hierarchy
+## Example 2: CubelythicDB — Query Result Hierarchy
 
 Query results form a small hierarchy rooted at `IQueryResult`. Callers that only need row counts work with any subtype; callers that need columnar batches opt into the richer interface.
 
@@ -120,7 +120,7 @@ public interface IColumnarQueryResult : IQueryResult
   3. Client needing batches checks `result is IColumnarQueryResult columnar` and iterates `Batches`.
   4. `await result.DisposeAsync()` releases buffers regardless of subtype.
 
-**Violation to avoid:** an `EmptyQueryResult` that throws on `Dispose` or reports negative `RowCount` would break substitutability. RainDB's implementation returns `RowCount` from constructor and completes dispose synchronously.
+**Violation to avoid:** an `EmptyQueryResult` that throws on `Dispose` or reports negative `RowCount` would break substitutability. CubelythicDB's implementation returns `RowCount` from constructor and completes dispose synchronously.
 
 **What would break without this?** Forcing all results into one fat type with nullable `Batches` would violate ISP and tempt callers to ignore null semantics. Throwing on unsupported properties would violate LSP.
 
@@ -195,13 +195,13 @@ class ReadOnlyList : IList<T>
 
 `IList<T>` implies mutability to many callers. Prefer `IReadOnlyList<T>` at the abstraction boundary (ISP + LSP).
 
-RainDB avoids this with interface layering: `ITableSource` for metadata-only consumers, `IColumnarTableSource` for scan engines. Metadata clients never see batch APIs they cannot use.
+CubelythicDB avoids this with interface layering: `ITableSource` for metadata-only consumers, `IColumnarTableSource` for scan engines. Metadata clients never see batch APIs they cannot use.
 
 ## LSP in Testing
 
 Substitutability enables **test doubles**:
 
-- `NoOpSpillWriter.Instance` (RainDB) substitutes for `ISpillWriter` in unit tests — writes nothing, honors dispose semantics
+- `NoOpSpillWriter.Instance` (CubelythicDB) substitutes for `ISpillWriter` in unit tests — writes nothing, honors dispose semantics
 - `PassThroughHtmlPostProcessor` substitutes for real post-processing in pipeline tests — returns input unchanged
 - In-memory `ICatalog` substitutes for file-backed catalog in executor tests
 

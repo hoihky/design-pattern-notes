@@ -46,7 +46,7 @@ Where a pattern is absent or replaced by a modern idiom (Decorator, Flyweight, P
 
 ## Coverage in This Book's Projects
 
-The seven projects in this book (MDWeb, SastrugiUI, Afire, RainDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:
+The seven projects in this book (MDWeb, SastrugiUI, Afire, CubelythicDB, ImgKit, LightMapper, LightMediator) were chosen because they mix domains — static site generation, desktop UI, game engine, embedded database, image API — while sharing C# and C++ idioms. Structural patterns appear at different strengths:
 
 | Pattern | Strength in corpus | Primary examples |
 |---------|-------------------|------------------|
@@ -54,8 +54,8 @@ The seven projects in this book (MDWeb, SastrugiUI, Afire, RainDB, ImgKit, Light
 | **Bridge** | Excellent | Afire `IUiBackend` + `AfireUiBackend` / `DearImguiUiBackend` |
 | **Composite** | Excellent | MDWeb `ContentNode` tree, SastrugiUI `FilterGroupNode`, `CompositeSastrugiValidator` |
 | **Decorator** | Weak — Strategy and pipeline steps used instead | MDWeb `IHtmlPostProcessor`, LightMediator middleware |
-| **Facade** | Excellent | MDWeb `SiteGenerator`, Afire `IEngineContext`, RainDB `RainDbEngine` |
-| **Flyweight** | Discussed — pooling and singleton palettes vs true Flyweight | SastrugiUI `SastrugiDarkColorPalette.Instance`, RainDB `IBufferPool` |
+| **Facade** | Excellent | MDWeb `SiteGenerator`, Afire `IEngineContext`, CubelythicDB `CubelythicDbEngine` |
+| **Flyweight** | Discussed — pooling and singleton palettes vs true Flyweight | SastrugiUI `SastrugiDarkColorPalette.Instance`, CubelythicDB `IBufferPool` |
 | **Proxy** | Discussed — DI, gates, and `Lazy<T>` replace classic wrappers | ImgKit `IPillowNetProcessingGate`, Afire `TryGet*` accessors |
 
 ### Cross-cutting themes

@@ -259,4 +259,4 @@ Queries skip specification when no transform parameters exist.
 
 ## Next
 
-[Storage-Layer CQRS in RainDB →](09-cqrs-raindb.md)
+[Storage-Layer CQRS in CubelythicDB →](09-cqrs-cubelythicdb.md)
